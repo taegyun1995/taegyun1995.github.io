@@ -13,6 +13,7 @@ import {
 
 import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
 
 const resumeNavigation = [
   { href: '#resume-experience', label: '경력' },
@@ -238,6 +239,7 @@ const corePrintKeys = [
                             <p class="resume-star-result">{project.result}</p>
                           </div>
                         </div>
+                        <ResumeProjectVisual visualization={project.visualization} />
                       </article>
                     ))}
                   </div>
@@ -305,6 +307,7 @@ const corePrintKeys = [
                     <p class="resume-star-result">{project.result}</p>
                   </div>
                 </div>
+                <ResumeProjectVisual visualization={project.visualization} />
                 <div class="resume-keywords resume-personal-keywords" aria-label="사용 기술">
                   {project.keywords.map((keyword) => <span>{keyword}</span>)}
                 </div>

@@ -1,0 +1,150 @@
+---
+import { RESUME } from '@/data/resume';
+
+type ProjectVisualization =
+  | (typeof RESUME.projects)[number]['visualization']
+  | (typeof RESUME.personalProjects)[number]['visualization'];
+
+interface Props {
+  visualization: ProjectVisualization;
+}
+
+const { visualization } = Astro.props;
+const afterBarWidth =
+  visualization.kind === 'performance'
+    ? (visualization.after / visualization.before) * 250
+    : 0;
+---
+
+<figure class="resume-project-visual">
+  {visualization.kind === 'performance' && (
+    <>
+      <figcaption class="resume-project-visual-caption">
+        <span>조회 시간 비교 · 초</span>
+        <strong>{visualization.reduction} 단축</strong>
+      </figcaption>
+      <svg
+        class="resume-performance-chart"
+        viewBox="0 0 420 112"
+        role="img"
+        aria-labelledby="resume-performance-chart-title resume-performance-chart-description"
+      >
+        <title id="resume-performance-chart-title">해양 대기질 월 단위 조회 시간 비교</title>
+        <desc id="resume-performance-chart-description">
+          0초에서 {visualization.before}초까지 같은 축으로 나타낸 막대그래프입니다. 조회 시간이
+          {visualization.before}초에서 {visualization.after}초로 줄었습니다. {visualization.context}.
+        </desc>
+        <g class="resume-chart-grid" aria-hidden="true">
+          <line x1="70" x2="70" y1="9" y2="88" />
+          <line x1="195" x2="195" y1="9" y2="88" />
+          <line x1="320" x2="320" y1="9" y2="88" />
+        </g>
+        <text class="resume-chart-label" x="0" y="28">개선 전</text>
+        <text class="resume-chart-label" x="0" y="63">개선 후</text>
+        <rect class="resume-chart-bar-before" x="70" y="13" width="250" height="19" rx="3" />
+        <rect
+          class="resume-chart-bar-after"
+          x="70"
+          y="48"
+          width={afterBarWidth}
+          height="19"
+          rx="1"
+        />
+        <text class="resume-chart-value" x="328" y="28">{visualization.before}초</text>
+        <text class="resume-chart-value" x="80" y="63">{visualization.after}초</text>
+        <line class="resume-chart-axis" x1="70" x2="320" y1="88" y2="88" />
+        <text class="resume-chart-tick" x="70" y="104" text-anchor="middle">0초</text>
+        <text class="resume-chart-tick" x="195" y="104" text-anchor="middle">
+          {visualization.before / 2}초
+        </text>
+        <text class="resume-chart-tick" x="320" y="104" text-anchor="middle">
+          {visualization.before}초
+        </text>
+      </svg>
+      <p class="resume-project-visual-note">{visualization.context}</p>
+    </>
+  )}
+
+  {visualization.kind === 'payment-flow' && (
+    <>
+      <figcaption class="resume-project-visual-caption">
+        <span>결제 상태 처리 흐름</span>
+        <strong>검증 · 반영 · 복구</strong>
+      </figcaption>
+      <ol class="resume-project-flow" aria-label="PG 승인, 결제 정보 검증, ODS 상태 반영">
+        {visualization.steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <p class="resume-project-visual-recovery">예외 처리 · {visualization.recovery}</p>
+      <ul class="resume-project-visual-tags" aria-label="중복 및 동시 처리 방어">
+        {visualization.safeguards.map((safeguard) => <li>{safeguard}</li>)}
+      </ul>
+    </>
+  )}
+
+  {visualization.kind === 'integration-map' && (
+    <>
+      <figcaption class="resume-project-visual-caption">
+        <span>시스템 연동 구조</span>
+        <strong>외부 상태 → 내부 업무 흐름</strong>
+      </figcaption>
+      <div
+        class="resume-project-system-map"
+        role="img"
+        aria-label={`${visualization.systems.map(({ name, domain }) => `${name} ${domain}`).join(', ')} 상태를 ${visualization.target}에 연결`}
+      >
+        <div class="resume-project-system-sources">
+          {visualization.systems.map((system) => (
+            <span><strong>{system.name}</strong><small>{system.domain}</small></span>
+          ))}
+        </div>
+        <span class="resume-project-system-connector" aria-hidden="true">→</span>
+        <span class="resume-project-system-target">
+          <strong>{visualization.target}</strong>
+          <small>운영 상태 매핑</small>
+        </span>
+      </div>
+    </>
+  )}
+
+  {visualization.kind === 'process-model' && (
+    <>
+      <figcaption class="resume-project-visual-caption">
+        <span>공정 모델 전환 범위</span>
+        <strong>공정별 상태 흐름 분리</strong>
+      </figcaption>
+      <div
+        class="resume-project-system-map"
+        role="img"
+        aria-label={`${visualization.processes.join(', ')}를 ${visualization.detail}으로 ${visualization.target}에 모델링`}
+      >
+        <div class="resume-project-processes">
+          {visualization.processes.map((process) => <span>{process}</span>)}
+        </div>
+        <span class="resume-project-system-connector" aria-hidden="true">→</span>
+        <span class="resume-project-system-target">
+          <strong>{visualization.target}</strong>
+          <small>{visualization.detail}</small>
+        </span>
+      </div>
+    </>
+  )}
+
+  {visualization.kind === 'cursor-query' && (
+    <>
+      <figcaption class="resume-project-visual-caption">
+        <span>검색·페이징 흐름</span>
+        <strong>조건 조합에서 다음 페이지까지</strong>
+      </figcaption>
+      <ol class="resume-project-flow" aria-label="검색 조건 조합, QueryDSL predicate, 커서 기반 페이지 조회">
+        {visualization.steps.map((step) => <li>{step}</li>)}
+      </ol>
+    </>
+  )}
+
+  <div class="resume-project-visual-constraints">
+    <strong>상황별 제약</strong>
+    <ul>
+      {visualization.constraints.map((constraint) => <li>{constraint}</li>)}
+    </ul>
+  </div>
+</figure>

@@ -104,6 +104,17 @@ export const RESUME = {
       ],
       result:
         'PG별 API 차이를 매핑 경계에 두고, 외부 결제 성공 후 내부 저장 실패와 중복 이벤트에 대한 명시적인 처리 경로를 마련했습니다.',
+      visualization: {
+        kind: 'payment-flow',
+        steps: ['PG 승인', '금액·통화·소유권 검증', 'ODS 결제 상태 반영'],
+        recovery: '내부 저장 실패 시 보상 취소',
+        safeguards: ['웹훅 서명 검증', '이벤트 멱등성', '비관적 락'],
+        constraints: [
+          'EasyPay V1·PayPal V2 API 규격 상이',
+          '중복 웹훅·동시 상태 변경',
+          'PG 승인 후 내부 저장 실패 가능',
+        ],
+      },
       keywords: ['PortOne', 'EasyPay', 'PayPal', 'TransactionTemplate', 'JPA Lock', 'Webhook', 'MDC'],
       href: '/portfolio/#payment-consistency',
     },
@@ -123,6 +134,19 @@ export const RESUME = {
       ],
       result:
         '결제·배송·생산 진행 상태를 ODS 운영 흐름에서 이어서 확인할 수 있도록 외부 응답과 콜백의 매핑 경로를 구성했습니다.',
+      visualization: {
+        kind: 'integration-map',
+        systems: [
+          { name: 'PortOne', domain: '결제' },
+          { name: 'GoodsFlow', domain: '배송' },
+          { name: 'MES', domain: '생산' },
+        ],
+        target: 'ODS',
+        constraints: [
+          '파트너별 API·상태 규격 상이',
+          '결제·배송·생산 상태가 외부 시스템에 분산',
+        ],
+      },
       keywords: ['PortOne', 'GoodsFlow', 'MES', 'WebClient', 'Webhook', 'State Mapping'],
       href: '/portfolio/#external-integrations',
     },
@@ -142,6 +166,17 @@ export const RESUME = {
       ],
       result:
         'DPAT·Retainer·Refinement의 생명주기를 BASIC과 분리하고, 도메인 경계를 코드 구조에 반영하면서 이전이 끝난 V1 구조를 정리했습니다.',
+      visualization: {
+        kind: 'process-model',
+        processes: ['DPAT', 'Retainer', 'Refinement'],
+        target: '공정별 V2 모델',
+        detail: 'BASIC과 분리된 독립 생명주기',
+        constraints: [
+          'BASIC과 다른 공정 생명주기',
+          'V1·V2 엔티티와 API 공존',
+          '기존 데이터 보존하며 단계적 이전',
+        ],
+      },
       keywords: ['Domain Modeling', 'Modular Monolith', 'Spring Boot', 'JPA', 'Flyway'],
       href: '/portfolio/#process-modernization',
     },
@@ -159,6 +194,17 @@ export const RESUME = {
         '날짜 조건과 복합 인덱스 순서를 재설계하고 데이터 가공 책임을 애플리케이션으로 분리해 조회 시간을 99.25% 줄였습니다.',
       ],
       result: '같은 월 범위 조회를 약 460초에서 3.4초로 단축해 99.25% 개선했습니다.',
+      visualization: {
+        kind: 'performance',
+        before: 460,
+        after: 3.4,
+        reduction: '99.25%',
+        context: '월평균 12만 건 이상 조회 기준',
+        constraints: [
+          '날짜 컬럼 함수 적용으로 인덱스 미사용',
+          '동일 조회 범위와 결과 유지',
+        ],
+      },
       keywords: ['PostgreSQL', 'Explain Plan', 'Composite Index'],
       href: '/portfolio/#query-performance',
     },
@@ -178,6 +224,14 @@ export const RESUME = {
         '정렬 기준과 마지막 조회 값을 커서로 사용해 다음 페이지를 조회하는 API를 구현했습니다.',
       ],
       result: '검색 조건을 독립적으로 조합하고 커서 기반으로 다음 페이지를 조회할 수 있게 했습니다.',
+      visualization: {
+        kind: 'cursor-query',
+        steps: ['검색 조건 조합', 'QueryDSL predicate', '커서 기반 페이지 조회'],
+        constraints: [
+          '여러 검색 조건을 조합해야 함',
+          '무한 스크롤에서 다음 결과를 이어서 조회',
+        ],
+      },
       keywords: ['QueryDSL', 'Cursor Pagination', 'Spring Data JPA'],
       href: '/portfolio/#additional-work',
     },
