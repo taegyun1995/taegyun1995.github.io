@@ -1,117 +1,238 @@
+export const EZIS_APM_CASE_ID = 'ezis-apm-active-requests';
+
+export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
+  kind: 'apm-active-request-flow',
+  controller: {
+    name: 'Main',
+    detail: 'Receiver · Queue · WAS 기동·상태 관리',
+  },
+  pipeline: [
+    {
+      name: 'OTel Java Agent + EZIS 확장',
+      detail: 'Trace 계측 · 진행 중 SQL/스레드 스냅샷',
+      transport: 'OTLP/gRPC',
+      implementation: '진행 스냅샷 확장·샘플러',
+    },
+    {
+      name: 'Receiver',
+      detail: '수신 · 변환 · 요청별 상태·통계 처리',
+      transport: '내부 TCP 메시지',
+      implementation: '이벤트 분기·요청 상태 갱신',
+    },
+    { name: 'Queue', detail: '메시지별 저장·실시간 전달 분기' },
+  ],
+  outputs: [
+    { channel: '이력 저장', name: 'PostgreSQL', detail: '완료 Span · Metric · Log 이력' },
+    {
+      channel: '실시간 조회',
+      name: 'WAS',
+      detail: '최근 상태 캐시 · HTTP API · WebSocket',
+      implementation: '활성 요청 목록·상세 조회',
+      destination: { name: '운영 화면', detail: '이력 조회 · 실시간 상태 표시' },
+    },
+  ],
+  stages: [
+    { phase: '시작', agent: 'onStart에서 진입 Span의 시작 신호를 비동기 전송', server: 'Trace ID + Span ID로 진행 요청 등록' },
+    { phase: '처리 중', agent: '별도 스케줄러에서 SQL·스레드 스냅샷 전송', server: '등록된 요청의 최신 순번만 상세에 반영' },
+    { phase: '완료', agent: 'BatchSpanProcessor로 완료 Span 전송', server: '활성 상태 제거 후 완료 집계와 이력에 반영' },
+  ],
+} as const;
+
+const EZIS_APM_COMPARISON = {
+  kind: 'apm-request-comparison',
+  input: '로컬 회귀 입력 · HTTP 요청 1건, 내부 작업·메시지 처리 2건',
+  counts: [
+    { label: 'HTTP 요청 시작 집계', before: 3, after: 1 },
+    { label: 'HTTP 응답 집계', before: 3, after: 1 },
+    { label: '완료 Span 전달', before: 3, after: 3 },
+  ],
+} as const;
+
 export const PORTFOLIO = {
-  summary:
-    'ODS에서 PG 결제 정합성, 물류·생산 시스템 연동, 환자 공정 V2 전환을 수행한 과정을 정리했습니다. 각 사례의 요구사항과 상태 흐름, 설계 선택, 구현 및 검증 내용을 담았습니다.',
   cases: [
     {
       id: 'payment-consistency',
-      number: '01',
       navLabel: '결제 정합성',
       context: '위데이터랩 · ODS',
       period: '2026.03 - 2026.05',
-      title: 'PortOne EasyPay·PayPal 결제 연동과 데이터 정합성 강화',
+      title: '승인된 결제가 내부 주문에 반영되지 않을 때',
       summary:
-        'EasyPay V1과 PayPal V2를 ODS 결제 흐름에 연결하고, PG별 응답과 웹훅 차이를 분리해 외부 결제 상태와 내부 주문 상태의 정합성을 보강했습니다.',
-      situation:
-        'PG별 API와 상태 전이 방식이 다른 가운데, PG 결제 성공 후 ODS 저장이 실패하거나 검증 요청과 웹훅이 동시에 들어오면 외부·내부 결제 상태가 어긋날 수 있었습니다.',
-      task:
-        'EasyPay와 PayPal을 기존 결제 수명 주기에 통합하면서 중복 이벤트, 동시 처리, 외부 결제 성공 후 내부 실패를 안전하게 처리하는 역할을 맡았습니다.',
+        'PG 승인 후 내부 저장이 실패하면 보상 취소를 요청하고, 검증 API와 웹훅이 동시에 도착해도 결제 상태를 한 번만 반영하도록 구현했습니다.',
+      problem:
+        '고객 결제는 PG에서 끝났어도 ODS 결제 기록은 DB 오류로 저장되지 않을 수 있었습니다. 정상 시에도 검증 API와 웹훅이 같은 결제 건을 동시에 처리할 수 있었습니다.',
+      role:
+        'PortOne EasyPay V1·PayPal V2 연동, 결제 검증, 내부 상태 반영과 실패 처리까지 담당했습니다.',
       decisions: [
-        'PG별 API 계약은 각 클라이언트에 격리하고 결제 수명 주기는 공통 도메인에서 처리했습니다. 제공자별 차이를 분리하는 대신 각 클라이언트의 매핑과 검증이 필요합니다.',
-        '외부 PG 호출은 DB 트랜잭션 밖에서 수행하고 DB 변경만 짧게 묶었습니다. 잠금 점유를 줄이는 대신 PG 성공 후 내부 저장 실패를 보상 취소로 처리해야 합니다.',
-        '같은 결제의 동시 상태 변경에는 비관적 락과 멱등성 검사를 적용했습니다. 중복 반영을 막는 대신 같은 결제에 대한 처리는 직렬화됩니다.',
+        {
+          title: 'DB 트랜잭션을 내부 결제 상태 반영에 한정',
+          detail: 'PG 승인 호출이 끝나면 TransactionTemplate로 내부 DB 변경을 처리합니다. PG 승인과 내부 저장은 별개로 성공할 수 있어, 승인 후 저장 실패 시 PG에 보상 취소를 요청합니다.',
+        },
+        {
+          title: '결제 건을 잠근 뒤 반영 여부를 다시 확인',
+          detail: '웹훅 이벤트의 멱등성 검사와 결제 건의 비관적 락을 함께 적용했습니다. 잠금을 얻은 요청은 최신 상태를 다시 읽고 이미 처리된 결제라면 종료합니다. 같은 결제 건의 상태 쓰기는 순서대로 실행됩니다.',
+        },
+        {
+          title: 'PG 규격은 연동 클라이언트에서 변환',
+          detail: 'EasyPay와 PayPal 응답을 공통 결제 형식으로 변환해 금액·통화·소유권 검증과 내부 상태 반영을 한 흐름으로 유지했습니다. PayPal 웹훅은 서명을 검증한 뒤 처리합니다.',
+        },
       ],
-      actions: [
-        'EasyPay 클라이언트와 PayPal V2 연동을 결제 도메인에서 분리하고, PG별 요청·응답을 매핑 계층과 공통 DTO로 정리했습니다.',
-        'TransactionTemplate로 DB 작업만 짧게 묶고 외부 API 호출은 트랜잭션 밖으로 분리했습니다.',
-        '금액·통화·결제 소유권을 검증하고 실패 시 보상 취소를 적용해 외부 결제 성공 후 내부 저장이 실패하는 상황을 처리했습니다.',
-        'PayPal 웹훅 서명 검증, EasyPay·PayPal 이벤트 멱등성, 비관적 락과 결제 상태 재확인으로 중복·동시 처리를 방어했습니다.',
-        'MDC를 요청·비동기 실행·WebClient 구간에 전파하고 주요 결제 실패 시나리오를 통합 테스트로 고정했습니다.',
-      ],
-      result:
-        '결제 제공자가 추가되어도 도메인 처리와의 경계를 유지할 수 있게 됐고, 중복 처리와 외부·내부 상태 불일치를 예방하는 기준을 명확히 만들었습니다.',
-      keywords: ['Java', 'Spring Boot', 'PortOne', 'EasyPay', 'PayPal', 'TransactionTemplate', 'JPA Lock', 'Webhook', 'MDC'],
+      evidenceLabel: '검증과 추적',
+      evidence:
+        '주요 결제 실패 시나리오를 통합 테스트로 검증했습니다. 요청, 비동기 실행, WebClient까지 MDC 추적 정보를 전달해 관련 로그를 한 요청으로 묶어 볼 수 있게 했습니다.',
+      keywords: ['Spring Boot', 'PortOne', 'TransactionTemplate', 'JPA Lock', 'Webhook', 'MDC'],
     },
     {
       id: 'external-integrations',
-      number: '02',
-      navLabel: '외부 시스템 연동',
+      navLabel: '배송·생산 연동',
       context: '위데이터랩 · ODS',
       period: '2025.09 - 현재',
-      title: 'ODS 결제·물류·생산 외부 시스템 연동',
+      title: '외부 배송·생산의 실제 진행 상태를 ODS에 반영',
       summary:
-        'PortOne EasyPay·PayPal, GoodsFlow, MES를 ODS에 연결해 결제부터 출고·배송·생산까지 이어지는 흐름을 구성했습니다. 각 시스템의 API와 상태 규격을 ODS 도메인에 맞게 매핑했습니다.',
-      situation:
-        '주문 이후 결제·배송·생산 상태가 PortOne, GoodsFlow, MES에 나뉘어 있고, 각 시스템은 서로 다른 API 계약과 상태 표현을 사용했습니다.',
-      task:
-        '세 외부 시스템을 ODS 업무 흐름에 연결하고, 외부 응답과 콜백을 운영자가 확인할 수 있는 내부 결제·배송·생산 상태로 반영하는 일을 담당했습니다.',
+        'GoodsFlow와 MES에서 배송·생산의 진행 상태를 받아 ODS 운영 화면에서 확인할 수 있게 했습니다.',
+      problem:
+        '배송 등록이나 생산계획 전송이 수락돼도 배송·생산의 진행 상태는 이후에 바뀝니다. 두 시스템의 상태 규격이 달랐고, 배송 추적 조회는 일시적으로 실패할 수 있었습니다.',
+      role:
+        'GoodsFlow 배송 등록부터 송장·추적까지의 API와 MES 생산계획·상태 콜백을 연결하고 ODS 상태 매핑을 구현했습니다.',
       decisions: [
-        '파트너별 클라이언트와 상태 매핑을 분리해 각 계약 변경의 영향 범위를 줄였습니다. 공통 추상화를 과하게 만들지 않는 대신 시스템별 어댑터와 테스트를 유지합니다.',
-        '요청 수락만으로 후속 상태를 확정하지 않고 파트너가 제공하는 콜백·조회 흐름을 사용했습니다. 배송 추적 재시도는 일시 오류에 한정해 적용했습니다.',
+        {
+          title: '요청 접수와 진행 상태를 구분',
+          detail: '배송은 GoodsFlow 웹훅과 배송 추적 조회를 사용하고, 생산은 MES 상태 콜백으로 반영했습니다. 배송 추적은 일시적 오류에 한해 재시도했습니다.',
+        },
+        {
+          title: '파트너별 규격과 내부 상태를 분리',
+          detail: '각 파트너의 클라이언트와 상태 매핑을 별도로 뒀습니다. 파트너의 계약이 바뀌면 해당 연동 경계에서 수정할 수 있고, 시스템마다 매핑과 테스트를 유지해야 합니다.',
+        },
       ],
-      actions: [
-        'PortOne EasyPay V1과 PayPal V2를 ODS 결제 흐름에 연결하고, PG별 API 계약을 각 연동 클라이언트에 분리했습니다. 결제 정합성 처리는 별도 사례에서 상세히 다룹니다.',
-        'GoodsFlow 계약·출고지·배송 등록·송장·추적 API를 연동하고, 주소 스냅샷·배송 이력·웹훅과 배송 추적 재시도 흐름을 구현했습니다.',
-        'MES 생산계획 전송과 상태 콜백을 연동하고 쉘 단위 Stage/Step 및 PairShell 정보를 포함하도록 생산 데이터 규격을 정리했습니다.',
-        '파트너별 응답과 상태를 ODS 내부 흐름으로 변환하고 추적 로그와 운영 조회 경로를 보강했습니다.',
-      ],
-      result:
-        '결제·배송·생산 파트너별 연동을 ODS 안에서 이어지는 운영 흐름으로 구성하고, 외부 상태를 내부 공정에서 확인할 수 있도록 했습니다.',
-      keywords: ['PortOne', 'EasyPay', 'PayPal', 'GoodsFlow', 'MES', 'WebClient', 'Webhook', 'State Mapping'],
+      evidenceLabel: '운영에서 확인할 수 있는 것',
+      evidence:
+        '발송 당시 수취 주소와 배송 이력을 저장해 운영자가 과거 배송 정보를 확인할 수 있게 했습니다. MES가 돌려준 쉘별 생산 단계는 ODS 공정 상태에 반영했습니다.',
+      keywords: ['GoodsFlow', 'MES', 'WebClient', 'Webhook', 'Retry'],
     },
     {
       id: 'process-modernization',
-      number: '03',
-      navLabel: '공정 V2·도메인 전환',
+      navLabel: '교정 공정 전환',
       context: '위데이터랩 · ODS',
       period: '2025.12 - 2026.10',
-      title: '환자 공정 V2 전환과 백엔드 도메인 모듈화',
+      title: '운영 데이터를 유지하며 교정 공정 3종을 전환',
       summary:
-        'DPAT·Retainer·Refinement 등 추가 공정을 독립된 생명주기로 전환하고, 여러 레거시 도메인을 모듈러 모놀리스 구조로 이전했습니다.',
-      situation:
-        'DPAT·Retainer·Refinement 공정은 BASIC과 다른 생명주기를 요구했지만 기존 코드에는 공통 BASIC 경로와 V1/V2 API·엔티티가 함께 남아 있었습니다. 여러 백엔드 도메인의 코드도 레이어별로 흩어져 있었습니다.',
-      task:
-        '추가 공정의 상태와 API를 분리하고, 기존 운영 데이터를 보존하면서 사용하지 않는 V1 구조를 정리하는 작업을 맡았습니다.',
+        '기본 공정에 쌓인 분기를 공정별 V2 모델로 옮기고, 기존 데이터 이관을 마친 뒤 사용하지 않는 V1 구조를 정리했습니다.',
+      problem:
+        '추가 공정마다 접수 조건과 보증 횟수, 이후 상태 흐름이 달랐습니다. 기본 공정에 조건 분기가 쌓여 있었고, 기존 운영 데이터와 V1 API를 고려하면서 구조를 바꿔야 했습니다.',
+      role:
+        '추가 교정 공정 3종의 상태 흐름을 정리하고 V2 엔티티, 사용자·관리자 API와 DB 마이그레이션을 구현했습니다.',
       decisions: [
-        '배포·DB 구조는 단일 서버로 유지하고 패키지 경계를 도메인 기준으로 정리했습니다. 분산 시스템 도입 비용을 피하는 대신 경계 준수는 우선 코드 규칙과 리뷰로 관리합니다.',
-        '기능 이전과 레거시 제거를 데이터 마이그레이션 단계로 나눴습니다. 전환 위험을 줄이는 대신 이전 기간에는 V1과 V2 구조가 함께 유지됩니다.',
+        {
+          title: '공정마다 상태와 진입 조건을 별도로 관리',
+          detail: '접수와 보증 규칙을 공정별 모델로 옮겼습니다. 치료계획서와 생산계획 API도 해당 공정의 상태 흐름에 맞춰 분리했습니다.',
+        },
+        {
+          title: '전환 기간에 V1과 V2를 병행',
+          detail: '신규 모델 도입, 기존 데이터 이전, 미사용 구조 제거를 단계로 나눴습니다. 전환 중에는 두 모델을 함께 관리해야 했습니다.',
+        },
+        {
+          title: '단일 배포 안에서 도메인 패키지 경계를 정리',
+          detail: '파일·병원·계약 등 레이어별로 흩어진 코드를 도메인별 패키지로 옮겼습니다. 각 모듈의 경계는 코드 규칙과 리뷰로 관리했습니다.',
+        },
       ],
-      actions: [
-        'DPAT·Retainer·Refinement 공정의 요구사항과 생명주기를 정리하고 V2 엔티티, 사용자·관리자 API, DB 마이그레이션을 구현했습니다.',
-        '접수 진입 조건, 보증 횟수, 치료계획서, 쉘 디자인과 생산계획 API를 공정 유형별 상태 흐름에 맞게 분리했습니다.',
-        '기본 공정에 조건문으로 누적되던 추가 공정을 전용 모델로 옮기고, 주요 상태 전이를 API와 통합 테스트로 검증했습니다.',
-        '파일·병원·지역·계약·FAQ·공지 등 여러 도메인을 모듈러 모놀리스 패키지 경계로 이전했습니다.',
-        'V1 Before API·엔티티·테이블을 단계적으로 정리해 레거시와 신규 공정 모델이 함께 남는 범위를 줄였습니다.',
+      evidenceLabel: '검증과 정리',
+      evidence:
+        '주요 상태 전이를 API 통합 테스트로 검증하고, 데이터 이전이 끝난 뒤 사용하지 않는 V1 API·엔티티·테이블을 제거했습니다.',
+      keywords: ['Spring Boot', 'JPA', 'Flyway', 'Domain Modeling', 'Modular Monolith'],
+    },
+    {
+      id: EZIS_APM_CASE_ID,
+      navLabel: 'APM 전체 설계',
+      context: '위데이터랩 · EZIS APM',
+      period: '2026.11',
+      title: 'EZIS APM 전체 아키텍처 설계와 실시간 요청 진단',
+      summary:
+        'Agent부터 Receiver·Queue·WAS·PostgreSQL까지 APM의 수집·처리·저장·조회 흐름을 설계했습니다. 그 구조에 진행 중 요청 진단을 더해 운영자가 요청 종료 전에 실행 중 SQL과 스레드 상태를 확인할 수 있게 했습니다.',
+      problem:
+        '기본 배치 프로세서는 종료된 Span을 내보냅니다. 완료 전 진단을 위해 JVM 계측 비용과 수신 크기를 제한하고, 스냅샷이 완료보다 늦게 도착해도 진행 상태가 어긋나지 않게 해야 했습니다.',
+      role:
+        'EZIS APM의 전체 구성요소와 데이터 흐름 설계를 주도했습니다. 진행 요청 진단에서는 Java Agent 확장·샘플러, Receiver의 이벤트 분기·상태 전이, 활성 요청 실시간 목록·상세 조회를 상세 설계하고 구현했습니다.',
+      decisions: [
+        {
+          title: 'OTLP 메시지는 재사용하고 처리 계약을 구분',
+          detail: '기존 OTLP 전송 경로에 진행 스냅샷을 추가하고 전용 속성으로 구분했습니다. Receiver는 시작을 목록에 등록하고 진행은 상세만 갱신합니다. 완료 Span만 종료 집계와 이력에 반영합니다.',
+        },
+        {
+          title: 'Trace ID·Span ID와 샘플 순번으로 상태 전이를 보호',
+          detail: '같은 Trace의 두 요청을 진입 Span별로 추적했습니다. Receiver는 활성 목록에 남아 있는 요청에 더 큰 순번의 샘플만 반영합니다. 완료 뒤 도착한 샘플은 목록을 다시 만들지 않습니다.',
+        },
+        {
+          title: '샘플 적체보다 JVM 수집 비용과 전송 상한을 우선',
+          detail: '3초마다 임계치를 넘긴 요청을 우선 수집합니다. 이전 전송이 남아 있으면 상세 갱신을 한 주기 늦춰 대기가 쌓이는 것을 막았습니다. gzip 배치는 압축 전 직렬화 크기 4 MiB를 기준으로 나눴습니다.',
+        },
+        {
+          title: '스레드가 바뀌어도 JDBC 호출을 요청에 연결',
+          detail: '부모 Span 문맥으로 실행 중 JDBC를 요청과 연결하고 실제 실행 스레드의 스택을 조회했습니다. 요청이 스레드를 소유하는 연속 샘플에서만 CPU 시간 차를 계산하고, SQL 텍스트는 마스킹이 켜진 경우에만 포함했습니다.',
+        },
       ],
-      result:
-        '추가 공정의 데이터 모델과 생명주기를 BASIC 공정과 분리하고, 여러 백엔드 도메인의 소유 경계를 코드 구조에 반영했습니다. 기능 이전과 레거시 제거를 데이터 마이그레이션으로 나누어 진행했습니다.',
-      keywords: ['Java', 'Spring Boot', 'JPA', 'Flyway', 'Domain Modeling', 'Modular Monolith', 'Integration Test'],
+      evidenceLabel: '로컬 통합·회귀 검증',
+      evidence:
+        '실제 Agent·JDBC의 OTLP로 같은 Trace 안의 요청 2건이 각각 갱신·종료되는 것을 검증했습니다. 상세 수집 상한 1건에서도 활성 목록은 2건이었고, 샘플러 회귀에서는 300개 스냅샷을 4 MiB 이하 배치로 나눠 테스트 exporter에 모두 넘겼습니다.',
+      keywords: ['Java', 'OpenTelemetry Java Agent', 'OTLP', 'JDBC', 'WebSocket'],
+      visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
+    },
+    {
+      id: 'ezis-apm-request-metrics',
+      navLabel: 'APM 지표 정합성',
+      context: '위데이터랩 · EZIS APM',
+      period: '2026.11',
+      title: '내부 작업이 HTTP 요청 수에 섞이던 APM 집계 개선',
+      summary:
+        'HTTP 요청과 내부 작업을 구분해 요청 수를 바로잡고, 추적 데이터는 그대로 전달했습니다. 기존 처리 TPS에 유입 TPS와 오류율을 추가해 같은 5초 구간에서 비교할 수 있게 했습니다.',
+      problem:
+        '부모 Span이 없는 이벤트를 서비스 진입으로 판단하면 내부 작업과 메시지 처리도 HTTP 요청으로 집계됐습니다. 반대로 부모가 있는 이벤트를 모두 제외하면 다른 서비스의 추적 정보를 이어받은 정상 요청까지 빠졌습니다.',
+      role:
+        'OpenTelemetry Java Agent 확장과 수신 서버의 요청 판정·진행 상태 처리를 수정하고, 유입 TPS와 오류율의 집계와 조회를 연결했습니다.',
+      decisions: [
+        {
+          title: '서비스 요청 집계와 완료 추적 자료 전달을 분리',
+          detail: 'Agent와 수신 서버 양쪽에서 서버 진입 Span을 판정하고, 원격 부모를 이어받은 정상 요청도 포함했습니다. 내부 작업과 메시지 처리의 완료 Span은 기존 추적 자료 전달 경로로 보냈습니다.',
+        },
+        {
+          title: '같은 Trace 안에서도 진입 Span별로 진행 상태를 추적',
+          detail: 'Trace ID와 진입 Span ID를 함께 사용해 같은 Trace의 여러 요청을 구분했습니다. 완료가 먼저 도착하면 완료 건수를 반영하고, 진행 상태에 등록된 요청만 활성 건수에서 뺐습니다.',
+        },
+        {
+          title: '시작·완료·오류 건수를 같은 5초 구간에 집계',
+          detail: '시작 건수와 완료 건수를 각각 5초로 나눠 유입 TPS와 처리 TPS를 계산했습니다. 오류율은 완료가 있는 구간에만 완료 대비 오류 비율로 발행하고, HTTP 4xx 건수는 별도 지표로 제공했습니다.',
+        },
+      ],
+      evidenceLabel: '검증 범위',
+      evidence:
+        '동일한 로컬 회귀 입력으로 수신 서버의 요청·응답 집계와 완료 Span 전달 건수를 대조했습니다. 추적 헤더가 있는 요청과 시작·완료 도착 순서도 회귀 검사했고, 5초 지표는 격리 환경에서 HTTP 조회·WebSocket 이벤트·PostgreSQL 저장값을 비교했습니다.',
+      keywords: ['Java', 'OpenTelemetry', 'OTLP', 'WebSocket', 'PostgreSQL'],
+      visualization: EZIS_APM_COMPARISON,
     },
     {
       id: 'query-performance',
-      number: '04',
       navLabel: '조회 성능 개선',
       context: '지오아이티 · 운영 서비스',
       period: '2024.04 - 2024.05',
-      title: '해양 대기질 데이터 조회 성능 개선',
+      title: '월 단위 해양 대기질 조회를 약 460초에서 3.4초로',
       summary:
-        '월평균 12만 건 이상 누적되는 데이터의 실행 계획과 인덱스를 재설계해 월 단위 조회 시간을 약 460초에서 3.4초로 단축했습니다.',
-      situation:
-        '5분 간격으로 쌓이는 해양 대기질 데이터가 월평균 12만 건을 넘었고, 월 단위 조회에 약 460초가 걸렸습니다. 날짜 컬럼에 함수를 적용한 조건으로 인덱스가 활용되지 않고 있었습니다.',
-      task:
-        '동일한 조회 범위와 결과를 유지하면서 월 단위 조회 시간을 줄이고, 실행 계획과 측정값으로 변경 효과를 확인하는 일을 맡았습니다.',
+        '날짜 조건과 복합 인덱스를 재설계해 같은 조회 범위와 결과를 유지하면서 응답 시간을 줄였습니다.',
+      problem:
+        '5분 간격으로 적재되는 데이터가 월평균 12만 건을 넘었습니다. 월 단위 조회의 실행 계획에서 전체 테이블 스캔이 발생했고, 날짜 컬럼에 함수를 적용한 조건은 기존 인덱스를 활용하지 못했습니다.',
+      role:
+        'SQL 실행 계획 분석, 조회 조건과 인덱스 변경, 개선 전후의 응답 시간 측정을 담당했습니다.',
       decisions: [
-        '날짜 컬럼의 함수를 제거하고 범위 검색과 복합 인덱스를 사용했습니다. DB가 인덱스로 대상 행을 먼저 줄이는 대신 날짜 표시 가공은 애플리케이션에서 처리합니다.',
-        '변경 전후를 같은 조회 범위와 데이터 건수로 측정해 실행 계획 변화와 실제 응답 시간을 함께 비교했습니다.',
+        {
+          title: '날짜 컬럼의 함수 조건을 범위 조건으로 변경',
+          detail: '원본 날짜 컬럼을 기준으로 범위를 검색하도록 쿼리를 변경하고, 조회 조건에 맞춰 날짜를 복합 인덱스의 첫 컬럼에 배치했습니다.',
+        },
+        {
+          title: '날짜 표시 형식은 애플리케이션에서 처리',
+          detail: 'DB는 조회에 필요한 행을 찾고, 결과의 표시 형식은 애플리케이션에서 변환하도록 책임을 옮겼습니다.',
+        },
       ],
-      actions: [
-        '실행 계획을 확인해 Full Table Scan과 날짜 컬럼의 함수 기반 조건을 주요 병목으로 좁혔습니다.',
-        '조회 조건에 맞춰 날짜 컬럼을 복합 인덱스의 선두로 재배치하고 범위 검색이 가능하도록 조건을 정리했습니다.',
-        'DB에서 반복하던 날짜·표시 가공 책임을 애플리케이션으로 분리해 인덱스 사용을 방해하는 연산을 줄였습니다.',
-        '동일한 조회 범위와 데이터 건수를 기준으로 변경 전후 시간을 다시 측정했습니다.',
-      ],
-      result:
-        '월 단위 조회 시간을 약 460초에서 3.4초로 줄여 99.25% 개선했고, 실행 계획과 측정값을 기준으로 쿼리 변경 효과를 확인했습니다.',
-      keywords: ['PostgreSQL', 'Explain Plan', 'Composite Index'],
+      evidenceLabel: '측정 조건',
+      evidence:
+        '개선 전후의 조회 월 범위와 데이터 건수를 맞춘 뒤, 실행 계획과 조회 시간을 비교했습니다. 그래프는 이 월 단위 조회의 전후 측정값입니다.',
+      keywords: ['PostgreSQL', '실행 계획', '복합 인덱스'],
     },
   ],
   additionalWork: [
@@ -156,13 +277,6 @@ export const PORTFOLIO = {
       description:
         '서비스 개선안과 진행 상태를 기록·공유하는 대시보드를 도입해 협업 과정의 정보 누락을 줄였습니다.',
       keywords: ['Dashboard', 'Workflow'],
-    },
-    {
-      context: '개인 프로젝트 · Twincle',
-      title: '북마크 피드 백엔드 개발',
-      description:
-        '북마크 피드의 조합되는 검색 조건을 QueryDSL predicate로 분리하고, 커서 기반 무한 스크롤 API를 구현했습니다.',
-      keywords: ['QueryDSL', 'Cursor Pagination', 'Spring Data JPA'],
     },
   ],
 } as const;

@@ -1,0 +1,102 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+
+import type { RESUME } from '@/data/resume';
+
+type Project = (typeof RESUME.projects)[number] | (typeof RESUME.personalProjects)[number];
+
+interface Props {
+  project: Project & { printKey: string };
+  heading?: 'h3' | 'h4';
+}
+
+const { project, heading: Heading = 'h4' } = Astro.props;
+---
+
+<article class="resume-project-summary" data-print-key={project.printKey}>
+  <header>
+    <Heading>
+      <a href={project.href} data-portfolio-link={new URL(project.href, Astro.site).href}>
+        {project.title} <ArrowUpRight size={13} aria-hidden="true" />
+      </a>
+    </Heading>
+    <p>{project.period}{'role' in project && ` · ${project.role}`}</p>
+  </header>
+  <p>{project.resumeHighlight}</p>
+</article>
+
+<style>
+  .resume-project-summary {
+    min-width: 0;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+  }
+
+  h3,
+  h4 {
+    margin: 0;
+    color: var(--text-strong);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  a :global(svg) {
+    display: inline-block;
+    vertical-align: -1px;
+    color: var(--accent);
+  }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .resume-project-summary > p {
+    margin: 4px 0 0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .resume-project-summary > :global(figure) {
+    max-width: 480px;
+    margin: 10px 0 0;
+  }
+
+  @media print {
+    .resume-project-summary {
+      padding: 0;
+      border: 0;
+    }
+
+    h3,
+    h4 {
+      font-size: 13px;
+    }
+
+    header p,
+    a :global(svg) {
+      display: none;
+    }
+
+    .resume-project-summary > p {
+      font-size: 11px;
+      line-height: 1.45;
+    }
+  }
+</style>

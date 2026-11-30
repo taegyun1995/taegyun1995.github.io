@@ -1,0 +1,179 @@
+---
+import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
+import type { PORTFOLIO } from '@/data/portfolio';
+import type { RESUME } from '@/data/resume';
+
+interface Props {
+  project: (typeof RESUME.projects)[number];
+  caseStudy: (typeof PORTFOLIO.cases)[number];
+  forPrint?: boolean;
+}
+
+const { project, caseStudy, forPrint = false } = Astro.props;
+const Title = forPrint ? 'h2' : 'h3';
+const SectionTitle = forPrint ? 'h3' : 'h4';
+const portfolioHref = forPrint ? new URL(project.href, Astro.site).href : project.href;
+const showOverviewFirst = project.visualization.kind === 'apm-active-request-flow';
+---
+
+<div class:list={['resume-case-body', { 'resume-web-case': !forPrint }]}>
+  <header>
+    <p class="case-meta">{caseStudy.context} · {caseStudy.period}</p>
+    <Title class="case-title">{caseStudy.title}</Title>
+    <p class="case-summary">{caseStudy.summary}</p>
+  </header>
+
+  <div class="case-context">
+    <section>
+      <SectionTitle class="case-section-title">문제와 제약</SectionTitle>
+      <p>{caseStudy.problem}</p>
+    </section>
+
+    <section>
+      <SectionTitle class="case-section-title">담당 범위</SectionTitle>
+      <p>{caseStudy.role}</p>
+    </section>
+  </div>
+
+  {showOverviewFirst && <ResumeProjectVisual visualization={project.visualization} />}
+
+  <section>
+    <SectionTitle class="case-section-title">설계 판단</SectionTitle>
+    <dl class="case-decisions">
+      {caseStudy.decisions.map(({ title, detail }) => (
+        <div>
+          <dt>{title}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  {!showOverviewFirst && <ResumeProjectVisual visualization={project.visualization} />}
+
+  <section>
+    <SectionTitle class="case-section-title">{caseStudy.evidenceLabel}</SectionTitle>
+    <p>{caseStudy.evidence}</p>
+  </section>
+
+  <footer>
+    <p>{caseStudy.keywords.join(' · ')}</p>
+    <a href={portfolioHref}>포트폴리오에서 사례 보기</a>
+  </footer>
+</div>
+
+<style>
+  .resume-case-body {
+    color: var(--text);
+    font-size: 11.5pt;
+    line-height: 1.6;
+  }
+
+  header {
+    padding-bottom: 5mm;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  p,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  .case-meta {
+    color: var(--muted);
+    font-size: 10pt;
+    font-weight: 650;
+  }
+
+  .case-title {
+    margin: 1mm 0 2mm;
+    color: var(--text-strong);
+    font-size: 21pt;
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+  }
+
+  .case-summary {
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+
+  section {
+    margin-top: 4mm;
+    break-inside: avoid;
+  }
+
+  .case-section-title {
+    margin: 0 0 1mm;
+    color: var(--accent);
+    font-size: 11pt;
+    font-weight: 750;
+  }
+
+  .case-decisions {
+    display: grid;
+    gap: 2.4mm;
+  }
+
+  dt {
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1mm 4mm;
+    margin-top: 5mm;
+    padding-top: 2.5mm;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9pt;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .resume-case-body :global(.resume-project-visual) {
+    margin-top: 4mm;
+    padding: 3mm;
+    background: var(--surface);
+  }
+
+  .resume-case-body :global(.resume-project-visual-caption strong),
+  .resume-case-body :global(.resume-project-visual-caption span),
+  .resume-case-body :global(.resume-project-visual-note),
+  .resume-case-body :global(.resume-performance-comparison),
+  .resume-case-body :global(.payment-scenario > strong),
+  .resume-case-body :global(.payment-steps > li),
+  .resume-case-body :global(.project-visual-table),
+  .resume-case-body :global(.process-comparison),
+  .resume-case-body :global(.resume-process-migration small),
+  .resume-case-body :global(.resume-process-migration li) {
+    font-size: 9.5pt;
+  }
+
+  .resume-web-case {
+    max-width: 760px;
+    font-size: 14px;
+  }
+
+  .resume-web-case .case-title {
+    font-size: clamp(19px, 3vw, 25px);
+  }
+
+  .resume-web-case .case-section-title {
+    font-size: 13px;
+  }
+
+  .resume-web-case .case-meta,
+  .resume-web-case footer {
+    font-size: 12px;
+  }
+
+</style>

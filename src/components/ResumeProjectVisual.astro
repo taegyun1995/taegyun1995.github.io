@@ -1,130 +1,208 @@
 ---
-import { RESUME } from '@/data/resume';
+import type { PORTFOLIO } from '@/data/portfolio';
+import type { RESUME } from '@/data/resume';
+
+type PortfolioVisualCase = Extract<(typeof PORTFOLIO.cases)[number], { visualization: unknown }>;
 
 type ProjectVisualization =
   | (typeof RESUME.projects)[number]['visualization']
-  | (typeof RESUME.personalProjects)[number]['visualization'];
+  | (typeof RESUME.personalProjects)[number]['visualization']
+  | PortfolioVisualCase['visualization'];
 
 interface Props {
   visualization: ProjectVisualization;
 }
 
 const { visualization } = Astro.props;
-const afterBarWidth =
-  visualization.kind === 'performance'
-    ? (visualization.after / visualization.before) * 250
-    : 0;
 ---
 
 <figure class="resume-project-visual">
   {visualization.kind === 'performance' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <span>조회 시간 비교 · 초</span>
-        <strong>{visualization.reduction} 단축</strong>
+        <span>월 단위 조회 시간</span>
+        <strong>개선 전 · 후</strong>
       </figcaption>
-      <svg
-        class="resume-performance-chart"
-        viewBox="0 0 420 112"
+      <div
+        class="resume-performance-comparison"
         role="img"
-        aria-labelledby="resume-performance-chart-title resume-performance-chart-description"
+        aria-label={`월 단위 조회 시간이 약 ${visualization.before}초에서 ${visualization.after}초로 감소`}
       >
-        <title id="resume-performance-chart-title">해양 대기질 월 단위 조회 시간 비교</title>
-        <desc id="resume-performance-chart-description">
-          0초에서 {visualization.before}초까지 같은 축으로 나타낸 막대그래프입니다. 조회 시간이
-          {visualization.before}초에서 {visualization.after}초로 줄었습니다. {visualization.context}.
-        </desc>
-        <g class="resume-chart-grid" aria-hidden="true">
-          <line x1="70" x2="70" y1="9" y2="88" />
-          <line x1="195" x2="195" y1="9" y2="88" />
-          <line x1="320" x2="320" y1="9" y2="88" />
-        </g>
-        <text class="resume-chart-label" x="0" y="28">개선 전</text>
-        <text class="resume-chart-label" x="0" y="63">개선 후</text>
-        <rect class="resume-chart-bar-before" x="70" y="13" width="250" height="19" rx="3" />
-        <rect
-          class="resume-chart-bar-after"
-          x="70"
-          y="48"
-          width={afterBarWidth}
-          height="19"
-          rx="1"
-        />
-        <text class="resume-chart-value" x="328" y="28">{visualization.before}초</text>
-        <text class="resume-chart-value" x="80" y="63">{visualization.after}초</text>
-        <line class="resume-chart-axis" x1="70" x2="320" y1="88" y2="88" />
-        <text class="resume-chart-tick" x="70" y="104" text-anchor="middle">0초</text>
-        <text class="resume-chart-tick" x="195" y="104" text-anchor="middle">
-          {visualization.before / 2}초
-        </text>
-        <text class="resume-chart-tick" x="320" y="104" text-anchor="middle">
-          {visualization.before}초
-        </text>
-      </svg>
-      <p class="resume-project-visual-note">{visualization.context}</p>
+        {[
+          { label: '개선 전', seconds: visualization.before, approximate: true },
+          { label: '개선 후', seconds: visualization.after, approximate: false },
+        ].map(({ label, seconds, approximate }) => (
+          <div class="resume-performance-row">
+            <span>{label}</span>
+            <span class="resume-performance-track">
+              <span style={`width: ${(seconds / visualization.before) * 100}%`}></span>
+            </span>
+            <strong>{approximate ? '약 ' : ''}{seconds}초</strong>
+          </div>
+        ))}
+        <div class="resume-performance-axis" aria-hidden="true">
+          <span>0초</span><span>{visualization.before}초</span>
+        </div>
+      </div>
+      <p class="resume-project-visual-note">
+        {visualization.context}
+      </p>
+    </>
+  )}
+
+  {visualization.kind === 'apm-request-comparison' && (
+    <>
+      <figcaption class="resume-project-visual-caption">
+        <strong>같은 시험 입력에서 집계 결과 비교</strong>
+      </figcaption>
+      <table class="project-visual-table apm-request-counts">
+        <thead>
+          <tr>
+            <th scope="col">검증 항목</th>
+            <th scope="col">변경 전</th>
+            <th scope="col">변경 후</th>
+          </tr>
+        </thead>
+        <tbody>
+          {visualization.counts.map(({ label, before, after }) => (
+            <tr>
+              <th scope="row">{label}</th>
+              <td>{before}건</td>
+              <td>{after}건</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="resume-project-visual-note">{visualization.input}</p>
+    </>
+  )}
+
+  {visualization.kind === 'apm-active-request-flow' && (
+    <>
+      <figcaption class="resume-project-visual-caption">
+        <strong>EZIS APM 전체 아키텍처 · 설계 주도</strong>
+      </figcaption>
+      <div class="apm-architecture-controller">
+        <small>프로세스 관리</small>
+        <strong>{visualization.controller.name}</strong>
+        <span>{visualization.controller.detail}</span>
+      </div>
+      <ol class="apm-architecture" aria-label="Agent 계측부터 운영 화면과 PostgreSQL 저장까지 이어지는 EZIS APM 전체 흐름">
+        {visualization.pipeline.map((node) => (
+          <li class="apm-architecture-node">
+            <strong>{node.name}</strong>
+            <span>{node.detail}</span>
+            {'transport' in node && <small>{node.transport}</small>}
+            {'implementation' in node && <small class="apm-architecture-implementation">직접 구현 · {node.implementation}</small>}
+          </li>
+        ))}
+        <li class="apm-architecture-branches">
+          {visualization.outputs.map((output) => (
+            <div class="apm-architecture-node">
+              <small>{output.channel}</small>
+              <strong>{output.name}</strong>
+              <span>{output.detail}</span>
+              {'implementation' in output && <small class="apm-architecture-implementation">직접 구현 · {output.implementation}</small>}
+              {'destination' in output && (
+                <div class="apm-architecture-destination">
+                  <span aria-hidden="true">→</span>
+                  <div>
+                    <strong>{output.destination.name}</strong>
+                    <span>{output.destination.detail}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </li>
+      </ol>
+      <table class="project-visual-table apm-request-stages">
+        <caption>직접 구현한 진행 요청 진단 · 시작·진행·완료 처리</caption>
+        <thead>
+          <tr>
+            <th scope="col">요청 단계</th>
+            <th scope="col">Java Agent</th>
+            <th scope="col">수신·조회 서버</th>
+          </tr>
+        </thead>
+        <tbody>
+          {visualization.stages.map(({ phase, agent, server }) => (
+            <tr>
+              <th scope="row">{phase}</th>
+              <td>{agent}</td>
+              <td>{server}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </>
   )}
 
   {visualization.kind === 'payment-flow' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <span>결제 상태 처리 흐름</span>
-        <strong>검증 · 반영 · 복구</strong>
+        <strong>저장 실패와 동시 요청의 처리 경로</strong>
       </figcaption>
-      <ol class="resume-project-flow" aria-label="PG 승인, 결제 정보 검증, ODS 상태 반영">
-        {visualization.steps.map((step) => <li>{step}</li>)}
-      </ol>
-      <p class="resume-project-visual-recovery">예외 처리 · {visualization.recovery}</p>
-      <ul class="resume-project-visual-tags" aria-label="중복 및 동시 처리 방어">
-        {visualization.safeguards.map((safeguard) => <li>{safeguard}</li>)}
-      </ul>
+      <div class="payment-scenarios">
+        {visualization.scenarios.map((scenario) => (
+          <div class="payment-scenario">
+            <strong>{scenario.name}</strong>
+            <ol class="payment-steps" aria-label={scenario.name}>
+              {scenario.steps.map((step) => <li>{step}</li>)}
+            </ol>
+          </div>
+        ))}
+      </div>
+      <p class="resume-project-visual-note">{visualization.transactionBoundary}</p>
     </>
   )}
 
   {visualization.kind === 'integration-map' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <span>시스템 연동 구조</span>
-        <strong>외부 상태 → 내부 업무 흐름</strong>
+        <strong>요청을 보낸 뒤 실제 상태를 확인하는 경로</strong>
       </figcaption>
-      <div
-        class="resume-project-system-map"
-        role="img"
-        aria-label={`${visualization.systems.map(({ name, domain }) => `${name} ${domain}`).join(', ')} 상태를 ${visualization.target}에 연결`}
-      >
-        <div class="resume-project-system-sources">
+      <table class="project-visual-table">
+        <thead>
+          <tr>
+            <th scope="col">시스템</th>
+            <th scope="col">ODS에서 보낸 요청</th>
+            <th scope="col">상태 확인과 내부 반영</th>
+          </tr>
+        </thead>
+        <tbody>
           {visualization.systems.map((system) => (
-            <span><strong>{system.name}</strong><small>{system.domain}</small></span>
+            <tr>
+              <th scope="row">{system.name}</th>
+              <td>{system.request}</td>
+              <td>{system.update}</td>
+            </tr>
           ))}
-        </div>
-        <span class="resume-project-system-connector" aria-hidden="true">→</span>
-        <span class="resume-project-system-target">
-          <strong>{visualization.target}</strong>
-          <small>운영 상태 매핑</small>
-        </span>
-      </div>
+        </tbody>
+      </table>
     </>
   )}
 
   {visualization.kind === 'process-model' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <span>공정 모델 전환 범위</span>
-        <strong>공정별 상태 흐름 분리</strong>
+        <strong>공통 경로의 조건 분기를 공정별 모델로 전환</strong>
       </figcaption>
-      <div
-        class="resume-project-system-map"
-        role="img"
-        aria-label={`${visualization.processes.join(', ')}를 ${visualization.detail}으로 ${visualization.target}에 모델링`}
-      >
-        <div class="resume-project-processes">
-          {visualization.processes.map((process) => <span>{process}</span>)}
+      <dl class="process-comparison">
+        <div>
+          <dt>전환 전</dt>
+          <dd>{visualization.before}</dd>
         </div>
-        <span class="resume-project-system-connector" aria-hidden="true">→</span>
-        <span class="resume-project-system-target">
-          <strong>{visualization.target}</strong>
-          <small>{visualization.detail}</small>
-        </span>
+        <div>
+          <dt>전환 후</dt>
+          <dd>{visualization.after}</dd>
+        </div>
+      </dl>
+      <div class="resume-process-migration">
+        <small>데이터 이전 순서</small>
+        <ol>
+          {visualization.migration.map((step) => <li>{step}</li>)}
+        </ol>
       </div>
     </>
   )}
@@ -132,19 +210,30 @@ const afterBarWidth =
   {visualization.kind === 'cursor-query' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <span>검색·페이징 흐름</span>
-        <strong>조건 조합에서 다음 페이지까지</strong>
+        <span>검색 조건 · 커서 페이징</span>
+        <strong>조건은 조합하고 다음 위치는 커서로 전달</strong>
       </figcaption>
-      <ol class="resume-project-flow" aria-label="검색 조건 조합, QueryDSL predicate, 커서 기반 페이지 조회">
-        {visualization.steps.map((step) => <li>{step}</li>)}
-      </ol>
+      <div class="resume-cursor-diagram" role="img" aria-label="검색 조건을 QueryDSL predicate로 조합하고 정렬 기준과 마지막 조회 값으로 다음 페이지 조회">
+        <div class="resume-cursor-stage resume-cursor-input">
+          <small>검색 입력</small>
+          <strong>{visualization.conditions}</strong>
+        </div>
+        <span class="resume-cursor-arrow" aria-hidden="true">→</span>
+        <div class="resume-cursor-stage resume-cursor-predicate">
+          <small>조건 처리</small>
+          <strong>{visualization.predicate}</strong>
+        </div>
+        <span class="resume-cursor-arrow" aria-hidden="true">→</span>
+        <div class="resume-cursor-stage resume-cursor-parts">
+          <small>다음 위치</small>
+          <div>{visualization.cursorParts.map((part) => <span>{part}</span>)}</div>
+        </div>
+        <span class="resume-cursor-arrow" aria-hidden="true">→</span>
+        <div class="resume-cursor-stage resume-cursor-result">
+          <small>조회 결과</small>
+          <strong>{visualization.result}</strong>
+        </div>
+      </div>
     </>
   )}
-
-  <div class="resume-project-visual-constraints">
-    <strong>상황별 제약</strong>
-    <ul>
-      {visualization.constraints.map((constraint) => <li>{constraint}</li>)}
-    </ul>
-  </div>
 </figure>

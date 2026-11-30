@@ -11,22 +11,14 @@ import {
   X,
 } from '@lucide/astro';
 
+import ResumeCaseDetail from '@/components/ResumeCaseDetail.astro';
+import ResumeProjectSummary from '@/components/ResumeProjectSummary.astro';
+import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
+import { EZIS_APM_CASE_ID, PORTFOLIO } from '@/data/portfolio';
 import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
 
-const resumeNavigation = [
-  { href: '#resume-experience', label: '경력' },
-  { href: '#resume-personal-project', label: '개인 프로젝트' },
-  { href: '#resume-skills', label: '기술 스택' },
-];
-
-const coreProjectTitles = new Set([
-  'PortOne 국내외 결제 통합 및 정합성 강화',
-  'ODS 외부 시스템 연동 (PG·GoodsFlow·MES)',
-  'ODS 공정 모델 V2 전환과 도메인 모듈화',
-  '해양 대기질 데이터 조회 성능 개선',
-]);
+const apmProjectHref = `/portfolio/#${EZIS_APM_CASE_ID}`;
 
 const experienceGroups = RESUME.experiences.map((experience, experienceIndex) => ({
   ...experience,
@@ -36,8 +28,10 @@ const experienceGroups = RESUME.experiences.map((experience, experienceIndex) =>
     .map((project, projectIndex) => ({
       ...project,
       printKey: `experience-${experienceIndex}-project-${projectIndex}`,
-      isCore: coreProjectTitles.has(project.title),
-    })),
+    }))
+    .sort((first, second) =>
+      Number(second.href === apmProjectHref) - Number(first.href === apmProjectHref),
+    ),
   contributions: experience.additionalContributions.map((contribution, contributionIndex) => ({
     ...contribution,
     printKey: `experience-${experienceIndex}-contribution-${contributionIndex}`,
@@ -49,30 +43,24 @@ const personalProjectGroups = RESUME.personalProjects.map((project, projectIndex
   printKey: `personal-project-${projectIndex}`,
 }));
 
+const employmentProjects = experienceGroups.flatMap(({ projects }) => projects);
+
+const resumeCases = employmentProjects.flatMap((project) => {
+  const caseStudy = PORTFOLIO.cases.find(({ id }) => project.href === `/portfolio/#${id}`);
+  return caseStudy ? [{ caseStudy, project }] : [];
+});
+
+const detailedProjectKeys = new Set(resumeCases.map(({ project }) => project.printKey));
+const projectPrintItems = employmentProjects.map((project) => ({
+  key: project.printKey,
+  kind: detailedProjectKeys.has(project.printKey) ? '프로젝트' : '프로젝트 요약',
+  title: project.title,
+  description: project.resumeHighlight,
+  context: `${project.company} · ${project.period}`,
+}));
+
 const printItems = [
-  ...experienceGroups.flatMap((experience) => [
-    ...experience.projects.map((project) => ({
-      key: project.printKey,
-      kind: '프로젝트',
-      title: project.title,
-      description: `${project.situation} ${project.task}`,
-      context: `${experience.company} · ${project.period}`,
-    })),
-    ...experience.contributions.map((contribution) => ({
-      key: contribution.printKey,
-      kind: '추가 기여',
-      title: contribution.title,
-      description: contribution.description,
-      context: `${experience.company} · ${experience.period}`,
-    })),
-  ]),
-  ...personalProjectGroups.map((project) => ({
-    key: project.printKey,
-    kind: '개인 프로젝트',
-    title: project.title,
-    description: `${project.situation} ${project.task}`,
-    context: project.period,
-  })),
+  ...projectPrintItems.filter(({ key }) => detailedProjectKeys.has(key)),
   {
     key: 'resume-skills',
     kind: '기술',
@@ -80,13 +68,36 @@ const printItems = [
     description: 'Backend · Database · Test / Library · Infra / Delivery',
     context: '공통',
   },
+  ...projectPrintItems.filter(({ key }) => !detailedProjectKeys.has(key)),
+  ...experienceGroups.flatMap((experience) =>
+    experience.contributions.map((contribution) => ({
+      key: contribution.printKey,
+      kind: '추가 기여',
+      title: contribution.title,
+      description: contribution.description,
+      context: `${experience.company} · ${experience.period}`,
+    })),
+  ),
+  ...personalProjectGroups.map((project) => ({
+    key: project.printKey,
+    kind: '개인 프로젝트',
+    title: project.title,
+    description: project.resumeHighlight,
+    context: `${project.period} · ${project.role}`,
+  })),
 ];
 
 const corePrintKeys = [
-  ...experienceGroups.flatMap((experience) =>
-    experience.projects.filter((project) => project.isCore).map((project) => project.printKey),
-  ),
+  ...resumeCases
+    .filter(({ project }) => !('pdfCore' in project) || project.pdfCore)
+    .map(({ project }) => project.printKey),
   'resume-skills',
+];
+
+const performanceCase = RESUME.projects.find(({ visualization }) => visualization.kind === 'performance');
+const printVisualProjects = [
+  ...employmentProjects.filter(({ visualization }) => visualization.kind === 'performance'),
+  ...personalProjectGroups,
 ];
 ---
 
@@ -94,93 +105,43 @@ const corePrintKeys = [
   title={`${RESUME.name} 이력서`}
   description={`Java와 Spring을 사용하는 ${RESUME.experienceLabel} 백엔드 개발자 ${RESUME.name}의 경력과 기술 경험입니다.`}
 >
-  <header class="resume-page-header page-container">
-    <div class="resume-page-main">
-      <div class="resume-page-intro">
-        <p class="section-kicker">Resume <span>·</span> Backend Engineer</p>
-        <h1>{RESUME.name}</h1>
-        <p class="resume-page-role">{RESUME.title} <span>·</span> {RESUME.experienceLabel}</p>
-        <p class="resume-page-summary">{RESUME.resumeSummary}</p>
-        <ul class="resume-contact-list" aria-label="연락처">
-          {RESUME.contacts.map((contact) => (
-            <li>
-              <span>{contact.label}</span>
-              <a
-                href={contact.href}
-                target={contact.href.startsWith('http') ? '_blank' : undefined}
-                rel={contact.href.startsWith('http') ? 'noreferrer' : undefined}
-              >
-                {contact.value}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div class="resume-actions">
-          <button class="secondary-link configure-resume-print" type="button">
-            <Printer size={17} />PDF 구성
-          </button>
-        </div>
-      </div>
-
-      <aside class="resume-impact-card" aria-label="위데이터랩 주요 성과: DPAT, Retainer, Refinement 3개 공정의 V2 전환">
-        <div class="resume-impact-topline">
-          <span>ODS · CURRENT ROLE IMPACT</span>
-          <span>2025.12–2026.10</span>
-        </div>
-        <p class="resume-impact-label">환자 공정 V2 전환</p>
-        <div class="resume-impact-metric">
-          <strong>3<small>개 공정</small></strong>
-          <span>V2</span>
-        </div>
-        <div class="resume-impact-processes" aria-label="대상 공정">
-          <span>DPAT</span><span>Retainer</span><span>Refinement</span>
-        </div>
-        <p class="resume-impact-result">추가 공정의 <strong>독립된 생명주기·상태 흐름</strong> 구현</p>
-        <a href="/portfolio/#process-modernization">
-          전환 과정 보기 <ArrowUpRight size={15} />
-        </a>
-      </aside>
-    </div>
-
-    <div class="resume-page-focusline" aria-label="주요 전문 분야">
-      <span>FOCUS</span>
-      <ul>
-        <li>결제 데이터 정합성</li>
-        <li>외부 시스템 연동</li>
-        <li>공정 도메인 전환</li>
+  <header class="resume-page-header resume-document-header page-container">
+    <div class="resume-document-intro">
+      <h1>{RESUME.name}</h1>
+      <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
+      <p class="resume-page-summary">{RESUME.resumeSummary}</p>
+      {performanceCase?.visualization.kind === 'performance' && (
+        <p class="resume-lead-result">
+          <a href="#resume-detail-query-performance">
+            해양 대기질 월 단위 조회 <strong>약 {performanceCase.visualization.before}초 → {performanceCase.visualization.after}초</strong>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </p>
+      )}
+      <ul class="resume-contact-list" aria-label="연락처">
+        {RESUME.contacts.map((contact) => (
+          <li>
+            <span>{contact.label}</span>
+            <a
+              href={contact.href}
+              target={contact.href.startsWith('http') ? '_blank' : undefined}
+              rel={contact.href.startsWith('http') ? 'noreferrer' : undefined}
+            >
+              {contact.value}
+            </a>
+          </li>
+        ))}
       </ul>
+      <div class="resume-actions">
+        <a class="secondary-link" href="#resume-case-studies">프로젝트 상세 보기</a>
+        <button class="secondary-link configure-resume-print" type="button">
+          <Printer size={17} />PDF 구성
+        </button>
+      </div>
     </div>
   </header>
 
-  <section class="resume-strengths page-container" aria-labelledby="resume-strengths-title">
-    <div class="resume-strengths-heading">
-      <p>How I work</p>
-      <h2 id="resume-strengths-title">운영의 문제를 구조와 수치로 풀어냅니다.</h2>
-    </div>
-    <div class="resume-strength-list">
-      {RESUME.strengths.map((strength, index) => (
-        <article>
-          <span class="resume-strength-index">0{index + 1}</span>
-          <div>
-            <h3>{strength.title}</h3>
-            <p>{strength.description}</p>
-            <small>{strength.detail}</small>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <div class="resume-document page-container">
-    <aside class="resume-sidebar" aria-label="이력서 목차">
-      <p>Contents</p>
-      <nav>
-        {resumeNavigation.map((item, index) => (
-          <a class:list={{ active: index === 0 }} href={item.href}>{item.label}</a>
-        ))}
-      </nav>
-    </aside>
-
+  <div class="resume-document resume-document-layout page-container">
     <div class="resume-content">
       <section
         id="resume-experience"
@@ -189,12 +150,11 @@ const corePrintKeys = [
         aria-labelledby="resume-experience-title"
       >
         <div class="resume-section-title">
-          <p>Experience</p>
-          <h2 id="resume-experience-title">경력</h2>
+          <h2 id="resume-experience-title">실무 경력</h2>
         </div>
 
         <div class="resume-entry-list">
-          {experienceGroups.map((experience) => (
+          {experienceGroups.map((experience, index) => (
               <article class="resume-entry" data-print-company={experience.printKey}>
                 <div class="resume-entry-meta">
                   <time>{experience.period}</time>
@@ -205,47 +165,12 @@ const corePrintKeys = [
                   <p class="resume-organization">{experience.organization}</p>
                   <p>{experience.description}</p>
 
-                  <div class="resume-company-project-list">
-                    {experience.projects.map((project) => (
-                      <article class="resume-company-project" data-print-key={project.printKey}>
-                        <div class="resume-company-project-heading">
-                          <div>
-                            <time>{project.period}</time>
-                            <a class="resume-project-link" href={project.href}>
-                              <h4>{project.title}<ArrowUpRight size={15} /></h4>
-                            </a>
-                          </div>
-                          <div class="resume-keywords" aria-label="사용 기술">
-                            {project.keywords.map((keyword) => <span>{keyword}</span>)}
-                          </div>
-                        </div>
-                        <div class="resume-star-story" aria-label="STAR 프로젝트 설명">
-                          <div class="resume-star-row">
-                            <div class="resume-star-marker"><strong>S</strong><span>상황</span></div>
-                            <p>{project.situation}</p>
-                          </div>
-                          <div class="resume-star-row">
-                            <div class="resume-star-marker"><strong>T</strong><span>목표·역할</span></div>
-                            <p>{project.task}</p>
-                          </div>
-                          <div class="resume-star-row">
-                            <div class="resume-star-marker"><strong>A</strong><span>실행·판단</span></div>
-                            <ul class="resume-star-actions">
-                              {project.highlights.map((highlight) => <li>{highlight}</li>)}
-                            </ul>
-                          </div>
-                          <div class="resume-star-row">
-                            <div class="resume-star-marker"><strong>R</strong><span>결과</span></div>
-                            <p class="resume-star-result">{project.result}</p>
-                          </div>
-                        </div>
-                        <ResumeProjectVisual visualization={project.visualization} />
-                      </article>
-                    ))}
+                  <div class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
+                    {experience.projects.map((project) => <ResumeProjectSummary project={project} />)}
                   </div>
 
                   <div class="resume-additional-contributions">
-                    <strong>추가 기여</strong>
+                    <strong>그 외 기여</strong>
                     <ul>
                       {experience.contributions.map((contribution) => (
                         <li data-print-key={contribution.printKey}>
@@ -262,62 +187,6 @@ const corePrintKeys = [
       </section>
 
       <section
-        id="resume-personal-project"
-        class="resume-section"
-        data-resume-section
-        aria-labelledby="resume-personal-project-title"
-      >
-        <div class="resume-section-title">
-          <p>Personal Project</p>
-          <h2 id="resume-personal-project-title">개인 프로젝트</h2>
-        </div>
-
-        <div class="resume-entry-list">
-          {personalProjectGroups.map((project) => (
-            <article
-              class="resume-entry resume-personal-project-entry"
-              data-print-key={project.printKey}
-            >
-              <div class="resume-entry-meta">
-                <time>{project.period}</time>
-                <span>{project.role}</span>
-              </div>
-              <div class="resume-entry-content">
-                <p class="resume-organization">{project.context}</p>
-                <a class="resume-project-link" href={project.href}>
-                  <h3>{project.title}<ArrowUpRight size={16} /></h3>
-                </a>
-                <div class="resume-star-story" aria-label="STAR 프로젝트 설명">
-                  <div class="resume-star-row">
-                    <div class="resume-star-marker"><strong>S</strong><span>상황</span></div>
-                    <p>{project.situation}</p>
-                  </div>
-                  <div class="resume-star-row">
-                    <div class="resume-star-marker"><strong>T</strong><span>목표·역할</span></div>
-                    <p>{project.task}</p>
-                  </div>
-                  <div class="resume-star-row">
-                    <div class="resume-star-marker"><strong>A</strong><span>실행·판단</span></div>
-                    <ul class="resume-star-actions">
-                      {project.highlights.map((highlight) => <li>{highlight}</li>)}
-                    </ul>
-                  </div>
-                  <div class="resume-star-row">
-                    <div class="resume-star-marker"><strong>R</strong><span>결과</span></div>
-                    <p class="resume-star-result">{project.result}</p>
-                  </div>
-                </div>
-                <ResumeProjectVisual visualization={project.visualization} />
-                <div class="resume-keywords resume-personal-keywords" aria-label="사용 기술">
-                  {project.keywords.map((keyword) => <span>{keyword}</span>)}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section
         id="resume-skills"
         class="resume-section"
         data-resume-section
@@ -325,8 +194,7 @@ const corePrintKeys = [
         aria-labelledby="resume-skill-title"
       >
         <div class="resume-section-title">
-          <p>Skills</p>
-          <h2 id="resume-skill-title">기술 스택</h2>
+          <h2 id="resume-skill-title">기술 역량</h2>
         </div>
 
         <dl class="resume-skill-list">
@@ -338,13 +206,81 @@ const corePrintKeys = [
           ))}
         </dl>
       </section>
+
+      <section id="resume-case-studies" class="resume-section" aria-labelledby="resume-case-studies-title">
+        <div class="resume-section-title">
+          <h2 id="resume-case-studies-title">프로젝트 상세</h2>
+        </div>
+
+        <div class="resume-case-studies">
+          {resumeCases.map(({ project, caseStudy }) => (
+            <article id={`resume-detail-${caseStudy.id}`} class="resume-case-study">
+              <ResumeCaseDetail project={project} caseStudy={caseStudy} />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="resume-personal-project"
+        class="resume-section"
+        data-resume-section
+        aria-labelledby="resume-personal-project-title"
+      >
+        <div class="resume-section-title">
+          <h2 id="resume-personal-project-title">개인 프로젝트</h2>
+        </div>
+
+        <div class="resume-personal-projects">
+          {personalProjectGroups.map((project) => (
+            <ResumeProjectSummary project={project} heading="h3" />
+          ))}
+        </div>
+      </section>
     </div>
   </div>
 
   <section class="resume-print-document page-container" aria-hidden="true">
-    <h2 class="resume-print-heading">선택 경험</h2>
+    <div data-resume-print-experience></div>
+    <section class="resume-print-overview" data-resume-print-overview hidden>
+      <h2>대표 프로젝트</h2>
+      <ul>
+        {employmentProjects.map((project) => (
+          <li data-overview-key={project.printKey}>
+            <div class="resume-print-overview-label">
+              <h3>
+                <a href={new URL(project.href, Astro.site).href}>{project.title}</a>
+              </h3>
+              <span>{project.company}</span>
+            </div>
+            <p>
+              {project.visualization.kind === 'performance' && (
+                <strong>약 {project.visualization.before}초 → {project.visualization.after}초. </strong>
+              )}
+              {project.resumeHighlight}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <h2 class="resume-print-heading">프로젝트와 기술</h2>
     <div class="resume-print-freeform-list" data-resume-print-document></div>
   </section>
+
+  {resumeCases.map(({ caseStudy, project }) => (
+    <template data-print-case-key={project.printKey}>
+      <ResumeCaseDetail caseStudy={caseStudy} project={project} forPrint />
+    </template>
+  ))}
+
+  {printVisualProjects.map((project) => (
+    <template
+      data-print-visual-key={project.printKey}
+      data-print-compact={project.visualization.kind === 'performance' ? 'true' : undefined}
+    >
+      <ResumeProjectVisual visualization={project.visualization} />
+    </template>
+  ))}
 
   <dialog
     class="resume-print-dialog"
@@ -356,7 +292,7 @@ const corePrintKeys = [
         <div>
           <p class="section-kicker">PDF Builder</p>
           <h2 id="resume-print-dialog-title">PDF 구성</h2>
-          <p>항목을 선택한 뒤 드래그해서 PDF에 표시할 순서를 정하세요.</p>
+          <p>프로젝트 상세를 포함하면 경력 요약 뒤에 제약, 설계 판단, 시각 자료가 이어집니다.</p>
         </div>
         <button class="icon-button" type="submit" value="cancel" aria-label="닫기" title="닫기">
           <X size={19} />
@@ -369,7 +305,7 @@ const corePrintKeys = [
             <FileText size={16} />핵심 구성
           </button>
           <button class="secondary-link" type="button" data-print-preset="all">
-            <ListChecks size={16} />전체 선택
+            <ListChecks size={16} />전체 상세
           </button>
           <button class="secondary-link" type="button" data-print-preset="none">
             <Square size={16} />선택 해제
@@ -377,6 +313,11 @@ const corePrintKeys = [
         </div>
         <output class="resume-print-count" aria-live="polite">0개 선택</output>
       </div>
+
+      <label class="resume-print-detail-option">
+        <input type="checkbox" name="resume-print-detail" checked />
+        프로젝트 상세 포함
+      </label>
 
       <div class="resume-print-options" data-print-options>
         <ol class="resume-print-option-list" aria-label="PDF 출력 순서">
@@ -392,7 +333,12 @@ const corePrintKeys = [
                 <GripVertical size={18} />
               </span>
               <label>
-                <input type="checkbox" name="resume-print-item" value={item.key} checked />
+                  <input
+                    type="checkbox"
+                    name="resume-print-item"
+                    value={item.key}
+                    checked
+                  />
                 <span>
                   <small>{item.kind} · {item.context}</small>
                   <strong>{item.title}</strong>
@@ -444,7 +390,20 @@ const corePrintKeys = [
   const printConfirmButton = document.querySelector<HTMLButtonElement>('.resume-print-confirm');
   const printCount = document.querySelector<HTMLOutputElement>('.resume-print-count');
   const printOptionList = document.querySelector<HTMLOListElement>('.resume-print-option-list');
+  const printExperience = document.querySelector<HTMLElement>('[data-resume-print-experience]');
+  const printOverview = document.querySelector<HTMLElement>('[data-resume-print-overview]');
   const printDocument = document.querySelector<HTMLElement>('[data-resume-print-document]');
+  const printDetail = document.querySelector<HTMLInputElement>('input[name="resume-print-detail"]');
+  const overviewRows = Array.from(document.querySelectorAll<HTMLElement>('[data-overview-key]'));
+  const overviewKeys = new Set(overviewRows.map((row) => row.dataset.overviewKey));
+  const caseTemplates = new Map(
+    Array.from(document.querySelectorAll<HTMLTemplateElement>('template[data-print-case-key]'))
+      .map((template) => [template.dataset.printCaseKey ?? '', template]),
+  );
+  const extraVisuals = new Map(
+    Array.from(document.querySelectorAll<HTMLTemplateElement>('template[data-print-visual-key]'))
+      .map((template) => [template.dataset.printVisualKey ?? '', template]),
+  );
   const printCheckboxes = Array.from(
     document.querySelectorAll<HTMLInputElement>('input[name="resume-print-item"]'),
   );
@@ -456,6 +415,7 @@ const corePrintKeys = [
   );
   let printSelectionBeforeDialog: string[] = [];
   let printOrderBeforeDialog: string[] = [];
+  let printDetailBeforeDialog = true;
   let draggedPrintOption: HTMLLIElement | null = null;
 
   const getSelectedPrintKeys = () =>
@@ -491,7 +451,11 @@ const corePrintKeys = [
   const persistPrintBuilder = () => {
     localStorage.setItem(
       PRINT_BUILDER_STORAGE_KEY,
-      JSON.stringify({ selectedKeys: getSelectedPrintKeys(), order: getPrintOrder() }),
+      JSON.stringify({
+        selectedKeys: getSelectedPrintKeys(),
+        order: getPrintOrder(),
+        detailed: printDetail?.checked ?? true,
+      }),
     );
   };
 
@@ -522,14 +486,45 @@ const corePrintKeys = [
   };
 
   const buildPrintDocument = () => {
-    if (!printDocument) return;
+    if (!printDocument || !printExperience || !printOverview) return;
 
     const selectedKeySet = new Set(getSelectedPrintKeys());
-    document.documentElement.dataset.printLayout = selectedKeySet.size <= 6 ? 'compact' : 'full';
+    const printOrder = getPrintOrder().filter((key) => selectedKeySet.has(key));
+    const detailed = (printDetail?.checked ?? true) && printOrder.some((key) => caseTemplates.has(key));
+    document.documentElement.dataset.printLayout = detailed
+      ? 'detailed'
+      : selectedKeySet.size <= 6 ? 'compact' : 'full';
+    printOverview.hidden = !detailed;
+
+    overviewRows.forEach((row) => {
+      row.hidden = !selectedKeySet.has(row.dataset.overviewKey ?? '');
+    });
+
+    const experienceSource = document.querySelector<HTMLElement>('#resume-experience');
+    const experience = experienceSource?.cloneNode(true) as HTMLElement | null;
+
+    if (experience) {
+      experience.removeAttribute('id');
+      experience.removeAttribute('aria-labelledby');
+      experience.querySelector('h2')?.removeAttribute('id');
+      experience.querySelectorAll('.resume-entry-projects, .resume-additional-contributions')
+        .forEach((item) => item.remove());
+    }
+
+    printExperience.replaceChildren(...(experience ? [experience] : []));
     printDocument.replaceChildren();
 
-    getPrintOrder().forEach((printKey) => {
-      if (!selectedKeySet.has(printKey)) return;
+    printOrder.forEach((printKey) => {
+      const caseTemplate = detailed ? caseTemplates.get(printKey) : undefined;
+      if (caseTemplate) {
+        const casePage = document.createElement('article');
+        casePage.className = 'resume-print-detailed-case';
+        casePage.append(caseTemplate.content.cloneNode(true));
+        printDocument.append(casePage);
+        return;
+      }
+
+      if (detailed && overviewKeys.has(printKey)) return;
 
       const source = document.querySelector<HTMLElement>(`[data-print-key="${printKey}"]`);
       const option = printOptionRows.find((row) => row.dataset.printKey === printKey);
@@ -541,7 +536,7 @@ const corePrintKeys = [
       const context = document.createElement('p');
       context.className = 'resume-print-item-context';
       context.textContent = `${option.dataset.printKind ?? ''} · ${option.dataset.printContext ?? ''}`;
-      item.append(context);
+      if (option.dataset.printKind !== '기술') item.append(context);
 
       if (source.matches('.resume-additional-contributions li')) {
         const contribution = document.createElement('div');
@@ -551,6 +546,12 @@ const corePrintKeys = [
       } else {
         const content = source.cloneNode(true) as HTMLElement;
         content.removeAttribute('data-print-key');
+        const portfolioLink = content.querySelector<HTMLAnchorElement>('[data-portfolio-link]');
+        if (portfolioLink?.dataset.portfolioLink) portfolioLink.href = portfolioLink.dataset.portfolioLink;
+        const extraVisual = extraVisuals.get(printKey);
+        if (extraVisual && (detailed || extraVisual.dataset.printCompact === 'true')) {
+          content.append(extraVisual.content.cloneNode(true));
+        }
         item.append(content);
       }
 
@@ -560,6 +561,9 @@ const corePrintKeys = [
 
   try {
     const savedBuilder = JSON.parse(localStorage.getItem(PRINT_BUILDER_STORAGE_KEY) ?? 'null');
+    if (printDetail && typeof savedBuilder?.detailed === 'boolean') {
+      printDetail.checked = savedBuilder.detailed;
+    }
     const legacySelection = JSON.parse(
       localStorage.getItem(LEGACY_PRINT_SELECTION_STORAGE_KEY) ?? 'null',
     );
@@ -573,13 +577,23 @@ const corePrintKeys = [
         )
       : null;
 
-    if (Array.isArray(savedBuilder?.order)) {
-      setPrintOrder(
-        savedBuilder.order.filter((key: unknown): key is string => typeof key === 'string'),
-      );
-    }
+    const savedOrder = Array.isArray(savedBuilder?.order)
+      ? savedBuilder.order.filter((key: unknown): key is string =>
+          typeof key === 'string' && availableKeys.has(key),
+        )
+      : [];
+    const previouslyAvailableKeys = new Set<string>(savedOrder);
+    const selectedKeys = new Set(validSelection ?? []);
+    const wasCompleteSelection =
+      previouslyAvailableKeys.size > 0 &&
+      previouslyAvailableKeys.size < availableKeys.size &&
+      [...previouslyAvailableKeys].every((key) => selectedKeys.has(key));
 
-    if (validSelection) {
+    if (savedOrder.length > 0 && !wasCompleteSelection) setPrintOrder(savedOrder);
+
+    if (wasCompleteSelection) {
+      setPrintSelection([...availableKeys], false);
+    } else if (validSelection) {
       setPrintSelection(validSelection, false);
     } else {
       updatePrintSelectionState(false);
@@ -591,6 +605,7 @@ const corePrintKeys = [
   configurePrintButton?.addEventListener('click', () => {
     printSelectionBeforeDialog = getSelectedPrintKeys();
     printOrderBeforeDialog = getPrintOrder();
+    printDetailBeforeDialog = printDetail?.checked ?? true;
     if (printDialog) printDialog.returnValue = 'cancel';
     updatePrintSelectionState(false);
     printDialog?.showModal();
@@ -603,6 +618,7 @@ const corePrintKeys = [
   printDialog?.addEventListener('close', () => {
     if (printDialog.returnValue !== 'print') {
       setPrintOrder(printOrderBeforeDialog);
+      if (printDetail) printDetail.checked = printDetailBeforeDialog;
       setPrintSelection(printSelectionBeforeDialog, false);
     }
   });
@@ -615,6 +631,8 @@ const corePrintKeys = [
     button.addEventListener('click', () => {
       const preset = button.dataset.printPreset;
       if (preset === 'all') {
+        if (printDetail) printDetail.checked = true;
+        setPrintOrder([]);
         setPrintSelection(printCheckboxes.map((checkbox) => checkbox.value));
         return;
       }
@@ -624,6 +642,7 @@ const corePrintKeys = [
       }
 
       try {
+        if (printDetail) printDetail.checked = false;
         const coreKeys = JSON.parse(printDialog?.dataset.coreKeys ?? '[]');
         setPrintSelection(Array.isArray(coreKeys) ? coreKeys : []);
       } catch {
@@ -693,41 +712,4 @@ const corePrintKeys = [
 
   window.addEventListener('beforeprint', buildPrintDocument);
 
-  const resumeSections = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-resume-section]'),
-  );
-  const resumeLinks = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>('.resume-sidebar a'),
-  );
-
-  const updateResumeNavigation = () => {
-    const firstSection = resumeSections.at(0);
-    const lastSection = resumeSections.at(-1);
-    if (!firstSection || !lastSection) return;
-
-    const threshold = window.innerWidth <= 760 ? 180 : 220;
-    let currentSection = firstSection;
-
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-      currentSection = lastSection;
-    }
-
-    if (currentSection !== lastSection) {
-      for (const section of resumeSections) {
-        if (section.getBoundingClientRect().top <= threshold) currentSection = section;
-        else break;
-      }
-    }
-
-    resumeLinks.forEach((link) => {
-      const isCurrent = link.hash === `#${currentSection?.id}`;
-      link.classList.toggle('active', isCurrent);
-      if (isCurrent) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  };
-
-  updateResumeNavigation();
-  document.addEventListener('scroll', updateResumeNavigation, { passive: true });
-  window.addEventListener('resize', updateResumeNavigation);
 </script>
