@@ -5,9 +5,9 @@ export const RESUME = {
   title: '백엔드 개발자',
   experienceLabel: '3년차',
   summary:
-    'Java/Spring 기반 B2B 플랫폼에서 PG 결제 정합성, 물류·생산 시스템 연동, 환자 공정 V2 전환을 담당해 왔습니다. 외부 시스템 상태와 내부 업무 흐름이 어긋나지 않도록 데이터와 도메인 경계를 설계하고 검증합니다.',
+    '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM 전체 아키텍처를 주도했고, 월 단위 조회를 약 460초에서 3.4초로 줄였습니다.',
   resumeSummary:
-    'Java로 글로벌 치과 교정 플랫폼과 OpenTelemetry 기반 APM의 백엔드를 개발했습니다. 교정 플랫폼에서는 결제 실패 처리와 공정 모델 전환을, APM에서는 진행 중 요청의 수집·조회 설계를 맡았습니다.',
+    'PG 승인 뒤 내부 저장이 실패하거나 웹훅이 겹쳐도 결제 정합성을 지키고, 배송·생산의 실제 상태를 ODS 운영 흐름에 연결해 왔습니다. 기존 데이터를 단계적으로 옮기며 교정 공정 3종을 V2로 전환하고 EZIS APM 전체 아키텍처를 설계했으며, 월 단위 대기질 조회를 약 460초에서 3.4초로 단축했습니다.',
   contacts: [
     {
       label: 'Email',
@@ -32,22 +32,22 @@ export const RESUME = {
       role: '선임연구원',
       period: '2025.08 - 현재',
       description:
-        '글로벌 치과 교정 플랫폼 ODS에서 결제·물류·생산 연동과 환자 공정을 개발했습니다. EZIS APM에서는 진행 중 요청의 수집·조회 흐름을 설계하고 Java Agent 확장과 수신 처리를 구현했습니다.',
+        'PG 승인 후 내부 저장 실패·동시 웹훅에서도 결제 정합성을 지키는 경로를 설계하고, GoodsFlow·MES의 실제 배송·생산 상태를 ODS 운영 화면에 연결했습니다. 기존 데이터를 이관하며 교정 공정 3종을 V2로 전환했고, EZIS APM 전체 아키텍처 설계와 진행 중 요청 진단을 주도했습니다.',
       additionalContributions: [
         {
-          title: '관리자·사용자 통합 채팅 API',
+          title: '관리자·사용자 상담 흐름 통합',
           description:
-            '채팅방 생성·검색·목록, 메시지 전송·조회, 읽음 처리, 파일 첨부와 권한 검증을 구현하고 뷰어 채팅을 환자 단위로 통합했습니다.',
+            '뷰어별로 흩어진 채팅을 환자 단위로 통합해 상담 맥락을 이어볼 수 있게 하고, 권한·읽음·파일 첨부·검색 API를 구현했습니다.',
         },
         {
-          title: '콘텐츠·알림 다국어 기반',
+          title: '콘텐츠·알림 다국어 규칙 일원화',
           description:
-            '언어별 콘텐츠 모델과 언어 선택·대체 규칙을 구현하고 이메일·SMS 알림 및 주요 운영 콘텐츠에 다국어 기준을 적용했습니다.',
+            '언어별 콘텐츠 모델과 선택·대체 규칙을 마련해 이메일·SMS 알림과 운영 콘텐츠가 같은 언어 기준을 따르도록 했습니다.',
         },
         {
-          title: '조회·운영 도구 경량화',
+          title: '공정 조회·엑셀 추출 안정화',
           description:
-            'JPA 오버페치 경로를 프로젝션 기반 조회로 바꾸고 SXSSFWorkbook 스트리밍, 다국어 헤더와 최대 행 검증을 적용해 공정 현황 엑셀 다운로드를 안정화했습니다.',
+            '불필요한 JPA 연관 조회를 프로젝션으로 줄이고, SXSSFWorkbook 스트리밍과 최대 행 검증으로 대량 공정 엑셀 추출의 메모리 사용을 제한했습니다.',
         },
       ],
     },
@@ -57,17 +57,17 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        'B2B·B2G 운영 서비스의 유지보수와 신규 기능 개발을 담당하며 데이터베이스와 외부 연동 문제를 개선했습니다.',
+        '월 단위 해양 대기질 조회를 같은 결과 기준 약 460초에서 3.4초로 줄였습니다. 고정 IP 허용 제약이 있는 외부 API 연동 경로를 구축하고, 운영 과제와 진행 상태를 공유하는 대시보드를 도입했습니다.',
       additionalContributions: [
         {
-          title: '고정 IP 제약 외부 API 연동',
+          title: '고정 IP 허용 제약 아래 외부 API 연동',
           description:
-            '고정 IP 허용 정책에 대응하기 위해 Spring Boot와 Netty 기반 프록시 통신 구조를 구축했습니다.',
+            '파트너의 IP 허용 목록을 충족하도록 Spring Boot·Netty 프록시 경로를 구성해 외부 API 요청을 연결했습니다.',
         },
         {
-          title: '운영 회의록 대시보드 도입',
+          title: '운영 과제·진행 상태 공유 대시보드 도입',
           description:
-            '서비스 개선안과 진행 상태를 기록·공유하는 대시보드를 도입해 협업 과정의 정보 누락을 줄였습니다.',
+            '서비스 개선안과 담당·진행 상태를 한곳에서 기록·공유해 협업 중 현재 상황을 확인할 수 있게 했습니다.',
         },
       ],
     },
@@ -75,17 +75,17 @@ export const RESUME = {
   strengths: [
     {
       title: '데이터 정합성',
-      description: '트랜잭션 경계, 동시성 제어, 멱등성을 함께 설계합니다.',
+      description: 'PG 승인·DB 저장 실패와 중복 이벤트가 결제 상태를 어긋나게 하지 않도록 경계를 설계합니다.',
       detail: '결제 검증 · 웹훅 · 상태 전이',
     },
     {
       title: '외부 시스템 연동',
-      description: '파트너별 API와 상태 규격을 ODS 업무 흐름에 맞게 연결합니다.',
+      description: '요청 접수에서 끝내지 않고 웹훅·조회·콜백으로 실제 배송·생산 상태를 운영 흐름에 연결합니다.',
       detail: 'PortOne · GoodsFlow · MES',
     },
     {
       title: '도메인 모델링',
-      description: '공정별 생명주기와 API·데이터 경계를 분리합니다.',
+      description: '기존 데이터를 단계적으로 이전하면서 공정별 생명주기와 API 경계를 분리합니다.',
       detail: '추가 교정 공정 3종 V2 전환',
     },
   ],
@@ -93,9 +93,9 @@ export const RESUME = {
     {
       company: '위데이터랩',
       period: '2026.03 - 2026.05',
-      title: '결제 승인 후 저장 실패와 중복 웹훅 대응',
+      title: '승인 후 저장 실패·중복 웹훅에도 결제 정합성 유지',
       resumeHighlight:
-        'PortOne EasyPay·PayPal 결제를 연동했습니다. 승인 후 저장 실패에는 PG 보상 취소를 적용하고, 검증 요청과 웹훅이 같은 결제를 동시에 처리하면 잠금과 상태 재확인으로 중복 반영을 막았습니다.',
+        'PG 승인 뒤 ODS 저장이 실패하면 보상 취소를 요청하고, 검증 API·웹훅 동시 도착에는 멱등성·잠금으로 결제 상태의 중복 반영을 막았습니다.',
       visualization: {
         kind: 'payment-flow',
         transactionBoundary: '외부 PG 호출은 DB 트랜잭션 밖에서 수행하고, 내부 결제 상태 변경만 트랜잭션으로 묶었습니다.',
@@ -115,10 +115,10 @@ export const RESUME = {
     {
       company: '위데이터랩',
       period: '2025.09 - 현재',
-      title: 'GoodsFlow·MES 배송·생산 상태 연동',
+      title: '요청 접수 이후 배송·생산 상태를 ODS에 연결',
       pdfCore: false,
       resumeHighlight:
-        'GoodsFlow 웹훅·배송 추적 조회와 MES 상태 콜백을 연동해 요청 접수 이후의 배송·생산 진행 상태를 ODS 운영 화면에 반영했습니다.',
+        '요청 접수에서 끊기던 연동을 실제 상태 추적까지 이어 운영자가 ODS에서 배송·생산 진행 상황을 확인하게 했습니다. GoodsFlow 웹훅·추적 조회와 MES 단계 콜백을 연결했습니다.',
       visualization: {
         kind: 'integration-map',
         systems: [
@@ -131,9 +131,9 @@ export const RESUME = {
     {
       company: '위데이터랩',
       period: '2025.12 - 2026.10',
-      title: '추가 교정 공정 3종을 독립 모델로 전환',
+      title: '기존 데이터 이관과 함께 교정 공정 3종 V2 전환',
       resumeHighlight:
-        '기본 공정에 쌓여 있던 분기를 공정별 V2 모델과 API로 옮겼습니다. 기존 데이터를 단계적으로 이전하고 사용이 끝난 V1 API와 테이블을 정리했습니다.',
+        '공정별 조건이 기본 흐름에 누적되지 않도록 3종의 V2 모델·API로 분리했습니다. 기존 데이터는 V1·V2 병행 후 단계적으로 옮기고 미사용 V1 구조를 제거했습니다.',
       visualization: {
         kind: 'process-model',
         before: '기본 공정 경로에 추가 공정 3종을 조건 분기로 처리',
@@ -145,9 +145,9 @@ export const RESUME = {
     {
       company: '지오아이티',
       period: '2024.04 - 2024.05',
-      title: '해양 대기질 월 단위 조회 성능 개선',
+      title: '해양 대기질 월 조회 460초 → 3.4초',
       resumeHighlight:
-        '실행 계획에서 전체 테이블 스캔을 확인했습니다. 조회 결과를 유지하면서 날짜 함수 조건을 범위 검색으로 바꾸고 날짜를 복합 인덱스의 첫 컬럼으로 옮겼습니다.',
+        '같은 월 범위·데이터 건수에서 조회 시간을 약 460초에서 3.4초로 줄여 대기 시간을 약 99.3% 단축했습니다. 실행 계획을 확인해 날짜 범위 조건과 복합 인덱스를 재구성했습니다.',
       visualization: {
         kind: 'performance',
         before: 460,
@@ -161,7 +161,7 @@ export const RESUME = {
       period: '2026.11',
       title: 'EZIS APM 전체 아키텍처 설계 · 실시간 요청 진단',
       resumeHighlight:
-        'Agent부터 Receiver·Queue·WAS·PostgreSQL까지 전체 수집·처리·저장·조회 구조를 설계했습니다. OpenTelemetry Java Agent 확장과 Receiver의 진행 요청 처리, 실시간 목록·상세 조회를 구현했습니다.',
+        'APM 전체 수집·처리·저장·조회 구조를 설계해 구성요소 간 데이터 흐름을 정리했습니다. 완료 Span 전에도 진행 요청의 SQL·스레드 상태를 볼 수 있도록 Agent 확장·Receiver 처리·실시간 조회를 구현했습니다.',
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
       href: `/portfolio/#${EZIS_APM_CASE_ID}`,
     },
