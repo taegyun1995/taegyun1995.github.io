@@ -1766,10 +1766,61 @@ html[data-theme='dark'] .astro-code span {
   color: var(--muted);
 }
 
+.query-plan-choice {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1.35fr;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.query-plan-choice-step {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.query-plan-choice-step > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.query-plan-choice-step > strong {
+  color: var(--text-strong);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.query-plan-choice-step > code,
+.query-plan-choice-step > small {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.query-plan-choice-rejected {
+  border-style: dashed;
+}
+
+.query-plan-choice-selected {
+  border-color: var(--accent);
+}
+
 .resume-project-visual-note {
   margin: 5px 0 0;
   color: var(--muted);
   font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .query-plan-choice {
+    grid-template-columns: 1fr;
+  }
 }
 
 .resume-project-visual-note strong {
