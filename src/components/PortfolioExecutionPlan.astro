@@ -1,19 +1,21 @@
 ---
-interface PlanRow {
+interface PlanScenario {
+  readonly title: string;
   readonly predicate: string;
   readonly index: string;
   readonly access: string;
   readonly scanned: string;
   readonly matched: string;
+  readonly finding: string;
 }
 
 interface Props {
   plan: {
-    title: string;
-    dataset: string;
-    rows: readonly PlanRow[];
-    interpretation: string;
-    limitation: string;
+    readonly title: string;
+    readonly assumptions: readonly string[];
+    readonly scenarios: readonly PlanScenario[];
+    readonly reading: readonly string[];
+    readonly limitations: readonly string[];
   };
 }
 
@@ -26,39 +28,49 @@ const { plan } = Astro.props;
     <span>가정 재현 · 원본 계획 아님</span>
   </header>
 
-  <p class="portfolio-plan-dataset">{plan.dataset}</p>
-
-  <div class="portfolio-plan-table-wrap" tabindex="0" aria-label="실행계획 재현 표. 작은 화면에서는 좌우로 스크롤할 수 있습니다.">
-    <table class="portfolio-plan-table">
-      <thead>
-        <tr>
-          <th scope="col">날짜 조건</th>
-          <th scope="col">재현 인덱스</th>
-          <th scope="col">access_type</th>
-          <th scope="col">r_rows · 읽은 행</th>
-          <th scope="col">r_filtered · 날짜 조건 통과</th>
-        </tr>
-      </thead>
-      <tbody>
-        {plan.rows.map((row) => (
-          <tr>
-            <td><code>{row.predicate}</code></td>
-            <td><code>{row.index}</code></td>
-            <td><strong>{row.access}</strong></td>
-            <td>{row.scanned}</td>
-            <td>{row.matched}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-
-  <section class="portfolio-plan-reading" aria-label="실행계획 해석">
-    <h5>계획을 읽은 기준</h5>
-    <p>{plan.interpretation}</p>
+  <section class="portfolio-plan-assumptions" aria-label="재현 조건">
+    <h5>재현 조건</h5>
+    <ul>
+      {plan.assumptions.map((assumption) => <li>{assumption}</li>)}
+    </ul>
   </section>
 
-  <p class="portfolio-plan-limitation"><strong>재현 범위:</strong> {plan.limitation}</p>
+  <section class="portfolio-plan-scenarios" aria-label="실행계획 비교">
+    <h5>실행계획 비교</h5>
+    <ol>
+      {plan.scenarios.map((scenario, index) => (
+        <li class="portfolio-plan-scenario">
+          <header>
+            <div>
+              <span>CASE {String(index + 1).padStart(2, '0')}</span>
+              <h6>{scenario.title}</h6>
+            </div>
+            <strong class="portfolio-plan-access">{scenario.access}</strong>
+          </header>
+          <ul>
+            <li><b>조건</b><code>{scenario.predicate}</code></li>
+            <li><b>인덱스</b><code>{scenario.index}</code></li>
+            <li><b>행 수</b><code>r_rows {scenario.scanned} · 통과 {scenario.matched}</code></li>
+          </ul>
+          <p>{scenario.finding}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="portfolio-plan-reading" aria-label="실행계획 판독">
+    <h5>실행계획에서 읽은 점</h5>
+    <ul>
+      {plan.reading.map((point) => <li>{point}</li>)}
+    </ul>
+  </section>
+
+  <section class="portfolio-plan-limitations" aria-label="기록과 재현의 한계">
+    <h5>기록과 재현의 범위</h5>
+    <ul>
+      {plan.limitations.map((limitation) => <li>{limitation}</li>)}
+    </ul>
+  </section>
 </section>
 
 <style>
@@ -74,11 +86,11 @@ const { plan } = Astro.props;
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
   }
 
   .portfolio-plan-heading h4,
-  .portfolio-plan-reading h5 {
+  .portfolio-plan-reconstruction h5 {
     margin: 0;
     color: var(--text-strong);
     font-size: 13px;
@@ -90,74 +102,109 @@ const { plan } = Astro.props;
     font-weight: 700;
   }
 
-  .portfolio-plan-dataset,
-  .portfolio-plan-reading p,
-  .portfolio-plan-limitation {
-    margin: 8px 0;
+  .portfolio-plan-reconstruction h5 {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .portfolio-plan-assumptions,
+  .portfolio-plan-reading,
+  .portfolio-plan-limitations {
+    margin-top: 12px;
+  }
+
+  .portfolio-plan-assumptions ul,
+  .portfolio-plan-reading ul,
+  .portfolio-plan-limitations ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding-left: 18px;
     color: var(--muted);
     font-size: 12px;
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
-  .portfolio-plan-table-wrap {
-    overflow-x: auto;
+  .portfolio-plan-scenarios > ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-plan-scenario {
+    min-width: 0;
+    padding: 10px;
     border: 1px solid var(--line);
+    background: var(--surface);
   }
 
-  .portfolio-plan-table {
-    width: 100%;
-    min-width: 720px;
-    border-collapse: collapse;
-    font-size: 11px;
-    text-align: left;
+  .portfolio-plan-scenario > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
   }
 
-  .portfolio-plan-table th,
-  .portfolio-plan-table td {
-    padding: 8px;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
+  .portfolio-plan-scenario > header span {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 
-  .portfolio-plan-table th {
+  .portfolio-plan-scenario h6 {
+    margin: 3px 0 0;
     color: var(--text-strong);
-    background: var(--surface-raised, var(--surface));
-    white-space: nowrap;
+    font-size: 12px;
+    line-height: 1.4;
   }
 
-  .portfolio-plan-table td {
-    color: var(--text);
+  .portfolio-plan-access {
+    flex: none;
+    padding: 3px 6px;
+    border: 1px solid var(--line);
+    color: var(--accent);
+    font-size: 10px;
   }
 
-  .portfolio-plan-table tr:last-child td {
-    border-bottom: 0;
+  .portfolio-plan-scenario ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding-left: 16px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.45;
   }
 
-  .portfolio-plan-table code {
+  .portfolio-plan-scenario li b {
+    margin-right: 4px;
+    color: var(--text-strong);
+  }
+
+  .portfolio-plan-scenario code {
     color: var(--text-strong);
     font-size: 10px;
     overflow-wrap: anywhere;
   }
 
-  .portfolio-plan-reading {
-    margin-top: 12px;
-  }
-
-  .portfolio-plan-reading h5 {
-    font-size: 12px;
-  }
-
-  .portfolio-plan-limitation {
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
+  .portfolio-plan-scenario > p {
+    margin: 8px 0 0;
+    color: var(--text);
     font-size: 11px;
+    line-height: 1.5;
   }
 
-  .portfolio-plan-limitation strong {
-    color: var(--text-strong);
+  .portfolio-plan-limitations {
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 680px) {
     .portfolio-plan-reconstruction {
       padding: 10px;
     }
@@ -166,6 +213,10 @@ const { plan } = Astro.props;
       align-items: flex-start;
       flex-direction: column;
       gap: 4px;
+    }
+
+    .portfolio-plan-scenarios > ol {
+      grid-template-columns: 1fr;
     }
   }
 </style>
