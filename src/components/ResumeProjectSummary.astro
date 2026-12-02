@@ -97,7 +97,12 @@ const { project, heading: Heading = 'h4' } = Astro.props;
 
   .resume-project-summary-bullets li::before {
     position: absolute;
+    top: 0;
     left: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
     color: var(--accent);
     content: '•';
     font-weight: 800;
