@@ -147,12 +147,12 @@ export const RESUME = {
       period: '2024.04',
       title: '해양 대기질 월 조회, 약 7분 40초 → 3.4초',
       resumeHighlight:
-        '월평균 12만 건 이상 적재되는 조회의 실행 계획에서 Full Table Scan과 to_char 날짜 조건에 따른 인덱스 미사용을 확인했습니다. 월 범위 검색으로 바꾸고 기존 복합 인덱스의 날짜 컬럼을 선두에 재배치해, 같은 조회 범위·건수 기준 459,532ms였던 응답을 3.4초로 줄였습니다.',
+        '5분 간격으로 월평균 12만 건 이상 적재되는 해양 대기질 월 조회에서 Full Table Scan과 to_char 날짜 조건의 인덱스 미사용을 확인했습니다. 날짜 범위 조건으로 바꾸고 기존 복합 인덱스의 날짜 컬럼을 선두로 재배치해, 기록된 응답 시간을 459,532ms에서 3.4초로 줄였습니다.',
       visualization: {
         kind: 'performance',
         before: 460,
         after: 3.4,
-        context: '같은 월 범위와 데이터 건수로 비교 · 월평균 12만 건 이상',
+        context: '5분 간격 적재 · 월평균 12만 건 이상 · 459,532ms를 약 460초로 표시',
       },
       href: '/portfolio/#query-performance',
     },

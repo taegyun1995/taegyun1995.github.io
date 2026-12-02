@@ -44,22 +44,21 @@ const { visualization } = Astro.props;
           <span>0초</span><span>{visualization.before}초</span>
         </div>
       </div>
-      <div class="query-plan-choice" role="group" aria-label="월간 조회 실행계획 진단과 선택">
+      <div class="query-plan-choice" role="group" aria-label="월간 조회 실행계획 진단과 개선">
         <div class="query-plan-choice-step">
           <span>진단</span>
           <strong>Full Table Scan</strong>
-          <code>TO_CHAR(날짜 컬럼)</code>
+          <code>WHERE TO_CHAR(날짜 컬럼, ...)</code>
         </div>
-        <div class="query-plan-choice-step query-plan-choice-rejected">
-          <span>검토한 대안</span>
-          <strong>인덱스만 추가</strong>
-          <small>함수 조건이 남아 날짜 범위 탐색에 활용하기 어려움</small>
+        <div class="query-plan-choice-step">
+          <span>쿼리 변경</span>
+          <strong>연·월 문자열 → 날짜 범위</strong>
+          <small>날짜 컬럼에 함수를 적용하지 않도록 수정</small>
         </div>
         <div class="query-plan-choice-step query-plan-choice-selected">
-          <span>적용한 선택</span>
-          <strong>월 범위 조건 + 날짜 선두 복합 인덱스</strong>
-          <code>월 시작일 ≤ 날짜 &lt; 다음 달 시작일</code>
-          <small>같은 월 결과를 JOIN·집계</small>
+          <span>인덱스 변경</span>
+          <strong>기존 복합 인덱스</strong>
+          <code>날짜 컬럼을 선두 키로 재배치</code>
         </div>
       </div>
       <p class="resume-project-visual-note">
