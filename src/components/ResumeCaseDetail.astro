@@ -13,6 +13,7 @@ const { project, caseStudy, forPrint = false } = Astro.props;
 const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
 const portfolioHref = forPrint ? new URL(project.href, Astro.site).href : project.href;
+const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolean);
 ---
 
 <div class:list={['resume-case-body', { 'resume-web-case': !forPrint }]}>
@@ -27,30 +28,36 @@ const portfolioHref = forPrint ? new URL(project.href, Astro.site).href : projec
   <div class="case-context">
     <section>
       <SectionTitle class="case-section-title">문제와 제약</SectionTitle>
-      <p>{caseStudy.problem}</p>
+      <ul class="case-points">
+        {sentencePoints(caseStudy.problem).map((point) => <li>{point}</li>)}
+      </ul>
     </section>
 
     <section>
       <SectionTitle class="case-section-title">담당 범위</SectionTitle>
-      <p>{caseStudy.role}</p>
+      <ul class="case-points">
+        {sentencePoints(caseStudy.role).map((point) => <li>{point}</li>)}
+      </ul>
     </section>
   </div>
 
   <section>
     <SectionTitle class="case-section-title">설계 판단</SectionTitle>
-    <dl class="case-decisions">
+    <ul class="case-decisions">
       {caseStudy.decisions.map(({ title, detail }) => (
-        <div>
-          <dt>{title}</dt>
-          <dd>{detail}</dd>
-        </div>
+        <li>
+          <strong>{title}</strong>
+          <p>{detail}</p>
+        </li>
       ))}
-    </dl>
+    </ul>
   </section>
 
   <section>
     <SectionTitle class="case-section-title">{caseStudy.evidenceLabel}</SectionTitle>
-    <p>{caseStudy.evidence}</p>
+    <ul class="case-points">
+      {sentencePoints(caseStudy.evidence).map((point) => <li>{point}</li>)}
+    </ul>
   </section>
 
   <footer>
@@ -71,9 +78,7 @@ const portfolioHref = forPrint ? new URL(project.href, Astro.site).href : projec
     border-bottom: 1px solid var(--line-strong);
   }
 
-  p,
-  dl,
-  dd {
+  p {
     margin: 0;
   }
 
@@ -109,14 +114,32 @@ const portfolioHref = forPrint ? new URL(project.href, Astro.site).href : projec
     font-weight: 750;
   }
 
+  .case-points,
   .case-decisions {
     display: grid;
     gap: 2.4mm;
+    margin: 0;
+    padding: 0 0 0 1.1em;
+    list-style: disc;
   }
 
-  dt {
+  .case-points > li,
+  .case-decisions > li {
+    padding-left: 0.5mm;
+  }
+
+  .case-points > li::marker,
+  .case-decisions > li::marker {
+    color: var(--accent);
+  }
+
+  .case-decisions > li > strong {
     color: var(--text-strong);
     font-weight: 700;
+  }
+
+  .case-decisions > li > p {
+    margin-top: 0.7mm;
   }
 
   footer {
@@ -166,6 +189,16 @@ const portfolioHref = forPrint ? new URL(project.href, Astro.site).href : projec
 
   .resume-web-case .case-section-title {
     font-size: 13px;
+  }
+
+  .resume-web-case .case-points,
+  .resume-web-case .case-decisions {
+    gap: 5px;
+    padding-left: 1.15em;
+  }
+
+  .resume-web-case .case-decisions > li > p {
+    margin-top: 3px;
   }
 
   .resume-web-case .case-meta,
