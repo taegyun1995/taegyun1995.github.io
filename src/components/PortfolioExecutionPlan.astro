@@ -1,17 +1,17 @@
 ---
 interface PlanRow {
-  predicate: string;
-  index: string;
-  access: string;
-  scanned: string;
-  matched: string;
+  readonly predicate: string;
+  readonly index: string;
+  readonly access: string;
+  readonly scanned: string;
+  readonly matched: string;
 }
 
 interface Props {
   plan: {
     title: string;
     dataset: string;
-    rows: PlanRow[];
+    rows: readonly PlanRow[];
     interpretation: string;
     limitation: string;
   };
