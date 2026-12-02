@@ -22,7 +22,13 @@ const { project, heading: Heading = 'h4' } = Astro.props;
     </Heading>
     <p>{project.period}{'role' in project && ` · ${project.role}`}</p>
   </header>
-  <p>{project.resumeHighlight}</p>
+  {'resumeBullets' in project ? (
+    <ul class="resume-project-summary-bullets">
+      {project.resumeBullets.map((bullet) => <li>{bullet}</li>)}
+    </ul>
+  ) : (
+    <p>{project.resumeHighlight}</p>
+  )}
 </article>
 
 <style>
@@ -73,6 +79,20 @@ const { project, heading: Heading = 'h4' } = Astro.props;
     line-height: 1.65;
   }
 
+  .resume-project-summary-bullets {
+    display: grid;
+    gap: 4px;
+    margin: 4px 0 0;
+    padding-left: 18px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .resume-project-summary-bullets li::marker {
+    color: var(--accent);
+  }
+
   .resume-project-summary > :global(figure) {
     max-width: 480px;
     margin: 10px 0 0;
@@ -95,6 +115,11 @@ const { project, heading: Heading = 'h4' } = Astro.props;
     }
 
     .resume-project-summary > p {
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .resume-project-summary-bullets {
       font-size: 11px;
       line-height: 1.45;
     }

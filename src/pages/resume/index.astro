@@ -253,12 +253,18 @@ const printVisualProjects = [
               </h3>
               <span>{project.company}</span>
             </div>
-            <p>
-              {project.visualization.kind === 'performance' && (
-                <strong>약 {project.visualization.before}초 → {project.visualization.after}초. </strong>
-              )}
-              {project.resumeHighlight}
-            </p>
+            {'resumeBullets' in project ? (
+              <ul class="resume-print-overview-bullets">
+                {project.resumeBullets.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            ) : (
+              <p>
+                {project.visualization.kind === 'performance' && (
+                  <strong>약 {project.visualization.before}초 → {project.visualization.after}초. </strong>
+                )}
+                {project.resumeHighlight}
+              </p>
+            )}
           </li>
         ))}
       </ul>

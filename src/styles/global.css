@@ -5628,6 +5628,18 @@ html[data-theme='dark'] .astro-code span {
     break-inside: avoid;
   }
 
+  .resume-print-overview .resume-print-overview-bullets {
+    margin: 1mm 0 0;
+    padding-left: 5mm;
+    list-style: disc;
+  }
+
+  .resume-print-overview-bullets li {
+    padding: 0;
+    border: 0;
+    break-inside: avoid;
+  }
+
   .resume-print-overview h3 {
     margin: 0;
     color: var(--text-strong);
