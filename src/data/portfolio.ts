@@ -240,7 +240,7 @@ export const PORTFOLIO = {
       evidenceLabel: '측정 조건',
       evidence:
         '5분 간격 적재 데이터의 월평균 건수는 12만 건 이상입니다. 같은 월 범위와 데이터 건수에서 459,532ms(약 7분 40초)였던 조회를 3.4초로 단축했습니다. 그래프는 이 월 단위 조회의 전후 측정값입니다.',
-      keywords: ['PostgreSQL', '실행 계획', '복합 인덱스'],
+      keywords: ['SQL 실행 계획', '복합 인덱스'],
     },
   ],
   additionalWork: [
