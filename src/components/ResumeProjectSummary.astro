@@ -80,17 +80,31 @@ const { project, heading: Heading = 'h4' } = Astro.props;
   }
 
   .resume-project-summary-bullets {
-    display: grid;
-    gap: 4px;
+    display: block;
     margin: 4px 0 0;
-    padding-left: 18px;
+    padding: 0;
     color: var(--text);
     font-size: 13px;
     line-height: 1.6;
+    list-style: none;
   }
 
-  .resume-project-summary-bullets li::marker {
+  .resume-project-summary-bullets li {
+    position: relative;
+    margin-top: 4px;
+    padding-left: 16px;
+  }
+
+  .resume-project-summary-bullets li::before {
+    position: absolute;
+    left: 0;
     color: var(--accent);
+    content: '•';
+    font-weight: 800;
+  }
+
+  .resume-project-summary-bullets li:first-child {
+    margin-top: 0;
   }
 
   .resume-project-summary > :global(figure) {
