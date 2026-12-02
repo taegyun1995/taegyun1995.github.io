@@ -238,60 +238,42 @@ export const PORTFOLIO = {
         '기록된 응답 시간은 459,532ms(약 7분 40초)에서 3.4초로 줄었고, 데이터는 5분 간격으로 적재돼 월평균 12만 건 이상이었습니다. 기존 이력서에는 Full Table Scan, to_char 날짜 조건의 인덱스 미사용, 날짜 범위 조건 전환과 날짜 우선 복합 인덱스 재배치가 기록돼 있습니다. 원본 SQL·EXPLAIN 파일과 to_char를 처음 선택한 배경은 보존되어 있지 않습니다.',
       executionPlan: {
         title: '실행계획 재구성 · MariaDB 11.6 가정 시나리오',
-        assumptions: [
-          '재현 DB는 MariaDB 11.6입니다. 당시 운영 DB 종류와 버전은 기록에 없습니다.',
-          '14개 측정소 × 5분 간격 × 3년으로 4,419,072행을 만들고, 30일 조회 범위에 120,960행을 구성했습니다.',
-          '측정 데이터 → 측정소 → 지역 조인과 4개 지역별 집계는 계획 비교를 위한 가정입니다.',
-        ],
-        scenarios: [
+        dataset:
+          '측정소 14곳 × 5분 간격 × 3년으로 측정 테이블 4,419,072행을 만들고, 조회 대상 한 달은 120,960행으로 구성했습니다. 측정 데이터 → 측정소 → 지역 조인과 4개 지역 분류도 재현을 위한 가정입니다.',
+        rows: [
           {
-            title: 'TO_CHAR 조건 · 보조 인덱스 없음',
             predicate: "TO_CHAR(m.measured_at, 'YYYY-MM') = '2024-06'",
             index: '보조 인덱스 없음',
             access: 'ALL',
             scanned: '4,419,072',
             matched: '120,960 (2.74%)',
-            finding: '측정 테이블 전체를 읽고 월 조건에 해당하는 행만 남았습니다.',
           },
           {
-            title: 'TO_CHAR 조건 · 날짜 선두 인덱스 추가',
             predicate: "TO_CHAR(m.measured_at, 'YYYY-MM') = '2024-06'",
             index: '(measured_at, station_id)',
             access: 'ALL',
             scanned: '4,419,072',
             matched: '120,960 (2.74%)',
-            finding: '날짜 선두 인덱스가 있어도 함수 조건이 남아 전체 스캔이 유지됐습니다.',
           },
           {
-            title: '날짜 범위 조건 · 날짜 선두 인덱스',
             predicate: "m.measured_at >= '2024-06-01' AND m.measured_at < '2024-07-01'",
             index: '(measured_at, station_id)',
             access: 'range',
             scanned: '120,960',
             matched: '120,960',
-            finding: '날짜 범위로 인덱스를 탐색해 조회 월의 행만 읽었습니다.',
           },
           {
-            title: '날짜 범위 조건 · 측정소 선두 인덱스',
             predicate: "m.measured_at >= '2024-06-01' AND m.measured_at < '2024-07-01'",
             index: '(station_id, measured_at)',
             access: 'ref · 측정소별',
             scanned: '315,648 / 측정소',
             matched: '8,640 / 측정소',
-            finding: '측정소별 조인에는 접근했지만, 전체 지역 조회에서는 측정소마다 과거 행도 읽었습니다.',
           },
         ],
-        reading: [
-          'ANALYZE FORMAT=JSON의 access_type, r_rows, r_filtered를 확인했습니다.',
-          'ALL · r_rows 4,419,072 · r_filtered 2.74%는 대부분의 과거 행을 읽은 뒤 월 조건으로 걸러냈다는 뜻입니다.',
-          '날짜 범위 조건과 날짜 선두 복합 인덱스를 함께 적용한 재현에서는 range · r_rows 120,960으로 바뀌었습니다.',
-          '측정소 선두 인덱스는 특정 측정소·지역을 좁히는 조건이 있을 때 선택이 달라질 수 있습니다. 재현 모델의 전체 지역 월 조회에서는 날짜 선두가 유리했습니다.',
-        ],
-        limitations: [
-          '원본 SQL·EXPLAIN, 당시 DB 종류와 버전, 테이블 및 인덱스 전체 구성은 보존되지 않았습니다. 재현 표는 과거 운영 실행계획이 아닙니다.',
-          '재현 행 수와 측정소·지역·조인 구조는 가정입니다. 운영 기록의 월평균 적재량은 12만 건 이상입니다.',
-          '재현 환경의 실행시간은 캐시·환경 차이 때문에 운영 기록의 459,532ms → 3.4초와 비교하지 않았습니다.',
-        ],
+        interpretation:
+          'ANALYZE FORMAT=JSON의 access_type과 실제 행 수를 읽었습니다. 함수 조건은 access_type=ALL, r_rows=4,419,072였고 r_filtered는 약 2.74%라 날짜 조건을 통과한 행은 120,960건이었습니다. 날짜 선두 인덱스가 있어도 TO_CHAR를 유지하면 재현 환경에서는 ALL이 계속됐습니다. 날짜 범위 조건과 날짜 선두 인덱스를 함께 적용하자 access_type=range, r_rows=120,960으로 바뀌었습니다. 측정소 선두 인덱스는 조인 키로 ref 접근했지만, 전체 지역의 월을 조회하는 이 모델에서는 측정소마다 과거 인덱스 항목을 먼저 읽었습니다.',
+        limitation:
+          '원본 DB 종류·버전, SQL, 테이블·인덱스 전체 구성, EXPLAIN 원본은 남아 있지 않습니다. 따라서 표의 행 수와 계획은 MariaDB 11.6에서 가정 데이터로 재현한 결과이며 당시 운영 실행계획이나 운영 데이터 건수가 아닙니다. 재현 환경의 실행시간은 캐시·환경 차이가 있어 운영 기록의 459,532ms → 3.4초와 비교하지 않았습니다. 실제 지역·측정소 필터 선택도에 따라 인덱스 순서 판단은 달라질 수 있습니다.',
       },
       keywords: ['SQL 실행 계획', '복합 인덱스'],
     },
