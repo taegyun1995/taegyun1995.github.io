@@ -216,7 +216,7 @@ export const PORTFOLIO = {
       summary:
         '월평균 12만 건 이상 적재되는 해양 대기질 월 조회에서 Full Table Scan과 날짜 조건의 인덱스 미사용을 확인했습니다. TO_CHAR 월 비교를 날짜 범위 조건으로 바꾸고 기존 복합 인덱스의 날짜 컬럼을 선두로 재배치해, 기록된 응답 시간을 459,532ms에서 3.4초로 줄였습니다.',
       problem:
-        '데이터는 5분 간격으로 적재됐고 월평균 12만 건 이상이었습니다. 당시 기록에는 WHERE 절에서 날짜 컬럼에 to_char를 적용해 연·월을 문자열로 비교했고, 실행 계획에서 Full Table Scan과 날짜 인덱스 미사용을 확인했다고 남아 있습니다. 처음 이 조건을 선택한 구체적인 이유는 기록에서 확인되지 않습니다.',
+        '데이터는 5분 간격으로 적재됐고 월평균 12만 건 이상이었습니다. 날짜 컬럼을 포함한 기존 복합 인덱스가 있었지만, 당시 기록에는 WHERE 절에서 날짜 컬럼에 to_char를 적용해 연·월을 문자열로 비교했고 실행 계획에서 Full Table Scan과 인덱스 미사용을 확인했다고 남아 있습니다. 처음 이 조건을 선택한 구체적인 이유는 기록에서 확인되지 않습니다.',
       role:
         '기록된 실행 계획과 날짜 조건을 함께 살펴 병목 원인을 좁히고, 월 문자열 비교를 날짜 범위 조건으로 바꾼 뒤 기존 복합 인덱스의 컬럼 순서를 날짜 우선으로 조정했습니다.',
       decisions: [
@@ -236,6 +236,45 @@ export const PORTFOLIO = {
       evidenceLabel: '기록된 결과와 범위',
       evidence:
         '기록된 응답 시간은 459,532ms(약 7분 40초)에서 3.4초로 줄었고, 데이터는 5분 간격으로 적재돼 월평균 12만 건 이상이었습니다. 기존 이력서에는 Full Table Scan, to_char 날짜 조건의 인덱스 미사용, 날짜 범위 조건 전환과 날짜 우선 복합 인덱스 재배치가 기록돼 있습니다. 원본 SQL·EXPLAIN 파일과 to_char를 처음 선택한 배경은 보존되어 있지 않습니다.',
+      executionPlan: {
+        title: '실행계획 재구성 · MariaDB 11.6 가정 시나리오',
+        dataset:
+          '측정소 14곳 × 5분 간격 × 3년으로 측정 테이블 4,419,072행을 만들고, 조회 대상 한 달은 120,960행으로 구성했습니다. 측정 데이터 → 측정소 → 지역 조인과 4개 지역 분류도 재현을 위한 가정입니다.',
+        rows: [
+          {
+            predicate: "TO_CHAR(m.measured_at, 'YYYY-MM') = '2024-06'",
+            index: '보조 인덱스 없음',
+            access: 'ALL',
+            scanned: '4,419,072',
+            matched: '120,960 (2.74%)',
+          },
+          {
+            predicate: "TO_CHAR(m.measured_at, 'YYYY-MM') = '2024-06'",
+            index: '(measured_at, station_id)',
+            access: 'ALL',
+            scanned: '4,419,072',
+            matched: '120,960 (2.74%)',
+          },
+          {
+            predicate: "m.measured_at >= '2024-06-01' AND m.measured_at < '2024-07-01'",
+            index: '(measured_at, station_id)',
+            access: 'range',
+            scanned: '120,960',
+            matched: '120,960',
+          },
+          {
+            predicate: "m.measured_at >= '2024-06-01' AND m.measured_at < '2024-07-01'",
+            index: '(station_id, measured_at)',
+            access: 'ref · 측정소별',
+            scanned: '315,648 / 측정소',
+            matched: '8,640 / 측정소',
+          },
+        ],
+        interpretation:
+          'ANALYZE FORMAT=JSON의 access_type과 실제 행 수를 읽었습니다. 함수 조건은 access_type=ALL, r_rows=4,419,072였고 r_filtered는 약 2.74%라 날짜 조건을 통과한 행은 120,960건이었습니다. 날짜 선두 인덱스가 있어도 TO_CHAR를 유지하면 재현 환경에서는 ALL이 계속됐습니다. 날짜 범위 조건과 날짜 선두 인덱스를 함께 적용하자 access_type=range, r_rows=120,960으로 바뀌었습니다. 측정소 선두 인덱스는 조인 키로 ref 접근했지만, 전체 지역의 월을 조회하는 이 모델에서는 측정소마다 과거 인덱스 항목을 먼저 읽었습니다.',
+        limitation:
+          '원본 DB 종류·버전, SQL, 테이블·인덱스 전체 구성, EXPLAIN 원본은 남아 있지 않습니다. 따라서 표의 행 수와 계획은 MariaDB 11.6에서 가정 데이터로 재현한 결과이며 당시 운영 실행계획이나 운영 데이터 건수가 아닙니다. 재현 환경의 실행시간은 캐시·환경 차이가 있어 운영 기록의 459,532ms → 3.4초와 비교하지 않았습니다. 실제 지역·측정소 필터 선택도에 따라 인덱스 순서 판단은 달라질 수 있습니다.',
+      },
       keywords: ['SQL 실행 계획', '복합 인덱스'],
     },
   ],

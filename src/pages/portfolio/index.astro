@@ -5,6 +5,7 @@ import { PORTFOLIO } from '@/data/portfolio';
 import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
+import PortfolioExecutionPlan from '@/components/PortfolioExecutionPlan.astro';
 
 const portfolioCases = PORTFOLIO.cases.map((item) => {
   if ('visualization' in item) return item;
@@ -78,6 +79,7 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                     </h4>
                     <ResumeProjectVisual visualization={item.visualization} />
                   </section>
+                  {'executionPlan' in item && <PortfolioExecutionPlan plan={item.executionPlan} />}
                   <section>
                     <h4>문제와 제약</h4>
                     <p>{item.problem}</p>

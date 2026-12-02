@@ -1,0 +1,170 @@
+interface PlanRow {
+  predicate: string;
+  index: string;
+  access: string;
+  scanned: string;
+  matched: string;
+}
+
+interface Props {
+  plan: {
+    title: string;
+    dataset: string;
+    rows: PlanRow[];
+    interpretation: string;
+    limitation: string;
+  };
+}
+
+const { plan } = Astro.props;
+---
+
+<section class="portfolio-plan-reconstruction" aria-labelledby="portfolio-plan-title">
+  <header class="portfolio-plan-heading">
+    <h4 id="portfolio-plan-title">{plan.title}</h4>
+    <span>가정 재현 · 원본 계획 아님</span>
+  </header>
+
+  <p class="portfolio-plan-dataset">{plan.dataset}</p>
+
+  <div class="portfolio-plan-table-wrap" tabindex="0" aria-label="실행계획 재현 표. 작은 화면에서는 좌우로 스크롤할 수 있습니다.">
+    <table class="portfolio-plan-table">
+      <thead>
+        <tr>
+          <th scope="col">날짜 조건</th>
+          <th scope="col">재현 인덱스</th>
+          <th scope="col">access_type</th>
+          <th scope="col">r_rows · 읽은 행</th>
+          <th scope="col">r_filtered · 날짜 조건 통과</th>
+        </tr>
+      </thead>
+      <tbody>
+        {plan.rows.map((row) => (
+          <tr>
+            <td><code>{row.predicate}</code></td>
+            <td><code>{row.index}</code></td>
+            <td><strong>{row.access}</strong></td>
+            <td>{row.scanned}</td>
+            <td>{row.matched}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="portfolio-plan-reading" aria-label="실행계획 해석">
+    <h5>계획을 읽은 기준</h5>
+    <p>{plan.interpretation}</p>
+  </section>
+
+  <p class="portfolio-plan-limitation"><strong>재현 범위:</strong> {plan.limitation}</p>
+</section>
+
+<style>
+  .portfolio-plan-reconstruction {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .portfolio-plan-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .portfolio-plan-heading h4,
+  .portfolio-plan-reading h5 {
+    margin: 0;
+    color: var(--text-strong);
+    font-size: 13px;
+  }
+
+  .portfolio-plan-heading span {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .portfolio-plan-dataset,
+  .portfolio-plan-reading p,
+  .portfolio-plan-limitation {
+    margin: 8px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .portfolio-plan-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+  }
+
+  .portfolio-plan-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .portfolio-plan-table th,
+  .portfolio-plan-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .portfolio-plan-table th {
+    color: var(--text-strong);
+    background: var(--surface-raised, var(--surface));
+    white-space: nowrap;
+  }
+
+  .portfolio-plan-table td {
+    color: var(--text);
+  }
+
+  .portfolio-plan-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .portfolio-plan-table code {
+    color: var(--text-strong);
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio-plan-reading {
+    margin-top: 12px;
+  }
+
+  .portfolio-plan-reading h5 {
+    font-size: 12px;
+  }
+
+  .portfolio-plan-limitation {
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+  }
+
+  .portfolio-plan-limitation strong {
+    color: var(--text-strong);
+  }
+
+  @media (max-width: 600px) {
+    .portfolio-plan-reconstruction {
+      padding: 10px;
+    }
+
+    .portfolio-plan-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+</style>
