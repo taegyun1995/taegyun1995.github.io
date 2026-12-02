@@ -5699,13 +5699,6 @@ html[data-theme='dark'] .astro-code span {
     break-before: page;
   }
 
-  .resume-print-detailed-case .case-context {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    gap: 5mm;
-    break-inside: avoid;
-  }
-
   .resume-print-detailed-case .apm-request-stages {
     display: none;
   }
