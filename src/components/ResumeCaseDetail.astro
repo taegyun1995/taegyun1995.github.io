@@ -13,7 +13,6 @@ const { project, caseStudy, forPrint = false } = Astro.props;
 const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
 const portfolioHref = forPrint ? new URL(project.href, Astro.site).href : project.href;
-const showOverviewFirst = project.visualization.kind === 'apm-active-request-flow';
 ---
 
 <div class:list={['resume-case-body', { 'resume-web-case': !forPrint }]}>
@@ -22,6 +21,8 @@ const showOverviewFirst = project.visualization.kind === 'apm-active-request-flo
     <Title class="case-title">{caseStudy.title}</Title>
     <p class="case-summary">{caseStudy.summary}</p>
   </header>
+
+  <ResumeProjectVisual visualization={project.visualization} />
 
   <div class="case-context">
     <section>
@@ -35,8 +36,6 @@ const showOverviewFirst = project.visualization.kind === 'apm-active-request-flo
     </section>
   </div>
 
-  {showOverviewFirst && <ResumeProjectVisual visualization={project.visualization} />}
-
   <section>
     <SectionTitle class="case-section-title">설계 판단</SectionTitle>
     <dl class="case-decisions">
@@ -48,8 +47,6 @@ const showOverviewFirst = project.visualization.kind === 'apm-active-request-flo
       ))}
     </dl>
   </section>
-
-  {!showOverviewFirst && <ResumeProjectVisual visualization={project.visualization} />}
 
   <section>
     <SectionTitle class="case-section-title">{caseStudy.evidenceLabel}</SectionTitle>

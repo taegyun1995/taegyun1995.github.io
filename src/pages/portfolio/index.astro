@@ -70,14 +70,6 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                 </header>
 
                 <div class="portfolio-case-body">
-                  <section>
-                    <h4>문제와 제약</h4>
-                    <p>{item.problem}</p>
-                  </section>
-                  <section>
-                    <h4>담당 역할</h4>
-                    <p>{item.role}</p>
-                  </section>
                   <section class="portfolio-case-visual">
                     <h4>
                       {item.visualization.kind === 'performance' || item.visualization.kind === 'apm-request-comparison'
@@ -85,6 +77,14 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                         : '구조와 흐름'}
                     </h4>
                     <ResumeProjectVisual visualization={item.visualization} />
+                  </section>
+                  <section>
+                    <h4>문제와 제약</h4>
+                    <p>{item.problem}</p>
+                  </section>
+                  <section>
+                    <h4>담당 역할</h4>
+                    <p>{item.role}</p>
                   </section>
                   <section>
                     <h4>설계 판단</h4>
