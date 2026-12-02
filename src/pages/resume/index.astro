@@ -258,12 +258,7 @@ const printVisualProjects = [
                 {project.resumeBullets.map((bullet) => <li>{bullet}</li>)}
               </ul>
             ) : (
-              <p>
-                {project.visualization.kind === 'performance' && (
-                  <strong>약 {project.visualization.before}초 → {project.visualization.after}초. </strong>
-                )}
-                {project.resumeHighlight}
-              </p>
+              <p>{project.resumeHighlight}</p>
             )}
           </li>
         ))}
