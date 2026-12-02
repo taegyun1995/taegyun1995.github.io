@@ -12,7 +12,6 @@ interface Props {
 const { project, caseStudy, forPrint = false } = Astro.props;
 const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
-const portfolioHref = forPrint ? new URL(project.href, Astro.site).href : project.href;
 const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolean);
 ---
 
@@ -62,7 +61,6 @@ const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolea
 
   <footer>
     <p>{caseStudy.keywords.join(' · ')}</p>
-    <a href={portfolioHref}>포트폴리오에서 사례 보기</a>
   </footer>
 </div>
 
@@ -152,11 +150,6 @@ const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolea
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 9pt;
-  }
-
-  footer a {
-    color: var(--accent);
-    text-decoration: underline;
   }
 
   .resume-case-body :global(.resume-project-visual) {
