@@ -3223,7 +3223,7 @@ html[data-theme='dark'] .astro-code span {
   border-top: 1px solid var(--line);
 }
 
-.portfolio-case-body section {
+.portfolio-case-body > section:not(.portfolio-plan-reconstruction) {
   display: grid;
   grid-template-columns: 130px minmax(0, 1fr);
   gap: 26px;
@@ -3864,7 +3864,7 @@ html[data-theme='dark'] .astro-code span {
     padding-block: 52px;
   }
 
-  .portfolio-case-body section {
+  .portfolio-case-body > section:not(.portfolio-plan-reconstruction) {
     grid-template-columns: 110px minmax(0, 1fr);
     gap: 22px;
   }
@@ -4157,7 +4157,7 @@ html[data-theme='dark'] .astro-code span {
     margin-top: 28px;
   }
 
-  .portfolio-case-body section {
+  .portfolio-case-body > section:not(.portfolio-plan-reconstruction) {
     grid-template-columns: 1fr;
     gap: 9px;
   }
@@ -4608,7 +4608,7 @@ html[data-theme='dark'] .astro-code span {
     margin-top: 12px;
   }
 
-  .portfolio-case-body section {
+  .portfolio-case-body > section:not(.portfolio-plan-reconstruction) {
     grid-template-columns: 90px minmax(0, 1fr);
     gap: 14px;
     padding-block: 9px;
@@ -5244,13 +5244,13 @@ html[data-theme='dark'] .astro-code span {
   margin-top: 17px;
 }
 
-.portfolio-document-layout .portfolio-case-body section {
+.portfolio-document-layout .portfolio-case-body > section:not(.portfolio-plan-reconstruction) {
   grid-template-columns: 112px minmax(0, 1fr);
   gap: 18px;
   padding-block: 12px;
 }
 
-.portfolio-document-layout .portfolio-case-body h4 {
+.portfolio-document-layout .portfolio-case-body > section > h4 {
   margin: 0;
   color: var(--text-strong);
   font-size: 10px;
@@ -5382,7 +5382,7 @@ html[data-theme='dark'] .astro-code span {
     gap: 3px;
   }
 
-  .portfolio-document-layout .portfolio-case-body section {
+  .portfolio-document-layout .portfolio-case-body > section:not(.portfolio-plan-reconstruction) {
     grid-template-columns: 1fr;
     gap: 5px;
   }
@@ -5474,7 +5474,7 @@ html[data-theme='dark'] .astro-code span {
     font-size: 16px;
   }
 
-  .portfolio-document-layout .portfolio-case-body section {
+  .portfolio-document-layout .portfolio-case-body > section:not(.portfolio-plan-reconstruction) {
     padding-block: 7px;
   }
 
