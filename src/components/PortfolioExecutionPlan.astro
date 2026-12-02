@@ -37,13 +37,16 @@ const { plan } = Astro.props;
 
   <section class="portfolio-plan-scenarios" aria-label="실행계획 비교">
     <h5>실행계획 비교</h5>
-    <ul>
-      {plan.scenarios.map((scenario) => (
+    <ol>
+      {plan.scenarios.map((scenario, index) => (
         <li class="portfolio-plan-scenario">
-          <div class="portfolio-plan-scenario-heading">
-            <strong>{scenario.title}</strong>
-            <code>{scenario.access}</code>
-          </div>
+          <header>
+            <div>
+              <span>CASE {String(index + 1).padStart(2, '0')}</span>
+              <h6>{scenario.title}</h6>
+            </div>
+            <strong class="portfolio-plan-access">{scenario.access}</strong>
+          </header>
           <ul>
             <li><b>조건</b><code>{scenario.predicate}</code></li>
             <li><b>인덱스</b><code>{scenario.index}</code></li>
@@ -52,7 +55,7 @@ const { plan } = Astro.props;
           <p>{scenario.finding}</p>
         </li>
       ))}
-    </ul>
+    </ol>
   </section>
 
   <section class="portfolio-plan-reading" aria-label="실행계획 판독">
@@ -122,42 +125,48 @@ const { plan } = Astro.props;
     line-height: 1.55;
   }
 
-  .portfolio-plan-scenarios > ul {
+  .portfolio-plan-scenarios > ol {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin: 0;
-    padding-left: 18px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.55;
+    padding: 0;
+    list-style: none;
   }
 
   .portfolio-plan-scenario {
     min-width: 0;
-    padding: 0 0 8px;
-    border-bottom: 1px solid var(--line);
+    padding: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
   }
 
-  .portfolio-plan-scenario::marker {
-    color: var(--accent);
-  }
-
-  .portfolio-plan-scenario-heading {
+  .portfolio-plan-scenario > header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 8px;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
 
-  .portfolio-plan-scenario-heading > strong {
+  .portfolio-plan-scenario > header span {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .portfolio-plan-scenario h6 {
+    margin: 3px 0 0;
     color: var(--text-strong);
     font-size: 12px;
     line-height: 1.4;
   }
 
-  .portfolio-plan-scenario-heading > code {
+  .portfolio-plan-access {
     flex: none;
+    padding: 3px 6px;
+    border: 1px solid var(--line);
     color: var(--accent);
     font-size: 10px;
   }
@@ -165,12 +174,11 @@ const { plan } = Astro.props;
   .portfolio-plan-scenario ul {
     display: grid;
     gap: 4px;
-    margin: 4px 0;
-    padding-left: 18px;
-    list-style-type: circle;
+    margin: 0;
+    padding-left: 16px;
     color: var(--muted);
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 10px;
+    line-height: 1.45;
   }
 
   .portfolio-plan-scenario li b {
@@ -185,16 +193,10 @@ const { plan } = Astro.props;
   }
 
   .portfolio-plan-scenario > p {
-    margin: 4px 0 0;
-    color: var(--muted);
-    font-size: 12px;
+    margin: 8px 0 0;
+    color: var(--text);
+    font-size: 11px;
     line-height: 1.5;
-  }
-
-  .portfolio-plan-scenario > p::before {
-    content: '읽기: ';
-    color: var(--text-strong);
-    font-weight: 700;
   }
 
   .portfolio-plan-limitations {
@@ -211,6 +213,10 @@ const { plan } = Astro.props;
       align-items: flex-start;
       flex-direction: column;
       gap: 4px;
+    }
+
+    .portfolio-plan-scenarios > ol {
+      grid-template-columns: 1fr;
     }
   }
 </style>

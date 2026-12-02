@@ -6,7 +6,6 @@ import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
 import PortfolioExecutionPlan from '@/components/PortfolioExecutionPlan.astro';
-import PortfolioCaseText from '@/components/PortfolioCaseText.astro';
 
 const portfolioCases = PORTFOLIO.cases.map((item) => {
   if ('visualization' in item) return item;
@@ -83,11 +82,11 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                   {'executionPlan' in item && <PortfolioExecutionPlan plan={item.executionPlan} />}
                   <section>
                     <h4>문제와 제약</h4>
-                    <PortfolioCaseText content={item.problem} />
+                    <p>{item.problem}</p>
                   </section>
                   <section>
                     <h4>담당 역할</h4>
-                    <PortfolioCaseText content={item.role} />
+                    <p>{item.role}</p>
                   </section>
                   <section>
                     <h4>설계 판단</h4>
@@ -102,7 +101,7 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                   </section>
                   <section class="portfolio-case-result">
                     <h4>{item.evidenceLabel}</h4>
-                    <PortfolioCaseText content={item.evidence} />
+                    <p>{item.evidence}</p>
                   </section>
                 </div>
 
