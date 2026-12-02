@@ -211,7 +211,7 @@ export const PORTFOLIO = {
       id: 'query-performance',
       navLabel: '조회 성능 개선',
       context: '지오아이티 · 운영 서비스',
-      period: '2024.04 - 2024.05',
+      period: '2024.04',
       title: '해양 대기질 월 조회, 약 7분 40초 → 3.4초',
       summary:
         '월평균 12만 건이 넘는 해양 대기질 조회에서 날짜 함수 때문에 인덱스를 타지 못하는 원인을 찾아, 같은 결과 기준 응답 시간을 459,532ms에서 3.4초로 줄였습니다.',
