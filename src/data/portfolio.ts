@@ -150,14 +150,9 @@ export const PORTFOLIO = {
         '기존 APM의 완료 추적 이력과 집계를 유지하면서, 운영 화면에는 진행 중인 요청의 최신 상태도 제공해야 했습니다. OpenTelemetry 수집 경로에서 시작·진행·완료 이벤트를 구분하고 수신·저장·조회 단계의 책임을 정해야 했습니다.',
       role:
         'Agent에서 Receiver·Queue·WAS·PostgreSQL로 이어지는 전체 데이터 흐름의 설계를 주도했습니다. 진행 중 요청 진단의 Java Agent 확장·샘플러, Receiver의 상태 처리, WAS의 활성 요청 목록·상세 조회를 직접 구현했습니다.',
-      roleSummary: 'APM의 전체 수집·처리·저장·조회 흐름 설계를 주도했습니다.',
       decisionGroups: [
         {
           title: 'Agent 설계',
-          problem:
-            '소규모 팀에서 자체 Agent의 HTTP·JDBC 계측 코드와 EZIS 기능을 함께 유지보수해야 했습니다. 진행 중 요청을 진단할 때는 대상 JVM의 계측 부담과 gRPC 수신 크기 상한도 고려해야 했습니다.',
-          role:
-            '기본 계측을 OpenTelemetry Java Agent로 전환하고, EZIS 확장에 JDBC·스레드 상태 샘플러와 스냅샷 배치 전송을 구현했습니다.',
           decisions: [
             {
               title: '기본 계측은 OTel에 맡기고 EZIS 진단은 확장으로 구현',
@@ -175,10 +170,6 @@ export const PORTFOLIO = {
         },
         {
           title: 'APM 서버 설계',
-          problem:
-            '같은 Trace에 여러 요청이 속할 수 있고, 수집 시점이 앞선 진행 스냅샷이 완료 신호보다 늦게 도착할 수 있었습니다.',
-          role:
-            'Receiver의 이벤트 분기와 활성 요청 상태 갱신을 구현하고, WAS에서 활성 요청 목록과 상세를 조회하도록 연결했습니다.',
           decisions: [
             {
               title: '진행 중 상태와 완료 이력의 처리 경로 분리',
@@ -191,7 +182,6 @@ export const PORTFOLIO = {
           ],
         },
       ],
-      showEvidenceInResume: false,
       evidenceLabel: '로컬 통합·회귀 검증',
       evidence:
         '실제 Agent·JDBC의 OTLP로 같은 Trace 안의 요청 2건이 각각 갱신·종료되는 것을 검증했습니다. 상세 수집 상한 1건에서도 활성 목록은 2건이었고, 샘플러 회귀에서는 300개 스냅샷을 4 MiB 이하 배치로 나눠 테스트 exporter에 모두 넘겼습니다.',

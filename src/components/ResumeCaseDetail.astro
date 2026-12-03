@@ -1,6 +1,7 @@
 ---
 import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
 import type { PORTFOLIO } from '@/data/portfolio';
+import { RESUME_CASE_COPY } from '@/data/resume-case-copy';
 import type { RESUME } from '@/data/resume';
 
 interface Props {
@@ -13,20 +14,15 @@ const { project, caseStudy, forPrint = false } = Astro.props;
 const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
 const SubsectionTitle = forPrint ? 'h4' : 'h5';
-const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolean);
 const hasApmArchitecture = project.visualization.kind === 'apm-active-request-flow';
-const caseRole = 'roleSummary' in caseStudy ? caseStudy.roleSummary : caseStudy.role;
-const decisionGroups = 'decisionGroups' in caseStudy
-  ? caseStudy.decisionGroups
-  : [{ title: '설계 판단', decisions: caseStudy.decisions }];
-const showEvidence = !('showEvidenceInResume' in caseStudy) || caseStudy.showEvidenceInResume;
+const copy = RESUME_CASE_COPY[project.href];
 ---
 
 <div class:list={['resume-case-body', { 'resume-web-case': !forPrint, 'resume-apm-case': hasApmArchitecture }]}>
   <header>
     <p class="case-meta">{caseStudy.context} · {caseStudy.period}</p>
     <Title class="case-title">{caseStudy.title}</Title>
-    <p class="case-summary">{caseStudy.summary}</p>
+    <p class="case-summary">{copy.summary}</p>
   </header>
 
   <ResumeProjectVisual visualization={project.visualization} />
@@ -37,27 +33,25 @@ const showEvidence = !('showEvidenceInResume' in caseStudy) || caseStudy.showEvi
         {'problemLabel' in caseStudy ? caseStudy.problemLabel : '문제와 제약'}
       </SectionTitle>
       <ul class="case-points">
-        {sentencePoints(caseStudy.problem).map((point) => <li>{point}</li>)}
+        {copy.problem.map((point) => <li>{point}</li>)}
       </ul>
     </section>
 
     <section>
       <SectionTitle class="case-section-title">담당 범위</SectionTitle>
-      <ul class="case-points">
-        {sentencePoints(caseRole).map((point) => <li>{point}</li>)}
-      </ul>
+      <ul class="case-points"><li>{copy.role}</li></ul>
     </section>
   </div>
 
-  {decisionGroups.map((group) => (
+  {copy.decisionGroups.map((group) => (
     <section>
       <SectionTitle class="case-section-title">{group.title}</SectionTitle>
-      {'problem' in group && (
+      {group.context && (
         <>
           <SubsectionTitle class="case-subsection-title">문제와 제약</SubsectionTitle>
-          <ul class="case-points"><li>{group.problem}</li></ul>
+          <ul class="case-points"><li>{group.context.problem}</li></ul>
           <SubsectionTitle class="case-subsection-title">담당 범위</SubsectionTitle>
-          <ul class="case-points"><li>{group.role}</li></ul>
+          <ul class="case-points"><li>{group.context.role}</li></ul>
           <SubsectionTitle class="case-subsection-title">설계 판단</SubsectionTitle>
         </>
       )}
@@ -72,11 +66,11 @@ const showEvidence = !('showEvidenceInResume' in caseStudy) || caseStudy.showEvi
     </section>
   ))}
 
-  {showEvidence && (
+  {copy.evidence && (
     <section>
       <SectionTitle class="case-section-title">{caseStudy.evidenceLabel}</SectionTitle>
       <ul class="case-points">
-        {sentencePoints(caseStudy.evidence).map((point) => <li>{point}</li>)}
+        {copy.evidence.map((point) => <li>{point}</li>)}
       </ul>
     </section>
   )}

@@ -137,7 +137,7 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
             <article id={new URL(project.href, Astro.site).hash.slice(1)}>
               <p>{project.context}</p>
               <h3>{project.title}</h3>
-              <p>{project.situation} {project.resumeHighlight}</p>
+              <p>{project.portfolioSummary}</p>
               <div class="portfolio-keywords" aria-label="사용 기술">
                 {project.keywords.map((keyword) => <span>{keyword}</span>)}
               </div>
