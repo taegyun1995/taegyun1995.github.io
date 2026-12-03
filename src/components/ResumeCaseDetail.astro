@@ -56,10 +56,12 @@ const copy = RESUME_CASE_COPY[project.href];
         </>
       )}
       <ul class="case-decisions">
-        {group.decisions.map(({ title, detail }) => (
+        {group.decisions.map(({ title, points }) => (
           <li>
             <strong>{title}</strong>
-            <p>{detail}</p>
+            <ul class="case-decision-points">
+              {points.map((point) => <li>{point}</li>)}
+            </ul>
           </li>
         ))}
       </ul>
@@ -159,8 +161,18 @@ const copy = RESUME_CASE_COPY[project.href];
     font-weight: 700;
   }
 
-  .case-decisions > li > p {
-    margin-top: 0.7mm;
+  .case-decision-points {
+    margin: 0.7mm 0 0;
+    padding-inline-start: 1.15em;
+    list-style: circle;
+  }
+
+  .case-decision-points > li::marker {
+    color: var(--muted);
+  }
+
+  .case-decision-points > li + li {
+    margin-top: 0.4mm;
   }
 
   footer {
@@ -222,7 +234,7 @@ const copy = RESUME_CASE_COPY[project.href];
     padding-left: 1.15em;
   }
 
-  .resume-web-case .case-decisions > li > p {
+  .resume-web-case .case-decision-points {
     margin-top: 3px;
   }
 

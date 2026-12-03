@@ -10,7 +10,7 @@ interface ResumeCaseCopy {
   decisionGroups: readonly {
     title: string;
     context?: { problem: string; role: string };
-    decisions: readonly { title: string; detail: string }[];
+    decisions: readonly { title: string; points: readonly string[] }[];
   }[];
   evidence?: readonly string[];
 }
@@ -29,15 +29,24 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: 'DB 트랜잭션을 내부 결제 상태 반영에 한정',
-            detail: 'PG 승인 호출을 마친 뒤 TransactionTemplate로 내부 DB 변경을 처리. PG 승인과 내부 저장의 성공 여부가 다를 수 있어, 승인 후 저장 실패 시 PG에 보상 취소 요청',
+            points: [
+              'PG 승인 호출 뒤 TransactionTemplate로 내부 DB 변경 처리',
+              'PG 승인과 내부 저장의 성공 여부가 다를 수 있어 승인 후 저장 실패 시 PG에 보상 취소 요청',
+            ],
           },
           {
             title: '결제 건을 잠근 뒤 반영 여부를 다시 확인',
-            detail: '웹훅 이벤트의 멱등성 검사와 결제 건의 비관적 락을 함께 적용. 잠금을 얻은 요청은 최신 상태를 다시 읽고 이미 처리됐으면 종료해, 같은 결제 건의 상태 변경을 순차 처리',
+            points: [
+              '웹훅 이벤트의 멱등성 검사와 결제 건의 비관적 락을 함께 적용',
+              '잠금 획득 후 최신 상태를 다시 읽고 이미 반영된 결제면 종료해 동일 건의 상태 변경을 순차 처리',
+            ],
           },
           {
             title: 'PG 규격은 연동 클라이언트에서 변환',
-            detail: 'EasyPay와 PayPal 응답을 공통 결제 형식으로 변환해 금액·통화·소유권 검증과 내부 상태 반영을 한 흐름으로 유지. PayPal 웹훅은 서명 검증 후 처리',
+            points: [
+              'EasyPay·PayPal 응답을 공통 형식으로 변환해 금액·통화·소유권 검증과 내부 상태 반영을 한 흐름으로 유지',
+              'PayPal 웹훅은 서명 검증 후 처리',
+            ],
           },
         ],
       },
@@ -60,11 +69,17 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '요청 접수와 진행 상태를 구분',
-            detail: '배송은 GoodsFlow 웹훅과 추적 조회로, 생산은 MES 상태 콜백으로 진행 상태 반영. 배송 추적은 일시적 오류에 한해 재시도',
+            points: [
+              '배송은 GoodsFlow 웹훅·추적 조회로, 생산은 MES 상태 콜백으로 진행 상태 반영',
+              '배송 추적은 일시적 오류에 한해 재시도',
+            ],
           },
           {
             title: '파트너별 규격과 내부 상태를 분리',
-            detail: '파트너별 클라이언트와 상태 매핑을 분리해 연동 규격 변경이 해당 경계에 머물도록 구성. 시스템마다 매핑과 테스트를 별도로 유지',
+            points: [
+              '파트너별 클라이언트와 상태 매핑을 분리해 연동 규격 변경의 영향 범위를 해당 경계로 제한',
+              '시스템마다 매핑과 테스트를 별도로 유지',
+            ],
           },
         ],
       },
@@ -87,15 +102,21 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '공정마다 상태와 진입 조건을 별도로 관리',
-            detail: '접수와 보증 규칙을 공정별 모델로 옮기고, 치료계획서·생산계획 API를 각 공정의 상태 흐름에 맞춰 분리',
+            points: [
+              '접수와 보증 규칙을 공정별 모델로 이동',
+              '치료계획서·생산계획 API를 각 공정의 상태 흐름에 맞춰 분리',
+            ],
           },
           {
             title: '전환 기간에 V1과 V2를 병행',
-            detail: '신규 모델 도입, 기존 데이터 이전, 미사용 구조 제거를 단계로 나눔. 전환 중에는 두 모델을 함께 관리',
+            points: ['신규 모델 도입 → 기존 데이터 이전 → 미사용 구조 제거 순으로 진행'],
           },
           {
             title: '단일 배포 안에서 도메인 패키지 경계를 정리',
-            detail: '파일·병원·계약 등 레이어별로 흩어진 코드를 도메인별 패키지로 재구성. 모듈 경계는 코드 규칙과 리뷰로 관리',
+            points: [
+              '레이어별로 흩어진 파일·병원·계약 코드를 도메인별 패키지로 재구성',
+              '코드 규칙과 리뷰로 모듈 경계 관리',
+            ],
           },
         ],
       },
@@ -118,15 +139,18 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '실행계획에서 Full Table Scan 확인',
-            detail: '날짜 컬럼을 포함한 기존 복합 인덱스가 있는데도 실행계획에서 테이블 전체를 읽는 것을 확인. 날짜 컬럼에 적용한 TO_CHAR 조건으로 원인을 좁힘',
+            points: [
+              '날짜 컬럼을 포함한 복합 인덱스가 있는데도 테이블 전체를 읽는 실행계획 확인',
+              '날짜 컬럼에 적용한 TO_CHAR 조건으로 원인을 좁힘',
+            ],
           },
           {
             title: '연·월 문자열 비교를 날짜 범위 조건으로 변경',
-            detail: '날짜 컬럼을 그대로 비교하는 조건으로 바꿔 인덱스로 조회 월을 탐색하도록 수정',
+            points: ['날짜 컬럼을 직접 비교해 인덱스로 조회 대상 월을 탐색하도록 수정'],
           },
           {
             title: '기존 복합 인덱스의 날짜 컬럼을 선두로 재배치',
-            detail: '월 조회에서 날짜 범위를 먼저 좁힐 수 있도록 기존 복합 인덱스의 맨 앞에 날짜 컬럼 배치',
+            points: ['월 조회에서 날짜 범위를 먼저 좁힐 수 있도록 인덱스 컬럼 순서 조정'],
           },
         ],
       },
@@ -150,15 +174,26 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '기본 계측은 OTel에 맡기고 EZIS 진단은 확장으로 구현',
-            detail: 'HTTP·JDBC는 OTel 자동 계측을 사용해 직접 관리할 계측 코드 범위 축소. EZIS 확장에서 진행 중 요청을 추적하고, JDBC Span의 이전·신규 SQL 속성을 모두 지원',
+            points: [
+              'HTTP·JDBC 자동 계측을 OTel에 맡겨 직접 관리할 코드 범위 축소',
+              'EZIS 확장에서 진행 중 요청을 추적하고 JDBC Span의 이전·신규 SQL 속성을 모두 지원',
+            ],
           },
           {
             title: '수집 건수와 전송 크기에 상한 설정',
-            detail: '3초 이상 진행 중인 요청의 상세를 3초마다 기본 30건까지 수집. 이전 전송이 끝나지 않으면 해당 주기의 수집을 생략하고, OTLP 배치는 압축 전 4 MiB 이하로 나눠 전송',
+            points: [
+              '3초 이상 진행 중인 요청의 상세를 3초마다 기본 30건까지 수집',
+              '이전 전송이 끝나지 않으면 해당 주기의 수집 생략',
+              'OTLP 배치는 압축 전 4 MiB 이하로 나눠 전송',
+            ],
           },
           {
             title: '실행 중인 JDBC 호출을 원래 요청에 연결',
-            detail: '부모 Span 문맥으로 JDBC 호출을 요청에 연결하고 실제 실행 스레드의 스택 조회. 같은 요청이 스레드를 점유한 연속 샘플에서만 CPU 시간 차를 계산하고, 마스킹이 켜진 경우에만 SQL 텍스트 포함',
+            points: [
+              '부모 Span 문맥으로 JDBC 호출을 요청에 연결하고 실제 실행 스레드의 스택 조회',
+              '같은 요청이 스레드를 점유한 연속 샘플에서만 CPU 시간 차 계산',
+              '마스킹이 켜진 경우에만 SQL 텍스트 포함',
+            ],
           },
         ],
       },
@@ -171,11 +206,18 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '진행 중 상태와 완료 이력의 처리 경로 분리',
-            detail: '기존 OTLP 경로에서 시작·진행·완료 이벤트를 구분. 시작은 활성 목록에 등록하고, 진행은 메모리의 최신 상세를 갱신해 WAS로 전달. 완료 Span이 도착하면 요청을 활성 목록에서 제거하고 집계와 PostgreSQL 이력에 반영',
+            points: [
+              '기존 OTLP 경로에서 시작·진행·완료 이벤트를 구분',
+              '시작은 활성 목록에 등록하고, 진행은 메모리의 최신 상세를 갱신해 WAS로 전달',
+              '완료 Span을 받으면 요청을 활성 목록에서 제거하고 집계와 PostgreSQL 이력에 반영',
+            ],
           },
           {
             title: '요청 키와 샘플 순번으로 역순 도착 처리',
-            detail: 'Trace ID와 진입 Span ID를 함께 사용해 같은 Trace 안의 여러 요청을 구분. 활성 요청의 더 큰 순번만 반영해 오래된 샘플이 최신 상세를 덮거나 완료된 요청이 다시 활성화되는 것을 방지',
+            points: [
+              'Trace ID와 진입 Span ID를 함께 사용해 같은 Trace 안의 여러 요청을 구분',
+              '활성 요청의 더 큰 순번만 반영해 오래된 샘플의 덮어쓰기와 완료 요청 재활성화 방지',
+            ],
           },
         ],
       },
