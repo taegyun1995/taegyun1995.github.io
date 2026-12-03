@@ -6,8 +6,8 @@ export const RESUME = {
   experienceLabel: '3년차',
   summary:
     '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM 전체 아키텍처를 주도했고, 월 단위 조회를 약 460초에서 3.4초로 줄였습니다.',
-  resumeSummary:
-    '운영 서비스의 결제 정합성과 데이터 이관을 담당하고, Java 애플리케이션의 진행 중 요청을 진단하는 APM 전체 아키텍처 설계 주도',
+  resumeIntroduction:
+    'Java와 Spring으로 운영 서비스를 개발합니다. 실행계획과 요청 흐름에서 문제의 원인을 좁히고, 결제 실패 시 복구 경로와 운영 데이터의 이관 순서까지 설계합니다',
   contacts: [
     {
       label: 'Email',
