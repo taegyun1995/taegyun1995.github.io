@@ -12,8 +12,10 @@ interface Props {
 const { project, caseStudy, forPrint = false } = Astro.props;
 const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
+const SubsectionTitle = forPrint ? 'h4' : 'h5';
 const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolean);
 const hasApmArchitecture = project.visualization.kind === 'apm-active-request-flow';
+const caseRole = 'roleSummary' in caseStudy ? caseStudy.roleSummary : caseStudy.role;
 const decisionGroups = 'decisionGroups' in caseStudy
   ? caseStudy.decisionGroups
   : [{ title: '설계 판단', decisions: caseStudy.decisions }];
@@ -42,7 +44,7 @@ const showEvidence = !('showEvidenceInResume' in caseStudy) || caseStudy.showEvi
     <section>
       <SectionTitle class="case-section-title">담당 범위</SectionTitle>
       <ul class="case-points">
-        {sentencePoints(caseStudy.role).map((point) => <li>{point}</li>)}
+        {sentencePoints(caseRole).map((point) => <li>{point}</li>)}
       </ul>
     </section>
   </div>
@@ -50,6 +52,15 @@ const showEvidence = !('showEvidenceInResume' in caseStudy) || caseStudy.showEvi
   {decisionGroups.map((group) => (
     <section>
       <SectionTitle class="case-section-title">{group.title}</SectionTitle>
+      {'problem' in group && (
+        <>
+          <SubsectionTitle class="case-subsection-title">문제와 제약</SubsectionTitle>
+          <ul class="case-points"><li>{group.problem}</li></ul>
+          <SubsectionTitle class="case-subsection-title">담당 범위</SubsectionTitle>
+          <ul class="case-points"><li>{group.role}</li></ul>
+          <SubsectionTitle class="case-subsection-title">설계 판단</SubsectionTitle>
+        </>
+      )}
       <ul class="case-decisions">
         {group.decisions.map(({ title, detail }) => (
           <li>
@@ -121,6 +132,13 @@ const showEvidence = !('showEvidenceInResume' in caseStudy) || caseStudy.showEvi
     color: var(--accent);
     font-size: 11pt;
     font-weight: 750;
+  }
+
+  .case-subsection-title {
+    margin: 2.5mm 0 0.8mm;
+    color: var(--text-strong);
+    font-size: 10.5pt;
+    font-weight: 700;
   }
 
   .case-points,
@@ -199,7 +217,8 @@ const showEvidence = !('showEvidenceInResume' in caseStudy) || caseStudy.showEvi
     font-size: clamp(19px, 3vw, 25px);
   }
 
-  .resume-web-case .case-section-title {
+  .resume-web-case .case-section-title,
+  .resume-web-case .case-subsection-title {
     font-size: 13px;
   }
 
