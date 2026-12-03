@@ -1981,6 +1981,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .apm-architecture .apm-architecture-branches {
+  --apm-connector-color: var(--muted);
   position: relative;
   margin-top: 8px;
 }
@@ -1990,19 +1991,36 @@ html[data-theme='dark'] .astro-code span {
   position: absolute;
   inset-inline-end: calc(25% - 4.5px);
   height: 8px;
-  border-inline-end: 1px solid var(--line-strong);
+  border-inline-end: 1px solid var(--apm-connector-color);
   content: '';
 }
 
 .apm-architecture-branches::before {
   inset-block-start: -8px;
   inset-inline-start: calc(25% - 4.5px);
-  border-inline-start: 1px solid var(--line-strong);
-  border-block-start: 1px solid var(--line-strong);
+  border-inline-start: 1px solid var(--apm-connector-color);
+  border-block-start: 1px solid var(--apm-connector-color);
 }
 
 .apm-architecture-branches::after {
   inset-block-start: -16px;
+}
+
+.apm-architecture-branches > .apm-architecture-node {
+  position: relative;
+}
+
+.apm-architecture-branches > .apm-architecture-node::before {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: -8px;
+  inset-inline-start: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--apm-connector-color);
+  border-bottom: 1.5px solid var(--apm-connector-color);
+  transform: translateX(-50%) rotate(45deg);
+  content: '';
 }
 
 .resume-project-visual .apm-architecture .apm-architecture-node {
