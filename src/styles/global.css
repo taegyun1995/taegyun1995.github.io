@@ -4983,22 +4983,6 @@ html[data-theme='dark'] .astro-code span {
   line-height: 1.75;
 }
 
-.resume-introduction {
-  margin-top: 14px;
-}
-
-.resume-introduction h2 {
-  margin: 0;
-  color: var(--text-strong);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.resume-document-header .resume-introduction .resume-page-summary {
-  margin-top: 3px;
-}
-
 .resume-lead-result {
   margin: 8px 0 0;
   color: var(--text-strong);
@@ -5509,14 +5493,6 @@ html[data-theme='dark'] .astro-code span {
     line-height: 1.45;
   }
 
-  .resume-introduction {
-    margin-top: 6px;
-  }
-
-  .resume-introduction h2 {
-    font-size: 11px;
-  }
-
   .resume-document-header .resume-contact-list,
   .portfolio-document-header .resume-contact-list {
     margin-top: 6px;
@@ -5600,14 +5576,6 @@ html[data-theme='dark'] .astro-code span {
     font-size: 13px;
   }
 
-  html[data-print-layout='compact'] .resume-print-experience .resume-section-title + .resume-entry-list {
-    margin-top: 6px;
-  }
-
-  html[data-print-layout='compact'] .resume-print-experience .resume-section .resume-entry {
-    padding-block: 5px;
-  }
-
   html[data-print-layout='compact'] .resume-print-freeform-item {
     padding-block: 5px;
   }
@@ -5647,10 +5615,6 @@ html[data-theme='dark'] .astro-code span {
   }
 
   html[data-print-layout='detailed'] .resume-document-header .resume-page-role {
-    font-size: 11pt;
-  }
-
-  html[data-print-layout='detailed'] .resume-introduction h2 {
     font-size: 11pt;
   }
 

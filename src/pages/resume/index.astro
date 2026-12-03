@@ -95,10 +95,7 @@ const printVisualProjects = [
     <div class="resume-document-intro">
       <h1>{RESUME.name}</h1>
       <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
-      <section class="resume-introduction" aria-labelledby="resume-introduction-title">
-        <h2 id="resume-introduction-title">자기소개</h2>
-        <p class="resume-page-summary">{RESUME.resumeIntroduction}</p>
-      </section>
+      <p class="resume-page-summary">{RESUME.resumeSummary}</p>
       {performanceCase && (
         <p class="resume-lead-result">
           <a href="#resume-detail-query-performance">
