@@ -17,6 +17,7 @@ const hasApmArchitecture = project.visualization.kind === 'apm-active-request-fl
 const decisionGroups = 'decisionGroups' in caseStudy
   ? caseStudy.decisionGroups
   : [{ title: '설계 판단', decisions: caseStudy.decisions }];
+const showEvidence = !('showEvidenceInResume' in caseStudy) || caseStudy.showEvidenceInResume;
 ---
 
 <div class:list={['resume-case-body', { 'resume-web-case': !forPrint, 'resume-apm-case': hasApmArchitecture }]}>
@@ -60,12 +61,14 @@ const decisionGroups = 'decisionGroups' in caseStudy
     </section>
   ))}
 
-  <section>
-    <SectionTitle class="case-section-title">{caseStudy.evidenceLabel}</SectionTitle>
-    <ul class="case-points">
-      {sentencePoints(caseStudy.evidence).map((point) => <li>{point}</li>)}
-    </ul>
-  </section>
+  {showEvidence && (
+    <section>
+      <SectionTitle class="case-section-title">{caseStudy.evidenceLabel}</SectionTitle>
+      <ul class="case-points">
+        {sentencePoints(caseStudy.evidence).map((point) => <li>{point}</li>)}
+      </ul>
+    </section>
+  )}
 
   <footer>
     <p>{caseStudy.keywords.join(' · ')}</p>

@@ -178,6 +178,7 @@ export const PORTFOLIO = {
           ],
         },
       ],
+      showEvidenceInResume: false,
       evidenceLabel: '로컬 통합·회귀 검증',
       evidence:
         '실제 Agent·JDBC의 OTLP로 같은 Trace 안의 요청 2건이 각각 갱신·종료되는 것을 검증했습니다. 상세 수집 상한 1건에서도 활성 목록은 2건이었고, 샘플러 회귀에서는 300개 스냅샷을 4 MiB 이하 배치로 나눠 테스트 exporter에 모두 넘겼습니다.',
