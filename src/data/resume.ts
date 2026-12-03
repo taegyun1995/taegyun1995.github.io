@@ -7,7 +7,7 @@ export const RESUME = {
   summary:
     '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM 전체 아키텍처를 주도했고, 월 단위 조회를 약 460초에서 3.4초로 줄였습니다.',
   resumeSummary:
-    'PG 승인 후 저장 실패와 동시 웹훅에 대응해 결제 정합성을 지키고, 배송·생산 진행 상태를 ODS에 연동. 운영 데이터를 단계적으로 이관해 교정 공정 3종을 V2로 전환. EZIS APM 전체 아키텍처 설계 및 해양 대기질 월 조회 약 460초 → 3.4초 단축',
+    '운영 서비스의 결제 정합성과 데이터 이관을 담당하고, Java 애플리케이션의 진행 중 요청을 진단하는 APM 전체 아키텍처 설계 주도',
   contacts: [
     {
       label: 'Email',
@@ -32,7 +32,7 @@ export const RESUME = {
       role: '선임연구원',
       period: '2025.08 - 현재',
       description:
-        'PG 승인 후 내부 저장 실패와 동시 웹훅에 대응하는 결제 처리 경로 설계. GoodsFlow·MES의 배송·생산 상태를 ODS에 연동하고, 운영 데이터를 이관하며 교정 공정 3종을 V2로 전환. EZIS APM 전체 아키텍처 설계와 진행 중 요청 진단 구현 주도',
+        '교정 운영 시스템(ODS)의 결제·공정·외부 연동 백엔드 개발과 EZIS APM 설계 담당',
       additionalContributions: [
         {
           printKey: 'experience-0-contribution-0',
@@ -60,7 +60,7 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        '월 단위 해양 대기질 조회를 같은 결과 기준 약 460초에서 3.4초로 단축. 운영 과제와 진행 상태를 공유하는 대시보드 도입',
+        '해양 대기질 데이터 조회를 비롯한 운영 서비스 백엔드 개발·개선',
       additionalContributions: [
         {
           printKey: 'experience-1-contribution-1',
@@ -90,11 +90,26 @@ export const RESUME = {
   ],
   projects: [
     {
+      printKey: 'experience-0-project-3',
+      company: '위데이터랩',
+      period: '2026.11',
+      title: 'EZIS APM 전체 아키텍처 설계 주도',
+      resumeBullets: [
+        '요청 종료 전 SQL·스레드 상태를 확인할 수 있도록 Agent 확장, Receiver 상태 처리, WAS 조회 직접 구현',
+        '자체 HTTP·JDBC 계측을 OpenTelemetry Java Agent로 전환해 소규모 팀이 직접 관리하는 계측 코드 범위 축소',
+      ],
+      visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
+      href: `/portfolio/#${EZIS_APM_CASE_ID}`,
+    },
+    {
+      printKey: 'experience-0-project-0',
       company: '위데이터랩',
       period: '2026.03 - 2026.05',
-      title: '승인 후 저장 실패·중복 웹훅에도 결제 정합성 유지',
-      resumeHighlight:
-        'PG 승인 후 ODS 저장 실패 시 보상 취소 요청. 검증 API와 웹훅의 동시 도착에는 멱등성 검사와 잠금으로 결제 상태의 중복 반영 방지',
+      title: '결제 상태 중복 반영 방지 · PG 승인 후 저장 실패 대응',
+      resumeBullets: [
+        '검증 API와 웹훅이 동시에 도착해도 상태가 한 번만 반영되도록 웹훅 멱등성 검사와 결제 건 잠금 적용',
+        'PG 승인과 내부 DB 트랜잭션을 분리하고 승인 후 ODS 저장이 실패하면 PG에 보상 취소를 요청하도록 구현',
+      ],
       visualization: {
         kind: 'payment-flow',
         transactionBoundary: '외부 PG 호출은 DB 트랜잭션 밖에서 수행하고 내부 결제 상태 변경만 트랜잭션으로 묶음',
@@ -112,12 +127,31 @@ export const RESUME = {
       href: '/portfolio/#payment-consistency',
     },
     {
+      printKey: 'experience-0-project-2',
+      company: '위데이터랩',
+      period: '2025.12 - 2026.10',
+      title: '운영 데이터를 이관하며 교정 공정 3종을 V2로 전환',
+      resumeBullets: [
+        '기본 공정에 쌓인 접수·보증·상태 분기를 공정별 V2 모델과 API로 분리',
+        'V1·V2 병행 운영 중 기존 데이터를 단계적으로 이관하고 미사용 V1 API·엔티티·테이블 정리',
+      ],
+      visualization: {
+        kind: 'process-model',
+        before: '기본 공정 경로에 추가 공정 3종을 조건 분기로 처리',
+        after: '기본 공정과 공정별 독립 V2 모델로 분리',
+        migration: ['V1·V2 병행', '기존 데이터 단계별 이전', '미사용 V1 정리'],
+      },
+      href: '/portfolio/#process-modernization',
+    },
+    {
+      printKey: 'experience-0-project-1',
       company: '위데이터랩',
       period: '2025.09 - 현재',
-      title: '요청 접수 이후 배송·생산 상태를 ODS에 연결',
+      title: '배송·생산 진행 상태를 ODS 운영 화면에 반영',
       pdfCore: false,
-      resumeHighlight:
-        '요청 접수 이후에도 ODS에서 배송·생산 진행 상황을 확인할 수 있도록 GoodsFlow 웹훅·추적 조회와 MES 단계 콜백 연동',
+      resumeBullets: [
+        'GoodsFlow 웹훅·배송 추적 조회와 MES 생산 단계 콜백을 연동해 요청 접수 후에도 진행 상태 갱신',
+      ],
       visualization: {
         kind: 'integration-map',
         systems: [
@@ -128,29 +162,13 @@ export const RESUME = {
       href: '/portfolio/#external-integrations',
     },
     {
-      company: '위데이터랩',
-      period: '2025.12 - 2026.10',
-      title: '기존 데이터 이관과 함께 교정 공정 3종 V2 전환',
-      resumeHighlight:
-        '기본 흐름에 누적된 공정별 조건을 3종의 V2 모델·API로 분리. V1·V2 병행 후 기존 데이터를 단계적으로 옮기고 미사용 V1 구조 제거',
-      visualization: {
-        kind: 'process-model',
-        before: '기본 공정 경로에 추가 공정 3종을 조건 분기로 처리',
-        after: '기본 공정과 공정별 독립 V2 모델로 분리',
-        migration: ['V1·V2 병행', '기존 데이터 단계별 이전', '미사용 V1 정리'],
-      },
-      href: '/portfolio/#process-modernization',
-    },
-    {
+      printKey: 'experience-1-project-0',
       company: '지오아이티',
       period: '2024.04',
-      title: '해양 대기질 월 조회, 약 7분 40초 → 3.4초',
-      resumeHighlight:
-        '월평균 12만 건 이상 적재되는 해양 대기질 데이터의 월 조회에서 Full Table Scan 진단. TO_CHAR 조건을 날짜 범위로 변경하고 기존 복합 인덱스의 날짜 컬럼을 선두로 옮겨 조회 시간을 459,532ms에서 3.4초로 단축',
+      title: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
       resumeBullets: [
-        '5분 간격으로 적재돼 월평균 12만 건 이상인 해양 대기질 데이터의 월 조회를 개선',
-        '실행계획에서 Full Table Scan과 기존 복합 인덱스 미사용을 확인하고, 원인을 날짜 컬럼에 적용한 TO_CHAR 조건으로 좁힘',
-        '월 문자열 조건을 날짜 범위 검색으로 바꾸고 기존 복합 인덱스의 날짜 컬럼을 선두로 재배치해, 조회 시간을 459,532ms(약 7분 40초)에서 3.4초로 단축',
+        '월평균 12만 건 이상 적재되는 데이터의 조회 실행계획에서 Full Table Scan과 복합 인덱스 미사용 확인',
+        'TO_CHAR 조건을 날짜 범위로 바꾸고 기존 복합 인덱스의 날짜 컬럼을 선두로 옮겨 같은 결과 기준으로 조회 시간 단축',
       ],
       visualization: {
         kind: 'performance',
@@ -159,15 +177,6 @@ export const RESUME = {
         context: '5분 간격 적재 · 월평균 12만 건 이상 · 459,532ms를 약 460초로 표시',
       },
       href: '/portfolio/#query-performance',
-    },
-    {
-      company: '위데이터랩',
-      period: '2026.11',
-      title: 'EZIS APM 전체 아키텍처 설계 · 진행 중 요청 진단',
-      resumeHighlight:
-        'APM 전체 수집·처리·저장·조회 흐름의 설계 주도. 요청 종료 전 실행 중 SQL과 스레드 상태를 확인할 수 있도록 Agent 확장, Receiver 상태 처리, WAS 조회를 직접 구현',
-      visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
-      href: `/portfolio/#${EZIS_APM_CASE_ID}`,
     },
   ],
   personalProjects: [

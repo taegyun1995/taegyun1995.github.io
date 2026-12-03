@@ -38,6 +38,11 @@ const { project, heading: Heading = 'h4' } = Astro.props;
     border-top: 1px solid var(--line);
   }
 
+  :global(.resume-entry-projects) .resume-project-summary {
+    padding-block: 0;
+    border: 0;
+  }
+
   header {
     display: flex;
     flex-wrap: wrap;
@@ -80,36 +85,20 @@ const { project, heading: Heading = 'h4' } = Astro.props;
   }
 
   .resume-project-summary-bullets {
-    display: block;
     margin: 4px 0 0;
-    padding: 0;
+    padding-inline-start: 16px;
     color: var(--text);
     font-size: 13px;
     line-height: 1.6;
-    list-style: none;
+    list-style: circle;
   }
 
-  .resume-project-summary-bullets li {
-    position: relative;
-    margin-top: 4px;
-    padding-left: 16px;
-  }
-
-  .resume-project-summary-bullets li::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: auto;
-    height: auto;
-    border-radius: 0;
-    background: transparent;
+  .resume-project-summary-bullets li::marker {
     color: var(--accent);
-    content: '•';
-    font-weight: 800;
   }
 
-  .resume-project-summary-bullets li:first-child {
-    margin-top: 0;
+  .resume-project-summary-bullets li + li {
+    margin-top: 2px;
   }
 
   .resume-project-summary > :global(figure) {

@@ -2691,32 +2691,6 @@ html[data-theme='dark'] .astro-code span {
   font-weight: 700;
 }
 
-.resume-entry-content ul {
-  display: grid;
-  gap: 9px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.resume-entry-content li {
-  position: relative;
-  padding-left: 16px;
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.75;
-}
-
-.resume-entry-content li::before {
-  position: absolute;
-  top: 10px;
-  left: 1px;
-  width: 4px;
-  height: 4px;
-  background: var(--accent);
-  content: '';
-}
-
 .resume-project-company-list {
   display: grid;
   gap: 30px;
@@ -2923,14 +2897,29 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-additional-contributions ul {
+  display: grid;
   gap: 6px;
-  margin-top: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .resume-additional-contributions li {
+  position: relative;
+  padding-left: 16px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.72;
+}
+
+.resume-additional-contributions li::before {
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  content: '';
 }
 
 .resume-additional-contributions li strong,
@@ -4767,20 +4756,6 @@ html[data-theme='dark'] .astro-code span {
     line-height: 1.45;
   }
 
-  .resume-entry-content ul {
-    gap: 4px;
-    margin-top: 11px;
-  }
-
-  .resume-entry-content li {
-    font-size: 10.5px;
-    line-height: 1.42;
-  }
-
-  .resume-entry-content li::before {
-    top: 7px;
-  }
-
   .resume-project-company-list {
     gap: 14px;
     margin-top: 14px;
@@ -4896,6 +4871,10 @@ html[data-theme='dark'] .astro-code span {
   .resume-additional-contributions li {
     font-size: 10px;
     line-height: 1.4;
+  }
+
+  .resume-additional-contributions li::before {
+    top: 7px;
   }
 
   .resume-additional-contributions li strong {
@@ -5147,6 +5126,17 @@ html[data-theme='dark'] .astro-code span {
 .resume-entry-projects,
 .resume-personal-projects {
   margin-top: 13px;
+}
+
+.resume-entry-projects {
+  display: grid;
+  gap: 12px;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+.resume-entry-projects > li::marker {
+  color: var(--accent);
 }
 
 .resume-case-study {
@@ -5587,7 +5577,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   html[data-print-layout='compact'] .resume-print-freeform-item {
-    padding-block: 8px;
+    padding-block: 5px;
   }
 
   html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list {
@@ -5641,6 +5631,10 @@ html[data-theme='dark'] .astro-code span {
     padding-block: 4mm;
   }
 
+  html[data-print-layout='detailed'] .resume-print-experience .resume-section .resume-entry {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+
   html[data-print-layout='detailed'] .resume-print-experience .resume-entry-content h3,
   html[data-print-layout='detailed'] .resume-print-experience .resume-section-title h2,
   .resume-print-overview > h2 {
@@ -5667,42 +5661,33 @@ html[data-theme='dark'] .astro-code span {
     margin: 0;
   }
 
-  .resume-print-overview ul {
+  .resume-print-overview > ul {
     margin: 2mm 0 0;
-    padding: 0;
-    list-style: none;
+    padding-inline-start: 4mm;
+    list-style: disc;
   }
 
-  .resume-print-overview li {
-    padding-block: 3mm;
+  .resume-print-overview > ul > li {
+    padding-block: 2mm;
     border-top: 1px solid var(--line);
     break-inside: avoid;
   }
 
-  .resume-print-overview .resume-print-overview-bullets {
-    margin: 1mm 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .resume-print-overview-bullets li {
-    position: relative;
-    margin-top: 1mm;
-    padding: 0 0 0 4mm;
-    border: 0;
-    break-inside: avoid;
-  }
-
-  .resume-print-overview-bullets li::before {
-    position: absolute;
-    left: 0;
+  .resume-print-overview li::marker {
     color: var(--accent);
-    content: '•';
-    font-weight: 700;
   }
 
-  .resume-print-overview-bullets li:first-child {
-    margin-top: 0;
+  .resume-print-overview-bullets {
+    margin: 1mm 0 0;
+    padding-inline-start: 4mm;
+    color: var(--text);
+    font-size: 10.5pt;
+    line-height: 1.45;
+    list-style: circle;
+  }
+
+  .resume-print-overview-bullets li + li {
+    margin-top: .5mm;
   }
 
   .resume-print-overview h3 {
@@ -5723,17 +5708,6 @@ html[data-theme='dark'] .astro-code span {
   .resume-print-overview-label > span {
     color: var(--muted);
     font-size: 9pt;
-  }
-
-  .resume-print-overview p {
-    margin: 1mm 0 0;
-    color: var(--text);
-    font-size: 11pt;
-    line-height: 1.5;
-  }
-
-  .resume-print-overview p > strong {
-    color: var(--accent);
   }
 
   html[data-print-layout='detailed'] .resume-print-heading {

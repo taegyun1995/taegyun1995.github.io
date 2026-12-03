@@ -14,24 +14,14 @@ import {
 import ResumeCaseDetail from '@/components/ResumeCaseDetail.astro';
 import ResumeProjectSummary from '@/components/ResumeProjectSummary.astro';
 import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
-import { EZIS_APM_CASE_ID, PORTFOLIO } from '@/data/portfolio';
+import { PORTFOLIO } from '@/data/portfolio';
 import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-
-const apmProjectHref = `/portfolio/#${EZIS_APM_CASE_ID}`;
 
 const experienceGroups = RESUME.experiences.map((experience, experienceIndex) => ({
   ...experience,
   printKey: `experience-${experienceIndex}`,
-  projects: RESUME.projects
-    .filter((project) => project.company === experience.company)
-    .map((project, projectIndex) => ({
-      ...project,
-      printKey: `experience-${experienceIndex}-project-${projectIndex}`,
-    }))
-    .sort((first, second) =>
-      Number(second.href === apmProjectHref) - Number(first.href === apmProjectHref),
-    ),
+  projects: RESUME.projects.filter((project) => project.company === experience.company),
 }));
 
 const personalProjectGroups = RESUME.personalProjects.map((project, projectIndex) => ({
@@ -51,7 +41,7 @@ const projectPrintItems = employmentProjects.map((project) => ({
   key: project.printKey,
   kind: detailedProjectKeys.has(project.printKey) ? '프로젝트' : '프로젝트 요약',
   title: project.title,
-  description: project.resumeHighlight,
+  description: project.resumeBullets[0],
   context: `${project.company} · ${project.period}`,
 }));
 
@@ -106,10 +96,10 @@ const printVisualProjects = [
       <h1>{RESUME.name}</h1>
       <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
       <p class="resume-page-summary">{RESUME.resumeSummary}</p>
-      {performanceCase?.visualization.kind === 'performance' && (
+      {performanceCase && (
         <p class="resume-lead-result">
           <a href="#resume-detail-query-performance">
-            해양 대기질 월 단위 조회 <strong>약 {performanceCase.visualization.before}초 → {performanceCase.visualization.after}초</strong>
+            <strong>{performanceCase.title}</strong>
             <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </p>
@@ -161,9 +151,11 @@ const printVisualProjects = [
                   <p class="resume-organization">{experience.organization}</p>
                   <p>{experience.description}</p>
 
-                  <div class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
-                    {experience.projects.map((project) => <ResumeProjectSummary project={project} />)}
-                  </div>
+                  <ul class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
+                    {experience.projects.map((project) => (
+                      <li><ResumeProjectSummary project={project} /></li>
+                    ))}
+                  </ul>
 
                   <div class="resume-additional-contributions">
                     <strong>그 외 기여</strong>
@@ -237,7 +229,7 @@ const printVisualProjects = [
   </div>
 
   <section class="resume-print-document page-container" aria-hidden="true">
-    <div data-resume-print-experience></div>
+    <div class="resume-print-experience" data-resume-print-experience></div>
     <section class="resume-print-overview" data-resume-print-overview hidden>
       <h2>대표 프로젝트</h2>
       <ul>
@@ -249,13 +241,9 @@ const printVisualProjects = [
               </h3>
               <span>{project.company}</span>
             </div>
-            {'resumeBullets' in project ? (
-              <ul class="resume-print-overview-bullets">
-                {project.resumeBullets.map((bullet) => <li>{bullet}</li>)}
-              </ul>
-            ) : (
-              <p>{project.resumeHighlight}</p>
-            )}
+            <ul class="resume-print-overview-bullets">
+              {project.resumeBullets.map((bullet) => <li>{bullet}</li>)}
+            </ul>
           </li>
         ))}
       </ul>
