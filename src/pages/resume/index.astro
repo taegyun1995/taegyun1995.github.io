@@ -32,10 +32,6 @@ const experienceGroups = RESUME.experiences.map((experience, experienceIndex) =>
     .sort((first, second) =>
       Number(second.href === apmProjectHref) - Number(first.href === apmProjectHref),
     ),
-  contributions: experience.additionalContributions.map((contribution, contributionIndex) => ({
-    ...contribution,
-    printKey: `experience-${experienceIndex}-contribution-${contributionIndex}`,
-  })),
 }));
 
 const personalProjectGroups = RESUME.personalProjects.map((project, projectIndex) => ({
@@ -70,7 +66,7 @@ const printItems = [
   },
   ...projectPrintItems.filter(({ key }) => !detailedProjectKeys.has(key)),
   ...experienceGroups.flatMap((experience) =>
-    experience.contributions.map((contribution) => ({
+    experience.additionalContributions.map((contribution) => ({
       key: contribution.printKey,
       kind: '추가 기여',
       title: contribution.title,
@@ -172,7 +168,7 @@ const printVisualProjects = [
                   <div class="resume-additional-contributions">
                     <strong>그 외 기여</strong>
                     <ul>
-                      {experience.contributions.map((contribution) => (
+                      {experience.additionalContributions.map((contribution) => (
                         <li data-print-key={contribution.printKey}>
                           <strong>{contribution.title}</strong>
                           <span>{contribution.description}</span>
