@@ -11,9 +11,10 @@ type ProjectVisualization =
 
 interface Props {
   visualization: ProjectVisualization;
+  showApmRequestStages?: boolean;
 }
 
-const { visualization } = Astro.props;
+const { visualization, showApmRequestStages = false } = Astro.props;
 ---
 
 <figure class="resume-project-visual">
@@ -97,61 +98,74 @@ const { visualization } = Astro.props;
   {visualization.kind === 'apm-active-request-flow' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <strong>EZIS APM 전체 아키텍처 · 설계 주도</strong>
+        <strong>EZIS APM 전체 아키텍처</strong>
       </figcaption>
-      <div class="apm-architecture-controller">
-        <small>프로세스 관리</small>
-        <strong>{visualization.controller.name}</strong>
-        <span>{visualization.controller.detail}</span>
+      <div class="apm-architecture">
+        <div class="apm-architecture-panel apm-architecture-agent" role="group" aria-label="Agent · 대상 JVM">
+          <div class="apm-architecture-label">Agent <span>대상 JVM</span></div>
+          <div class="apm-architecture-node">
+            <strong>{visualization.agent.name}</strong>
+            <span>{visualization.agent.detail}</span>
+            <small class="apm-architecture-implementation">직접 구현 · {visualization.agent.implementation}</small>
+          </div>
+        </div>
+
+        <div class="apm-architecture-bridge">
+          <strong>OTLP/gRPC</strong>
+          <span>시작 · 진행 · 완료</span>
+        </div>
+
+        <div class="apm-architecture-panel" role="group" aria-label="APM 서버">
+          <div class="apm-architecture-label">APM 서버</div>
+          <div class="apm-architecture-controller">
+            <strong>{visualization.controller.name}</strong>
+            <span>{visualization.controller.detail}</span>
+          </div>
+          <ol class="apm-architecture-pipeline" aria-label="수신과 전달">
+            {visualization.pipeline.map((node) => (
+              <li class="apm-architecture-node">
+                <strong>{node.name}</strong>
+                <span>{node.detail}</span>
+                {'implementation' in node && <small class="apm-architecture-implementation">직접 구현 · {node.implementation}</small>}
+              </li>
+            ))}
+          </ol>
+          <div class="apm-architecture-branches">
+            {visualization.outputs.map((output) => (
+              <div class="apm-architecture-node">
+                <small>{output.channel}</small>
+                <strong>{output.name}</strong>
+                <span>{output.detail}</span>
+                {'implementation' in output && <small class="apm-architecture-implementation">직접 구현 · {output.implementation}</small>}
+                {'destination' in output && (
+                  <small class="apm-architecture-destination"><span aria-hidden="true">→ </span>{output.destination}</small>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <ol class="apm-architecture" aria-label="Agent 계측부터 운영 화면과 PostgreSQL 저장까지 이어지는 EZIS APM 전체 흐름">
-        {visualization.pipeline.map((node) => (
-          <li class="apm-architecture-node">
-            <strong>{node.name}</strong>
-            <span>{node.detail}</span>
-            {'transport' in node && <small>{node.transport}</small>}
-            {'implementation' in node && <small class="apm-architecture-implementation">직접 구현 · {node.implementation}</small>}
-          </li>
-        ))}
-        <li class="apm-architecture-branches">
-          {visualization.outputs.map((output) => (
-            <div class="apm-architecture-node">
-              <small>{output.channel}</small>
-              <strong>{output.name}</strong>
-              <span>{output.detail}</span>
-              {'implementation' in output && <small class="apm-architecture-implementation">직접 구현 · {output.implementation}</small>}
-              {'destination' in output && (
-                <div class="apm-architecture-destination">
-                  <span aria-hidden="true">→</span>
-                  <div>
-                    <strong>{output.destination.name}</strong>
-                    <span>{output.destination.detail}</span>
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
-        </li>
-      </ol>
-      <table class="project-visual-table apm-request-stages">
-        <caption>직접 구현한 진행 요청 진단 · 시작·진행·완료 처리</caption>
-        <thead>
-          <tr>
-            <th scope="col">요청 단계</th>
-            <th scope="col">Java Agent</th>
-            <th scope="col">수신·조회 서버</th>
-          </tr>
-        </thead>
-        <tbody>
-          {visualization.stages.map(({ phase, agent, server }) => (
+      {showApmRequestStages && (
+        <table class="project-visual-table apm-request-stages">
+          <caption>직접 구현한 진행 요청 진단 · 시작·진행·완료 처리</caption>
+          <thead>
             <tr>
-              <th scope="row">{phase}</th>
-              <td>{agent}</td>
-              <td>{server}</td>
+              <th scope="col">요청 단계</th>
+              <th scope="col">Java Agent</th>
+              <th scope="col">수신·조회 서버</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {visualization.stages.map(({ phase, agent, server }) => (
+              <tr>
+                <th scope="row">{phase}</th>
+                <td>{agent}</td>
+                <td>{server}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </>
   )}
 

@@ -13,9 +13,13 @@ const { project, caseStudy, forPrint = false } = Astro.props;
 const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
 const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolean);
+const hasApmArchitecture = project.visualization.kind === 'apm-active-request-flow';
+const decisionGroups = 'decisionGroups' in caseStudy
+  ? caseStudy.decisionGroups
+  : [{ title: '설계 판단', decisions: caseStudy.decisions }];
 ---
 
-<div class:list={['resume-case-body', { 'resume-web-case': !forPrint }]}>
+<div class:list={['resume-case-body', { 'resume-web-case': !forPrint, 'resume-apm-case': hasApmArchitecture }]}>
   <header>
     <p class="case-meta">{caseStudy.context} · {caseStudy.period}</p>
     <Title class="case-title">{caseStudy.title}</Title>
@@ -26,7 +30,9 @@ const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolea
 
   <div class="case-context">
     <section>
-      <SectionTitle class="case-section-title">문제와 제약</SectionTitle>
+      <SectionTitle class="case-section-title">
+        {'problemLabel' in caseStudy ? caseStudy.problemLabel : '문제와 제약'}
+      </SectionTitle>
       <ul class="case-points">
         {sentencePoints(caseStudy.problem).map((point) => <li>{point}</li>)}
       </ul>
@@ -40,17 +46,19 @@ const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolea
     </section>
   </div>
 
-  <section>
-    <SectionTitle class="case-section-title">설계 판단</SectionTitle>
-    <ul class="case-decisions">
-      {caseStudy.decisions.map(({ title, detail }) => (
-        <li>
-          <strong>{title}</strong>
-          <p>{detail}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
+  {decisionGroups.map((group) => (
+    <section>
+      <SectionTitle class="case-section-title">{group.title}</SectionTitle>
+      <ul class="case-decisions">
+        {group.decisions.map(({ title, detail }) => (
+          <li>
+            <strong>{title}</strong>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
   <section>
     <SectionTitle class="case-section-title">{caseStudy.evidenceLabel}</SectionTitle>
@@ -174,6 +182,14 @@ const sentencePoints = (text: string) => text.split(/(?<=\.)\s+/u).filter(Boolea
   .resume-web-case {
     max-width: 760px;
     font-size: 14px;
+  }
+
+  .resume-web-case.resume-apm-case {
+    max-width: none;
+  }
+
+  .resume-web-case.resume-apm-case > :is(header, .case-context, section, footer) {
+    max-width: 760px;
   }
 
   .resume-web-case .case-title {

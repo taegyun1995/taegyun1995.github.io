@@ -71,34 +71,38 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                 </header>
 
                 <div class="portfolio-case-body">
-                  <section class="portfolio-case-visual">
-                    <h4>
-                      {item.visualization.kind === 'performance' || item.visualization.kind === 'apm-request-comparison'
-                        ? '전후 비교'
-                        : '구조와 흐름'}
-                    </h4>
-                    <ResumeProjectVisual visualization={item.visualization} />
+                  <section class:list={['portfolio-case-visual', { 'portfolio-case-visual-wide': item.visualization.kind === 'apm-active-request-flow' }]}>
+                    {item.visualization.kind !== 'apm-active-request-flow' && (
+                      <h4>
+                        {item.visualization.kind === 'performance' || item.visualization.kind === 'apm-request-comparison'
+                          ? '전후 비교'
+                          : '구조와 흐름'}
+                      </h4>
+                    )}
+                    <ResumeProjectVisual visualization={item.visualization} showApmRequestStages />
                   </section>
                   {'executionPlan' in item && <PortfolioExecutionPlan plan={item.executionPlan} />}
                   <section>
-                    <h4>문제와 제약</h4>
+                    <h4>{'problemLabel' in item ? item.problemLabel : '문제와 제약'}</h4>
                     <p>{item.problem}</p>
                   </section>
                   <section>
                     <h4>담당 역할</h4>
                     <p>{item.role}</p>
                   </section>
-                  <section>
-                    <h4>설계 판단</h4>
-                    <ul class="portfolio-case-decisions">
-                      {item.decisions.map((decision) => (
-                        <li>
-                          <strong>{decision.title}</strong>
-                          <p>{decision.detail}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
+                  {('decisionGroups' in item ? item.decisionGroups : [{ title: '설계 판단', decisions: item.decisions }]).map((group) => (
+                    <section>
+                      <h4>{group.title}</h4>
+                      <ul class="portfolio-case-decisions">
+                        {group.decisions.map((decision) => (
+                          <li>
+                            <strong>{decision.title}</strong>
+                            <p>{decision.detail}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
                   <section class="portfolio-case-result">
                     <h4>{item.evidenceLabel}</h4>
                     <p>{item.evidence}</p>

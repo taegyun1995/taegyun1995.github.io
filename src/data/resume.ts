@@ -164,9 +164,9 @@ export const RESUME = {
     {
       company: '위데이터랩',
       period: '2026.11',
-      title: 'EZIS APM 전체 아키텍처 설계 · 실시간 요청 진단',
+      title: 'EZIS APM 전체 아키텍처 설계 · 진행 중 요청 진단',
       resumeHighlight:
-        'APM 전체 수집·처리·저장·조회 구조를 설계해 구성요소 간 데이터 흐름을 정리했습니다. 완료 Span 전에도 진행 요청의 SQL·스레드 상태를 볼 수 있도록 Agent 확장·Receiver 처리·실시간 조회를 구현했습니다.',
+        'APM 전체 수집·처리·저장·조회 흐름의 설계를 주도했습니다. 요청이 끝나기 전에 실행 중 SQL과 스레드 상태를 확인할 수 있도록 Agent 확장, Receiver 상태 처리와 WAS 조회를 직접 구현했습니다.',
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
       href: `/portfolio/#${EZIS_APM_CASE_ID}`,
     },

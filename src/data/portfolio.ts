@@ -6,20 +6,18 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
     name: 'Main',
     detail: 'Receiver · Queue · WAS 기동·상태 관리',
   },
+  agent: {
+    name: 'OpenTelemetry Java Agent',
+    detail: 'Trace · Metric · Log 계측',
+    implementation: 'EZIS 확장 · SQL·스레드 스냅샷 샘플러',
+  },
   pipeline: [
     {
-      name: 'OTel Java Agent + EZIS 확장',
-      detail: 'Trace 계측 · 진행 중 SQL/스레드 스냅샷',
-      transport: 'OTLP/gRPC',
-      implementation: '진행 스냅샷 확장·샘플러',
-    },
-    {
       name: 'Receiver',
-      detail: '수신 · 변환 · 요청별 상태·통계 처리',
-      transport: '내부 TCP 메시지',
+      detail: 'OTLP 수신 · 상태·통계 처리',
       implementation: '이벤트 분기·요청 상태 갱신',
     },
-    { name: 'Queue', detail: '메시지별 저장·실시간 전달 분기' },
+    { name: 'Queue', detail: '내부 TCP 수신 · 저장과 실시간 전달 분기' },
   ],
   outputs: [
     { channel: '이력 저장', name: 'PostgreSQL', detail: '완료 Span · Metric · Log 이력' },
@@ -28,7 +26,7 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
       name: 'WAS',
       detail: '최근 상태 캐시 · HTTP API · WebSocket',
       implementation: '활성 요청 목록·상세 조회',
-      destination: { name: '운영 화면', detail: '이력 조회 · 실시간 상태 표시' },
+      destination: '운영 화면',
     },
   ],
   stages: [
@@ -144,29 +142,40 @@ export const PORTFOLIO = {
       navLabel: 'APM 전체 설계',
       context: '위데이터랩 · EZIS APM',
       period: '2026.11',
-      title: 'EZIS APM 전체 아키텍처 설계와 실시간 요청 진단',
+      title: 'EZIS APM 전체 아키텍처 설계와 진행 중 요청 진단',
       summary:
-        'Agent부터 Receiver·Queue·WAS·PostgreSQL까지 APM의 수집·처리·저장·조회 흐름을 설계했습니다. 그 구조에 진행 중 요청 진단을 더해 운영자가 요청 종료 전에 실행 중 SQL과 스레드 상태를 확인할 수 있게 했습니다.',
+        '운영자가 요청이 끝나기 전에 실행 중 SQL과 스레드 상태를 확인할 수 있도록 Agent부터 서버 조회까지 연결했습니다.',
+      problemLabel: '설계 과제',
       problem:
-        '기본 배치 프로세서는 종료된 Span을 내보냅니다. 완료 전 진단을 위해 JVM 계측 비용과 수신 크기를 제한하고, 스냅샷이 완료보다 늦게 도착해도 진행 상태가 어긋나지 않게 해야 했습니다.',
+        '기존 APM의 완료 추적 이력과 집계를 유지하면서, 운영 화면에는 진행 중인 요청의 최신 상태도 제공해야 했습니다. 기존 OpenTelemetry 수집 구조 안에서 시작·진행·완료 이벤트를 구분하고 수신·저장·조회 단계의 책임을 정해야 했습니다.',
       role:
-        'EZIS APM의 전체 구성요소와 데이터 흐름 설계를 주도했습니다. 진행 요청 진단에서는 Java Agent 확장·샘플러, Receiver의 이벤트 분기·상태 전이, 활성 요청 실시간 목록·상세 조회를 상세 설계하고 구현했습니다.',
-      decisions: [
+        'Agent에서 Receiver·Queue·WAS·PostgreSQL로 이어지는 전체 데이터 흐름의 설계를 주도했습니다. 진행 중 요청 진단의 Java Agent 확장·샘플러, Receiver의 상태 처리, WAS의 활성 요청 목록·상세 조회를 직접 구현했습니다.',
+      decisionGroups: [
         {
-          title: 'OTLP 메시지는 재사용하고 처리 계약을 구분',
-          detail: '기존 OTLP 전송 경로에 진행 스냅샷을 추가하고 전용 속성으로 구분했습니다. Receiver는 시작을 목록에 등록하고 진행은 상세만 갱신합니다. 완료 Span만 종료 집계와 이력에 반영합니다.',
+          title: 'Agent 설계',
+          decisions: [
+            {
+              title: '수집 건수와 전송 크기에 상한 설정',
+              detail: '대상 JVM의 계측 부담을 제한하기 위해 3초마다 오래 걸리는 요청을 우선 수집하고, 한 주기에 상세를 수집할 요청 수를 제한했습니다. 이전 전송이 끝나지 않았으면 이번 수집을 건너뛰고, 압축 전 크기가 4 MiB를 넘는 배치는 나눠 전송했습니다.',
+            },
+            {
+              title: '실행 중인 JDBC 호출을 원래 요청에 연결',
+              detail: '부모 Span 문맥으로 JDBC 호출을 요청과 연결하고 실제 실행 스레드의 스택을 조회했습니다. 같은 요청이 스레드를 점유한 연속 샘플에서만 CPU 시간 차를 계산하고, 마스킹 설정이 켜진 경우에만 SQL 텍스트를 포함했습니다.',
+            },
+          ],
         },
         {
-          title: 'Trace ID·Span ID와 샘플 순번으로 상태 전이를 보호',
-          detail: '같은 Trace의 두 요청을 진입 Span별로 추적했습니다. Receiver는 활성 목록에 남아 있는 요청에 더 큰 순번의 샘플만 반영합니다. 완료 뒤 도착한 샘플은 목록을 다시 만들지 않습니다.',
-        },
-        {
-          title: '샘플 적체보다 JVM 수집 비용과 전송 상한을 우선',
-          detail: '3초마다 임계치를 넘긴 요청을 우선 수집합니다. 이전 전송이 남아 있으면 상세 갱신을 한 주기 늦춰 대기가 쌓이는 것을 막았습니다. gzip 배치는 압축 전 직렬화 크기 4 MiB를 기준으로 나눴습니다.',
-        },
-        {
-          title: '스레드가 바뀌어도 JDBC 호출을 요청에 연결',
-          detail: '부모 Span 문맥으로 실행 중 JDBC를 요청과 연결하고 실제 실행 스레드의 스택을 조회했습니다. 요청이 스레드를 소유하는 연속 샘플에서만 CPU 시간 차를 계산하고, SQL 텍스트는 마스킹이 켜진 경우에만 포함했습니다.',
+          title: 'APM 서버 설계',
+          decisions: [
+            {
+              title: '진행 중 상태와 완료 이력의 처리 경로 분리',
+              detail: '기존 OTLP 경로에서 시작·진행·완료 이벤트를 구분했습니다. 시작은 활성 목록에 등록하고, 진행 스냅샷으로 메모리의 최신 상세를 갱신해 WAS로 전달했습니다. 완료 Span을 받으면 해당 요청을 활성 목록에서 제거하고 완료 집계와 PostgreSQL 이력에 반영했습니다.',
+            },
+            {
+              title: '요청 키와 샘플 순번으로 역순 도착 처리',
+              detail: 'Trace ID와 진입 Span ID를 함께 사용해 같은 Trace 안의 여러 요청을 구분했습니다. 활성 목록에 남아 있는 요청의 더 큰 순번만 반영해, 오래된 샘플이 최신 상세를 덮거나 완료된 요청이 다시 활성화되는 것을 막았습니다.',
+            },
+          ],
         },
       ],
       evidenceLabel: '로컬 통합·회귀 검증',

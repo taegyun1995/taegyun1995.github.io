@@ -1904,54 +1904,128 @@ html[data-theme='dark'] .astro-code span {
   white-space: nowrap;
 }
 
-.apm-architecture-controller {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 3px 8px;
-  margin-bottom: 8px;
-  padding: 6px 8px;
-  border-inline-start: 3px solid var(--accent);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 11px;
+.apm-architecture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 2.5fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
-.apm-architecture-controller > small {
-  color: var(--muted);
-  font-size: 10px;
+.apm-architecture-panel {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
 }
 
-.apm-architecture-controller > strong {
+.apm-architecture-agent {
+  border-color: var(--accent);
+}
+
+.apm-architecture-label {
+  color: var(--text-strong);
+  font-size: 1.08em;
+  font-weight: 750;
+}
+
+.apm-architecture-label > span {
+  margin-inline-start: 4px;
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.apm-architecture-bridge {
+  display: grid;
+  justify-items: center;
+  color: var(--muted);
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.apm-architecture-bridge > strong {
   color: var(--accent);
 }
 
-.apm-architecture {
+.apm-architecture-bridge::after {
+  color: var(--accent);
+  font-size: 1.6em;
+  line-height: 1;
+  content: '→';
+}
+
+.apm-architecture-controller {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.apm-architecture-controller > strong {
+  color: var(--text-strong);
+}
+
+.apm-architecture .apm-architecture-pipeline,
+.apm-architecture .apm-architecture-branches {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.65fr);
-  align-items: center;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.apm-architecture .apm-architecture-branches {
+  position: relative;
+  margin-top: 8px;
+}
+
+.apm-architecture-branches::before,
+.apm-architecture-branches::after {
+  position: absolute;
+  inset-inline-end: calc(25% - 4.5px);
+  height: 8px;
+  border-inline-end: 1px solid var(--line-strong);
+  content: '';
+}
+
+.apm-architecture-branches::before {
+  inset-block-start: -8px;
+  inset-inline-start: calc(25% - 4.5px);
+  border-inline-start: 1px solid var(--line-strong);
+  border-block-start: 1px solid var(--line-strong);
+}
+
+.apm-architecture-branches::after {
+  inset-block-start: -16px;
+}
+
 .resume-project-visual .apm-architecture .apm-architecture-node {
   display: grid;
+  align-content: start;
   gap: 2px;
   min-width: 0;
-  padding: 6px 8px;
-  border: 1px solid var(--line-strong);
+  padding: 7px 8px;
+  border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text);
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: inherit;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+}
+
+.apm-architecture-node > strong {
+  color: var(--text-strong);
 }
 
 .apm-architecture-node > small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.86em;
 }
 
 .apm-architecture-node > .apm-architecture-implementation {
@@ -1959,57 +2033,23 @@ html[data-theme='dark'] .astro-code span {
   font-weight: 650;
 }
 
-.resume-project-visual .apm-architecture > .apm-architecture-branches {
-  display: grid;
-  gap: 4px;
-  padding: 0 0 0 6px;
-  border-left: 1px solid var(--line-strong);
-}
-
-.apm-architecture-destination {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 3px;
-  margin-top: 2px;
-  padding-top: 4px;
+.apm-architecture-node > .apm-architecture-destination {
+  margin-top: 3px;
+  padding-top: 3px;
   border-top: 1px solid var(--line);
 }
 
-.apm-architecture-destination > div {
-  display: grid;
-  gap: 2px;
-}
-
-.apm-architecture-destination > span {
-  color: var(--muted);
-}
-
-.apm-architecture-destination strong {
-  color: var(--text-strong);
-}
-
-.apm-architecture-destination span {
-  font-size: 10px;
-  line-height: 1.4;
-}
-
-.apm-architecture > .apm-architecture-node {
+.apm-architecture-pipeline > :first-child {
   position: relative;
 }
 
-.apm-architecture > .apm-architecture-node::after {
+.apm-architecture-pipeline > :first-child::after {
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-end: -14px;
-  transform: translateY(-50%);
+  inset-inline-end: -9px;
+  transform: translate(50%, -50%);
   color: var(--muted);
   content: '→';
-}
-
-.apm-architecture-owned {
-  color: var(--accent);
-  font-weight: 650;
 }
 
 .apm-request-stages {
@@ -2023,25 +2063,13 @@ html[data-theme='dark'] .astro-code span {
   text-align: start;
 }
 
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 680px) {
   .apm-architecture {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
   }
 
-  .apm-architecture > .apm-architecture-node::after {
-    inset-block-start: auto;
-    inset-block-end: -15px;
-    inset-inline-end: 50%;
-    transform: translateX(50%);
+  .apm-architecture-bridge::after {
     content: '↓';
-  }
-
-  .resume-project-visual .apm-architecture > .apm-architecture-branches {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 2px 0 0;
-    border-top: 1px solid var(--line-strong);
-    border-left: 0;
   }
 }
 
@@ -5294,6 +5322,11 @@ html[data-theme='dark'] .astro-code span {
   margin: 0;
 }
 
+.portfolio-document-layout .portfolio-case-body > .portfolio-case-visual-wide .resume-project-visual {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
 .portfolio-document-layout .portfolio-case-body .resume-project-visual li::before {
   content: none;
 }
@@ -5699,21 +5732,8 @@ html[data-theme='dark'] .astro-code span {
     break-before: page;
   }
 
-  .resume-print-detailed-case .apm-request-stages {
-    display: none;
-  }
-
   .resume-print-detailed-case .apm-architecture {
-    gap: 12px;
-  }
-
-  .resume-print-detailed-case .resume-project-visual .apm-architecture .apm-architecture-node {
-    gap: 1px;
-    padding: 4px 6px;
-  }
-
-  .resume-print-detailed-case .apm-architecture > .apm-architecture-node::after {
-    inset-inline-end: -12px;
+    font-size: 9.5pt;
   }
 
   html[data-print-layout='detailed'] .resume-print-item-context {
