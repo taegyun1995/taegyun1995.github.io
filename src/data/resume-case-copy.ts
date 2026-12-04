@@ -58,7 +58,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: 'PayPal V2 관리자·보상 취소의 멱등 재처리',
             points: [
               '멱등 키와 본문을 먼저 저장해 재사용하고, 관리자 취소 확인 후 결제·취소 정보·주문 상품과 작업을 함께 확정',
-              '2026.12 로컬 PG HTTP 스텁으로 관리자 취소 응답 유실을 재현해, 추가 POST 없이 취소 확정 확인',
+              '로컬 PG HTTP 스텁으로 관리자 취소 응답 유실을 재현해, 추가 POST 없이 취소 확정 확인',
             ],
           },
         ],
@@ -90,6 +90,12 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         title: '풀필먼트 모듈 설계',
         decisions: [
           {
+            title: '포장 완료와 배송 계획 생성을 첫 이전 단위로 선정',
+            points: [
+              '기존 API·JPA 관계를 확인해 한 트랜잭션에서 이어지는 두 처리를 묶고, 이전 전후 상태 전이와 예외 응답을 회귀 테스트로 대조',
+            ],
+          },
+          {
             title: '출고·배송 상태와 환자 공정 완료 판단 분리',
             points: [
               '출고·포장·송장·배송의 저장·조회를 풀필먼트로 옮기고 기존 생산계획 ID로 공정과 연결',
@@ -106,7 +112,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '동시 출고·포장 요청의 중복 생성 방지',
             points: [
               'DB 갱신 조건에 대기 상태를 포함하고, 실제로 전이에 성공한 요청만 후속 계획과 이력을 함께 저장',
-              '2026.12 로컬 MariaDB에서 동시 요청에도 후속 계획과 이력이 한 건씩 생성되는지 확인',
+              '로컬 MariaDB에서 동시 출고·포장 요청을 재현해 후속 계획과 이력이 한 건씩 생성되는지 확인',
             ],
           },
         ],
