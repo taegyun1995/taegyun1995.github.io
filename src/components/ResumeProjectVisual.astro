@@ -188,36 +188,10 @@ const { visualization, showApmRequestStages = false } = Astro.props;
     </>
   )}
 
-  {visualization.kind === 'integration-map' && (
-    <>
-      <figcaption class="resume-project-visual-caption">
-        <strong>요청을 보낸 뒤 실제 상태를 확인하는 경로</strong>
-      </figcaption>
-      <table class="project-visual-table">
-        <thead>
-          <tr>
-            <th scope="col">시스템</th>
-            <th scope="col">ODS에서 보낸 요청</th>
-            <th scope="col">상태 확인과 내부 반영</th>
-          </tr>
-        </thead>
-        <tbody>
-          {visualization.systems.map((system) => (
-            <tr>
-              <th scope="row">{system.name}</th>
-              <td>{system.request}</td>
-              <td>{system.update}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </>
-  )}
-
   {visualization.kind === 'process-model' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <strong>공통 경로의 조건 분기를 공정별 모델로 전환</strong>
+        <strong>{visualization.caption}</strong>
       </figcaption>
       <dl class="process-comparison">
         <div>
@@ -230,9 +204,9 @@ const { visualization, showApmRequestStages = false } = Astro.props;
         </div>
       </dl>
       <div class="resume-process-migration">
-        <small>데이터 이전 순서</small>
+        <small>{visualization.stepsLabel}</small>
         <ol>
-          {visualization.migration.map((step) => <li>{step}</li>)}
+          {visualization.steps.map((step) => <li>{step}</li>)}
         </ol>
       </div>
     </>

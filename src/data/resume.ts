@@ -117,6 +117,25 @@ export const RESUME = {
       href: '/portfolio/#payment-consistency',
     },
     {
+      printKey: 'experience-0-project-1',
+      company: '위데이터랩',
+      period: '2025.09 - 현재',
+      title: '출고·포장·배송 책임을 풀필먼트로 분리',
+      resumeBullets: [
+        'MES 생산 완료와 GoodsFlow 송장·배송 상태를 ODS에 연결하고, 출고·포장·배송의 저장·조회를 풀필먼트로 분리',
+        '기존 API·DB 스키마를 유지하고, 대기 상태를 조건으로 갱신해 동시 출고·포장 요청의 계획·이력 중복 생성 방지',
+      ],
+      visualization: {
+        kind: 'process-model',
+        caption: '출고·배송 상태와 환자 공정 완료 판단 분리',
+        before: '공정과 배송 코드에 출고·포장·송장·배송 처리 분산',
+        after: '풀필먼트가 출고·배송을 관리하고 환자 공정이 완료 여부 판단',
+        stepsLabel: '업무 흐름',
+        steps: ['MES 생산 완료·출고 요청', '포장 완료·송장 발급', 'GoodsFlow 배송 상태 반영'],
+      },
+      href: '/portfolio/#external-integrations',
+    },
+    {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
       period: '2026.11',
@@ -132,36 +151,21 @@ export const RESUME = {
       printKey: 'experience-0-project-2',
       company: '위데이터랩',
       period: '2025.12 - 2026.10',
-      title: '운영 데이터를 이관하며 교정 공정 3종을 V2로 전환',
+      title: '교정 공정 3종의 접수·보증 규칙을 V2로 분리',
+      pdfCore: false,
       resumeBullets: [
         '기본 공정에 쌓인 접수·보증·상태 분기를 공정별 V2 모델과 API로 분리',
-        'V1·V2 병행 운영 중 기존 데이터를 단계적으로 이관하고 미사용 V1 API·엔티티·테이블 정리',
+        '기존 데이터를 V2 모델로 이관하고 미사용 V1 API·엔티티·테이블 정리',
       ],
       visualization: {
         kind: 'process-model',
+        caption: '공통 경로의 조건 분기를 공정별 모델로 전환',
         before: '기본 공정 경로에 추가 공정 3종을 조건 분기로 처리',
         after: '기본 공정과 공정별 독립 V2 모델로 분리',
-        migration: ['V1·V2 병행', '기존 데이터 단계별 이전', '미사용 V1 정리'],
+        stepsLabel: '데이터 이전 순서',
+        steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
       },
       href: '/portfolio/#process-modernization',
-    },
-    {
-      printKey: 'experience-0-project-1',
-      company: '위데이터랩',
-      period: '2025.09 - 현재',
-      title: '배송·생산 진행 상태를 ODS 운영 화면에 반영',
-      pdfCore: false,
-      resumeBullets: [
-        'GoodsFlow 웹훅·배송 추적 조회와 MES 생산 단계 콜백을 연동해 요청 접수 후에도 진행 상태 갱신',
-      ],
-      visualization: {
-        kind: 'integration-map',
-        systems: [
-          { name: 'GoodsFlow', request: '배송 등록 · 송장 발급', update: '웹훅·배송 추적 조회 → 배송 이력' },
-          { name: 'MES', request: '생산계획 전송', update: '생산 단계 콜백 → 공정 상태' },
-        ],
-      },
-      href: '/portfolio/#external-integrations',
     },
     {
       printKey: 'experience-1-project-0',
