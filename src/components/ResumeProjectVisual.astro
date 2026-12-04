@@ -172,7 +172,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
   {visualization.kind === 'payment-flow' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <strong>저장 실패와 동시 요청의 처리 경로</strong>
+        <strong>{visualization.caption}</strong>
       </figcaption>
       <div class="payment-scenarios">
         {visualization.scenarios.map((scenario) => (

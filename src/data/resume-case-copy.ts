@@ -4,6 +4,7 @@ import type { RESUME } from '@/data/resume';
 type ProjectHref = (typeof RESUME.projects)[number]['href'];
 
 interface ResumeCaseCopy {
+  title?: string;
   summary: string;
   problem: readonly string[];
   role: string;
@@ -17,43 +18,53 @@ interface ResumeCaseCopy {
 
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   '/portfolio/#payment-consistency': {
-    summary: 'PG 승인 후 내부 저장 실패 시 보상 취소를 요청하고, 검증 API와 웹훅이 동시에 도착해도 결제 상태를 한 번만 반영',
+    title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응',
+    summary: 'PG 결제 상태와 ODS의 결제·주문 상태가 어긋날 수 있는 지점을 찾아 승인·취소 재처리 경로 구현',
     problem: [
-      'PG에서 고객 결제가 승인돼도 DB 오류로 ODS에 결제 기록이 저장되지 않을 수 있었음',
-      '검증 API와 웹훅이 같은 결제 건을 동시에 처리할 수 있었음',
+      'PG 승인과 ODS 저장은 서로 다른 시스템에서 처리돼 한쪽만 성공할 수 있었음',
+      '결제 처리와 웹훅이 경합하고, 취소 응답 유실 시 PG 반영 여부를 확인해야 했음',
     ],
-    role: 'PortOne EasyPay V1·PayPal V2 연동부터 결제 검증, 내부 상태 반영, 실패 처리까지 담당',
+    role: 'PortOne EasyPay V1·PayPal V2 연동, 결제 검증과 웹훅, 주문·포인트 반영 및 보상 취소 구현',
     decisionGroups: [
       {
-        title: '설계 판단',
+        title: '운영 서비스 설계',
         decisions: [
           {
-            title: 'DB 트랜잭션을 내부 결제 상태 반영에 한정',
+            title: 'PG 승인과 내부 반영의 트랜잭션 경계 분리',
             points: [
-              'PG 승인 호출 뒤 TransactionTemplate로 내부 DB 변경 처리',
-              'PG 승인과 내부 저장의 성공 여부가 다를 수 있어 승인 후 저장 실패 시 PG에 보상 취소 요청',
+              'PG 승인 검증 후 내부 반영을 트랜잭션으로 처리하고, DB 저장 실패 시 보상 취소 요청',
+              'PG 거래·금액을 대조해 내부 반영하고, PayPal 웹훅은 서명 검증 후 처리',
+            ],
+          },
+        ],
+      },
+      {
+        title: '후속 개선 · 2026.12 작업 브랜치',
+        decisions: [
+          {
+            title: 'EasyPay 승인 웹훅 재처리와 중복 반영 방지',
+            points: [
+              '수신 기록을 먼저 저장하고 결제 행 잠금 아래 주문·포인트 반영과 이벤트 완료를 함께 커밋',
             ],
           },
           {
-            title: '결제 건을 잠근 뒤 반영 여부를 다시 확인',
+            title: 'EasyPay 사용자·관리자 취소의 응답 유실 복구',
             points: [
-              '웹훅 이벤트의 멱등성 검사와 결제 건의 비관적 락을 함께 적용',
-              '잠금 획득 후 최신 상태를 다시 읽고 이미 반영된 결제면 종료해 동일 건의 상태 변경을 순차 처리',
+              '취소 작업을 먼저 저장하고 PG 전체 취소 확인 시 주문·결제 확정, 조건을 충족한 승인 건만 재요청',
             ],
           },
           {
-            title: 'PG 규격은 연동 클라이언트에서 변환',
+            title: 'PayPal V2 보상 취소의 멱등 재처리',
             points: [
-              'EasyPay·PayPal 응답을 공통 형식으로 변환해 금액·통화·소유권 검증과 내부 상태 반영을 한 흐름으로 유지',
-              'PayPal 웹훅은 서명 검증 후 처리',
+              '요청 본문과 멱등 키를 저장해 재시도 시 재사용하고, 만료 후에는 PG 취소 내역 대조',
             ],
           },
         ],
       },
     ],
     evidence: [
-      '주요 결제 실패 시나리오를 통합 테스트로 검증',
-      '요청, 비동기 실행, WebClient까지 MDC 추적 정보를 전달해 관련 로그를 한 요청 단위로 확인할 수 있도록 구성',
+      'MariaDB·PG HTTP 스텁으로 경합·응답 유실 재현, 주문·포인트 1회 반영과 PG 취소 확인 후 추가 POST 0회 검증',
+      '요청, 비동기 실행, WebClient에 MDC 추적 정보를 전달해 관련 로그를 한 요청 단위로 조회',
     ],
   },
   '/portfolio/#external-integrations': {
@@ -166,33 +177,33 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     role: 'APM 전체 수집·처리·저장·조회 흐름의 설계 주도',
     decisionGroups: [
       {
-        title: 'Agent 설계',
+        title: 'Agent 설계 · 요청 종료 전 SQL·스레드 진단',
         context: {
-          problem: '소규모 팀에서 자체 HTTP·JDBC 계측 코드와 EZIS 기능을 함께 유지보수해야 했음. 진행 중 요청 진단에는 대상 JVM의 계측 부담과 gRPC 수신 크기 상한도 고려해야 했음',
-          role: '기본 계측을 OpenTelemetry Java Agent로 전환하고, EZIS 확장에 JDBC·스레드 상태 샘플러와 스냅샷 배치 전송 구현',
+          problem: '스레드 풀에서 요청 스레드가 재사용되고 JDBC는 다른 스레드에서 실행될 수 있었음. 소규모 팀의 자체 계측 유지보수 범위와 대상 JVM의 수집 부담, gRPC 수신 크기 상한도 고려해야 했음',
+          role: '기본 계측을 OpenTelemetry Java Agent로 전환하고, EZIS 확장의 활성 요청 추적, JDBC·스레드 샘플링, 배치 전송 설계·구현',
         },
         decisions: [
           {
-            title: '기본 계측은 OTel에 맡기고 EZIS 진단은 확장으로 구현',
-            points: [
-              'HTTP·JDBC 자동 계측을 OTel에 맡겨 직접 관리할 코드 범위 축소',
-              'EZIS 확장에서 진행 중 요청을 추적하고 JDBC Span의 이전·신규 SQL 속성을 모두 지원',
-            ],
-          },
-          {
-            title: '수집 건수와 전송 크기에 상한 설정',
-            points: [
-              '3초 이상 진행 중인 요청의 상세를 3초마다 기본 30건까지 수집',
-              '이전 전송이 끝나지 않으면 해당 주기의 수집 생략',
-              'OTLP 배치는 압축 전 4 MiB 이하로 나눠 전송',
-            ],
-          },
-          {
             title: '실행 중인 JDBC 호출을 원래 요청에 연결',
             points: [
-              '부모 Span 문맥으로 JDBC 호출을 요청에 연결하고 실제 실행 스레드의 스택 조회',
+              '부모 Span 문맥으로 JDBC 호출을 원래 요청에 연결하고 실제 JDBC 실행 스레드의 스택 수집',
               '같은 요청이 스레드를 점유한 연속 샘플에서만 CPU 시간 차 계산',
-              '마스킹이 켜진 경우에만 SQL 텍스트 포함',
+              'JDBC 마스킹이 활성화된 경우에만 마스킹된 SQL 텍스트 포함',
+            ],
+          },
+          {
+            title: '활성 요청 목록은 유지하며 상세 수집에 상한 적용',
+            points: [
+              '요청 시작 이벤트로 활성 목록에 등록하고 수집 상한은 SQL·스택 등 상세에 적용',
+              '3초 이상 진행 중인 요청을 3초마다 기본 30건까지 상세 수집하고, 직전 전송이 진행 중이면 해당 주기의 상세 수집 생략',
+              'OTLP 배치는 gRPC 수신 상한에 맞춰 압축 전 4 MiB 이하로 나눠 전송',
+            ],
+          },
+          {
+            title: '자체 HTTP·JDBC 기본 계측을 OTel로 전환',
+            points: [
+              'HTTP·JDBC 자동 계측을 OTel에 맡겨 소규모 팀이 직접 관리하는 계측 코드 범위 축소',
+              '진행 중 요청 진단은 EZIS 확장에 두고, JDBC Span의 이전·신규 SQL 속성 모두 지원',
             ],
           },
         ],

@@ -21,7 +21,7 @@ const copy = RESUME_CASE_COPY[project.href];
 <div class:list={['resume-case-body', { 'resume-web-case': !forPrint, 'resume-apm-case': hasApmArchitecture }]}>
   <header>
     <p class="case-meta">{caseStudy.context} · {caseStudy.period}</p>
-    <Title class="case-title">{caseStudy.title}</Title>
+    <Title class="case-title">{copy.title ?? caseStudy.title}</Title>
     <p class="case-summary">{copy.summary}</p>
   </header>
 

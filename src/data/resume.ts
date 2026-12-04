@@ -64,9 +64,9 @@ export const RESUME = {
       additionalContributions: [
         {
           printKey: 'experience-1-contribution-1',
-          title: '운영 과제·진행 상태 공유 대시보드 도입',
+          title: '운영 개선 과제 공유 대시보드 도입',
           description:
-            '서비스 개선안, 담당자, 진행 상태를 한곳에 기록하고 확인하도록 공유 대시보드 도입',
+            '운영 회의에서 나온 개선안별 담당자와 진행 상태를 한곳에 기록해 협업 과정의 정보 누락을 줄임',
         },
       ],
     },
@@ -90,41 +90,42 @@ export const RESUME = {
   ],
   projects: [
     {
+      printKey: 'experience-0-project-0',
+      company: '위데이터랩',
+      period: '2026.03 - 2026.05',
+      title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
+      resumeBullets: [
+        'EasyPay V1·PayPal V2 승인 검증·웹훅 연동과 PG 승인 후 저장 실패에 대한 보상 취소 구현',
+        '후속 개선(2026.12) · 승인 기록과 결제 행 잠금으로 중복 반영을 막고, 취소 응답 유실 시 PG 상태 조회로 복구',
+      ],
+      visualization: {
+        kind: 'payment-flow',
+        caption: '후속 개선 · 승인 재처리와 취소 대조',
+        transactionBoundary: '웹훅·취소 작업을 먼저 커밋하고 PG 조회·취소 호출과 내부 상태 확정을 분리',
+        scenarios: [
+          {
+            name: 'EasyPay 승인 처리 중단',
+            steps: ['승인 웹훅 저장', 'PG 조회로 처리 재개', '내부 반영·이벤트 완료 함께 커밋'],
+          },
+          {
+            name: 'EasyPay 사용자·관리자 취소 응답 유실',
+            steps: ['취소 작업 저장 후 PG 호출', '응답 유실 시 PG 상태 조회', '취소 확인 후 확정 · 재요청 조건 확인'],
+          },
+        ],
+      },
+      href: '/portfolio/#payment-consistency',
+    },
+    {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
       period: '2026.11',
       title: 'EZIS APM 전체 아키텍처 설계 주도',
       resumeBullets: [
-        '요청 종료 전 SQL·스레드 상태를 확인할 수 있도록 Agent 확장, Receiver 상태 처리, WAS 조회 직접 구현',
+        'Agent에서 부모 Span으로 JDBC 호출을 요청에 연결하고 Receiver 상태 처리·WAS 조회를 구현해 종료 전 SQL·스레드 상태 확인',
         '자체 HTTP·JDBC 계측을 OpenTelemetry Java Agent로 전환해 소규모 팀이 직접 관리하는 계측 코드 범위 축소',
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
       href: `/portfolio/#${EZIS_APM_CASE_ID}`,
-    },
-    {
-      printKey: 'experience-0-project-0',
-      company: '위데이터랩',
-      period: '2026.03 - 2026.05',
-      title: '결제 상태 중복 반영 방지 · PG 승인 후 저장 실패 대응',
-      resumeBullets: [
-        '검증 API와 웹훅이 동시에 도착해도 상태가 한 번만 반영되도록 웹훅 멱등성 검사와 결제 건 잠금 적용',
-        'PG 승인과 내부 DB 트랜잭션을 분리하고 승인 후 ODS 저장이 실패하면 PG에 보상 취소를 요청하도록 구현',
-      ],
-      visualization: {
-        kind: 'payment-flow',
-        transactionBoundary: '외부 PG 호출은 DB 트랜잭션 밖에서 수행하고 내부 결제 상태 변경만 트랜잭션으로 묶음',
-        scenarios: [
-          {
-            name: '승인 후 저장 실패',
-            steps: ['PG 승인 성공', 'ODS 결제 저장 실패', 'PG에 보상 취소 요청'],
-          },
-          {
-            name: '검증 요청과 웹훅 경합',
-            steps: ['같은 결제 건으로 요청 도착', '결제 건 잠금 후 상태 재확인', '미반영이면 저장 · 반영됐으면 종료'],
-          },
-        ],
-      },
-      href: '/portfolio/#payment-consistency',
     },
     {
       printKey: 'experience-0-project-2',
