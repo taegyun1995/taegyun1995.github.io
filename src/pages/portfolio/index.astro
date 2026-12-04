@@ -103,10 +103,12 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                       </ul>
                     </section>
                   ))}
-                  <section class="portfolio-case-result">
-                    <h4>{item.evidenceLabel}</h4>
-                    <p>{item.evidence}</p>
-                  </section>
+                  {'evidence' in item && (
+                    <section class="portfolio-case-result">
+                      <h4>{item.evidenceLabel}</h4>
+                      <p>{item.evidence}</p>
+                    </section>
+                  )}
                 </div>
 
                 <div class="portfolio-keywords" aria-label="사용 기술">

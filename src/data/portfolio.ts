@@ -83,15 +83,12 @@ export const PORTFOLIO = {
             },
             {
               title: 'PayPal V2 관리자·보상 취소의 멱등 재처리',
-              detail: '첫 PG 요청 전에 취소 작업·멱등 키·본문을 저장했습니다. 처리 중 응답은 대기 상태로 기록하고, 보장 기간 안에 재요청할 때는 같은 키와 본문을 사용했습니다. 만료 후에는 PG 취소 내역을 대조했습니다. 관리자 취소가 확인되면 결제·취소 정보·주문 상품 상태와 작업 완료를 함께 커밋했습니다.',
+              detail: '첫 PG 요청 전에 취소 작업·멱등 키·본문을 저장했습니다. 처리 중 응답은 대기 상태로 기록하고, 보장 기간 안에 재요청할 때는 같은 키와 본문을 사용했습니다. 만료 후에는 PG 취소 내역을 대조했습니다. 관리자 취소가 확인되면 결제·취소 정보·주문 상품 상태와 작업 완료를 함께 커밋했습니다. 2026년 12월 로컬 PG HTTP 스텁으로 이미 취소된 건을 추가 POST 없이 확정하는 경로를 확인했습니다.',
             },
           ],
         },
       ],
-      evidenceLabel: '검증과 추적',
-      evidence:
-        '2026년 12월 MariaDB와 로컬 PG HTTP 스텁으로 취소 응답 유실 뒤 PG 조회 순서, 재요청 시 키·본문 일치, 최종 결제·주문 상품 상태를 확인했습니다. 관련 결제 테스트 46개가 통과했습니다. 요청, 비동기 실행, WebClient에 MDC 추적 정보를 전달해 관련 로그를 연결했습니다.',
-      keywords: ['Spring Boot', 'PortOne', 'TransactionTemplate', 'JPA Lock', 'Webhook', 'MDC'],
+      keywords: ['Spring Boot', 'PortOne', 'TransactionTemplate', 'JPA Lock', 'Webhook'],
     },
     {
       id: 'external-integrations',

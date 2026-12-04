@@ -68,7 +68,7 @@ const copy = RESUME_CASE_COPY[project.href];
     </section>
   ))}
 
-  {copy.evidence && (
+  {copy.evidence && 'evidenceLabel' in caseStudy && (
     <section>
       <SectionTitle class="case-section-title">{caseStudy.evidenceLabel}</SectionTitle>
       <ul class="case-points">

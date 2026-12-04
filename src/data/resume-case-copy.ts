@@ -58,14 +58,11 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: 'PayPal V2 관리자·보상 취소의 멱등 재처리',
             points: [
               '멱등 키와 본문을 먼저 저장해 재사용하고, 관리자 취소 확인 후 결제·취소 정보·주문 상품과 작업을 함께 확정',
+              '2026.12 로컬 PG HTTP 스텁으로 관리자 취소 응답 유실을 재현해, 추가 POST 없이 취소 확정 확인',
             ],
           },
         ],
       },
-    ],
-    evidence: [
-      '2026.12 MariaDB·로컬 PG HTTP 스텁으로 복구 순서와 최종 DB 상태 검증 · 관련 결제 테스트 46개 통과',
-      '요청, 비동기 실행, WebClient에 MDC 추적 정보를 전달해 관련 로그를 한 요청 단위로 조회',
     ],
   },
   '/portfolio/#external-integrations': {
