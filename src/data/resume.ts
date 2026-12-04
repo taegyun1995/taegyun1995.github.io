@@ -101,16 +101,21 @@ export const RESUME = {
       ],
       visualization: {
         kind: 'payment-flow',
-        caption: '승인 재처리와 취소 상태 대조',
-        transactionBoundary: '웹훅·취소 작업을 먼저 커밋하고 PG 조회·취소 호출과 내부 상태 확정을 분리',
+        caption: '승인 처리 중단과 취소 응답 유실의 복구 흐름',
+        transactionBoundary: 'PG 호출은 DB 트랜잭션 밖에서 수행 · PayPal 멱등 키 보장 기간이 지나면 조회로 대조',
         scenarios: [
           {
             name: 'EasyPay 승인 처리 중단',
-            steps: ['승인 웹훅 저장', 'PG 조회로 처리 재개', '내부 반영·이벤트 완료 함께 커밋'],
+            steps: ['승인 웹훅 저장', '중단 후 PG 조회로 재개', '주문·적립·이벤트 완료 함께 커밋'],
           },
           {
-            name: 'EasyPay 사용자·관리자 취소 응답 유실',
-            steps: ['취소 작업 저장 후 PG 호출', '응답 유실 시 PG 상태 조회', '취소 확인 후 확정 · 재요청 조건 확인'],
+            name: 'PayPal V2 관리자 취소 응답 유실',
+            steps: ['취소 작업·멱등 키·본문 저장', '취소 POST 응답 유실', 'PG 결제·취소 내역 조회'],
+            outcomes: [
+              { condition: '전체 취소 확인', action: '추가 POST 없이 결제·주문 상품 확정' },
+              { condition: '승인 · 재요청 조건 충족', action: '같은 멱등 키·본문으로 재요청' },
+              { condition: '결과 미확정', action: '작업을 남기고 PG 재조회' },
+            ],
           },
         ],
       },

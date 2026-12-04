@@ -1832,6 +1832,10 @@ html[data-theme='dark'] .astro-code span {
   gap: 9px;
 }
 
+.payment-scenario {
+  --payment-column-gap: 16px;
+}
+
 .payment-scenario > strong {
   display: block;
   margin-bottom: 4px;
@@ -1839,10 +1843,14 @@ html[data-theme='dark'] .astro-code span {
   font-size: 11px;
 }
 
-.payment-steps {
+.payment-steps,
+.payment-outcomes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--payment-column-gap);
+}
+
+.payment-steps {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1867,6 +1875,95 @@ html[data-theme='dark'] .astro-code span {
   color: var(--accent);
   content: '→';
   transform: translateY(-50%);
+}
+
+.payment-outcomes {
+  --payment-outer-column-center: calc((100% - 2 * var(--payment-column-gap)) / 6);
+  position: relative;
+  margin: 18px 0 0;
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.payment-outcomes::before,
+.payment-outcomes::after {
+  position: absolute;
+  content: '';
+}
+
+.payment-outcomes::before {
+  top: -10px;
+  inset-inline: var(--payment-outer-column-center);
+  border-top: 1px solid var(--line-strong);
+}
+
+.payment-outcomes::after {
+  top: -18px;
+  inset-inline-end: var(--payment-outer-column-center);
+  height: 8px;
+  border-inline-end: 1px solid var(--line-strong);
+}
+
+.payment-outcomes > div {
+  position: relative;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.payment-outcomes > div::before {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 12px;
+  content: '↓';
+  transform: translateX(-50%);
+}
+
+.payment-outcomes dt {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.payment-outcomes dd {
+  margin: 2px 0 0;
+}
+
+@media screen and (max-width: 480px) {
+  .payment-outcomes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding-inline-start: 12px;
+    border-inline-start: 1px solid var(--line-strong);
+  }
+
+  .payment-outcomes::before {
+    inset-inline-start: -1px;
+    height: 10px;
+    border-inline-start: 1px solid var(--line-strong);
+  }
+
+  .payment-outcomes > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .payment-outcomes > div::before {
+    top: 50%;
+    left: -10px;
+    content: '→';
+    transform: translateY(-50%);
+  }
+
+  .payment-outcomes dd {
+    margin: 0;
+  }
 }
 
 .project-visual-table {
