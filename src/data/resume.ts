@@ -31,6 +31,7 @@ export const RESUME = {
       organization: '인공지능연구소 AI기술팀',
       role: '선임연구원',
       period: '2025.08 - 현재',
+      featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
         '교정 운영 시스템(ODS)의 결제·공정·외부 연동 백엔드 개발과 EZIS APM 설계 담당',
       additionalContributions: [
@@ -96,11 +97,11 @@ export const RESUME = {
       title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
       resumeBullets: [
         'EasyPay V1·PayPal V2 승인 검증·웹훅 연동과 PG 승인 후 저장 실패에 대한 보상 취소 구현',
-        '후속 개선(2026.12) · 승인 기록과 결제 행 잠금으로 중복 반영을 막고, 취소 응답 유실 시 PG 상태 조회로 복구',
+        '승인·취소 복구 구현 및 검증 · 결제 행 잠금으로 중복 반영 방지, PG 조회와 멱등 키로 취소 재처리',
       ],
       visualization: {
         kind: 'payment-flow',
-        caption: '후속 개선 · 승인 재처리와 취소 대조',
+        caption: '승인 재처리와 취소 상태 대조',
         transactionBoundary: '웹훅·취소 작업을 먼저 커밋하고 PG 조회·취소 호출과 내부 상태 확정을 분리',
         scenarios: [
           {

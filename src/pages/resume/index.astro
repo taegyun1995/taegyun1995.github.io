@@ -18,11 +18,15 @@ import { PORTFOLIO } from '@/data/portfolio';
 import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-const experienceGroups = RESUME.experiences.map((experience, experienceIndex) => ({
-  ...experience,
-  printKey: `experience-${experienceIndex}`,
-  projects: RESUME.projects.filter((project) => project.company === experience.company),
-}));
+const experienceGroups = RESUME.experiences.map((experience, experienceIndex) => {
+  const projects = RESUME.projects.filter((project) => project.company === experience.company);
+  const featuredHref = 'featuredProjectHref' in experience ? experience.featuredProjectHref : undefined;
+  const workHistoryProjects = projects.toSorted((a, b) =>
+    Number(b.href === featuredHref) - Number(a.href === featuredHref),
+  );
+
+  return { ...experience, printKey: `experience-${experienceIndex}`, projects, workHistoryProjects };
+});
 
 const personalProjectGroups = RESUME.personalProjects.map((project, projectIndex) => ({
   ...project,
@@ -31,10 +35,14 @@ const personalProjectGroups = RESUME.personalProjects.map((project, projectIndex
 
 const employmentProjects = experienceGroups.flatMap(({ projects }) => projects);
 
-const resumeCases = employmentProjects.flatMap((project) => {
-  const caseStudy = PORTFOLIO.cases.find(({ id }) => project.href === `/portfolio/#${id}`);
-  return caseStudy ? [{ caseStudy, project }] : [];
-});
+const getResumeCases = (projects: readonly (typeof RESUME.projects)[number][]) =>
+  projects.flatMap((project) => {
+    const caseStudy = PORTFOLIO.cases.find(({ id }) => project.href === `/portfolio/#${id}`);
+    return caseStudy ? [{ caseStudy, project }] : [];
+  });
+
+const resumeCases = getResumeCases(employmentProjects);
+const webResumeCases = getResumeCases(experienceGroups.flatMap(({ workHistoryProjects }) => workHistoryProjects));
 
 const detailedProjectKeys = new Set(resumeCases.map(({ project }) => project.printKey));
 const projectPrintItems = employmentProjects.map((project) => ({
@@ -152,7 +160,7 @@ const printVisualProjects = [
                   <p>{experience.description}</p>
 
                   <ul class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
-                    {experience.projects.map((project) => (
+                    {experience.workHistoryProjects.map((project) => (
                       <li><ResumeProjectSummary project={project} /></li>
                     ))}
                   </ul>
@@ -201,7 +209,7 @@ const printVisualProjects = [
         </div>
 
         <div class="resume-case-studies">
-          {resumeCases.map(({ project, caseStudy }) => (
+          {webResumeCases.map(({ project, caseStudy }) => (
             <article id={`resume-detail-${caseStudy.id}`} class="resume-case-study">
               <ResumeCaseDetail project={project} caseStudy={caseStudy} />
             </article>

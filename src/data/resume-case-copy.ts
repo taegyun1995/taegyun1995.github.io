@@ -39,7 +39,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
       {
-        title: '후속 개선 · 2026.12 작업 브랜치',
+        title: '승인·취소 복구 설계',
         decisions: [
           {
             title: 'EasyPay 승인 웹훅 재처리와 중복 반영 방지',
@@ -50,20 +50,21 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           {
             title: 'EasyPay 사용자·관리자 취소의 응답 유실 복구',
             points: [
-              '취소 작업을 먼저 저장하고 PG 전체 취소 확인 시 주문·결제 확정, 조건을 충족한 승인 건만 재요청',
+              '취소 작업과 요청값을 DB에 먼저 저장하고, 응답 유실 시 PortOne 거래 상태 조회',
+              '전체 취소 확인 시 추가 요청 없이 내부 상태 확정, 조건을 충족한 승인 건만 저장한 요청으로 재시도',
             ],
           },
           {
-            title: 'PayPal V2 보상 취소의 멱등 재처리',
+            title: 'PayPal V2 관리자·보상 취소의 멱등 재처리',
             points: [
-              '요청 본문과 멱등 키를 저장해 재시도 시 재사용하고, 만료 후에는 PG 취소 내역 대조',
+              '멱등 키와 본문을 먼저 저장해 재사용하고, 관리자 취소 확인 후 결제·취소 정보·주문 상품과 작업을 함께 확정',
             ],
           },
         ],
       },
     ],
     evidence: [
-      'MariaDB·PG HTTP 스텁으로 경합·응답 유실 재현, 주문·포인트 1회 반영과 PG 취소 확인 후 추가 POST 0회 검증',
+      '2026.12 MariaDB·로컬 PG HTTP 스텁으로 복구 순서와 최종 DB 상태 검증 · 관련 결제 테스트 46개 통과',
       '요청, 비동기 실행, WebClient에 MDC 추적 정보를 전달해 관련 로그를 한 요청 단위로 조회',
     ],
   },
