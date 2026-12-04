@@ -2,12 +2,12 @@ import { EZIS_APM_ACTIVE_REQUEST_FLOW, EZIS_APM_CASE_ID } from '@/data/portfolio
 
 export const RESUME = {
   name: '이태균',
-  title: '백엔드 개발자',
-  experienceLabel: '3년차',
+  title: 'Java·Spring 백엔드 개발자',
+  experienceLabel: '경력 3년+',
   summary:
     '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM 전체 아키텍처를 주도했고, 월 단위 조회를 약 460초에서 3.4초로 줄였습니다.',
   resumeSummary:
-    '운영 서비스의 결제 정합성과 데이터 이관을 담당하고, Java 애플리케이션의 진행 중 요청을 진단하는 APM 전체 아키텍처 설계 주도',
+    'PG 승인·취소 복구와 주문 정합성, 출고·배송 도메인 분리, EZIS APM 전체 아키텍처 설계·구현',
   contacts: [
     {
       label: 'Email',
@@ -77,8 +77,8 @@ export const RESUME = {
       period: '2026.03 - 2026.05',
       title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
       resumeBullets: [
-        'EasyPay·PayPal 승인 검증·웹훅 연동과 PG 승인 후 저장 실패에 대한 보상 취소 구현',
-        '승인·취소 복구 구현 및 검증 · 결제 행 잠금으로 중복 반영 방지, PG 조회와 멱등 키로 취소 재처리',
+        'EasyPay·PayPal 승인 검증·웹훅 연동, 승인 후 내부 저장 실패에 대비한 보상 취소 구현',
+        '승인 웹훅·취소 작업 영속화와 결제 행 잠금으로 중복 반영을 막고, PG 조회·멱등 키로 응답 유실 후 재처리',
       ],
       visualization: {
         kind: 'payment-flow',
@@ -108,8 +108,8 @@ export const RESUME = {
       period: '2025.09 - 현재',
       title: '출고·포장·배송 책임을 풀필먼트로 분리',
       resumeBullets: [
-        'MES 생산 완료와 GoodsFlow 송장·배송 상태를 ODS에 연결하고, 출고·포장·배송의 저장·조회를 풀필먼트로 분리',
-        '기존 API·DB 스키마를 유지하고, 대기 상태를 조건으로 갱신해 동시 출고·포장 요청의 계획·이력 중복 생성 방지',
+        'MES 생산 결과·GoodsFlow 송장·배송 상태를 ODS에 연결하고 출고·포장·배송 처리를 풀필먼트로 분리',
+        '기존 API·DB 스키마를 유지하며 상태 조건부 갱신으로 동시 출고·포장 요청의 계획·이력 중복 생성 방지',
       ],
       visualization: {
         kind: 'process-model',
@@ -127,7 +127,7 @@ export const RESUME = {
       period: '2026.11',
       title: 'EZIS APM 전체 아키텍처 설계 주도',
       resumeBullets: [
-        'Agent에서 부모 Span으로 JDBC 호출을 요청에 연결하고 Receiver 상태 처리·WAS 조회를 구현해 종료 전 SQL·스레드 상태 확인',
+        'Agent 수집부터 Receiver·Queue·PostgreSQL 저장, WAS의 실시간 조회까지 EZIS APM 전체 아키텍처 설계 주도',
         '자체 HTTP·JDBC 계측을 OpenTelemetry Java Agent로 전환해 소규모 팀이 직접 관리하는 계측 코드 범위 축소',
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
@@ -159,8 +159,8 @@ export const RESUME = {
       period: '2024.04',
       title: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
       resumeBullets: [
-        '월평균 12만 건 이상 적재되는 데이터의 조회 실행계획에서 Full Table Scan과 복합 인덱스 미사용 확인',
-        'TO_CHAR 조건을 날짜 범위로 바꾸고 기존 복합 인덱스의 날짜 컬럼을 선두로 옮겨 같은 결과 기준으로 조회 시간 단축',
+        '월평균 12만 건 이상인 해양 대기질 월 조회의 실행계획에서 Full Table Scan과 날짜 인덱스 미사용 확인',
+        'TO_CHAR 날짜 조건을 범위 조건으로 바꾸고 날짜 컬럼을 기존 복합 인덱스 선두로 재배치',
       ],
       visualization: {
         kind: 'performance',
