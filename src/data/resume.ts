@@ -34,26 +34,7 @@ export const RESUME = {
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
         '교정 운영 시스템(ODS)의 결제·공정·외부 연동 백엔드 개발과 EZIS APM 설계 담당',
-      additionalContributions: [
-        {
-          printKey: 'experience-0-contribution-0',
-          title: '관리자·사용자 상담 흐름 통합',
-          description:
-            '뷰어별로 흩어진 채팅을 환자 단위로 통합해 상담 이력을 이어서 볼 수 있도록 구성하고, 권한·읽음·파일 첨부·검색 API 구현',
-        },
-        {
-          printKey: 'experience-0-contribution-1',
-          title: '콘텐츠·알림 다국어 규칙 일원화',
-          description:
-            '언어별 콘텐츠 모델과 선택·대체 규칙을 마련해 이메일·SMS 알림과 운영 콘텐츠에 같은 언어 기준 적용',
-        },
-        {
-          printKey: 'experience-0-contribution-2',
-          title: '공정 조회·엑셀 추출 안정화',
-          description:
-            '프로젝션으로 불필요한 JPA 연관 조회를 줄이고, SXSSFWorkbook 스트리밍과 최대 행 검증으로 대량 공정 엑셀 추출의 메모리 사용 제한',
-        },
-      ],
+      additionalContributions: [],
     },
     {
       company: '지오아이티',

@@ -165,17 +165,19 @@ const printVisualProjects = [
                     ))}
                   </ul>
 
-                  <div class="resume-additional-contributions">
-                    <strong>그 외 기여</strong>
-                    <ul>
-                      {experience.additionalContributions.map((contribution) => (
-                        <li data-print-key={contribution.printKey}>
-                          <strong>{contribution.title}</strong>
-                          <span>{contribution.description}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {experience.additionalContributions.length > 0 && (
+                    <div class="resume-additional-contributions">
+                      <strong>그 외 기여</strong>
+                      <ul>
+                        {experience.additionalContributions.map((contribution) => (
+                          <li data-print-key={contribution.printKey}>
+                            <strong>{contribution.title}</strong>
+                            <span>{contribution.description}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </article>
           ))}
