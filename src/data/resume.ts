@@ -111,6 +111,7 @@ export const RESUME = {
       resumeBullets: [
         'MES 생산 콜백과 GoodsFlow 송장·배송 연동을 구현하고 출고·포장·배송 책임을 풀필먼트로 분리',
         '기존 API·DB 스키마를 유지하며 대기 상태인 행만 갱신해 후속 계획·이력 중복 생성 방지',
+        'GoodsFlow 출고지 조회의 로컬 503 재현에서 직접 구현한 서킷브레이커로 외부 전송 20건 → 3건, 차단 종료 후 복구 확인',
       ],
       visualization: {
         kind: 'fulfillment-map',
