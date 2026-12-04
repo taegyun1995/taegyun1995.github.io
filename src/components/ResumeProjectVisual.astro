@@ -3,11 +3,14 @@ import type { PORTFOLIO } from '@/data/portfolio';
 import type { RESUME } from '@/data/resume';
 
 type PortfolioVisualCase = Extract<(typeof PORTFOLIO.cases)[number], { visualization: unknown }>;
+type PortfolioDecisionGroup = Extract<(typeof PORTFOLIO.cases)[number], { decisionGroups: unknown }>['decisionGroups'][number];
+type PortfolioVisualGroup = Extract<PortfolioDecisionGroup, { visualization: unknown }>;
 
 type ProjectVisualization =
   | (typeof RESUME.projects)[number]['visualization']
   | (typeof RESUME.personalProjects)[number]['visualization']
-  | PortfolioVisualCase['visualization'];
+  | PortfolioVisualCase['visualization']
+  | PortfolioVisualGroup['visualization'];
 
 interface Props {
   visualization: ProjectVisualization;
@@ -67,17 +70,17 @@ const { visualization, showApmRequestStages = false } = Astro.props;
     </>
   )}
 
-  {visualization.kind === 'apm-request-comparison' && (
+  {visualization.kind === 'request-count-comparison' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <strong>같은 시험 입력에서 집계 결과 비교</strong>
+        <strong>{visualization.caption}</strong>
       </figcaption>
-      <table class="project-visual-table apm-request-counts">
+      <table class="project-visual-table request-count-comparison" aria-label={visualization.caption}>
         <thead>
           <tr>
             <th scope="col">검증 항목</th>
-            <th scope="col">변경 전</th>
-            <th scope="col">변경 후</th>
+            <th scope="col">{visualization.beforeLabel}</th>
+            <th scope="col">{visualization.afterLabel}</th>
           </tr>
         </thead>
         <tbody>

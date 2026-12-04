@@ -1985,15 +1985,25 @@ html[data-theme='dark'] .astro-code span {
   color: var(--muted);
 }
 
-.apm-request-counts :is(th, td):nth-child(n + 2) {
+.request-count-comparison :is(th, td):nth-child(n + 2) {
   width: 24%;
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
-.apm-request-counts td:last-child {
+.request-count-comparison td:last-child {
   color: var(--text-strong);
   font-weight: 700;
+}
+
+@media screen and (max-width: 480px) {
+  .request-count-comparison :is(th, td):nth-child(n + 2) {
+    width: 32%;
+  }
+
+  .request-count-comparison thead th {
+    word-break: keep-all;
+  }
 }
 
 .apm-request-stages th:first-child {
@@ -5511,6 +5521,10 @@ html[data-theme='dark'] .astro-code span {
   line-height: 1.7;
 }
 
+.portfolio-document-layout .portfolio-case-body > section[id] {
+  scroll-margin-top: 86px;
+}
+
 .portfolio-document-layout .portfolio-case-body p,
 .portfolio-document-layout .portfolio-case-body li {
   font-size: 12px;
@@ -5531,6 +5545,10 @@ html[data-theme='dark'] .astro-code span {
 
 .portfolio-document-layout .portfolio-case-decisions {
   gap: 10px;
+}
+
+.portfolio-case-decision-content > .resume-project-visual {
+  margin: 0 0 12px;
 }
 
 .portfolio-case-decisions strong {

@@ -74,7 +74,7 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                   <section class:list={['portfolio-case-visual', { 'portfolio-case-visual-wide': item.visualization.kind === 'apm-active-request-flow' }]}>
                     {item.visualization.kind !== 'apm-active-request-flow' && (
                       <h4>
-                        {item.visualization.kind === 'performance' || item.visualization.kind === 'apm-request-comparison'
+                        {item.visualization.kind === 'performance' || item.visualization.kind === 'request-count-comparison'
                           ? '전후 비교'
                           : '구조와 흐름'}
                       </h4>
@@ -91,16 +91,19 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                     <p>{item.role}</p>
                   </section>
                   {('decisionGroups' in item ? item.decisionGroups : [{ title: '설계 판단', decisions: item.decisions }]).map((group) => (
-                    <section>
+                    <section id={'id' in group ? group.id : undefined}>
                       <h4>{group.title}</h4>
-                      <ul class="portfolio-case-decisions">
-                        {group.decisions.map((decision) => (
-                          <li>
-                            <strong>{decision.title}</strong>
-                            <p>{decision.detail}</p>
-                          </li>
-                        ))}
-                      </ul>
+                      <div class="portfolio-case-decision-content">
+                        {'visualization' in group && <ResumeProjectVisual visualization={group.visualization} />}
+                        <ul class="portfolio-case-decisions">
+                          {group.decisions.map((decision) => (
+                            <li>
+                              <strong>{decision.title}</strong>
+                              <p>{decision.detail}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </section>
                   ))}
                   {'evidence' in item && (

@@ -37,7 +37,10 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
 } as const;
 
 const EZIS_APM_COMPARISON = {
-  kind: 'apm-request-comparison',
+  kind: 'request-count-comparison',
+  caption: '같은 시험 입력에서 집계 결과 비교',
+  beforeLabel: '변경 전',
+  afterLabel: '변경 후',
   input: '로컬 회귀 입력 · HTTP 요청 1건, 내부 작업·메시지 처리 2건',
   counts: [
     { label: 'HTTP 요청 시작 집계', before: 3, after: 1 },
@@ -134,15 +137,31 @@ export const PORTFOLIO = {
           ],
         },
         {
+          id: 'goodsflow-circuit-breaker',
           title: 'GoodsFlow 출고지 조회 장애 실험',
+          visualization: {
+            kind: 'request-count-comparison',
+            caption: '연속 503에 대한 외부 전송 비교',
+            beforeLabel: '타임아웃만',
+            afterLabel: '서킷브레이커 추가',
+            input: '로컬 HTTP 스텁 · 구성별 순차 요청 20건 · 타임아웃 500ms · 연속 실패 3회 기준',
+            counts: [
+              { label: 'GoodsFlow로 전송', before: 20, after: 3 },
+              { label: '전송 전 차단', before: 0, after: 17 },
+            ],
+          },
           decisions: [
             {
-              title: '연속 503에서 타임아웃 단독과 서킷브레이커를 비교',
-              detail: 'ODS HTTP 클라이언트를 로컬 스텁에 연결해 즉시 503을 반환하는 동안 두 구성에 조회 요청을 각각 20건씩 보냈습니다. 두 구성에 같은 500ms 타임아웃을 두고, 한 구성에만 Java로 직접 구현한 서킷브레이커를 추가해 연속 3회 실패 시 회로가 열리게 했습니다. 스텁 수신은 20건에서 3건으로 줄었고, 17건은 전송 전에 차단됐습니다.',
+              title: '타임아웃으로 대기를 제한하고, 연속 실패가 쌓이면 전송을 차단',
+              detail: '타임아웃은 느린 응답의 대기 시간을 제한합니다. 503이 즉시 돌아오는 동안에는 후속 조회가 계속 외부로 나갔습니다. ODS HTTP 클라이언트를 로컬 스텁에 연결하고 5xx와 타임아웃을 집계하는 서킷브레이커를 추가했습니다. 400 응답이 이어지는 경우에는 회로가 열리지 않는 것도 확인했습니다.',
             },
             {
-              title: '외부 서비스가 먼저 복구돼도 남은 차단 시간 동안 요청 거절',
-              detail: '스텁을 정상 응답으로 전환하자 타임아웃만 둔 구성은 다음 요청에서 성공했습니다. 서킷브레이커가 있는 구성은 테스트에서 설정한 5초의 차단 시간이 끝난 뒤 첫 복구 호출이 성공하면 정상 처리로 돌아왔습니다.',
+              title: '첫 복구 호출만 허용하고 늦게 도착한 이전 결과는 제외',
+              detail: 'Java로 상태 전환을 구현하고, 차단 종료 시 요청 20건이 동시에 와도 한 건만 복구 확인에 진입하는 것을 모듈 테스트로 검증했습니다. 회로가 열릴 때마다 상태 번호를 올리고 호출을 허용할 때 그 번호를 기록했습니다. 이렇게 이전 번호의 결과를 건너뛰어, 뒤늦게 도착한 실패가 복구된 회로를 다시 열지 않게 했습니다.',
+            },
+            {
+              title: '외부 요청을 줄이는 대신 복구 확인까지 차단 유지',
+              detail: '스텁을 정상 응답으로 바꾸자 타임아웃만 둔 구성은 다음 조회에서 성공했습니다. 회로를 둔 구성은 실험에서 정한 5초가 지날 때까지 요청을 거절했고, 첫 복구 호출이 성공한 뒤 정상 처리로 돌아왔습니다.',
             },
           ],
         },
