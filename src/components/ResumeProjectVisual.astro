@@ -21,8 +21,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
   {visualization.kind === 'performance' && (
     <>
       <figcaption class="resume-project-visual-caption">
-        <span>월 단위 조회 시간</span>
-        <strong>개선 전 · 후</strong>
+        <strong>운영 서비스 월 조회 시간</strong>
       </figcaption>
       <div
         class="resume-performance-comparison"
@@ -47,19 +46,19 @@ const { visualization, showApmRequestStages = false } = Astro.props;
       </div>
       <div class="query-plan-choice" role="group" aria-label="월간 조회 실행계획 진단과 개선">
         <div class="query-plan-choice-step">
-          <span>진단</span>
+          <span>실행계획</span>
           <strong>Full Table Scan</strong>
-          <code>WHERE TO_CHAR(날짜 컬럼, ...)</code>
+          <small>날짜를 문자열로 변환해 비교</small>
         </div>
         <div class="query-plan-choice-step">
-          <span>쿼리 변경</span>
-          <strong>연·월 문자열 → 날짜 범위</strong>
-          <small>날짜 컬럼에 함수를 적용하지 않도록 수정</small>
+          <span>조회 조건 변경</span>
+          <strong>날짜 범위로 직접 비교</strong>
+          <small>월 시작 이상 · 다음 달 시작 미만</small>
         </div>
         <div class="query-plan-choice-step query-plan-choice-selected">
-          <span>인덱스 변경</span>
-          <strong>기존 복합 인덱스</strong>
-          <code>날짜 컬럼을 선두 키로 재배치</code>
+          <span>인덱스 조정</span>
+          <strong>기존 복합 인덱스 재배치</strong>
+          <small>날짜 컬럼을 선두 키로 이동</small>
         </div>
       </div>
       <p class="resume-project-visual-note">
@@ -115,13 +114,15 @@ const { visualization, showApmRequestStages = false } = Astro.props;
           <span>시작 · 진행 · 완료</span>
         </div>
 
-        <div class="apm-architecture-panel" role="group" aria-label="APM 서버">
-          <div class="apm-architecture-label">APM 서버</div>
-          <div class="apm-architecture-controller">
-            <strong>{visualization.controller.name}</strong>
-            <span>{visualization.controller.detail}</span>
+        <div class="apm-architecture-panel apm-architecture-server" role="group" aria-label="APM 서버">
+          <div class="apm-architecture-heading">
+            <div class="apm-architecture-label">APM 서버</div>
+            <div class="apm-architecture-controller">
+              <strong>{visualization.controller.name}</strong>
+              <span>{visualization.controller.detail}</span>
+            </div>
           </div>
-          <ol class="apm-architecture-pipeline" aria-label="수신과 전달">
+          <ol class="apm-architecture-pipeline" aria-label="Receiver에서 Queue로 전달">
             {visualization.pipeline.map((node) => (
               <li class="apm-architecture-node">
                 <strong>{node.name}</strong>
@@ -130,7 +131,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
               </li>
             ))}
           </ol>
-          <div class="apm-architecture-branches">
+          <div class="apm-architecture-branches" role="group" aria-label="Queue에서 PostgreSQL 이력 저장과 WAS 실시간 조회로 분기">
             {visualization.outputs.map((output) => (
               <div class="apm-architecture-node">
                 <small>{output.channel}</small>
@@ -198,6 +199,40 @@ const { visualization, showApmRequestStages = false } = Astro.props;
     </>
   )}
 
+  {visualization.kind === 'fulfillment-map' && (
+    <>
+      <figcaption class="resume-project-visual-caption">
+        <strong>{visualization.caption}</strong>
+      </figcaption>
+      <div class="fulfillment-map">
+        <div class="fulfillment-map-external fulfillment-map-production">
+          <strong>{visualization.production.name}</strong>
+          <small>{visualization.production.event}</small>
+        </div>
+        <span class="fulfillment-map-arrow fulfillment-map-production-arrow" aria-hidden="true"></span>
+        <div class="fulfillment-map-core">
+          <strong>풀필먼트</strong>
+          <ol aria-label="풀필먼트 처리 단계">
+            {visualization.stages.map((stage) => <li>{stage}</li>)}
+          </ol>
+        </div>
+        <span class="fulfillment-map-arrow fulfillment-map-shipment-arrow" aria-hidden="true"></span>
+        <div class="fulfillment-map-external fulfillment-map-shipment">
+          <strong>{visualization.shipment.name}</strong>
+          <small>{visualization.shipment.event}</small>
+        </div>
+        <div class="fulfillment-map-handoff">
+          <span aria-hidden="true">↓</span> {visualization.handoff}
+        </div>
+        <div class="fulfillment-map-process">
+          <strong>환자 공정</strong>
+          <small>{visualization.completion}</small>
+        </div>
+      </div>
+      <p class="resume-project-visual-note">{visualization.constraint}</p>
+    </>
+  )}
+
   {visualization.kind === 'process-model' && (
     <>
       <figcaption class="resume-project-visual-caption">
@@ -206,11 +241,11 @@ const { visualization, showApmRequestStages = false } = Astro.props;
       <dl class="process-comparison">
         <div>
           <dt>전환 전</dt>
-          <dd>{visualization.before}</dd>
+          <dd><strong>{visualization.before.title}</strong><span>{visualization.before.detail}</span></dd>
         </div>
         <div>
           <dt>전환 후</dt>
-          <dd>{visualization.after}</dd>
+          <dd><strong>{visualization.after.title}</strong><span>{visualization.after.detail}</span></dd>
         </div>
       </dl>
       <div class="resume-process-migration">

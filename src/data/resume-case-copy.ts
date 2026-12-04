@@ -19,10 +19,10 @@ interface ResumeCaseCopy {
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   '/portfolio/#payment-consistency': {
     title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응',
-    summary: 'PG 결제 상태와 ODS의 결제·주문 상태가 어긋날 수 있는 지점을 찾아 승인·취소 재처리 경로 구현',
+    summary: '승인·취소 작업을 먼저 저장해 처리 중단 뒤에도 이어서 반영할 수 있도록 구현',
     problem: [
-      'PG 승인과 ODS 저장은 서로 다른 시스템에서 처리돼 한쪽만 성공할 수 있었음',
-      '결제 처리와 웹훅이 경합하고, 취소 응답 유실 시 PG 반영 여부를 확인해야 했음',
+      'PG 승인과 ODS 저장을 한 트랜잭션으로 묶을 수 없어, 승인 뒤 주문 저장만 실패할 수 있었음',
+      '승인 웹훅이 겹쳐도 주문·포인트는 한 번만 반영하고, 취소 응답을 잃으면 PG 반영 여부를 확인해야 했음',
     ],
     role: 'PortOne EasyPay·PayPal 연동, 결제 검증과 웹훅, 주문·포인트 반영 및 보상 취소 구현',
     decisionGroups: [
@@ -39,12 +39,13 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
       {
-        title: '승인·취소 복구 설계',
+        title: '승인·취소 복구 설계와 로컬 검증',
         decisions: [
           {
             title: 'EasyPay 승인 웹훅 재처리와 중복 반영 방지',
             points: [
-              '수신 기록을 먼저 저장하고 결제 행 잠금 아래 주문·포인트 반영과 이벤트 완료를 함께 커밋',
+              '웹훅을 먼저 저장하고, 결제 행 잠금 아래 주문·포인트 반영과 이벤트 완료를 함께 커밋',
+              'DB 반영 전에 처리가 중단되고 같은 웹훅이 다시 와도 적립 1회 확인',
             ],
           },
           {
@@ -57,8 +58,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           {
             title: 'PayPal 관리자·보상 취소의 멱등 재처리',
             points: [
-              'PortOne REST API V2의 멱등 키와 본문을 먼저 저장해 재사용하고, 관리자 취소 확인 후 결제·취소 정보·주문 상품과 작업을 함께 확정',
-              '로컬 PG HTTP 스텁으로 관리자 취소 응답 유실을 재현해, 추가 POST 없이 취소 확정 확인',
+              'PortOne REST API V2의 멱등 키·본문을 보관하고, 보장 기간이 지난 작업은 PG 취소 내역부터 대조',
+              '로컬 PG HTTP 스텁에서 응답 유실 후 추가 POST 없이 결제·주문 상품과 취소 작업 확정 확인',
             ],
           },
         ],
@@ -66,12 +67,11 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
   },
   '/portfolio/#external-integrations': {
-    summary: 'MES 생산 완료 이후 출고·포장·송장·배송을 풀필먼트로 묶고, 기존 공정과는 생산계획 ID와 배송 결과로 연결',
+    summary: '출고·배송 데이터는 풀필먼트로 옮기고, 환자 공정에 배송 결과를 전달해 완료 판단에 사용',
     problem: [
-      '출고·포장·송장·배송 처리가 공정과 배송 서비스에 흩어져 있었음',
-      '기존 API·DB 스키마와 여러 배송 계획이 같은 배송 건을 참조하는 데이터 구조를 유지해야 했음',
-      '한 배송이 끝나도 다른 장치의 배송이나 보증 기간이 남으면 환자 공정을 유지해야 했음',
-      '같은 출고·포장 요청이 겹쳐도 후속 계획과 이력은 한 건씩 생성돼야 했음',
+      '공정과 배송 서비스에 분산된 코드를 옮기면서, 기존 API·DB 스키마와 공동 배송을 유지해야 했음',
+      '장치 하나가 배송돼도 다른 장치의 배송이나 보증 기간이 남으면 환자 공정을 유지해야 했음',
+      '동시에 들어온 출고·포장 요청은 후속 계획과 이력을 각각 한 건씩만 생성해야 했음',
     ],
     role: 'GoodsFlow 송장·배송 연동과 MES 생산 콜백을 담당하고, 이후 출고·포장·배송 모듈 설계와 이전 구현',
     decisionGroups: [
@@ -87,12 +87,12 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
       {
-        title: '풀필먼트 모듈 설계',
+        title: '풀필먼트 모듈 설계와 로컬 검증',
         decisions: [
           {
             title: '포장 완료와 배송 계획 생성을 첫 이전 단위로 선정',
             points: [
-              '기존 API·JPA 관계를 확인해 한 트랜잭션에서 이어지는 두 처리를 묶고, 이전 전후 상태 전이와 예외 응답을 회귀 테스트로 대조',
+              '포장 완료 직후 배송 계획을 같은 트랜잭션에서 생성하므로 함께 이전하고, 상태 전이와 예외 응답을 회귀 테스트로 대조',
             ],
           },
           {
@@ -120,7 +120,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
   },
   '/portfolio/#process-modernization': {
-    summary: '기본 공정에 쌓인 분기를 공정별 V2 모델로 옮기고, 기존 데이터 이관 뒤 미사용 V1 구조 정리',
+    summary: '추가 교정 공정 3종에 개별 상태와 진입 규칙을 적용하고 기존 데이터를 새 모델로 이전',
     problem: [
       '추가 공정마다 접수 조건, 보증 횟수, 이후 상태 흐름이 달랐음',
       '기본 공정에 조건 분기가 쌓여 있었고, 기존 운영 데이터와 V1 API를 고려하면서 구조를 바꿔야 했음',
@@ -141,13 +141,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '새 공정 모델에 맞춰 기존 데이터 이관',
             points: ['신규 모델 도입 → 기존 데이터 이전 → 미사용 구조 제거 순으로 진행'],
           },
-          {
-            title: '단일 배포 안에서 도메인 패키지 경계를 정리',
-            points: [
-              '레이어별로 흩어진 파일·병원·계약 코드를 도메인별 패키지로 재구성',
-              '코드 규칙과 리뷰로 모듈 경계 관리',
-            ],
-          },
         ],
       },
     ],
@@ -157,7 +150,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
   },
   '/portfolio/#query-performance': {
-    summary: '월 조회의 Full Table Scan을 확인하고, 날짜 조건과 복합 인덱스 순서를 조정해 조회 시간을 약 7분 40초에서 3.4초로 단축',
+    summary: '날짜 컬럼이 포함된 인덱스가 있는데도 월 조회가 테이블 전체를 읽는 원인을 실행계획에서 진단',
     problem: [
       '5분마다 쌓이는 해양 대기질 측정값이 월평균 12만 건을 넘었고, 조회는 연·월 단위였음',
       '기존 쿼리는 같은 달의 측정값을 찾기 위해 WHERE 절에서 TO_CHAR로 측정 시각을 연·월 문자열로 변환해 비교했음',
@@ -171,7 +164,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '실행계획에서 Full Table Scan 확인',
             points: [
               '날짜 컬럼을 포함한 복합 인덱스가 있는데도 테이블 전체를 읽는 실행계획 확인',
-              '날짜 컬럼에 적용한 TO_CHAR 조건으로 원인을 좁힘',
+              '같은 달을 찾을 때 날짜 컬럼 자체가 아니라 TO_CHAR의 결과를 비교하던 조건 확인',
             ],
           },
           {
@@ -188,12 +181,12 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     evidence: ['운영 서비스의 월 조회 시간을 459,532ms(약 7분 40초)에서 3.4초로 단축'],
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
-    summary: '운영자가 요청 종료 전에 실행 중 SQL과 스레드 상태를 확인할 수 있도록 Agent부터 서버 조회까지 연결',
+    summary: '운영자가 처리 중인 요청의 SQL과 스레드를 확인할 수 있도록 JVM 계측부터 운영 화면 조회까지 연결',
     problem: [
       '기존 APM의 완료 추적 이력과 집계를 유지하면서 운영 화면에 진행 중인 요청의 최신 상태도 제공해야 했음',
       'OpenTelemetry 수집 경로에서 시작·진행·완료 이벤트를 구분하고 수신·저장·조회 단계의 책임을 정해야 했음',
     ],
-    role: 'APM 전체 수집·처리·저장·조회 흐름의 설계 주도',
+    role: '전체 수집·처리·저장·조회 아키텍처 설계를 주도하고, Agent 확장·Receiver 상태 처리·WAS 활성 요청 API 구현',
     decisionGroups: [
       {
         title: 'Agent 설계 · 요청 종료 전 SQL·스레드 진단',

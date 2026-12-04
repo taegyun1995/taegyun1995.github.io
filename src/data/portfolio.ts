@@ -8,8 +8,8 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
   },
   agent: {
     name: 'OpenTelemetry Java Agent',
-    detail: 'Trace · Metric · Log 계측',
-    implementation: 'EZIS 확장 · SQL·스레드 스냅샷 샘플러',
+    detail: 'HTTP·JDBC 자동 계측',
+    implementation: '활성 요청 · SQL·스레드 샘플러',
   },
   pipeline: [
     {
@@ -17,7 +17,7 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
       detail: 'OTLP 수신 · 상태·통계 처리',
       implementation: '이벤트 분기·요청 상태 갱신',
     },
-    { name: 'Queue', detail: '내부 TCP 수신 · 저장과 실시간 전달 분기' },
+    { name: 'Queue', detail: '내부 TCP 수신 · 이력 저장과 최신 상태 전달 분기' },
   ],
   outputs: [
     { channel: '이력 저장', name: 'PostgreSQL', detail: '완료 Span · Metric · Log 이력' },

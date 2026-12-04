@@ -201,6 +201,7 @@ const copy = RESUME_CASE_COPY[project.href];
   .resume-case-body :global(.payment-steps > li),
   .resume-case-body :global(.payment-outcomes),
   .resume-case-body :global(.project-visual-table),
+  .resume-case-body :global(.fulfillment-map),
   .resume-case-body :global(.process-comparison),
   .resume-case-body :global(.resume-process-migration small),
   .resume-case-body :global(.resume-process-migration li) {
@@ -242,6 +243,31 @@ const copy = RESUME_CASE_COPY[project.href];
   .resume-web-case .case-meta,
   .resume-web-case footer {
     font-size: 12px;
+  }
+
+  @media print {
+    .resume-case-body {
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+
+    header {
+      padding-bottom: 3mm;
+    }
+
+    section {
+      margin-top: 3mm;
+    }
+
+    .case-points,
+    .case-decisions {
+      gap: 1.6mm;
+    }
+
+    footer {
+      margin-top: 3mm;
+      padding-top: 1.5mm;
+    }
   }
 
 </style>

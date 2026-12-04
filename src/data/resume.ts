@@ -7,7 +7,7 @@ export const RESUME = {
   summary:
     '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM 전체 아키텍처를 주도했고, 월 단위 조회를 약 460초에서 3.4초로 줄였습니다.',
   resumeSummary:
-    'PG 승인·취소 복구와 주문 정합성, 출고·배송 도메인 분리, EZIS APM 전체 아키텍처 설계·구현',
+    '결제·주문 정합성과 출고·배송 연동을 담당하고, 요청이 끝나기 전에 SQL과 스레드를 확인하는 EZIS APM 설계를 주도',
   contacts: [
     {
       label: 'Email',
@@ -78,24 +78,25 @@ export const RESUME = {
       title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
       resumeBullets: [
         'EasyPay·PayPal 승인 검증·웹훅 연동, 승인 후 내부 저장 실패에 대비한 보상 취소 구현',
-        '승인 웹훅·취소 작업 영속화와 결제 행 잠금으로 중복 반영을 막고, PG 조회·멱등 키로 응답 유실 후 재처리',
+        '승인 웹훅을 먼저 저장하고 결제 행 잠금으로 주문·포인트 중복 반영 방지',
+        '취소 작업을 먼저 저장하고 PG 조회로 재요청 여부를 판단하는 복구 흐름을 로컬에서 검증',
       ],
       visualization: {
         kind: 'payment-flow',
         caption: '승인 처리 중단과 취소 응답 유실의 복구 흐름',
-        transactionBoundary: 'PG 호출은 DB 트랜잭션 밖에서 수행 · PayPal 멱등 키 보장 기간이 지나면 조회로 대조',
+        transactionBoundary: 'PayPal 취소는 작업 저장 → 트랜잭션 밖에서 PG 호출 → 확인된 결과를 DB에 반영',
         scenarios: [
           {
             name: 'EasyPay 승인 처리 중단',
-            steps: ['승인 웹훅 저장', '중단 후 PG 조회로 재개', '주문·적립·이벤트 완료 함께 커밋'],
+            steps: ['수신 웹훅 DB 저장', '처리 중단 후 PG 승인 대조', '결제 행 잠금 · 주문·적립 함께 반영'],
           },
           {
             name: 'PayPal 관리자 취소 응답 유실',
-            steps: ['취소 작업·멱등 키·본문 저장', '취소 POST 응답 유실', 'PG 결제·취소 내역 조회'],
+            steps: ['취소 작업·멱등 키·본문 저장', 'PG 취소 요청의 응답 유실', 'PG 결제·취소 내역 조회'],
             outcomes: [
-              { condition: '전체 취소 확인', action: '추가 POST 없이 결제·주문 상품 확정' },
-              { condition: '승인 · 재요청 조건 충족', action: '같은 멱등 키·본문으로 재요청' },
-              { condition: '결과 미확정', action: '작업을 남기고 PG 재조회' },
+              { condition: '전체 취소 확인', action: '추가 요청 없이 내부 취소 확정' },
+              { condition: '승인 상태 · 재시도 가능', action: '같은 멱등 키·본문으로 재요청' },
+              { condition: '상태 확정 불가', action: '미완료 상태로 남기고 PG 재조회' },
             ],
           },
         ],
@@ -108,16 +109,18 @@ export const RESUME = {
       period: '2025.09 - 현재',
       title: '출고·포장·배송 책임을 풀필먼트로 분리',
       resumeBullets: [
-        'MES 생산 결과·GoodsFlow 송장·배송 상태를 ODS에 연결하고 출고·포장·배송 처리를 풀필먼트로 분리',
-        '기존 API·DB 스키마를 유지하며 상태 조건부 갱신으로 동시 출고·포장 요청의 계획·이력 중복 생성 방지',
+        'MES 생산 콜백과 GoodsFlow 송장·배송 연동을 구현하고 출고·포장·배송 책임을 풀필먼트로 분리',
+        '기존 API·DB 스키마를 유지하며 대기 상태인 행만 갱신해 후속 계획·이력 중복 생성 방지',
       ],
       visualization: {
-        kind: 'process-model',
-        caption: '출고·배송 상태와 환자 공정 완료 판단 분리',
-        before: '공정과 배송 코드에 출고·포장·송장·배송 처리 분산',
-        after: '풀필먼트가 출고·배송을 관리하고 환자 공정이 완료 여부 판단',
-        stepsLabel: '업무 흐름',
-        steps: ['MES 생산 완료·출고 요청', '포장 완료·송장 발급', 'GoodsFlow 배송 상태 반영'],
+        kind: 'fulfillment-map',
+        caption: '풀필먼트와 환자 공정의 책임 경계',
+        production: { name: 'ODS 생산계획', event: 'MES 생산 완료 반영 후 출고 요청' },
+        shipment: { name: 'GoodsFlow', event: '송장 요청 · 배송 웹훅' },
+        stages: ['출고', '포장', '송장', '배송'],
+        handoff: '생산계획 ID로 연결 · 배송 결과 전달',
+        completion: '필요한 장치의 배송과 보증 기간을 확인해 공정 완료 판단',
+        constraint: '기존 API와 DB 스키마 유지',
       },
       href: '/portfolio/#external-integrations',
     },
@@ -127,8 +130,8 @@ export const RESUME = {
       period: '2026.11',
       title: 'EZIS APM 전체 아키텍처 설계 주도',
       resumeBullets: [
-        'Agent 수집부터 Receiver·Queue·PostgreSQL 저장, WAS의 실시간 조회까지 EZIS APM 전체 아키텍처 설계 주도',
-        '자체 HTTP·JDBC 계측을 OpenTelemetry Java Agent로 전환해 소규모 팀이 직접 관리하는 계측 코드 범위 축소',
+        'Agent·수신·저장·조회 아키텍처 설계를 주도하고, 활성 요청의 SQL·스레드 수집과 서버 조회를 구현',
+        '자체 HTTP·JDBC 기본 계측을 OpenTelemetry로 전환해 소규모 팀이 유지보수할 계측 코드 범위 축소',
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
       href: `/portfolio/#${EZIS_APM_CASE_ID}`,
@@ -145,9 +148,9 @@ export const RESUME = {
       ],
       visualization: {
         kind: 'process-model',
-        caption: '공통 경로의 조건 분기를 공정별 모델로 전환',
-        before: '기본 공정 경로에 추가 공정 3종을 조건 분기로 처리',
-        after: '기본 공정과 공정별 독립 V2 모델로 분리',
+        caption: '접수·보증 규칙을 공정별 모델로 이동',
+        before: { title: '기본 공정 경로 하나', detail: '추가 공정 3종의 접수·보증을 조건 분기로 처리' },
+        after: { title: '기본 공정과 추가 공정 모델 분리', detail: '추가 공정마다 접수·보증·상태 전이 관리' },
         stepsLabel: '데이터 이전 순서',
         steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
       },
@@ -159,14 +162,14 @@ export const RESUME = {
       period: '2024.04',
       title: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
       resumeBullets: [
-        '월평균 12만 건 이상인 해양 대기질 월 조회의 실행계획에서 Full Table Scan과 날짜 인덱스 미사용 확인',
+        '월평균 12만 건 이상 적재되는 측정 데이터의 월 조회가 기존 복합 인덱스를 쓰지 않고 전체를 읽는 문제 확인',
         'TO_CHAR 날짜 조건을 범위 조건으로 바꾸고 날짜 컬럼을 기존 복합 인덱스 선두로 재배치',
       ],
       visualization: {
         kind: 'performance',
         before: 460,
         after: 3.4,
-        context: '5분 간격 적재 · 월평균 12만 건 이상 · 459,532ms를 약 460초로 표시',
+        context: '운영 측정값 · 5분 간격 적재 · 월평균 12만 건 이상',
       },
       href: '/portfolio/#query-performance',
     },
