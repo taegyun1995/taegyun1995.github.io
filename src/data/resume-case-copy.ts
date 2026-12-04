@@ -24,7 +24,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       'PG 승인과 ODS 저장은 서로 다른 시스템에서 처리돼 한쪽만 성공할 수 있었음',
       '결제 처리와 웹훅이 경합하고, 취소 응답 유실 시 PG 반영 여부를 확인해야 했음',
     ],
-    role: 'PortOne EasyPay V1·PayPal V2 연동, 결제 검증과 웹훅, 주문·포인트 반영 및 보상 취소 구현',
+    role: 'PortOne EasyPay·PayPal 연동, 결제 검증과 웹훅, 주문·포인트 반영 및 보상 취소 구현',
     decisionGroups: [
       {
         title: '운영 서비스 설계',
@@ -55,9 +55,9 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             ],
           },
           {
-            title: 'PayPal V2 관리자·보상 취소의 멱등 재처리',
+            title: 'PayPal 관리자·보상 취소의 멱등 재처리',
             points: [
-              '멱등 키와 본문을 먼저 저장해 재사용하고, 관리자 취소 확인 후 결제·취소 정보·주문 상품과 작업을 함께 확정',
+              'PortOne REST API V2의 멱등 키와 본문을 먼저 저장해 재사용하고, 관리자 취소 확인 후 결제·취소 정보·주문 상품과 작업을 함께 확정',
               '로컬 PG HTTP 스텁으로 관리자 취소 응답 유실을 재현해, 추가 POST 없이 취소 확정 확인',
             ],
           },

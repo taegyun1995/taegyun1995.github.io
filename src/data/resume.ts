@@ -96,7 +96,7 @@ export const RESUME = {
       period: '2026.03 - 2026.05',
       title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
       resumeBullets: [
-        'EasyPay V1·PayPal V2 승인 검증·웹훅 연동과 PG 승인 후 저장 실패에 대한 보상 취소 구현',
+        'EasyPay·PayPal 승인 검증·웹훅 연동과 PG 승인 후 저장 실패에 대한 보상 취소 구현',
         '승인·취소 복구 구현 및 검증 · 결제 행 잠금으로 중복 반영 방지, PG 조회와 멱등 키로 취소 재처리',
       ],
       visualization: {
@@ -109,7 +109,7 @@ export const RESUME = {
             steps: ['승인 웹훅 저장', '중단 후 PG 조회로 재개', '주문·적립·이벤트 완료 함께 커밋'],
           },
           {
-            name: 'PayPal V2 관리자 취소 응답 유실',
+            name: 'PayPal 관리자 취소 응답 유실',
             steps: ['취소 작업·멱등 키·본문 저장', '취소 POST 응답 유실', 'PG 결제·취소 내역 조회'],
             outcomes: [
               { condition: '전체 취소 확인', action: '추가 POST 없이 결제·주문 상품 확정' },
