@@ -3132,20 +3132,20 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-additional-contributions li {
-  position: relative;
   padding-left: 16px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.72;
 }
 
-.resume-additional-contributions li::before {
+.resume-additional-contributions li > strong::before {
   position: absolute;
-  top: 10px;
-  left: 1px;
+  inset-block-start: 0.5lh;
+  inset-inline-start: -15px;
   width: 4px;
   height: 4px;
   background: var(--accent);
+  transform: translateY(-50%);
   content: '';
 }
 
@@ -3155,6 +3155,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-additional-contributions li strong {
+  position: relative;
   color: var(--text-strong);
   font-weight: 700;
 }
@@ -4779,21 +4780,21 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-print-contribution > li {
-    position: relative;
     padding-left: 12px;
     list-style: none;
     font-size: 10px;
     line-height: 1.4;
   }
 
-  .resume-print-contribution > li::before {
+  .resume-print-contribution > li > strong::before {
     position: absolute;
-    top: 6px;
-    left: 0;
+    inset-block-start: 0.5lh;
+    inset-inline-start: -12px;
     width: 4px;
     height: 4px;
     border-radius: 50%;
     background: currentColor;
+    transform: translateY(-50%);
     content: '';
   }
 
@@ -4803,6 +4804,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-print-contribution > li strong {
+    position: relative;
     font-size: 10px;
   }
 
@@ -5098,10 +5100,6 @@ html[data-theme='dark'] .astro-code span {
   .resume-additional-contributions li {
     font-size: 10px;
     line-height: 1.4;
-  }
-
-  .resume-additional-contributions li::before {
-    top: 7px;
   }
 
   .resume-additional-contributions li strong {
