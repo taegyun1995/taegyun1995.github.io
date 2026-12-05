@@ -23,6 +23,10 @@ const copy = RESUME_CASE_COPY[project.href];
     <p class="case-meta">{caseStudy.context} · {caseStudy.period}</p>
     <Title class="case-title">{copy.title ?? caseStudy.title}</Title>
     <p class="case-summary">{copy.summary}</p>
+    <dl class="case-stack">
+      <dt>기술 스택</dt>
+      <dd>{caseStudy.keywords.join(' · ')}</dd>
+    </dl>
   </header>
 
   <ResumeProjectVisual visualization={project.visualization} />
@@ -76,10 +80,6 @@ const copy = RESUME_CASE_COPY[project.href];
       {copy.results.map((point) => <li>{point}</li>)}
     </ul>
   </section>
-
-  <footer>
-    <p>{caseStudy.keywords.join(' · ')}</p>
-  </footer>
 </div>
 
 <style>
@@ -116,6 +116,27 @@ const copy = RESUME_CASE_COPY[project.href];
   .case-summary {
     color: var(--text-strong);
     font-weight: 600;
+  }
+
+  .case-stack {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+    margin: 2mm 0 0;
+    color: var(--muted);
+    font-size: 9pt;
+  }
+
+  .case-stack dt {
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+
+  .case-stack dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
   }
 
   section {
@@ -192,18 +213,6 @@ const copy = RESUME_CASE_COPY[project.href];
     margin-top: 0.4mm;
   }
 
-  footer {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1mm 4mm;
-    margin-top: 5mm;
-    padding-top: 2.5mm;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 9pt;
-  }
-
   .resume-case-body :global(.resume-project-visual) {
     margin-top: 4mm;
     padding: 3mm;
@@ -225,37 +234,119 @@ const copy = RESUME_CASE_COPY[project.href];
     font-size: 9.5pt;
   }
 
-  .resume-web-case {
-    font-size: 14px;
+  @media screen {
+    .resume-web-case {
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .resume-web-case header {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .resume-web-case .case-title {
+      margin: 6px 0 8px;
+      font-size: clamp(21px, 3vw, 28px);
+      text-wrap: balance;
+    }
+
+    .resume-web-case .case-summary {
+      max-width: 64ch;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .resume-web-case .case-meta,
+    .resume-web-case .case-stack {
+      font-size: 12px;
+    }
+
+    .resume-web-case .case-stack {
+      margin-top: 10px;
+    }
+
+    .resume-web-case :global(.resume-project-visual) {
+      margin-top: 18px;
+      padding: clamp(10px, 2vw, 16px);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .resume-web-case .case-context {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 18px 24px;
+      margin-top: 20px;
+      padding-block: 16px;
+      border-block: 1px solid var(--line);
+    }
+
+    .resume-web-case .case-context > section {
+      margin: 0;
+    }
+
+    .resume-web-case .case-context > section + section {
+      padding-inline-start: 24px;
+      border-inline-start: 1px solid var(--line);
+    }
+
+    .resume-web-case .case-section-title {
+      margin-bottom: 6px;
+      color: var(--text-strong);
+      font-size: 14px;
+    }
+
+    .resume-web-case .case-design > .case-section-title {
+      margin-bottom: 10px;
+    }
+
+    .resume-web-case .case-group-title,
+    .resume-web-case .case-subsection-title {
+      font-size: 13px;
+    }
+
+    .resume-web-case .case-group-title {
+      margin: 0 0 6px;
+      color: var(--accent);
+    }
+
+    .resume-web-case .case-decision-group + .case-decision-group {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .resume-web-case .case-points,
+    .resume-web-case .case-decisions {
+      gap: 6px;
+      padding-left: 1.15em;
+    }
+
+    .resume-web-case .case-decision-points {
+      margin-top: 3px;
+    }
+
+    .resume-web-case .case-result {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      background: var(--accent-soft);
+    }
   }
 
-  .resume-web-case > :is(header, .case-context, section, footer) {
-    max-width: 760px;
-  }
+  @media screen and (max-width: 680px) {
+    .resume-web-case .case-context {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 12px;
+      margin-top: 16px;
+    }
 
-  .resume-web-case .case-title {
-    font-size: clamp(19px, 3vw, 25px);
-  }
-
-  .resume-web-case .case-section-title,
-  .resume-web-case .case-group-title,
-  .resume-web-case .case-subsection-title {
-    font-size: 13px;
-  }
-
-  .resume-web-case .case-points,
-  .resume-web-case .case-decisions {
-    gap: 5px;
-    padding-left: 1.15em;
-  }
-
-  .resume-web-case .case-decision-points {
-    margin-top: 3px;
-  }
-
-  .resume-web-case .case-meta,
-  .resume-web-case footer {
-    font-size: 12px;
+    .resume-web-case .case-context > section + section {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
   }
 
   @media print {
@@ -267,6 +358,11 @@ const copy = RESUME_CASE_COPY[project.href];
     header {
       padding-bottom: 2.5mm;
       break-after: avoid;
+    }
+
+    .case-stack {
+      margin-top: 1.25mm;
+      line-height: 1.35;
     }
 
     section {
@@ -307,13 +403,6 @@ const copy = RESUME_CASE_COPY[project.href];
 
     .case-result {
       padding-block: 1mm;
-      break-after: avoid;
-    }
-
-    footer {
-      margin-top: 2mm;
-      padding-top: 1.5mm;
-      break-before: avoid;
     }
   }
 
