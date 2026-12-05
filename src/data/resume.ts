@@ -1,4 +1,4 @@
-import { EZIS_APM_ACTIVE_REQUEST_FLOW, EZIS_APM_CASE_ID } from '@/data/portfolio';
+import { EZIS_APM_ACTIVE_REQUEST_FLOW, EZIS_APM_CASE_ID, EZIS_APM_PERIOD } from '@/data/portfolio';
 
 export const RESUME = {
   name: '이태균',
@@ -137,7 +137,7 @@ export const RESUME = {
     {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
-      period: '2026.11',
+      period: EZIS_APM_PERIOD,
       title: 'EZIS APM 전체 아키텍처 설계 주도',
       resumeBullets: [
         'Agent·수신·저장·조회 아키텍처 설계를 주도하고, 활성 요청의 SQL·스레드 수집과 서버 조회를 구현',

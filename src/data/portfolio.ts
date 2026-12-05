@@ -1,4 +1,5 @@
 export const EZIS_APM_CASE_ID = 'ezis-apm-active-requests';
+export const EZIS_APM_PERIOD = '2026.01 ~ 진행 중';
 
 export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
   kind: 'apm-active-request-flow',
@@ -203,7 +204,7 @@ export const PORTFOLIO = {
       id: EZIS_APM_CASE_ID,
       navLabel: 'APM 전체 설계',
       context: '위데이터랩 · EZIS APM',
-      period: '2026.11',
+      period: EZIS_APM_PERIOD,
       title: 'EZIS APM 전체 아키텍처 설계와 진행 중 요청 진단',
       summary:
         '운영자가 요청이 끝나기 전에 실행 중 SQL과 스레드 상태를 확인할 수 있도록 Agent부터 서버 조회까지 연결했습니다.',
@@ -254,7 +255,7 @@ export const PORTFOLIO = {
       id: 'ezis-apm-request-metrics',
       navLabel: 'APM 지표 정합성',
       context: '위데이터랩 · EZIS APM',
-      period: '2026.11',
+      period: EZIS_APM_PERIOD,
       title: '내부 작업이 HTTP 요청 수에 섞이던 APM 집계 개선',
       summary:
         'HTTP 요청과 내부 작업을 구분해 요청 수를 바로잡고, 추적 데이터는 그대로 전달했습니다. 기존 처리 TPS에 유입 TPS와 오류율을 추가해 같은 5초 구간에서 비교할 수 있게 했습니다.',
