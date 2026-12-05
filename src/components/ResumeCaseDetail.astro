@@ -1,4 +1,6 @@
 ---
+import { ChevronDown } from '@lucide/astro';
+
 import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
 import type { PORTFOLIO } from '@/data/portfolio';
 import { RESUME_CASE_COPY } from '@/data/resume-case-copy';
@@ -14,14 +16,15 @@ const { project, caseStudy, forPrint = false } = Astro.props;
 const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
 const SubsectionTitle = forPrint ? 'h4' : 'h5';
-const DetailTitle = forPrint ? 'h5' : 'h6';
+const DesignSection = forPrint ? 'section' : 'details';
 const copy = RESUME_CASE_COPY[project.href];
+const decisionCount = copy.decisionGroups.reduce((count, group) => count + group.decisions.length, 0);
 ---
 
 <div class:list={['resume-case-body', { 'resume-web-case': !forPrint }]}>
   <header>
     <p class="case-meta">{caseStudy.context} · {caseStudy.period}</p>
-    <Title class="case-title">{copy.title ?? caseStudy.title}</Title>
+    <Title class="case-title">{project.title}</Title>
     <p class="case-summary">{copy.summary}</p>
     <dl class="case-stack">
       <dt>기술 스택</dt>
@@ -45,34 +48,45 @@ const copy = RESUME_CASE_COPY[project.href];
     </section>
   </div>
 
-  <section class="case-design">
-    <SectionTitle class="case-section-title">설계 판단</SectionTitle>
+  <DesignSection class="case-design">
+    {forPrint ? (
+      <SectionTitle class="case-section-title">설계 판단</SectionTitle>
+    ) : (
+      <summary class="case-design-summary">
+        <SectionTitle class="case-section-title">설계 판단</SectionTitle>
+        <span class="case-design-count">{decisionCount}개 항목</span>
+        <span class="case-design-toggle" aria-hidden="true">
+          <span class="case-design-toggle-closed">펼치기</span>
+          <span class="case-design-toggle-open">접기</span>
+          <ChevronDown size={15} />
+        </span>
+      </summary>
+    )}
     {copy.decisionGroups.map((group) => (
       <div class="case-decision-group">
         {group.title && <SubsectionTitle class="case-group-title">{group.title}</SubsectionTitle>}
         {group.context && (
-          <>
-            <DetailTitle class="case-subsection-title">문제와 제약</DetailTitle>
-            <ul class="case-points">
-              {group.context.problem.map((point) => <li>{point}</li>)}
-            </ul>
-            <DetailTitle class="case-subsection-title">담당 범위</DetailTitle>
-            <ul class="case-points"><li>{group.context.role}</li></ul>
-          </>
+          <ul class="case-group-context">
+            {group.context.problem.map((point) => <li>{point}</li>)}
+          </ul>
         )}
         <ul class="case-decisions">
           {group.decisions.map(({ title, points }) => (
             <li>
               <strong>{title}</strong>
-              <ul class="case-decision-points">
-                {points.map((point) => <li>{point}</li>)}
-              </ul>
+              {points.length === 1 ? (
+                <p class="case-decision-detail">{points[0]}</p>
+              ) : (
+                <ul class="case-decision-points">
+                  {points.map((point) => <li>{point}</li>)}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
       </div>
     ))}
-  </section>
+  </DesignSection>
 
   <section class="case-result">
     <SectionTitle class="case-section-title">결과</SectionTitle>
@@ -151,13 +165,6 @@ const copy = RESUME_CASE_COPY[project.href];
     font-weight: 750;
   }
 
-  .case-subsection-title {
-    margin: 2.5mm 0 0.8mm;
-    color: var(--text-strong);
-    font-size: 10.5pt;
-    font-weight: 700;
-  }
-
   .case-group-title {
     margin: 1mm 0;
     color: var(--text-strong);
@@ -165,8 +172,20 @@ const copy = RESUME_CASE_COPY[project.href];
     font-weight: 750;
   }
 
+  .case-group-context {
+    margin: 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 10pt;
+    list-style: none;
+  }
+
+  .case-group-context > li + li {
+    margin-top: 0.5mm;
+  }
+
   .case-decision-group + .case-decision-group,
-  .case-decision-group > .case-points + .case-decisions {
+  .case-group-context + .case-decisions {
     margin-top: 3mm;
   }
 
@@ -199,8 +218,12 @@ const copy = RESUME_CASE_COPY[project.href];
     font-weight: 700;
   }
 
-  .case-decision-points {
+  .case-decision-points,
+  .case-decision-detail {
     margin: 0.7mm 0 0;
+  }
+
+  .case-decision-points {
     padding-inline-start: 1.15em;
     list-style: circle;
   }
@@ -298,18 +321,92 @@ const copy = RESUME_CASE_COPY[project.href];
       font-size: 14px;
     }
 
-    .resume-web-case .case-design > .case-section-title {
-      margin-bottom: 10px;
+    .resume-web-case .case-design {
+      margin-top: 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .resume-web-case .case-group-title,
-    .resume-web-case .case-subsection-title {
-      font-size: 13px;
+    .resume-web-case .case-design[open] {
+      padding-bottom: 18px;
+    }
+
+    .resume-web-case .case-design-summary {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding-block: 13px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .resume-web-case .case-design-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .resume-web-case .case-design-summary:focus-visible {
+      border-radius: 4px;
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .resume-web-case .case-design-summary .case-section-title {
+      margin: 0;
+    }
+
+    .resume-web-case .case-design-summary:hover .case-section-title {
+      color: var(--accent);
+    }
+
+    .resume-web-case .case-design-count {
+      color: var(--subtle);
+      font-size: 12px;
+    }
+
+    .resume-web-case .case-design-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-inline-start: auto;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .resume-web-case .case-design-toggle :global(svg) {
+      align-self: center;
+      transition: transform 0.15s ease;
+    }
+
+    .resume-web-case .case-design[open] .case-design-toggle :global(svg) {
+      transform: rotate(180deg);
+    }
+
+    .resume-web-case .case-design-toggle-open,
+    .resume-web-case .case-design[open] .case-design-toggle-closed {
+      display: none;
+    }
+
+    .resume-web-case .case-design[open] .case-design-toggle-open {
+      display: inline;
     }
 
     .resume-web-case .case-group-title {
       margin: 0 0 6px;
       color: var(--accent);
+      font-size: 13px;
+    }
+
+    .resume-web-case .case-group-context {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .resume-web-case .case-group-context > li + li {
+      margin-top: 2px;
+    }
+
+    .resume-web-case .case-group-context + .case-decisions {
+      margin-top: 10px;
     }
 
     .resume-web-case .case-decision-group + .case-decision-group {
@@ -324,7 +421,8 @@ const copy = RESUME_CASE_COPY[project.href];
       padding-left: 1.15em;
     }
 
-    .resume-web-case .case-decision-points {
+    .resume-web-case .case-decision-points,
+    .resume-web-case .case-decision-detail {
       margin-top: 3px;
     }
 
@@ -374,8 +472,7 @@ const copy = RESUME_CASE_COPY[project.href];
     }
 
     .case-section-title,
-    .case-group-title,
-    .case-subsection-title {
+    .case-group-title {
       break-after: avoid;
     }
 
@@ -385,7 +482,7 @@ const copy = RESUME_CASE_COPY[project.href];
     }
 
     .case-decision-group + .case-decision-group,
-    .case-decision-group > .case-points + .case-decisions {
+    .case-group-context + .case-decisions {
       margin-top: 2mm;
     }
 

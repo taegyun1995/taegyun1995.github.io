@@ -4,13 +4,12 @@ import type { RESUME } from '@/data/resume';
 type ProjectHref = (typeof RESUME.projects)[number]['href'];
 
 interface ResumeCaseCopy {
-  title?: string;
   summary: string;
   problem: readonly string[];
   role: string;
   decisionGroups: readonly {
     title?: string;
-    context?: { problem: readonly string[]; role: string };
+    context?: { problem: readonly string[] };
     decisions: readonly { title: string; points: readonly string[] }[];
   }[];
   results: readonly string[];
@@ -18,7 +17,6 @@ interface ResumeCaseCopy {
 
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   '/portfolio/#payment-consistency': {
-    title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응',
     summary: '승인·취소 작업을 먼저 저장해 처리 중단 뒤에도 이어서 반영할 수 있도록 구현',
     problem: [
       'PG 승인과 ODS 저장을 한 트랜잭션으로 묶을 수 없어, 승인 뒤 주문 저장만 실패할 수 있었음',
@@ -196,7 +194,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             '요청 스레드가 재사용되고 JDBC는 다른 스레드에서도 실행돼 스레드로 요청을 식별하기 어려웠음',
             '소규모 팀이 관리할 자체 계측 코드 범위와 JVM의 수집 부담, gRPC 수신 크기 상한을 고려해야 했음',
           ],
-          role: '기본 계측을 OpenTelemetry Java Agent로 전환하고, EZIS 확장의 활성 요청 추적, JDBC·스레드 샘플링, 배치 전송 설계·구현',
         },
         decisions: [
           {
@@ -231,7 +228,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             '같은 Trace에 여러 요청이 속할 수 있어 Trace ID만으로는 개별 요청을 구분하기 어려웠음',
             '먼저 수집한 진행 스냅샷이 완료 신호보다 늦게 도착할 수 있었음',
           ],
-          role: 'Receiver의 이벤트 분기와 활성 요청 상태 갱신을 구현하고, WAS의 활성 요청 목록·상세 조회로 연결',
         },
         decisions: [
           {
