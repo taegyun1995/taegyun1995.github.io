@@ -49,7 +49,9 @@ const copy = RESUME_CASE_COPY[project.href];
       {group.context && (
         <>
           <SubsectionTitle class="case-subsection-title">문제와 제약</SubsectionTitle>
-          <ul class="case-points"><li>{group.context.problem}</li></ul>
+          <ul class="case-points">
+            {group.context.problem.map((point) => <li>{point}</li>)}
+          </ul>
           <SubsectionTitle class="case-subsection-title">담당 범위</SubsectionTitle>
           <ul class="case-points"><li>{group.context.role}</li></ul>
           <SubsectionTitle class="case-subsection-title">설계 판단</SubsectionTitle>

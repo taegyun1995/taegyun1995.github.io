@@ -88,7 +88,7 @@ export const RESUME = {
       resumeBullets: [
         'EasyPay·PayPal 승인 검증·웹훅 연동, 승인 후 내부 저장 실패에 대비한 보상 취소 구현',
         '승인 웹훅을 먼저 저장하고 결제 행 잠금으로 주문·포인트 중복 반영 방지',
-        '취소 작업을 먼저 저장하고 PG 조회로 재요청 여부를 판단하는 복구 흐름을 로컬에서 검증',
+        'PayPal 취소 응답 유실을 로컬에서 재현하고, PG에서 취소를 확인해 추가 요청 없이 결제·주문 상품의 취소 확정',
       ],
       visualization: {
         kind: 'payment-flow',
@@ -118,7 +118,7 @@ export const RESUME = {
       period: '2025.09 - 현재',
       title: '출고·포장·배송 책임을 풀필먼트로 분리',
       resumeBullets: [
-        'MES 생산 콜백과 GoodsFlow 송장·배송 연동을 구현하고 출고·포장·배송 책임을 풀필먼트로 분리',
+        'MES 생산과 GoodsFlow 송장·배송을 연동하고, 풀필먼트의 배송 상태 관리와 환자 공정의 완료 판단을 분리',
         '기존 API·DB 스키마를 유지하며 대기 상태인 행만 갱신해 후속 계획·이력 중복 생성 방지',
         'GoodsFlow 출고지 조회에서 연속 503 시 반복 전송되는 문제를 로컬 재현하고, 자체 서킷브레이커로 외부 호출 20건 → 3건',
       ],
@@ -138,9 +138,9 @@ export const RESUME = {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
       period: EZIS_APM_PERIOD,
-      title: 'EZIS APM 전체 아키텍처 설계 주도',
+      title: 'EZIS APM 설계 · 요청 종료 전 SQL·스레드 진단',
       resumeBullets: [
-        'Agent·수신·저장·조회 아키텍처 설계를 주도하고, 활성 요청의 SQL·스레드 수집과 서버 조회를 구현',
+        '전체 아키텍처 설계를 주도하고, Java Agent 확장·Receiver 상태 처리·WAS 활성 요청 조회를 직접 구현',
         '자체 HTTP·JDBC 기본 계측을 OpenTelemetry로 전환해 소규모 팀이 유지보수할 계측 코드 범위 축소',
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,

@@ -10,7 +10,7 @@ interface ResumeCaseCopy {
   role: string;
   decisionGroups: readonly {
     title: string;
-    context?: { problem: string; role: string };
+    context?: { problem: readonly string[]; role: string };
     decisions: readonly { title: string; points: readonly string[] }[];
   }[];
   evidence?: readonly string[];
@@ -191,7 +191,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       {
         title: 'Agent 설계 · 요청 종료 전 SQL·스레드 진단',
         context: {
-          problem: '스레드 풀에서 요청 스레드가 재사용되고 JDBC는 다른 스레드에서 실행될 수 있었음. 소규모 팀의 자체 계측 유지보수 범위와 대상 JVM의 수집 부담, gRPC 수신 크기 상한도 고려해야 했음',
+          problem: [
+            '요청 스레드가 재사용되고 JDBC는 다른 스레드에서도 실행돼 스레드로 요청을 식별하기 어려웠음',
+            '소규모 팀이 관리할 자체 계측 코드 범위와 JVM의 수집 부담, gRPC 수신 크기 상한을 고려해야 했음',
+          ],
           role: '기본 계측을 OpenTelemetry Java Agent로 전환하고, EZIS 확장의 활성 요청 추적, JDBC·스레드 샘플링, 배치 전송 설계·구현',
         },
         decisions: [
@@ -223,7 +226,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       {
         title: 'APM 서버 설계',
         context: {
-          problem: '같은 Trace에 여러 요청이 속할 수 있고, 앞서 수집한 진행 스냅샷이 완료 신호보다 늦게 도착할 수 있었음',
+          problem: [
+            '같은 Trace에 여러 요청이 속할 수 있어 Trace ID만으로는 개별 요청을 구분하기 어려웠음',
+            '먼저 수집한 진행 스냅샷이 완료 신호보다 늦게 도착할 수 있었음',
+          ],
           role: 'Receiver의 이벤트 분기와 활성 요청 상태 갱신을 구현하고, WAS의 활성 요청 목록·상세 조회로 연결',
         },
         decisions: [
