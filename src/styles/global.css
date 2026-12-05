@@ -5208,28 +5208,6 @@ html[data-theme='dark'] .astro-code span {
   line-height: 1.75;
 }
 
-.resume-lead-result {
-  margin: 8px 0 0;
-  color: var(--text-strong);
-  font-size: 13px;
-}
-
-.resume-lead-result a {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 6px;
-}
-
-.resume-lead-result a:hover {
-  text-decoration: underline;
-}
-
-.resume-lead-result strong,
-.resume-lead-result svg {
-  color: var(--accent);
-}
-
 .resume-document-header .resume-contact-list,
 .portfolio-document-header .resume-contact-list {
   gap: 5px 18px;
@@ -5760,10 +5738,6 @@ html[data-theme='dark'] .astro-code span {
 
   .portfolio-document-layout .resume-project-visual {
     break-inside: avoid;
-  }
-
-  .resume-lead-result {
-    display: none;
   }
 
   .resume-print-experience .resume-section {

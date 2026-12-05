@@ -51,7 +51,7 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        '해양 대기질 데이터 조회를 비롯한 운영 서비스 백엔드 개발·개선',
+        'SI·SM 프로젝트의 백엔드 개발 및 운영·유지보수 담당',
       additionalContributions: [
         {
           printKey: 'experience-1-contribution-1',

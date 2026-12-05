@@ -2,7 +2,6 @@
 import {
   ArrowDown,
   ArrowUp,
-  ArrowUpRight,
   FileText,
   GripVertical,
   ListChecks,
@@ -91,7 +90,6 @@ const corePrintKeys = [
   'resume-skills',
 ];
 
-const performanceCase = RESUME.projects.find(({ visualization }) => visualization.kind === 'performance');
 const printVisualProjects = [
   ...employmentProjects.filter(({ visualization }) => visualization.kind === 'performance'),
   ...personalProjectGroups,
@@ -107,14 +105,6 @@ const printVisualProjects = [
       <h1>{RESUME.name}</h1>
       <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
       <p class="resume-page-summary">{RESUME.resumeSummary}</p>
-      {performanceCase && (
-        <p class="resume-lead-result">
-          <a href="#resume-detail-query-performance">
-            <strong>{performanceCase.title}</strong>
-            <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-        </p>
-      )}
       <ul class="resume-contact-list" aria-label="연락처">
         {RESUME.contacts.map((contact) => (
           <li>
@@ -244,7 +234,7 @@ const printVisualProjects = [
   <section class="resume-print-document page-container" aria-hidden="true">
     <div class="resume-print-experience" data-resume-print-experience></div>
     <section class="resume-print-overview" data-resume-print-overview hidden>
-      <h2>대표 프로젝트</h2>
+      <h2>실무 프로젝트</h2>
       <ul>
         {employmentProjects.map((project) => (
           <li data-overview-key={project.printKey}>
