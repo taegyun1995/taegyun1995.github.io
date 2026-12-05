@@ -61,7 +61,7 @@ const printItems = [
     key: 'resume-skills',
     kind: '기술',
     title: '기술 스택 전체',
-    description: 'Backend · Database · Test / Library · Infra / Delivery',
+    description: RESUME.skills.map(({ label }) => label).join(' · '),
     context: '공통',
   },
   ...projectPrintItems.filter(({ key }) => !detailedProjectKeys.has(key)),

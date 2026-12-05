@@ -219,15 +219,11 @@ export const RESUME = {
   skills: [
     {
       label: 'Backend',
-      items: ['Java', 'Spring Boot', 'Spring Data JPA', 'QueryDSL', 'WebClient', 'Flyway'],
+      items: ['Java', 'Spring Boot', 'Spring Data JPA', 'QueryDSL', 'WebClient', 'Flyway', 'JUnit'],
     },
     {
       label: 'Database',
       items: ['MySQL', 'MariaDB', 'PostgreSQL'],
-    },
-    {
-      label: 'Test / Library',
-      items: ['JUnit', 'Mockito', 'REST Docs'],
     },
     {
       label: 'Infra / Delivery',
