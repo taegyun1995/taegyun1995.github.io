@@ -255,20 +255,43 @@ const copy = RESUME_CASE_COPY[project.href];
 
     header {
       padding-bottom: 3mm;
+      break-after: avoid;
     }
 
     section {
       margin-top: 3mm;
     }
 
-    .case-points,
-    .case-decisions {
+    section:has(> .case-decisions) {
+      break-inside: auto;
+    }
+
+    .case-section-title,
+    .case-subsection-title {
+      break-after: avoid;
+    }
+
+    .case-points {
       gap: 1.6mm;
+      break-inside: avoid;
+    }
+
+    .case-decisions {
+      display: block;
+    }
+
+    .case-decisions > li {
+      break-inside: avoid;
+    }
+
+    .case-decisions > li + li {
+      margin-top: 1.6mm;
     }
 
     footer {
       margin-top: 3mm;
       padding-top: 1.5mm;
+      break-before: avoid;
     }
   }
 

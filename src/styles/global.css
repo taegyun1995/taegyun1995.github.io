@@ -5802,7 +5802,7 @@ html[data-theme='dark'] .astro-code span {
 
 @page resume-detail {
   size: A4;
-  margin: 15mm 15mm 17mm;
+  margin: 13mm 14mm 15mm;
 
   @bottom-right {
     content: counter(page) ' / ' counter(pages);
@@ -5865,7 +5865,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-print-overview {
-    margin-top: 4mm;
+    margin-top: 3mm;
   }
 
   .resume-print-overview > h2 {
@@ -5879,7 +5879,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-print-overview > ul > li {
-    padding-block: 2mm;
+    padding-block: 1.25mm;
     border-top: 1px solid var(--line);
     break-inside: avoid;
   }
