@@ -97,13 +97,13 @@ export const RESUME = {
         scenarios: [
           {
             name: 'EasyPay 승인 처리 중단',
-            steps: ['수신 웹훅 DB 저장', '처리 중단 후 PG 승인 대조', '결제 행 잠금 · 주문·적립 함께 반영'],
+            steps: ['승인 웹훅 저장', '중단 후 PG 승인 대조', '주문·적립·웹훅 완료 함께 커밋'],
           },
           {
             name: 'PayPal 관리자 취소 응답 유실',
-            steps: ['취소 작업·멱등 키·본문 저장', 'PG 취소 요청의 응답 유실', 'PG 결제·취소 내역 조회'],
+            steps: ['취소 작업·멱등 키·본문 저장', '취소 응답 유실', 'PG 결제·취소 내역 조회'],
             outcomes: [
-              { condition: '전체 취소 확인', action: '추가 요청 없이 내부 취소 확정' },
+              { condition: '전체 취소 확인', action: '추가 요청 없이 내부 취소 확정', confirmed: true },
               { condition: '승인 상태 · 재시도 가능', action: '같은 멱등 키·본문으로 재요청' },
               { condition: '상태 확정 불가', action: '미완료 상태로 남기고 PG 재조회' },
             ],
@@ -125,8 +125,8 @@ export const RESUME = {
       visualization: {
         kind: 'process-model',
         caption: '접수·보증 규칙을 공정별 모델로 이동',
-        before: { title: '기본 공정 경로 하나', detail: '추가 공정 3종의 접수·보증을 조건 분기로 처리' },
-        after: { title: '기본 공정과 추가 공정 모델 분리', detail: '추가 공정마다 접수·보증·상태 전이 관리' },
+        before: { title: '기본 공정에 조건 분기 집중', detail: '한 경로에서 추가 공정 3종의 접수·보증 규칙 처리' },
+        after: { title: '추가 공정 3종에 독립 모델 적용', detail: '공정별로 접수 조건·보증 규칙·상태 전이 관리' },
         stepsLabel: '데이터 이전 순서',
         steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
       },
@@ -146,9 +146,9 @@ export const RESUME = {
         kind: 'fulfillment-map',
         caption: '풀필먼트와 환자 공정의 책임 경계',
         production: { name: 'ODS 생산계획', event: 'MES 생산 완료 반영 후 출고 요청' },
-        shipment: { name: 'GoodsFlow', event: '송장 요청 · 배송 웹훅' },
+        shipment: { name: 'GoodsFlow · 외부 연동', event: '송장 요청 · 배송 웹훅' },
         stages: ['출고', '포장', '송장', '배송'],
-        handoff: '생산계획 ID로 연결 · 배송 결과 전달',
+        handoff: '생산계획 ID로 배송 결과 전달',
         completion: '필요한 장치의 배송과 보증 기간을 확인해 공정 완료 판단',
         constraint: '기존 API와 DB 스키마 유지',
       },

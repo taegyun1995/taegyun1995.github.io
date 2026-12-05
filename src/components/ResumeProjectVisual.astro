@@ -149,7 +149,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
           </div>
         </div>
       </div>
-      {showApmRequestStages && (
+      {showApmRequestStages ? (
         <table class="project-visual-table apm-request-stages">
           <caption>직접 구현한 진행 요청 진단 · 시작·진행·완료 처리</caption>
           <thead>
@@ -169,6 +169,15 @@ const { visualization, showApmRequestStages = false } = Astro.props;
             ))}
           </tbody>
         </table>
+      ) : (
+        <div class="project-visual-steps apm-lifecycle">
+          <small>요청 상태 전이</small>
+          <ol aria-label="진행 중 요청의 상태 전이">
+            {visualization.stages.map(({ phase, effect }) => (
+              <li><strong>{phase}</strong><span>{effect}</span></li>
+            ))}
+          </ol>
+        </div>
       )}
     </>
   )}
@@ -187,10 +196,10 @@ const { visualization, showApmRequestStages = false } = Astro.props;
             </ol>
             {'outcomes' in scenario && (
               <dl class="payment-outcomes" aria-label="PG 조회 결과에 따른 처리">
-                {scenario.outcomes.map(({ condition, action }) => (
-                  <div>
-                    <dt>{condition}</dt>
-                    <dd>{action}</dd>
+                {scenario.outcomes.map((outcome) => (
+                  <div class:list={{ 'payment-outcome-confirmed': 'confirmed' in outcome }}>
+                    <dt>{outcome.condition}</dt>
+                    <dd>{outcome.action}</dd>
                   </div>
                 ))}
               </dl>
@@ -214,7 +223,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
         </div>
         <span class="fulfillment-map-arrow fulfillment-map-production-arrow" aria-hidden="true"></span>
         <div class="fulfillment-map-core">
-          <strong>풀필먼트</strong>
+          <strong>풀필먼트 · 출고와 배송 상태</strong>
           <ol aria-label="풀필먼트 처리 단계">
             {visualization.stages.map((stage) => <li>{stage}</li>)}
           </ol>
@@ -228,7 +237,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
           <span aria-hidden="true">↓</span> {visualization.handoff}
         </div>
         <div class="fulfillment-map-process">
-          <strong>환자 공정</strong>
+          <strong>환자 공정 · 완료 판단</strong>
           <small>{visualization.completion}</small>
         </div>
       </div>
@@ -251,7 +260,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
           <dd><strong>{visualization.after.title}</strong><span>{visualization.after.detail}</span></dd>
         </div>
       </dl>
-      <div class="resume-process-migration">
+      <div class="project-visual-steps">
         <small>{visualization.stepsLabel}</small>
         <ol>
           {visualization.steps.map((step) => <li>{step}</li>)}

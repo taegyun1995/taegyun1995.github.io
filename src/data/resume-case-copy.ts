@@ -9,11 +9,11 @@ interface ResumeCaseCopy {
   problem: readonly string[];
   role: string;
   decisionGroups: readonly {
-    title: string;
+    title?: string;
     context?: { problem: readonly string[]; role: string };
     decisions: readonly { title: string; points: readonly string[] }[];
   }[];
-  evidence?: readonly string[];
+  results: readonly string[];
 }
 
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
@@ -39,13 +39,12 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
       {
-        title: '승인·취소 복구 설계와 로컬 검증',
+        title: '승인·취소 복구',
         decisions: [
           {
             title: 'EasyPay 승인 웹훅 재처리와 중복 반영 방지',
             points: [
               '웹훅을 먼저 저장하고, 결제 행 잠금 아래 주문·포인트 반영과 이벤트 완료를 함께 커밋',
-              'DB 반영 전에 처리가 중단되고 같은 웹훅이 다시 와도 적립 1회 확인',
             ],
           },
           {
@@ -59,11 +58,14 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: 'PayPal 관리자·보상 취소의 멱등 재처리',
             points: [
               'PortOne REST API V2의 멱등 키·본문을 보관하고, 보장 기간이 지난 작업은 PG 취소 내역부터 대조',
-              '로컬 PG HTTP 스텁에서 응답 유실 후 추가 POST 없이 결제·주문 상품과 취소 작업 확정 확인',
             ],
           },
         ],
       },
+    ],
+    results: [
+      '로컬 검증에서 승인 처리 중단 뒤 같은 웹훅을 다시 받아도 주문·포인트가 한 번만 반영되는 것을 확인',
+      '로컬 PG HTTP 스텁에서 응답 유실 후 추가 취소 요청 없이 결제·주문 상품의 취소 확정 확인',
     ],
   },
   '/portfolio/#external-integrations': {
@@ -87,19 +89,18 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
       {
-        title: '풀필먼트 모듈 설계와 로컬 검증',
+        title: '풀필먼트 모듈 설계',
         decisions: [
           {
             title: '포장 완료와 배송 계획 생성을 첫 이전 단위로 선정',
             points: [
-              '포장 완료 직후 배송 계획을 같은 트랜잭션에서 생성하므로 함께 이전하고, 상태 전이와 예외 응답을 회귀 테스트로 대조',
+              '같은 트랜잭션인 포장 완료와 배송 계획 생성을 함께 옮기고, 이전 전후 API 응답과 상태 전이를 대조',
             ],
           },
           {
             title: '출고·배송 상태와 환자 공정 완료 판단 분리',
             points: [
-              '출고·포장·송장·배송의 저장·조회를 풀필먼트로 옮기고 기존 생산계획 ID로 공정과 연결',
-              '배송 결과를 공정에 전달하고, 공정에서 남은 배송과 보증 기간을 확인해 완료 판단',
+              '생산계획 ID로 배송 결과를 전달하고, 남은 배송과 보증 기간에 따른 완료 판단을 환자 공정에 유지',
             ],
           },
           {
@@ -112,11 +113,13 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '동시 출고·포장 요청의 중복 생성 방지',
             points: [
               'DB 갱신 조건에 대기 상태를 포함하고, 실제로 전이에 성공한 요청만 후속 계획과 이력을 함께 저장',
-              '로컬 MariaDB에서 동시 출고·포장 요청을 재현해 후속 계획과 이력이 한 건씩 생성되는지 확인',
             ],
           },
         ],
       },
+    ],
+    results: [
+      '로컬 MariaDB에서 동시 출고·포장 요청에도 후속 계획과 이력이 각각 한 건만 생성되는 것을 확인',
     ],
   },
   '/portfolio/#process-modernization': {
@@ -128,7 +131,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     role: '추가 교정 공정 3종의 상태 흐름을 정리하고 V2 엔티티, 사용자·관리자 API, DB 마이그레이션 구현',
     decisionGroups: [
       {
-        title: '설계 판단',
         decisions: [
           {
             title: '공정마다 상태와 진입 조건을 별도로 관리',
@@ -144,7 +146,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
     ],
-    evidence: [
+    results: [
       '주요 상태 전이를 API 통합 테스트로 검증',
       '데이터 이전을 끝낸 뒤 미사용 V1 API·엔티티·테이블 제거',
     ],
@@ -158,7 +160,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     role: '실행계획과 WHERE 절을 대조해 월 조회 병목을 진단하고, 조회 조건과 기존 복합 인덱스의 컬럼 순서 조정',
     decisionGroups: [
       {
-        title: '설계 판단',
         decisions: [
           {
             title: '실행계획에서 Full Table Scan 확인',
@@ -178,7 +179,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
     ],
-    evidence: ['운영 서비스의 월 조회 시간을 459,532ms(약 7분 40초)에서 3.4초로 단축'],
+    results: ['운영 서비스의 월 조회 시간을 459,532ms(약 7분 40초)에서 3.4초로 단축'],
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
     summary: '운영자가 처리 중인 요청의 SQL과 스레드를 확인할 수 있도록 JVM 계측부터 운영 화면 조회까지 연결',
@@ -250,6 +251,9 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
         ],
       },
+    ],
+    results: [
+      '로컬 Agent·JDBC 연동에서 같은 Trace의 요청 2건이 각각 갱신·종료되고, 상세 수집 상한 1건에서도 활성 목록 2건 유지 확인',
     ],
   },
 };

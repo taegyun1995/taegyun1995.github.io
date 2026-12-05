@@ -14,11 +14,11 @@ const { project, caseStudy, forPrint = false } = Astro.props;
 const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
 const SubsectionTitle = forPrint ? 'h4' : 'h5';
-const hasApmArchitecture = project.visualization.kind === 'apm-active-request-flow';
+const DetailTitle = forPrint ? 'h5' : 'h6';
 const copy = RESUME_CASE_COPY[project.href];
 ---
 
-<div class:list={['resume-case-body', { 'resume-web-case': !forPrint, 'resume-apm-case': hasApmArchitecture }]}>
+<div class:list={['resume-case-body', { 'resume-web-case': !forPrint }]}>
   <header>
     <p class="case-meta">{caseStudy.context} · {caseStudy.period}</p>
     <Title class="case-title">{copy.title ?? caseStudy.title}</Title>
@@ -29,9 +29,7 @@ const copy = RESUME_CASE_COPY[project.href];
 
   <div class="case-context">
     <section>
-      <SectionTitle class="case-section-title">
-        {'problemLabel' in caseStudy ? caseStudy.problemLabel : '문제와 제약'}
-      </SectionTitle>
+      <SectionTitle class="case-section-title">문제와 제약</SectionTitle>
       <ul class="case-points">
         {copy.problem.map((point) => <li>{point}</li>)}
       </ul>
@@ -43,41 +41,41 @@ const copy = RESUME_CASE_COPY[project.href];
     </section>
   </div>
 
-  {copy.decisionGroups.map((group) => (
-    <section>
-      <SectionTitle class="case-section-title">{group.title}</SectionTitle>
-      {group.context && (
-        <>
-          <SubsectionTitle class="case-subsection-title">문제와 제약</SubsectionTitle>
-          <ul class="case-points">
-            {group.context.problem.map((point) => <li>{point}</li>)}
-          </ul>
-          <SubsectionTitle class="case-subsection-title">담당 범위</SubsectionTitle>
-          <ul class="case-points"><li>{group.context.role}</li></ul>
-          <SubsectionTitle class="case-subsection-title">설계 판단</SubsectionTitle>
-        </>
-      )}
-      <ul class="case-decisions">
-        {group.decisions.map(({ title, points }) => (
-          <li>
-            <strong>{title}</strong>
-            <ul class="case-decision-points">
-              {points.map((point) => <li>{point}</li>)}
+  <section class="case-design">
+    <SectionTitle class="case-section-title">설계 판단</SectionTitle>
+    {copy.decisionGroups.map((group) => (
+      <div class="case-decision-group">
+        {group.title && <SubsectionTitle class="case-group-title">{group.title}</SubsectionTitle>}
+        {group.context && (
+          <>
+            <DetailTitle class="case-subsection-title">문제와 제약</DetailTitle>
+            <ul class="case-points">
+              {group.context.problem.map((point) => <li>{point}</li>)}
             </ul>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+            <DetailTitle class="case-subsection-title">담당 범위</DetailTitle>
+            <ul class="case-points"><li>{group.context.role}</li></ul>
+          </>
+        )}
+        <ul class="case-decisions">
+          {group.decisions.map(({ title, points }) => (
+            <li>
+              <strong>{title}</strong>
+              <ul class="case-decision-points">
+                {points.map((point) => <li>{point}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
 
-  {copy.evidence && 'evidenceLabel' in caseStudy && (
-    <section>
-      <SectionTitle class="case-section-title">{caseStudy.evidenceLabel}</SectionTitle>
-      <ul class="case-points">
-        {copy.evidence.map((point) => <li>{point}</li>)}
-      </ul>
-    </section>
-  )}
+  <section class="case-result">
+    <SectionTitle class="case-section-title">결과</SectionTitle>
+    <ul class="case-points">
+      {copy.results.map((point) => <li>{point}</li>)}
+    </ul>
+  </section>
 
   <footer>
     <p>{caseStudy.keywords.join(' · ')}</p>
@@ -137,6 +135,23 @@ const copy = RESUME_CASE_COPY[project.href];
     color: var(--text-strong);
     font-size: 10.5pt;
     font-weight: 700;
+  }
+
+  .case-group-title {
+    margin: 1mm 0;
+    color: var(--text-strong);
+    font-size: 10.5pt;
+    font-weight: 750;
+  }
+
+  .case-decision-group + .case-decision-group,
+  .case-decision-group > .case-points + .case-decisions {
+    margin-top: 3mm;
+  }
+
+  .case-result {
+    padding: 2mm 3mm;
+    border-inline-start: 2px solid var(--accent);
   }
 
   .case-points,
@@ -205,21 +220,16 @@ const copy = RESUME_CASE_COPY[project.href];
   .resume-case-body :global(.project-visual-table),
   .resume-case-body :global(.fulfillment-map),
   .resume-case-body :global(.process-comparison),
-  .resume-case-body :global(.resume-process-migration small),
-  .resume-case-body :global(.resume-process-migration li) {
+  .resume-case-body :global(.project-visual-steps small),
+  .resume-case-body :global(.project-visual-steps li) {
     font-size: 9.5pt;
   }
 
   .resume-web-case {
-    max-width: 760px;
     font-size: 14px;
   }
 
-  .resume-web-case.resume-apm-case {
-    max-width: none;
-  }
-
-  .resume-web-case.resume-apm-case > :is(header, .case-context, section, footer) {
+  .resume-web-case > :is(header, .case-context, section, footer) {
     max-width: 760px;
   }
 
@@ -228,6 +238,7 @@ const copy = RESUME_CASE_COPY[project.href];
   }
 
   .resume-web-case .case-section-title,
+  .resume-web-case .case-group-title,
   .resume-web-case .case-subsection-title {
     font-size: 13px;
   }
@@ -250,30 +261,36 @@ const copy = RESUME_CASE_COPY[project.href];
   @media print {
     .resume-case-body {
       font-size: 11pt;
-      line-height: 1.5;
+      line-height: 1.43;
     }
 
     header {
-      padding-bottom: 3mm;
+      padding-bottom: 2.5mm;
       break-after: avoid;
     }
 
     section {
-      margin-top: 3mm;
+      margin-top: 2.5mm;
     }
 
-    section:has(> .case-decisions) {
+    .case-design {
       break-inside: auto;
     }
 
     .case-section-title,
+    .case-group-title,
     .case-subsection-title {
       break-after: avoid;
     }
 
     .case-points {
-      gap: 1.6mm;
+      gap: 1.2mm;
       break-inside: avoid;
+    }
+
+    .case-decision-group + .case-decision-group,
+    .case-decision-group > .case-points + .case-decisions {
+      margin-top: 2mm;
     }
 
     .case-decisions {
@@ -285,11 +302,16 @@ const copy = RESUME_CASE_COPY[project.href];
     }
 
     .case-decisions > li + li {
-      margin-top: 1.6mm;
+      margin-top: 1.25mm;
+    }
+
+    .case-result {
+      padding-block: 1mm;
+      break-after: avoid;
     }
 
     footer {
-      margin-top: 3mm;
+      margin-top: 2mm;
       padding-top: 1.5mm;
       break-before: avoid;
     }
