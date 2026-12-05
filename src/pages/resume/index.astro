@@ -71,7 +71,7 @@ const printItems = [
       key: contribution.printKey,
       kind: '추가 기여',
       title: contribution.title,
-      description: contribution.description,
+      description: 'description' in contribution ? contribution.description : undefined,
       context: `${experience.company} · ${experience.period}`,
     })),
   ),
@@ -175,7 +175,7 @@ const printVisualProjects = [
                         {experience.additionalContributions.map((contribution) => (
                           <li data-print-key={contribution.printKey}>
                             <strong>{contribution.title}</strong>
-                            <span>{contribution.description}</span>
+                            {'description' in contribution && <span>{contribution.description}</span>}
                           </li>
                         ))}
                       </ul>
@@ -340,7 +340,7 @@ const printVisualProjects = [
                 <span>
                   <small>{item.kind} · {item.context}</small>
                   <strong>{item.title}</strong>
-                  <span class="resume-print-option-description">{item.description}</span>
+                  {item.description && <span class="resume-print-option-description">{item.description}</span>}
                 </span>
               </label>
               <span class="resume-print-order-controls" aria-label={`${item.title} 순서 변경`}>
