@@ -226,7 +226,7 @@ export const RESUME = {
       items: ['MySQL', 'MariaDB', 'PostgreSQL'],
     },
     {
-      label: 'Infra / Delivery',
+      label: 'Infra',
       items: ['AWS EC2', 'S3', 'Docker', 'GitHub Actions', 'OpenTelemetry'],
     },
   ],
