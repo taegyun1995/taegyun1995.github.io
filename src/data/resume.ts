@@ -33,8 +33,12 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        '교정 운영 시스템(ODS)의 결제·공정·외부 연동 백엔드 개발과 EZIS APM 설계 담당',
+        'EZIS APM 설계와 교정 운영 시스템(ODS)의 결제·공정·외부 연동 백엔드 개발 담당',
       additionalContributions: [
+        {
+          printKey: 'experience-0-contribution-ods-operations',
+          title: 'ODS 운영 업무',
+        },
         {
           printKey: 'experience-0-contribution-scrum',
           title: '팀에 스크럼 도입 제안',
