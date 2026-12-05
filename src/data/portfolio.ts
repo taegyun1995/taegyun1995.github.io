@@ -1,5 +1,6 @@
 export const EZIS_APM_CASE_ID = 'ezis-apm-active-requests';
 export const EZIS_APM_PERIOD = '2026.01 ~ 진행 중';
+export const ODS_FULFILLMENT_PERIOD = '2025.09 - 2025.11';
 
 export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
   kind: 'apm-active-request-flow',
@@ -98,7 +99,7 @@ export const PORTFOLIO = {
       id: 'external-integrations',
       navLabel: '풀필먼트',
       context: '위데이터랩 · ODS',
-      period: '2025.09 - 현재',
+      period: ODS_FULFILLMENT_PERIOD,
       title: '출고·포장·배송 책임을 풀필먼트로 분리',
       summary:
         'MES 생산 완료부터 GoodsFlow 배송 완료까지 ODS에서 확인할 수 있게 연동했습니다. 이후 출고·포장·송장·배송의 상태와 조회를 한 모듈로 옮겼습니다.',

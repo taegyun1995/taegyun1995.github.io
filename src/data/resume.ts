@@ -1,4 +1,4 @@
-import { EZIS_APM_ACTIVE_REQUEST_FLOW, EZIS_APM_CASE_ID, EZIS_APM_PERIOD } from '@/data/portfolio';
+import { EZIS_APM_ACTIVE_REQUEST_FLOW, EZIS_APM_CASE_ID, EZIS_APM_PERIOD, ODS_FULFILLMENT_PERIOD } from '@/data/portfolio';
 
 export const RESUME = {
   name: '이태균',
@@ -113,9 +113,29 @@ export const RESUME = {
       href: '/portfolio/#payment-consistency',
     },
     {
+      printKey: 'experience-0-project-2',
+      company: '위데이터랩',
+      period: '2025.12 - 2026.10',
+      title: '교정 공정 3종의 접수·보증 규칙을 V2로 분리',
+      pdfCore: false,
+      resumeBullets: [
+        '기본 공정에 쌓인 접수·보증·상태 분기를 공정별 V2 모델과 API로 분리',
+        '기존 데이터를 V2 모델로 이관하고 미사용 V1 API·엔티티·테이블 정리',
+      ],
+      visualization: {
+        kind: 'process-model',
+        caption: '접수·보증 규칙을 공정별 모델로 이동',
+        before: { title: '기본 공정 경로 하나', detail: '추가 공정 3종의 접수·보증을 조건 분기로 처리' },
+        after: { title: '기본 공정과 추가 공정 모델 분리', detail: '추가 공정마다 접수·보증·상태 전이 관리' },
+        stepsLabel: '데이터 이전 순서',
+        steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
+      },
+      href: '/portfolio/#process-modernization',
+    },
+    {
       printKey: 'experience-0-project-1',
       company: '위데이터랩',
-      period: '2025.09 - 현재',
+      period: ODS_FULFILLMENT_PERIOD,
       title: '출고·포장·배송 책임을 풀필먼트로 분리',
       resumeBullets: [
         'MES 생산과 GoodsFlow 송장·배송을 연동하고, 풀필먼트의 배송 상태 관리와 환자 공정의 완료 판단을 분리',
@@ -145,26 +165,6 @@ export const RESUME = {
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
       href: `/portfolio/#${EZIS_APM_CASE_ID}`,
-    },
-    {
-      printKey: 'experience-0-project-2',
-      company: '위데이터랩',
-      period: '2025.12 - 2026.10',
-      title: '교정 공정 3종의 접수·보증 규칙을 V2로 분리',
-      pdfCore: false,
-      resumeBullets: [
-        '기본 공정에 쌓인 접수·보증·상태 분기를 공정별 V2 모델과 API로 분리',
-        '기존 데이터를 V2 모델로 이관하고 미사용 V1 API·엔티티·테이블 정리',
-      ],
-      visualization: {
-        kind: 'process-model',
-        caption: '접수·보증 규칙을 공정별 모델로 이동',
-        before: { title: '기본 공정 경로 하나', detail: '추가 공정 3종의 접수·보증을 조건 분기로 처리' },
-        after: { title: '기본 공정과 추가 공정 모델 분리', detail: '추가 공정마다 접수·보증·상태 전이 관리' },
-        stepsLabel: '데이터 이전 순서',
-        steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
-      },
-      href: '/portfolio/#process-modernization',
     },
     {
       printKey: 'experience-1-project-0',
