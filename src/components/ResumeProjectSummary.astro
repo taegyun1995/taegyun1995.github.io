@@ -25,7 +25,7 @@ const { project, heading: Heading = 'h4', detailHref } = Astro.props;
   </header>
   {'resumeBullets' in project ? (
     <ul class="resume-project-summary-bullets">
-      {project.resumeBullets.map((bullet) => <li>{bullet}</li>)}
+      {project.resumeBullets.map(({ lead, detail }) => <li><strong>{lead}</strong>{detail}</li>)}
     </ul>
   ) : (
     <p>{project.resumeHighlight}</p>
@@ -100,6 +100,11 @@ const { project, heading: Heading = 'h4', detailHref } = Astro.props;
 
   .resume-project-summary-bullets li + li {
     margin-top: 2px;
+  }
+
+  .resume-project-summary-bullets strong {
+    color: var(--text-strong);
+    font-weight: 650;
   }
 
   .resume-project-summary > :global(figure) {

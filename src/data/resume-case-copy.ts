@@ -9,8 +9,11 @@ interface ResumeCaseCopy {
   role: string;
   decisionGroups: readonly {
     title?: string;
-    context?: { problem: readonly string[] };
-    decisions: readonly { title: string; points: readonly string[] }[];
+    decisions: readonly {
+      title: string;
+      rationale: string;
+      details?: readonly string[];
+    }[];
   }[];
   result: {
     outcome: string;
@@ -26,17 +29,14 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       'PG 승인과 ODS 저장을 한 트랜잭션으로 묶을 수 없어, 승인 뒤 주문 저장만 실패할 수 있었음',
       '승인 웹훅이 겹쳐도 주문·포인트는 한 번만 반영하고, 취소 응답을 잃으면 PG 반영 여부를 확인해야 했음',
     ],
-    role: 'PortOne EasyPay·PayPal 연동, 결제 검증과 웹훅, 주문·포인트 반영 및 보상 취소 구현',
+    role: 'PortOne EasyPay·PayPal 연동, 결제 대조·PayPal 웹훅 서명 검증, 주문·포인트 반영과 보상 취소 구현',
     decisionGroups: [
       {
         title: '운영 서비스 설계',
         decisions: [
           {
             title: 'PG 승인과 내부 반영의 트랜잭션 경계 분리',
-            points: [
-              'PG 승인 검증 후 내부 반영을 트랜잭션으로 처리하고, DB 저장 실패 시 보상 취소 요청',
-              'PG 거래·금액을 대조해 내부 반영하고, PayPal 웹훅은 서명 검증 후 처리',
-            ],
+            rationale: 'PG 승인은 DB 롤백으로 되돌릴 수 없어 거래·금액 검증 후 내부 반영을 커밋하고, 저장 실패 시 보상 취소',
           },
         ],
       },
@@ -45,22 +45,18 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: 'EasyPay 승인 웹훅 재처리와 중복 반영 방지',
-            points: [
-              '웹훅을 먼저 저장하고, 결제 행 잠금 아래 주문·포인트 반영과 이벤트 완료를 함께 커밋',
-            ],
+            rationale: '내부 반영이 롤백된 뒤에도 재개할 수 있도록 웹훅을 먼저 저장하고, 미완료 건은 PG 승인 조회부터 재처리',
+            details: ['결제 행을 잠근 상태에서 주문·포인트 반영과 이벤트 완료를 함께 커밋'],
           },
           {
             title: 'EasyPay 사용자·관리자 취소의 응답 유실 복구',
-            points: [
-              '취소 작업과 요청값을 DB에 먼저 저장하고, 응답 유실 시 PortOne 거래 상태 조회',
-              '전체 취소 확인 시 추가 요청 없이 내부 상태 확정, 조건을 충족한 승인 건만 저장한 요청으로 재시도',
-            ],
+            rationale: '응답 유실만으로 취소 실패를 판단할 수 없어 요청값을 DB에 남기고 재처리 시 PG 거래 상태부터 조회',
+            details: ['전체 취소면 내부 상태만 확정하고, 조건을 충족한 승인 건만 저장한 요청으로 재시도'],
           },
           {
             title: 'PayPal 관리자·보상 취소의 멱등 재처리',
-            points: [
-              'PortOne REST API V2의 멱등 키·본문을 보관하고, 보장 기간이 지난 작업은 PG 취소 내역부터 대조',
-            ],
+            rationale: '재시도를 같은 요청으로 처리하도록 첫 호출 전에 멱등 키·본문을 저장하고 보장 기간 안에는 재사용',
+            details: ['보장 기간이 지나면 POST 전에 PG 취소 내역부터 대조하고, 취소 확인 시 추가 요청 없이 내부 상태 확정'],
           },
         ],
       },
@@ -84,9 +80,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: 'MES 생산 진행과 GoodsFlow 배송 상태를 ODS에 반영',
-            points: [
-              '생산 콜백과 배송 웹훅·추적 응답을 내부 상태에 매핑하고 발송 당시 수취 주소와 배송 이력을 저장',
-            ],
+            rationale: '생산·배송 진행은 외부에서 바뀌므로 콜백·웹훅·추적 응답을 ODS 상태로 매핑하고 발송 당시 주소·배송 이력 저장',
           },
         ],
       },
@@ -95,27 +89,19 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '포장 완료와 배송 계획 생성을 첫 이전 단위로 선정',
-            points: [
-              '같은 트랜잭션인 포장 완료와 배송 계획 생성을 함께 옮기고, 이전 전후 API 응답과 상태 전이를 대조',
-            ],
+            rationale: '포장 완료와 배송 계획 생성은 한 트랜잭션으로 반영돼 함께 옮기고, 이전 전후 API 응답과 상태 전이를 대조',
           },
           {
             title: '출고·배송 상태와 환자 공정 완료 판단 분리',
-            points: [
-              '생산계획 ID로 배송 결과를 전달하고, 남은 배송과 보증 기간에 따른 완료 판단을 환자 공정에 유지',
-            ],
+            rationale: '남은 장치 배송과 보증을 함께 봐야 해 생산계획 ID로 배송 결과를 전달하고, 완료 판단은 환자 공정에 유지',
           },
           {
             title: '생산 전달 취소 시 다른 배송 계획 보존',
-            points: [
-              '송장 출력 전 취소에서 다른 계획이 참조하는 배송 건을 유지하고, 마지막 계획을 취소할 때 배송 건 삭제',
-            ],
+            rationale: '여러 계획이 한 배송 건을 공유해 송장 출력 전 취소는 해당 계획만 정리하고, 마지막 계획 취소 시 배송 건 삭제',
           },
           {
             title: '동시 출고·포장 요청의 중복 생성 방지',
-            points: [
-              'DB 갱신 조건에 대기 상태를 포함하고, 실제로 전이에 성공한 요청만 후속 계획과 이력을 함께 저장',
-            ],
+            rationale: '동시 요청이 같은 상태를 읽을 수 있어 대기 상태인 행만 갱신하고, 전이에 성공한 요청만 후속 계획·이력을 함께 저장',
           },
         ],
       },
@@ -137,14 +123,12 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '공정마다 상태와 진입 조건을 별도로 관리',
-            points: [
-              '접수와 보증 규칙을 공정별 모델로 이동',
-              '치료계획서·생산계획 API를 각 공정의 상태 흐름에 맞춰 분리',
-            ],
+            rationale: '공정마다 접수 조건과 보증 횟수가 달라 기본 공정의 분기를 늘리는 대신 상태와 허용 규칙을 공정별 모델로 이동',
+            details: ['치료계획서·생산계획 API도 각 공정에서 허용하는 상태 전이에 맞춰 분리'],
           },
           {
-            title: '새 공정 모델에 맞춰 기존 데이터 이관',
-            points: ['신규 모델 도입 → 기존 데이터 이전 → 미사용 구조 제거 순으로 진행'],
+            title: '기존 데이터를 이관한 뒤 미사용 V1 구조 제거',
+            rationale: '기존 공정 기록을 새 모델에서 이어 쓸 수 있도록 공정별 V2 모델을 먼저 마련하고, 데이터 이관을 마친 뒤 미사용 구조 제거',
           },
         ],
       },
@@ -166,18 +150,19 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '실행계획에서 Full Table Scan 확인',
-            points: [
-              '날짜 컬럼을 포함한 복합 인덱스가 있는데도 테이블 전체를 읽는 실행계획 확인',
-              '같은 달을 찾을 때 날짜 컬럼 자체가 아니라 TO_CHAR의 결과를 비교하던 조건 확인',
-            ],
+            rationale: '날짜가 포함된 복합 인덱스가 있는데도 스캔이 발생해 WHERE 절을 대조하고, TO_CHAR로 날짜를 변환한 값과 비교하는 조건으로 원인을 좁힘',
           },
           {
             title: '연·월 문자열 비교를 날짜 범위 조건으로 변경',
-            points: ['날짜 컬럼을 직접 비교해 인덱스로 조회 대상 월을 탐색하도록 수정'],
+            rationale: '월 단위 조회의 포함 범위를 유지하면서 날짜 인덱스를 쓸 수 있도록 월 시작 이상·다음 달 시작 미만으로 직접 비교',
           },
           {
             title: '기존 복합 인덱스의 날짜 컬럼을 선두로 재배치',
-            points: ['월 조회에서 날짜 범위를 먼저 좁힐 수 있도록 인덱스 컬럼 순서 조정'],
+            rationale: '월 조회에서 날짜 범위를 먼저 좁히도록 기존 복합 인덱스의 맨 앞에 날짜 컬럼 배치',
+            details: [
+              '가정 데이터에서 TO_CHAR 조건은 날짜 선두 인덱스가 있어도 ALL, 날짜 범위 조건 적용 후에는 range로 바뀌고 읽은 행이 4,419,072 → 120,960으로 감소',
+              '같은 월 조회에서 측정소 선두는 측정소별로 ref 접근해 날짜 선두의 range 접근보다 더 많은 행을 읽음',
+            ],
           },
         ],
       },
@@ -198,61 +183,45 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     decisionGroups: [
       {
         title: 'Agent 설계 · 요청 종료 전 SQL·스레드 진단',
-        context: {
-          problem: [
-            '요청 스레드가 재사용되고 JDBC는 다른 스레드에서도 실행돼 스레드로 요청을 식별하기 어려웠음',
-            '소규모 팀이 관리할 자체 계측 코드 범위와 JVM의 수집 부담, gRPC 수신 크기 상한을 고려해야 했음',
-          ],
-        },
         decisions: [
           {
+            title: '자체 HTTP·JDBC 기본 계측을 OpenTelemetry로 전환',
+            rationale: '소규모 팀이 관리할 계측 코드 범위를 줄이기 위해 기본 계측은 OTel에 맡기고, 진행 중 요청 진단은 EZIS 확장에 구현',
+            details: ['JDBC Span의 이전·신규 SQL 속성을 모두 처리'],
+          },
+          {
             title: '실행 중인 JDBC 호출을 원래 요청에 연결',
-            points: [
-              '부모 Span 문맥으로 JDBC 호출을 원래 요청에 연결하고 실제 JDBC 실행 스레드의 스택 수집',
-              '같은 요청이 스레드를 점유한 연속 샘플에서만 CPU 시간 차 계산',
+            rationale: '스레드 풀에서 스레드가 재사용되고 JDBC가 다른 스레드에서 실행될 수 있어 부모 Span 문맥으로 원래 요청에 연결',
+            details: [
+              'JDBC 실행 스레드의 스택을 수집하고, 같은 요청이 점유한 연속 샘플에서만 CPU 시간 차 계산',
               'JDBC 마스킹이 활성화된 경우에만 마스킹된 SQL 텍스트 포함',
             ],
           },
           {
             title: '활성 요청 목록은 유지하며 상세 수집에 상한 적용',
-            points: [
-              '요청 시작 이벤트로 활성 목록에 등록하고 수집 상한은 SQL·스택 등 상세에 적용',
+            rationale: '활성 목록을 유지하면서 JVM 수집 부담을 제한하도록 시작 이벤트로 목록을 관리하고 SQL·스택 상세에만 상한 적용',
+            details: [
               '3초 이상 진행 중인 요청을 3초마다 기본 30건까지 상세 수집하고, 직전 전송이 진행 중이면 해당 주기의 상세 수집 생략',
               'OTLP 배치는 gRPC 수신 상한에 맞춰 압축 전 4 MiB 이하로 나눠 전송',
-            ],
-          },
-          {
-            title: '자체 HTTP·JDBC 기본 계측을 OTel로 전환',
-            points: [
-              'HTTP·JDBC 자동 계측을 OTel에 맡겨 소규모 팀이 직접 관리하는 계측 코드 범위 축소',
-              '진행 중 요청 진단은 EZIS 확장에 두고, JDBC Span의 이전·신규 SQL 속성 모두 지원',
             ],
           },
         ],
       },
       {
         title: 'APM 서버 설계',
-        context: {
-          problem: [
-            '같은 Trace에 여러 요청이 속할 수 있어 Trace ID만으로는 개별 요청을 구분하기 어려웠음',
-            '먼저 수집한 진행 스냅샷이 완료 신호보다 늦게 도착할 수 있었음',
-          ],
-        },
         decisions: [
           {
             title: '진행 중 상태와 완료 이력의 처리 경로 분리',
-            points: [
-              '기존 OTLP 경로에서 시작·진행·완료 이벤트를 구분',
-              '시작은 활성 목록에 등록하고, 진행은 메모리의 최신 상세를 갱신해 WAS로 전달',
-              '완료 Span을 받으면 요청을 활성 목록에서 제거하고 집계와 PostgreSQL 이력에 반영',
+            rationale: '기존 완료 집계에는 진행 상태를 섞지 않으면서 화면에는 최신 상태를 제공해야 해 OTLP 이벤트를 단계별로 분기',
+            details: [
+              '시작은 활성 목록에 등록, 진행은 메모리의 최신 상세를 갱신해 WAS로 전달',
+              '완료 Span으로 활성 목록에서 제거하고 집계와 PostgreSQL 이력에 반영',
             ],
           },
           {
             title: '요청 키와 샘플 순번으로 역순 도착 처리',
-            points: [
-              'Trace ID와 진입 Span ID를 함께 사용해 같은 Trace 안의 여러 요청을 구분',
-              '활성 요청의 더 큰 순번만 반영해 오래된 샘플의 덮어쓰기와 완료 요청 재활성화 방지',
-            ],
+            rationale: '한 Trace에 여러 요청이 속할 수 있어 Trace ID와 진입 Span ID를 함께 쓰고, 도착 순서 대신 샘플 순번으로 최신 여부 판단',
+            details: ['활성 요청의 더 큰 순번만 반영해 오래된 샘플의 덮어쓰기와 완료 요청 재활성화 방지'],
           },
         ],
       },

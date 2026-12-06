@@ -46,7 +46,7 @@ const projectPrintItems = employmentProjects.map((project) => ({
   key: project.printKey,
   kind: detailedProjectKeys.has(project.printKey) ? '프로젝트' : '프로젝트 요약',
   title: project.title,
-  description: project.resumeBullets[0],
+  description: project.resumeBullets[0].lead + project.resumeBullets[0].detail,
   context: `${project.company} · ${project.period}`,
 }));
 
@@ -246,7 +246,7 @@ const printVisualProjects = [
               <span>{project.company}</span>
             </div>
             <ul class="resume-print-overview-bullets">
-              {project.resumeBullets.map((bullet) => <li>{bullet}</li>)}
+              {project.resumeBullets.map(({ lead, detail }) => <li><strong>{lead}</strong>{detail}</li>)}
             </ul>
           </li>
         ))}

@@ -7,7 +7,7 @@ export const RESUME = {
   summary:
     '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM 전체 아키텍처를 주도했고, 월 단위 조회를 약 460초에서 3.4초로 줄였습니다.',
   resumeSummary:
-    '결제·주문 정합성과 출고·배송 연동을 담당하고, 요청이 끝나기 전에 SQL과 스레드를 확인하는 EZIS APM 설계를 주도',
+    '결제·주문 정합성과 출고·배송 연동을 담당하고, 진행 중 요청의 SQL·스레드를 진단하는 EZIS APM 설계를 주도',
   contacts: [
     {
       label: 'Email',
@@ -86,9 +86,18 @@ export const RESUME = {
       period: '2026.03 - 2026.05',
       title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
       resumeBullets: [
-        'EasyPay·PayPal 승인 검증·웹훅 연동, 승인 후 내부 저장 실패에 대비한 보상 취소 구현',
-        '승인 웹훅을 먼저 저장하고 결제 행 잠금으로 주문·포인트 중복 반영 방지',
-        'PayPal 취소 응답 유실을 로컬에서 재현하고, PG 취소 확인 후 추가 요청 없이 결제·주문 상품 취소 확정',
+        {
+          lead: 'EasyPay 승인 웹훅을 먼저 저장',
+          detail: '해 중단 뒤 재처리하고, 결제 행 잠금으로 주문·포인트 중복 반영 방지',
+        },
+        {
+          lead: 'PayPal 취소 작업·멱등 키를 미리 저장',
+          detail: '하고, 응답 유실 시 PG에서 취소를 확인해 추가 요청 없이 확정',
+        },
+        {
+          lead: '로컬 PG HTTP 스텁으로 실패 흐름 재현',
+          detail: ' · 중복 웹훅과 취소 응답 유실 후 주문·포인트·취소 상태 검증',
+        },
       ],
       visualization: {
         kind: 'payment-flow',
@@ -119,8 +128,14 @@ export const RESUME = {
       title: '교정 공정 3종의 접수·보증 규칙을 V2로 분리',
       pdfCore: false,
       resumeBullets: [
-        '기본 공정에 쌓인 접수·보증·상태 분기를 공정별 V2 모델과 API로 분리',
-        '기존 데이터를 V2 모델로 이관하고 미사용 V1 API·엔티티·테이블 정리',
+        {
+          lead: '접수·보증·상태 전이를 공정별로 관리',
+          detail: '하도록 기본 공정에 쌓인 조건 분기를 V2 모델과 API로 분리',
+        },
+        {
+          lead: '기존 데이터를 V2 모델로 이관',
+          detail: '한 뒤 미사용 V1 API·엔티티·테이블 제거',
+        },
       ],
       visualization: {
         kind: 'process-model',
@@ -138,9 +153,18 @@ export const RESUME = {
       period: ODS_FULFILLMENT_PERIOD,
       title: '출고·포장·배송 책임을 풀필먼트로 분리',
       resumeBullets: [
-        'MES 생산과 GoodsFlow 송장·배송을 연동하고, 풀필먼트의 배송 상태 관리와 환자 공정의 완료 판단을 분리',
-        '기존 API·DB 스키마를 유지하며 대기 상태인 행만 갱신해 후속 계획·이력 중복 생성 방지',
-        'GoodsFlow 출고지 조회에서 연속 503을 로컬 재현하고, 자체 서킷브레이커로 외부 호출 20건 → 3건',
+        {
+          lead: '배송 상태 관리와 환자 공정의 완료 판단을 분리',
+          detail: '하고, MES 생산과 GoodsFlow 송장·배송 흐름 연동',
+        },
+        {
+          lead: '기존 API·DB 스키마 유지',
+          detail: ' · 대기 상태인 행만 갱신해 동시 요청에도 후속 계획·이력 중복 생성 방지',
+        },
+        {
+          lead: '로컬 실험에서 외부 호출 20건 → 3건',
+          detail: ' · GoodsFlow 출고지 조회의 연속 503을 재현해 자체 서킷브레이커 적용',
+        },
       ],
       visualization: {
         kind: 'fulfillment-map',
@@ -160,8 +184,14 @@ export const RESUME = {
       period: EZIS_APM_PERIOD,
       title: 'EZIS APM 설계 · 요청 종료 전 SQL·스레드 진단',
       resumeBullets: [
-        '전체 아키텍처 설계를 주도하고, Java Agent 확장·Receiver 상태 처리·WAS 활성 요청 조회를 직접 구현',
-        '자체 HTTP·JDBC 기본 계측을 OpenTelemetry로 전환해 소규모 팀이 유지보수할 계측 코드 범위 축소',
+        {
+          lead: '전체 아키텍처 설계 주도',
+          detail: ' · Agent 수집부터 Receiver 상태 갱신과 WAS 활성 요청 조회까지 직접 구현',
+        },
+        {
+          lead: 'HTTP·JDBC 자동 계측을 OpenTelemetry로 전환',
+          detail: '해 자체 계측 코드를 줄이고, EZIS 확장으로 요청 진단 구현',
+        },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
       href: `/portfolio/#${EZIS_APM_CASE_ID}`,
@@ -172,8 +202,14 @@ export const RESUME = {
       period: '2024.04',
       title: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
       resumeBullets: [
-        '월평균 12만 건 이상 적재되는 측정 데이터의 월 조회가 기존 복합 인덱스를 쓰지 않고 전체를 읽는 문제 확인',
-        'TO_CHAR 날짜 조건을 범위 조건으로 바꾸고 날짜 컬럼을 기존 복합 인덱스 선두로 재배치',
+        {
+          lead: '실행계획에서 Full Table Scan 확인',
+          detail: ' · 월평균 12만 건 이상 적재되는 데이터에서 기존 인덱스 미사용 원인 진단',
+        },
+        {
+          lead: 'TO_CHAR 연·월 비교를 날짜 범위로 전환',
+          detail: '하고, 기존 복합 인덱스의 날짜 컬럼을 선두로 재배치',
+        },
       ],
       visualization: {
         kind: 'performance',

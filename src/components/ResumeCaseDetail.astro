@@ -51,20 +51,14 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     {copy.decisionGroups.map((group) => (
       <div class="case-decision-group">
         {group.title && <SubsectionTitle class="case-group-title">{group.title}</SubsectionTitle>}
-        {group.context && (
-          <ul class="case-group-context">
-            {group.context.problem.map((point) => <li>{point}</li>)}
-          </ul>
-        )}
         <ul class="case-decisions">
-          {group.decisions.map(({ title, points }) => (
+          {group.decisions.map(({ title, rationale, details }) => (
             <li>
               <strong>{title}</strong>
-              {points.length === 1 ? (
-                <p class="case-decision-detail">{points[0]}</p>
-              ) : (
+              <p class="case-decision-detail">{rationale}</p>
+              {details && (
                 <ul class="case-decision-points">
-                  {points.map((point) => <li>{point}</li>)}
+                  {details.map((point) => <li>{point}</li>)}
                 </ul>
               )}
             </li>
@@ -157,20 +151,7 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     font-weight: 750;
   }
 
-  .case-group-context {
-    margin: 0;
-    padding: 0;
-    color: var(--muted);
-    font-size: 10pt;
-    list-style: none;
-  }
-
-  .case-group-context > li + li {
-    margin-top: 0.5mm;
-  }
-
-  .case-decision-group + .case-decision-group,
-  .case-group-context + .case-decisions {
+  .case-decision-group + .case-decision-group {
     margin-top: 3mm;
   }
 
@@ -326,19 +307,6 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
       font-size: 13px;
     }
 
-    .resume-web-case .case-group-context {
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .resume-web-case .case-group-context > li + li {
-      margin-top: 2px;
-    }
-
-    .resume-web-case .case-group-context + .case-decisions {
-      margin-top: 10px;
-    }
-
     .resume-web-case .case-decision-group + .case-decision-group {
       margin-top: 16px;
       padding-top: 14px;
@@ -412,8 +380,7 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
       break-inside: avoid;
     }
 
-    .case-decision-group + .case-decision-group,
-    .case-group-context + .case-decisions {
+    .case-decision-group + .case-decision-group {
       margin-top: 2mm;
     }
 
@@ -427,6 +394,11 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
     .case-decisions > li + li {
       margin-top: 1.25mm;
+    }
+
+    .case-decision-detail,
+    .case-decision-points {
+      margin-top: 0.5mm;
     }
 
     .case-result {
