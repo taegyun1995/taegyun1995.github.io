@@ -1,6 +1,4 @@
 ---
-import { ChevronDown } from '@lucide/astro';
-
 import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
 import type { PORTFOLIO } from '@/data/portfolio';
 import { RESUME_CASE_COPY } from '@/data/resume-case-copy';
@@ -16,9 +14,7 @@ const { project, caseStudy, forPrint = false } = Astro.props;
 const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
 const SubsectionTitle = forPrint ? 'h4' : 'h5';
-const DesignSection = forPrint ? 'section' : 'details';
 const copy = RESUME_CASE_COPY[project.href];
-const decisionCount = copy.decisionGroups.reduce((count, group) => count + group.decisions.length, 0);
 ---
 
 <div class:list={['resume-case-body', { 'resume-web-case': !forPrint }]}>
@@ -48,20 +44,8 @@ const decisionCount = copy.decisionGroups.reduce((count, group) => count + group
     </section>
   </div>
 
-  <DesignSection class="case-design">
-    {forPrint ? (
-      <SectionTitle class="case-section-title">설계 판단</SectionTitle>
-    ) : (
-      <summary class="case-design-summary">
-        <SectionTitle class="case-section-title">설계 판단</SectionTitle>
-        <span class="case-design-count">{decisionCount}개 항목</span>
-        <span class="case-design-toggle" aria-hidden="true">
-          <span class="case-design-toggle-closed">펼치기</span>
-          <span class="case-design-toggle-open">접기</span>
-          <ChevronDown size={15} />
-        </span>
-      </summary>
-    )}
+  <section class="case-design">
+    <SectionTitle class="case-section-title">설계 판단</SectionTitle>
     {copy.decisionGroups.map((group) => (
       <div class="case-decision-group">
         {group.title && <SubsectionTitle class="case-group-title">{group.title}</SubsectionTitle>}
@@ -86,7 +70,7 @@ const decisionCount = copy.decisionGroups.reduce((count, group) => count + group
         </ul>
       </div>
     ))}
-  </DesignSection>
+  </section>
 
   <section class:list={['case-result', { 'case-result-verification': copy.localVerification }]}>
     <SectionTitle class="case-section-title">{copy.localVerification ? '검증 결과' : '결과'}</SectionTitle>
@@ -307,8 +291,7 @@ const decisionCount = copy.decisionGroups.reduce((count, group) => count + group
 
     .resume-web-case .case-context {
       display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-      gap: 18px 24px;
+      gap: 14px;
       margin-top: 20px;
       padding-block: 16px;
       border-block: 1px solid var(--line);
@@ -318,84 +301,14 @@ const decisionCount = copy.decisionGroups.reduce((count, group) => count + group
       margin: 0;
     }
 
-    .resume-web-case .case-context > section + section {
-      padding-inline-start: 24px;
-      border-inline-start: 1px solid var(--line);
-    }
-
     .resume-web-case .case-section-title {
       margin-bottom: 6px;
       color: var(--text-strong);
       font-size: 14px;
     }
 
-    .resume-web-case .case-design {
-      margin-top: 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .resume-web-case .case-design[open] {
-      padding-bottom: 18px;
-    }
-
-    .resume-web-case .case-design-summary {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      padding-block: 13px;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .resume-web-case .case-design-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .resume-web-case .case-design-summary:focus-visible {
-      border-radius: 4px;
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .resume-web-case .case-design-summary .case-section-title {
-      margin: 0;
-    }
-
-    .resume-web-case .case-design-summary:hover .case-section-title {
-      color: var(--accent);
-    }
-
-    .resume-web-case .case-design-count {
-      color: var(--subtle);
-      font-size: 12px;
-    }
-
-    .resume-web-case .case-design-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      margin-inline-start: auto;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 650;
-    }
-
-    .resume-web-case .case-design-toggle :global(svg) {
-      align-self: center;
-      transition: transform 0.15s ease;
-    }
-
-    .resume-web-case .case-design[open] .case-design-toggle :global(svg) {
-      transform: rotate(180deg);
-    }
-
-    .resume-web-case .case-design-toggle-open,
-    .resume-web-case .case-design[open] .case-design-toggle-closed {
-      display: none;
-    }
-
-    .resume-web-case .case-design[open] .case-design-toggle-open {
-      display: inline;
+    .resume-web-case .case-design > .case-section-title {
+      margin-bottom: 10px;
     }
 
     .resume-web-case .case-group-title {
@@ -443,19 +356,6 @@ const decisionCount = copy.decisionGroups.reduce((count, group) => count + group
 
     .resume-web-case .case-result-verification {
       background: transparent;
-    }
-  }
-
-  @media screen and (max-width: 680px) {
-    .resume-web-case .case-context {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 12px;
-      margin-top: 16px;
-    }
-
-    .resume-web-case .case-context > section + section {
-      padding-inline-start: 0;
-      border-inline-start: 0;
     }
   }
 
