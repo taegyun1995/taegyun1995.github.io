@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight } from '@lucide/astro';
 
 import type { RESUME } from '@/data/resume';
 
@@ -8,17 +8,16 @@ type Project = (typeof RESUME.projects)[number] | (typeof RESUME.personalProject
 interface Props {
   project: Project & { printKey: string };
   heading?: 'h3' | 'h4';
-  detailHref?: string;
 }
 
-const { project, heading: Heading = 'h4', detailHref } = Astro.props;
+const { project, heading: Heading = 'h4' } = Astro.props;
 ---
 
 <article class="resume-project-summary" data-print-key={project.printKey}>
   <header>
     <Heading>
-      <a href={detailHref ?? project.href} data-portfolio-link={new URL(project.href, Astro.site).href}>
-        {project.title} {detailHref ? <ArrowDown size={13} aria-hidden="true" /> : <ArrowUpRight size={13} aria-hidden="true" />}
+      <a href={project.href} data-portfolio-link={new URL(project.href, Astro.site).href}>
+        {project.title} <ArrowUpRight size={13} aria-hidden="true" />
       </a>
     </Heading>
     <p>{project.period}{'role' in project && ` · ${project.role}`}</p>
@@ -37,11 +36,6 @@ const { project, heading: Heading = 'h4', detailHref } = Astro.props;
     min-width: 0;
     padding-block: 12px;
     border-top: 1px solid var(--line);
-  }
-
-  :global(.resume-entry-projects) .resume-project-summary {
-    padding-block: 0;
-    border: 0;
   }
 
   header {

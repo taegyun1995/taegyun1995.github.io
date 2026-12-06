@@ -85,6 +85,12 @@ export const RESUME = {
       company: '위데이터랩',
       period: '2026.03 - 2026.05',
       title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
+      careerHighlights: [
+        {
+          lead: 'PortOne EasyPay·PayPal 결제 연동',
+          detail: ' · 로컬에서 EasyPay 중복 웹훅의 주문·포인트 1회 반영과 PayPal 취소 응답 유실 뒤 추가 요청 없는 취소 확정을 검증',
+        },
+      ],
       resumeBullets: [
         {
           lead: 'EasyPay 승인 웹훅을 먼저 저장',
@@ -127,6 +133,12 @@ export const RESUME = {
       period: '2025.12 - 2026.10',
       title: '교정 공정 3종의 접수·보증 규칙을 V2로 분리',
       pdfCore: false,
+      careerHighlights: [
+        {
+          lead: '교정 공정 3종의 접수·보증 규칙을 공정별로 분리',
+          detail: '하고, 기존 데이터를 V2로 이관한 뒤 미사용 V1 구조 제거',
+        },
+      ],
       resumeBullets: [
         {
           lead: '접수·보증·상태 전이를 공정별로 관리',
@@ -152,6 +164,17 @@ export const RESUME = {
       company: '위데이터랩',
       period: ODS_FULFILLMENT_PERIOD,
       title: '출고·포장·배송 책임을 풀필먼트로 분리',
+      careerHighlights: [
+        {
+          lead: '출고·포장·배송을 풀필먼트로 분리',
+          detail: '하면서 기존 API·DB 스키마를 유지하고, MES 생산과 GoodsFlow 송장·배송 흐름 연동',
+        },
+        {
+          lead: '연속 503 로컬 실험에서 외부 호출 20건 → 3건',
+          detail: ' · GoodsFlow 출고지 조회에 Java로 구현한 서킷브레이커 적용',
+          href: '/portfolio/#goodsflow-circuit-breaker',
+        },
+      ],
       resumeBullets: [
         {
           lead: '배송 상태 관리와 환자 공정의 완료 판단을 분리',
@@ -183,6 +206,12 @@ export const RESUME = {
       company: '위데이터랩',
       period: EZIS_APM_PERIOD,
       title: 'EZIS APM 설계 · 요청 종료 전 SQL·스레드 진단',
+      careerHighlights: [
+        {
+          lead: 'EZIS APM 전체 아키텍처 설계 주도',
+          detail: ' · 진행 중 요청의 SQL·스레드를 Agent에서 수집하고 운영 화면에서 조회하는 흐름 구현',
+        },
+      ],
       resumeBullets: [
         {
           lead: '전체 아키텍처 설계 주도',
@@ -201,6 +230,12 @@ export const RESUME = {
       company: '지오아이티',
       period: '2024.04',
       title: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
+      careerHighlights: [
+        {
+          lead: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
+          detail: ' · 운영 서비스의 실행계획을 근거로 날짜 범위 조건과 복합 인덱스 순서 조정',
+        },
+      ],
       resumeBullets: [
         {
           lead: '실행계획에서 Full Table Scan 확인',

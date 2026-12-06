@@ -2,6 +2,7 @@
 import {
   ArrowDown,
   ArrowUp,
+  ArrowUpRight,
   FileText,
   GripVertical,
   ListChecks,
@@ -150,11 +151,22 @@ const printVisualProjects = [
                   <p class="resume-organization">{experience.organization}</p>
                   <p>{experience.description}</p>
 
-                  <ul class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
-                    {experience.projects.map((project) => (
-                      <li><ResumeProjectSummary project={project} detailHref={resumeDetailLinks.get(project.href)} /></li>
-                    ))}
-                  </ul>
+                  {experience.projects.length > 0 && (
+                    <ul class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
+                      {experience.projects.flatMap((project) => project.careerHighlights.map((highlight) => {
+                        const portfolioHref = 'href' in highlight ? highlight.href : project.href;
+                        const href = 'href' in highlight ? highlight.href : resumeDetailLinks.get(project.href) ?? project.href;
+                        const Icon = href.startsWith('#') ? ArrowDown : ArrowUpRight;
+                        return (
+                          <li data-career-project-key={project.printKey}>
+                            <a href={href} data-portfolio-link={new URL(portfolioHref, Astro.site).href}>
+                              <strong>{highlight.lead}</strong>{highlight.detail} <Icon size={12} aria-hidden="true" />
+                            </a>
+                          </li>
+                        );
+                      }))}
+                    </ul>
+                  )}
 
                   {experience.additionalContributions.length > 0 && (
                     <div class="resume-additional-contributions">
@@ -234,27 +246,15 @@ const printVisualProjects = [
     <p class="resume-print-skill-summary" data-resume-print-skill-summary={skillsPrintKey} hidden>
       <strong>핵심 기술</strong> Java · Spring Boot · Spring Data JPA · MariaDB · PostgreSQL · OpenTelemetry
     </p>
-    <section class="resume-print-overview" data-resume-print-overview hidden>
-      <h2>실무 프로젝트</h2>
-      <ul>
-        {employmentProjects.map((project) => (
-          <li data-overview-key={project.printKey}>
-            <div class="resume-print-overview-label">
-              <h3>
-                <a href={new URL(project.href, Astro.site).href}>{project.title}</a>
-              </h3>
-              <span>{project.company}</span>
-            </div>
-            <ul class="resume-print-overview-bullets">
-              {project.resumeBullets.map(({ lead, detail }) => <li><strong>{lead}</strong>{detail}</li>)}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </section>
     <h2 class="resume-print-heading">프로젝트와 기술</h2>
     <div class="resume-print-freeform-list" data-resume-print-document></div>
   </section>
+
+  {employmentProjects.map((project) => (
+    <template data-print-project-summary-key={project.printKey}>
+      <ResumeProjectSummary project={project} />
+    </template>
+  ))}
 
   {resumeCases.map(({ caseStudy, project }) => (
     <template data-print-case-key={project.printKey}>
@@ -381,12 +381,13 @@ const printVisualProjects = [
   const printCount = document.querySelector<HTMLOutputElement>('.resume-print-count');
   const printOptionList = document.querySelector<HTMLOListElement>('.resume-print-option-list');
   const printExperience = document.querySelector<HTMLElement>('[data-resume-print-experience]');
-  const printOverview = document.querySelector<HTMLElement>('[data-resume-print-overview]');
   const printSkillSummary = document.querySelector<HTMLElement>('[data-resume-print-skill-summary]');
   const printDocument = document.querySelector<HTMLElement>('[data-resume-print-document]');
   const printDetail = document.querySelector<HTMLInputElement>('input[name="resume-print-detail"]');
-  const overviewRows = Array.from(document.querySelectorAll<HTMLElement>('[data-overview-key]'));
-  const overviewKeys = new Set(overviewRows.map((row) => row.dataset.overviewKey));
+  const projectSummaries = new Map(
+    Array.from(document.querySelectorAll<HTMLTemplateElement>('template[data-print-project-summary-key]'))
+      .map((template) => [template.dataset.printProjectSummaryKey ?? '', template.content.firstElementChild]),
+  );
   const caseTemplates = new Map(
     Array.from(document.querySelectorAll<HTMLTemplateElement>('template[data-print-case-key]'))
       .map((template) => [template.dataset.printCaseKey ?? '', template]),
@@ -491,7 +492,7 @@ const printVisualProjects = [
   };
 
   const buildPrintDocument = () => {
-    if (!printDocument || !printExperience || !printOverview) return;
+    if (!printDocument || !printExperience) return;
 
     const selectedKeySet = new Set(getSelectedPrintKeys());
     const printOrder = getPrintOrder().filter((key) => selectedKeySet.has(key));
@@ -499,14 +500,9 @@ const printVisualProjects = [
     document.documentElement.dataset.printLayout = detailed
       ? 'detailed'
       : selectedKeySet.size <= 6 ? 'compact' : 'full';
-    printOverview.hidden = !detailed;
     if (printSkillSummary) {
       printSkillSummary.hidden = !detailed || !selectedKeySet.has(printSkillSummary.dataset.resumePrintSkillSummary ?? '');
     }
-
-    overviewRows.forEach((row) => {
-      row.hidden = !selectedKeySet.has(row.dataset.overviewKey ?? '');
-    });
 
     const experienceSource = document.querySelector<HTMLElement>('#resume-experience');
     const experience = experienceSource?.cloneNode(true) as HTMLElement | null;
@@ -515,8 +511,25 @@ const printVisualProjects = [
       experience.removeAttribute('id');
       experience.removeAttribute('aria-labelledby');
       experience.querySelector('h2')?.removeAttribute('id');
-      experience.querySelectorAll('.resume-entry-projects, .resume-additional-contributions')
+      experience.querySelectorAll('.resume-additional-contributions')
         .forEach((item) => item.remove());
+      experience.querySelectorAll<HTMLUListElement>('.resume-entry-projects').forEach((list) => {
+        if (!detailed) {
+          list.remove();
+          return;
+        }
+
+        list.removeAttribute('id');
+        list.querySelectorAll<HTMLLIElement>('[data-career-project-key]').forEach((item) => {
+          if (!selectedKeySet.has(item.dataset.careerProjectKey ?? '')) {
+            item.remove();
+            return;
+          }
+          const link = item.querySelector<HTMLAnchorElement>('[data-portfolio-link]');
+          if (link?.dataset.portfolioLink) link.href = link.dataset.portfolioLink;
+        });
+        if (list.childElementCount === 0) list.remove();
+      });
     }
 
     printExperience.replaceChildren(...(experience ? [experience] : []));
@@ -532,9 +545,10 @@ const printVisualProjects = [
         return;
       }
 
-      if (detailed && overviewKeys.has(printKey)) return;
+      const projectSummary = projectSummaries.get(printKey);
+      if (detailed && projectSummary) return;
 
-      const source = document.querySelector<HTMLElement>(`[data-print-key="${printKey}"]`);
+      const source = projectSummary ?? document.querySelector<HTMLElement>(`[data-print-key="${printKey}"]`);
       const option = printOptionRows.find((row) => row.dataset.printKey === printKey);
       if (!source || !option) return;
 
