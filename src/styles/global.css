@@ -5218,9 +5218,28 @@ html[data-theme='dark'] .astro-code span {
   border-bottom: 1px solid var(--line-strong);
 }
 
-.resume-document-intro,
 .portfolio-document-intro {
   max-width: 860px;
+}
+
+.resume-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  column-gap: 18px;
+}
+
+.resume-identity > .resume-contact-list {
+  grid-column: 1;
+}
+
+.resume-photo-slot {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  inline-size: 84px;
+  aspect-ratio: 3 / 4;
+  border: 1px dashed var(--line-strong);
 }
 
 .resume-document-intro > .section-kicker,
@@ -5713,6 +5732,19 @@ html[data-theme='dark'] .astro-code span {
     font-size: 34px;
   }
 
+  .resume-identity {
+    column-gap: 12px;
+  }
+
+  .resume-identity > .resume-contact-list {
+    grid-column: 1 / -1;
+  }
+
+  .resume-photo-slot {
+    grid-row: 1;
+    inline-size: clamp(52px, 16vw, 64px);
+  }
+
   .resume-document-layout .resume-section {
     padding-block: 23px;
   }
@@ -5823,6 +5855,10 @@ html[data-theme='dark'] .astro-code span {
   .resume-document-header .resume-contact-list a,
   .portfolio-document-header .resume-contact-list a {
     font-size: 10.5px;
+  }
+
+  .resume-photo-slot {
+    inline-size: 19mm;
   }
 
   .portfolio-document-layout {
@@ -5985,6 +6021,10 @@ html[data-theme='dark'] .astro-code span {
 
   html[data-print-layout='detailed'] .resume-document-header .resume-page-role {
     font-size: 11pt;
+  }
+
+  html[data-print-layout='detailed'] .resume-photo-slot {
+    inline-size: 24mm;
   }
 
   html[data-print-layout='detailed'] .resume-document-header .resume-page-summary {

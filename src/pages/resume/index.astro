@@ -101,22 +101,27 @@ const printVisualProjects = [
 >
   <header class="resume-page-header resume-document-header page-container">
     <div class="resume-document-intro">
-      <h1>{RESUME.name}</h1>
-      <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
-      <ul class="resume-contact-list" aria-label="연락처">
-        {RESUME.contacts.map((contact) => (
-          <li>
-            <span>{contact.label}</span>
-            <a
-              href={contact.href}
-              target={contact.href.startsWith('http') ? '_blank' : undefined}
-              rel={contact.href.startsWith('http') ? 'noreferrer' : undefined}
-            >
-              {contact.value}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div class="resume-identity">
+        <div>
+          <h1>{RESUME.name}</h1>
+          <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
+        </div>
+        <ul class="resume-contact-list" aria-label="연락처">
+          {RESUME.contacts.map((contact) => (
+            <li>
+              <span>{contact.label}</span>
+              <a
+                href={contact.href}
+                target={contact.href.startsWith('http') ? '_blank' : undefined}
+                rel={contact.href.startsWith('http') ? 'noreferrer' : undefined}
+              >
+                {contact.value}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="resume-photo-slot" aria-hidden="true"></div>
+      </div>
       <section class="resume-introduction" aria-labelledby="resume-introduction-title">
         <h2 id="resume-introduction-title">소개</h2>
         <p class="resume-page-summary">{RESUME.introduction}</p>
