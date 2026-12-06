@@ -76,9 +76,8 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
   <section class="case-result">
     <SectionTitle class="case-section-title">결과</SectionTitle>
-    <ul class="case-points">
-      {copy.results.map((point) => <li>{point}</li>)}
-    </ul>
+    <p class="case-result-outcome">{copy.result.outcome}</p>
+    <p class="case-result-evidence">{copy.result.evidence}</p>
   </section>
 </div>
 
@@ -176,12 +175,24 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
   }
 
   .case-result {
-    padding: 2mm 3mm;
-    border-inline-start: 2px solid var(--line-strong);
+    padding-top: 2mm;
+    border-top: 1px solid var(--line-strong);
   }
 
-  .case-result .case-points > li::marker {
+  .case-result .case-section-title,
+  .case-result-outcome {
+    color: var(--text-strong);
+  }
+
+  .case-result-outcome {
+    font-weight: 700;
+  }
+
+  .case-result-evidence {
+    margin-top: 0.6mm;
     color: var(--muted);
+    font-size: 10pt;
+    text-wrap: pretty;
   }
 
   .case-points,
@@ -346,8 +357,13 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     }
 
     .resume-web-case .case-result {
-      margin-top: 18px;
-      padding: 12px 16px;
+      margin-top: 20px;
+      padding-top: 12px;
+    }
+
+    .resume-web-case .case-result-evidence {
+      margin-top: 3px;
+      font-size: 13px;
     }
   }
 
@@ -414,7 +430,7 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     }
 
     .case-result {
-      padding-block: 1mm;
+      padding-top: 1.5mm;
     }
   }
 

@@ -12,7 +12,10 @@ interface ResumeCaseCopy {
     context?: { problem: readonly string[] };
     decisions: readonly { title: string; points: readonly string[] }[];
   }[];
-  results: readonly string[];
+  result: {
+    outcome: string;
+    evidence: string;
+  };
   pdfDesignOnNewPage?: boolean;
 }
 
@@ -62,10 +65,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
     ],
-    results: [
-      '로컬 검증에서 승인 처리 중단 뒤 같은 웹훅을 다시 받아도 주문·포인트가 한 번만 반영되는 것을 확인',
-      '로컬 PG HTTP 스텁에서 응답 유실 후 추가 취소 요청 없이 결제·주문 상품의 취소 확정 확인',
-    ],
+    result: {
+      outcome: '중복 웹훅에도 주문·포인트 1회 반영, PG 취소 확인 후 추가 요청 없이 결제·주문 상품 취소 확정',
+      evidence: 'PG HTTP 스텁을 쓴 로컬 통합 테스트에서 승인 처리 중단과 취소 응답 유실 재현',
+    },
   },
   '/portfolio/#external-integrations': {
     summary: '출고·배송 데이터는 풀필먼트로 옮기고, 환자 공정에 배송 결과를 전달해 완료 판단에 사용',
@@ -117,9 +120,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
     ],
-    results: [
-      '로컬 MariaDB에서 동시 출고·포장 요청에도 후속 계획과 이력이 각각 한 건만 생성되는 것을 확인',
-    ],
+    result: {
+      outcome: '동시 출고·포장 요청에도 후속 계획과 이력이 각각 1건만 생성',
+      evidence: '로컬 MariaDB에서 동시 요청을 보내고 최종 저장 상태 확인',
+    },
   },
   '/portfolio/#process-modernization': {
     summary: '추가 교정 공정 3종에 개별 상태와 진입 규칙을 적용하고 기존 데이터를 새 모델로 이전',
@@ -145,10 +149,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
     ],
-    results: [
-      '주요 상태 전이를 API 통합 테스트로 검증',
-      '데이터 이전을 끝낸 뒤 미사용 V1 API·엔티티·테이블 제거',
-    ],
+    result: {
+      outcome: 'V2로 데이터 이관 후 미사용 V1 API·엔티티·테이블 제거',
+      evidence: 'API 통합 테스트로 공정별 주요 상태 전이 확인',
+    },
   },
   '/portfolio/#query-performance': {
     summary: '날짜 컬럼이 포함된 인덱스가 있는데도 월 조회가 테이블 전체를 읽는 원인을 실행계획에서 진단',
@@ -178,7 +182,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
     ],
-    results: ['운영 서비스의 월 조회 시간을 459,532ms(약 7분 40초)에서 3.4초로 단축'],
+    result: {
+      outcome: '월 조회 459,532ms(약 7분 40초) → 3.4초',
+      evidence: '운영 서비스에서 측정',
+    },
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
     pdfDesignOnNewPage: true,
@@ -250,8 +257,9 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         ],
       },
     ],
-    results: [
-      '로컬 Agent·JDBC 연동에서 같은 Trace의 요청 2건이 각각 갱신·종료되고, 상세 수집 상한 1건에서도 활성 목록 2건 유지 확인',
-    ],
+    result: {
+      outcome: '같은 Trace의 요청을 개별 추적하고, 상세 수집 상한에 도달해도 활성 목록 유지',
+      evidence: '로컬 Agent·JDBC 연동에서 요청 2건을 개별 갱신·종료하고, 상세 수집을 1건으로 제한했을 때도 활성 목록 2건 유지 확인',
+    },
   },
 };
