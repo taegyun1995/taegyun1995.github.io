@@ -6007,15 +6007,10 @@ html[data-theme='dark'] .astro-code span {
     border: 0;
   }
 
-  html[data-print-layout='detailed'] .resume-print-freeform-list > :first-child {
-    break-before: page;
-  }
-
-  .resume-print-detailed-case + .resume-print-detailed-case,
+  html[data-print-layout='detailed'] .resume-print-freeform-list > :first-child,
+  .resume-print-detailed-case,
   .resume-print-detailed-case + .resume-print-freeform-item {
-    margin-top: 9mm;
-    padding-top: 7mm;
-    border-top: 1px solid var(--line-strong);
+    break-before: page;
   }
 
   .resume-print-detailed-case .apm-architecture {

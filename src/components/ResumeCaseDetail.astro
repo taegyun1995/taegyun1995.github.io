@@ -15,6 +15,7 @@ const Title = forPrint ? 'h2' : 'h3';
 const SectionTitle = forPrint ? 'h3' : 'h4';
 const SubsectionTitle = forPrint ? 'h4' : 'h5';
 const copy = RESUME_CASE_COPY[project.href];
+const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 ---
 
 <div class:list={['resume-case-body', { 'resume-web-case': !forPrint }]}>
@@ -44,7 +45,8 @@ const copy = RESUME_CASE_COPY[project.href];
     </section>
   </div>
 
-  <section class="case-design">
+  <section class:list={['case-design', { 'case-design-new-page': designOnNewPage }]}>
+    {designOnNewPage && <p class="case-meta case-continued">{project.title} · 이어서</p>}
     <SectionTitle class="case-section-title">설계 판단</SectionTitle>
     {copy.decisionGroups.map((group) => (
       <div class="case-decision-group">
@@ -371,6 +373,17 @@ const copy = RESUME_CASE_COPY[project.href];
 
     .case-design {
       break-inside: auto;
+    }
+
+    .case-design-new-page {
+      margin-top: 0;
+      break-before: page;
+    }
+
+    .case-continued {
+      margin-bottom: 3mm;
+      padding-bottom: 2mm;
+      border-bottom: 1px solid var(--line-strong);
     }
 
     .case-section-title,

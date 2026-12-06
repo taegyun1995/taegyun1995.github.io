@@ -13,6 +13,7 @@ interface ResumeCaseCopy {
     decisions: readonly { title: string; points: readonly string[] }[];
   }[];
   results: readonly string[];
+  pdfDesignOnNewPage?: boolean;
 }
 
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
@@ -180,6 +181,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     results: ['운영 서비스의 월 조회 시간을 459,532ms(약 7분 40초)에서 3.4초로 단축'],
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
+    pdfDesignOnNewPage: true,
     summary: '운영자가 처리 중인 요청의 SQL과 스레드를 확인할 수 있도록 JVM 계측부터 운영 화면 조회까지 연결',
     problem: [
       '기존 APM의 완료 추적 이력과 집계를 유지하면서 운영 화면에 진행 중인 요청의 최신 상태도 제공해야 했음',
