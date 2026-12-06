@@ -4657,11 +4657,15 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-contact-list {
+    display: flex;
+    flex-wrap: wrap;
     gap: 3px 14px;
     margin-top: 6px;
   }
 
   .resume-contact-list li {
+    display: flex;
+    align-items: baseline;
     gap: 4px;
   }
 
