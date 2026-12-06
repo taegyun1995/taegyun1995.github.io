@@ -66,6 +66,7 @@ const printItems = [
     experience.additionalContributions.map((contribution) => ({
       key: contribution.printKey,
       kind: '추가 기여',
+      company: experience.company,
       title: contribution.title,
       description: 'description' in contribution ? contribution.description : undefined,
       context: `${experience.company} · ${experience.period}`,
@@ -314,6 +315,7 @@ const printVisualProjects = [
               class="resume-print-option"
               data-print-key={item.key}
               data-print-kind={item.kind}
+              data-print-company={'company' in item ? item.company : undefined}
               data-print-context={item.context}
               draggable="true"
             >
@@ -474,6 +476,20 @@ const printVisualProjects = [
     updatePrintSelectionState(persist);
   };
 
+  const getPrintGroup = (parent: HTMLElement, title: string, headingTag: 'h2' | 'h3') => {
+    const previous = parent.lastElementChild;
+    if (previous instanceof HTMLElement && previous.dataset.printGroup === title) return previous;
+
+    const group = document.createElement('section');
+    group.className = 'resume-print-group';
+    group.dataset.printGroup = title;
+    const heading = document.createElement(headingTag);
+    heading.textContent = title;
+    group.append(heading);
+    parent.append(group);
+    return group;
+  };
+
   const buildPrintDocument = () => {
     if (!printDocument || !printExperience || !printOverview) return;
 
@@ -522,15 +538,30 @@ const printVisualProjects = [
       const option = printOptionRows.find((row) => row.dataset.printKey === printKey);
       if (!source || !option) return;
 
+      const kind = option.dataset.printKind ?? '';
+      const isContribution = source.matches('.resume-additional-contributions li');
+      if (detailed && isContribution) {
+        const contributions = getPrintGroup(printDocument, kind, 'h2');
+        const company = getPrintGroup(contributions, option.dataset.printCompany ?? '', 'h3');
+        const list = company.querySelector('ul') ?? company.appendChild(document.createElement('ul'));
+        const entry = source.cloneNode(true) as HTMLElement;
+        entry.removeAttribute('data-print-key');
+        list.append(entry);
+        return;
+      }
+
+      const groupedProject = detailed && kind === '개인 프로젝트';
       const item = document.createElement('article');
       item.className = 'resume-print-freeform-item';
 
-      const context = document.createElement('p');
-      context.className = 'resume-print-item-context';
-      context.textContent = `${option.dataset.printKind ?? ''} · ${option.dataset.printContext ?? ''}`;
-      if (option.dataset.printKind !== '기술') item.append(context);
+      if (!groupedProject && kind !== '기술') {
+        const context = document.createElement('p');
+        context.className = 'resume-print-item-context';
+        context.textContent = `${kind} · ${option.dataset.printContext ?? ''}`;
+        item.append(context);
+      }
 
-      if (source.matches('.resume-additional-contributions li')) {
+      if (isContribution) {
         const contribution = document.createElement('div');
         contribution.className = 'resume-print-contribution';
         contribution.append(source.cloneNode(true));
@@ -547,7 +578,8 @@ const printVisualProjects = [
         item.append(content);
       }
 
-      printDocument.append(item);
+      const parent = groupedProject ? getPrintGroup(printDocument, kind, 'h2') : printDocument;
+      parent.append(item);
     });
   };
 

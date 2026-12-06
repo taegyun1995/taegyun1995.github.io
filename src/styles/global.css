@@ -5925,6 +5925,7 @@ html[data-theme='dark'] .astro-code span {
   html[data-print-layout='detailed'] .resume-print-experience .resume-entry-content h3,
   html[data-print-layout='detailed'] .resume-print-experience .resume-section-title h2,
   html[data-print-layout='detailed'] .resume-print-freeform-item .resume-section-title h2,
+  .resume-print-group > h2,
   .resume-print-overview > h2 {
     color: var(--text-strong);
     font-size: 14pt;
@@ -6022,7 +6023,7 @@ html[data-theme='dark'] .astro-code span {
 
   html[data-print-layout='detailed'] .resume-print-freeform-list > :first-child,
   .resume-print-detailed-case,
-  .resume-print-detailed-case + .resume-print-freeform-item {
+  .resume-print-detailed-case + :is(.resume-print-freeform-item, .resume-print-group) {
     break-before: page;
   }
 
@@ -6038,8 +6039,6 @@ html[data-theme='dark'] .astro-code span {
     padding-block: 2.4mm;
   }
 
-  html[data-print-layout='detailed'] .resume-print-contribution > li strong,
-  html[data-print-layout='detailed'] .resume-print-contribution > li span,
   html[data-print-layout='detailed'] .resume-skill-list dt,
   html[data-print-layout='detailed'] .resume-skill-list dd,
   html[data-print-layout='detailed'] .resume-print-freeform-item .resume-project-summary > p {
@@ -6050,16 +6049,92 @@ html[data-theme='dark'] .astro-code span {
     font-size: 13pt;
   }
 
+  html[data-print-layout='detailed'] .resume-print-freeform-item:has(.resume-skill-list),
+  html[data-print-layout='detailed'] .resume-print-freeform-item .resume-section {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
   html[data-print-layout='detailed'] .resume-print-freeform-item .resume-skill-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 6mm;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, 1.2fr);
+    column-gap: 5mm;
     margin-top: 3mm;
   }
 
   html[data-print-layout='detailed'] .resume-print-freeform-item .resume-skill-list > div {
     display: block;
-    padding-block: 1.8mm;
+    padding-block: 0;
+    border: 0;
+  }
+
+  .resume-print-group {
+    margin-top: 5mm;
+  }
+
+  .resume-print-group > h2 {
+    margin: 0;
+    padding-bottom: 2mm;
+    border-bottom: 1px solid var(--line-strong);
+    font-weight: 750;
+    line-height: 1.4;
+    break-after: avoid;
+  }
+
+  .resume-print-group > .resume-print-group {
+    display: grid;
+    grid-template-columns: 24mm minmax(0, 1fr);
+    gap: 3mm;
+    margin: 0;
+    padding-block: 3mm;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+
+  .resume-print-group > .resume-print-group + .resume-print-group {
+    border-top: 1px solid var(--line);
+  }
+
+  .resume-print-group > h3 {
+    margin: 0;
+    color: var(--text-strong);
+    font-size: inherit;
+    font-weight: 700;
+  }
+
+  .resume-print-group > ul {
+    margin: 0;
+    padding-inline-start: 4mm;
+    list-style: disc;
+  }
+
+  .resume-print-group li::marker {
+    color: var(--muted);
+  }
+
+  .resume-print-group li + li {
+    margin-top: 1mm;
+  }
+
+  .resume-print-group li > span {
+    display: block;
+    margin-top: 0.5mm;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .resume-print-group > .resume-print-freeform-item {
+    border-bottom: 0;
+  }
+
+  .resume-print-group > .resume-print-freeform-item + .resume-print-freeform-item {
+    border-top: 1px solid var(--line);
+  }
+
+  .resume-print-group .resume-project-summary header p {
+    display: block;
+    font-size: 9pt;
   }
 
   html[data-print-layout='detailed'] .resume-print-freeform-item .resume-project-visual {
@@ -6077,5 +6152,12 @@ html[data-theme='dark'] .astro-code span {
 
   html[data-print-layout='detailed'] .resume-print-freeform-item .resume-cursor-stage {
     padding: 1.5mm;
+    align-self: stretch;
+    align-content: center;
+  }
+
+  html[data-print-layout='detailed'] .resume-print-freeform-item .resume-cursor-diagram {
+    grid-template-columns:
+      minmax(0, .9fr) 12px minmax(0, 1.2fr) 12px minmax(0, 1fr) 12px minmax(0, .9fr);
   }
 }
