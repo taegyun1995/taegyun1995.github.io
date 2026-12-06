@@ -72,8 +72,8 @@ const copy = RESUME_CASE_COPY[project.href];
     ))}
   </section>
 
-  <section class:list={['case-result', { 'case-result-verification': copy.localVerification }]}>
-    <SectionTitle class="case-section-title">{copy.localVerification ? '검증 결과' : '결과'}</SectionTitle>
+  <section class="case-result">
+    <SectionTitle class="case-section-title">결과</SectionTitle>
     <ul class="case-points">
       {copy.results.map((point) => <li>{point}</li>)}
     </ul>
@@ -175,14 +175,10 @@ const copy = RESUME_CASE_COPY[project.href];
 
   .case-result {
     padding: 2mm 3mm;
-    border-inline-start: 2px solid var(--accent);
+    border-inline-start: 2px solid var(--line-strong);
   }
 
-  .case-result-verification {
-    border-inline-start-color: var(--line-strong);
-  }
-
-  .case-result-verification .case-points > li::marker {
+  .case-result .case-points > li::marker {
     color: var(--muted);
   }
 
@@ -350,12 +346,6 @@ const copy = RESUME_CASE_COPY[project.href];
     .resume-web-case .case-result {
       margin-top: 18px;
       padding: 12px 16px;
-      border-radius: 0 6px 6px 0;
-      background: var(--accent-soft);
-    }
-
-    .resume-web-case .case-result-verification {
-      background: transparent;
     }
   }
 

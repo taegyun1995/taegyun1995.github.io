@@ -13,7 +13,6 @@ interface ResumeCaseCopy {
     decisions: readonly { title: string; points: readonly string[] }[];
   }[];
   results: readonly string[];
-  localVerification?: boolean;
 }
 
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
@@ -66,7 +65,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       '로컬 검증에서 승인 처리 중단 뒤 같은 웹훅을 다시 받아도 주문·포인트가 한 번만 반영되는 것을 확인',
       '로컬 PG HTTP 스텁에서 응답 유실 후 추가 취소 요청 없이 결제·주문 상품의 취소 확정 확인',
     ],
-    localVerification: true,
   },
   '/portfolio/#external-integrations': {
     summary: '출고·배송 데이터는 풀필먼트로 옮기고, 환자 공정에 배송 결과를 전달해 완료 판단에 사용',
@@ -121,7 +119,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     results: [
       '로컬 MariaDB에서 동시 출고·포장 요청에도 후속 계획과 이력이 각각 한 건만 생성되는 것을 확인',
     ],
-    localVerification: true,
   },
   '/portfolio/#process-modernization': {
     summary: '추가 교정 공정 3종에 개별 상태와 진입 규칙을 적용하고 기존 데이터를 새 모델로 이전',
@@ -254,6 +251,5 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     results: [
       '로컬 Agent·JDBC 연동에서 같은 Trace의 요청 2건이 각각 갱신·종료되고, 상세 수집 상한 1건에서도 활성 목록 2건 유지 확인',
     ],
-    localVerification: true,
   },
 };
