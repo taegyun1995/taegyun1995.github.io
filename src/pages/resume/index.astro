@@ -50,10 +50,12 @@ const projectPrintItems = employmentProjects.map((project) => ({
   context: `${project.company} · ${project.period}`,
 }));
 
+const skillsPrintKey = 'resume-skills';
+
 const printItems = [
   ...projectPrintItems.filter(({ key }) => detailedProjectKeys.has(key)),
   {
-    key: 'resume-skills',
+    key: skillsPrintKey,
     kind: '기술',
     title: '기술 스택 전체',
     description: RESUME.skills.map(({ label }) => label).join(' · '),
@@ -82,7 +84,7 @@ const corePrintKeys = [
   ...resumeCases
     .filter(({ project }) => !('pdfCore' in project) || project.pdfCore)
     .map(({ project }) => project.printKey),
-  'resume-skills',
+  skillsPrintKey,
 ];
 
 const printVisualProjects = [
@@ -173,10 +175,10 @@ const printVisualProjects = [
       </section>
 
       <section
-        id="resume-skills"
+        id={skillsPrintKey}
         class="resume-section"
         data-resume-section
-        data-print-key="resume-skills"
+        data-print-key={skillsPrintKey}
         aria-labelledby="resume-skill-title"
       >
         <div class="resume-section-title">
@@ -228,6 +230,9 @@ const printVisualProjects = [
 
   <section class="resume-print-document page-container" aria-hidden="true">
     <div class="resume-print-experience" data-resume-print-experience></div>
+    <p class="resume-print-skill-summary" data-resume-print-skill-summary={skillsPrintKey} hidden>
+      <strong>핵심 기술</strong> Java · Spring Boot · Spring Data JPA · MariaDB · PostgreSQL · OpenTelemetry
+    </p>
     <section class="resume-print-overview" data-resume-print-overview hidden>
       <h2>실무 프로젝트</h2>
       <ul>
@@ -375,6 +380,7 @@ const printVisualProjects = [
   const printOptionList = document.querySelector<HTMLOListElement>('.resume-print-option-list');
   const printExperience = document.querySelector<HTMLElement>('[data-resume-print-experience]');
   const printOverview = document.querySelector<HTMLElement>('[data-resume-print-overview]');
+  const printSkillSummary = document.querySelector<HTMLElement>('[data-resume-print-skill-summary]');
   const printDocument = document.querySelector<HTMLElement>('[data-resume-print-document]');
   const printDetail = document.querySelector<HTMLInputElement>('input[name="resume-print-detail"]');
   const overviewRows = Array.from(document.querySelectorAll<HTMLElement>('[data-overview-key]'));
@@ -478,6 +484,9 @@ const printVisualProjects = [
       ? 'detailed'
       : selectedKeySet.size <= 6 ? 'compact' : 'full';
     printOverview.hidden = !detailed;
+    if (printSkillSummary) {
+      printSkillSummary.hidden = !detailed || !selectedKeySet.has(printSkillSummary.dataset.resumePrintSkillSummary ?? '');
+    }
 
     overviewRows.forEach((row) => {
       row.hidden = !selectedKeySet.has(row.dataset.overviewKey ?? '');

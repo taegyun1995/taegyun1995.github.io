@@ -182,7 +182,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
     pdfDesignOnNewPage: true,
-    summary: '운영자가 처리 중인 요청의 SQL과 스레드를 확인할 수 있도록 JVM 계측부터 운영 화면 조회까지 연결',
+    summary: 'HTTP·JDBC 기본 계측을 OpenTelemetry로 전환하고, EZIS 확장으로 활성 요청의 SQL·스레드 진단 구현',
     problem: [
       '기존 APM의 완료 추적 이력과 집계를 유지하면서 운영 화면에 진행 중인 요청의 최신 상태도 제공해야 했음',
       'OpenTelemetry 수집 경로에서 시작·진행·완료 이벤트를 구분하고 수신·저장·조회 단계의 책임을 정해야 했음',

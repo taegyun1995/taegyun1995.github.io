@@ -88,7 +88,7 @@ export const RESUME = {
       resumeBullets: [
         'EasyPay·PayPal 승인 검증·웹훅 연동, 승인 후 내부 저장 실패에 대비한 보상 취소 구현',
         '승인 웹훅을 먼저 저장하고 결제 행 잠금으로 주문·포인트 중복 반영 방지',
-        'PayPal 취소 응답 유실을 로컬에서 재현하고, PG에서 취소를 확인해 추가 요청 없이 결제·주문 상품의 취소 확정',
+        'PayPal 취소 응답 유실을 로컬에서 재현하고, PG 취소 확인 후 추가 요청 없이 결제·주문 상품 취소 확정',
       ],
       visualization: {
         kind: 'payment-flow',
@@ -140,7 +140,7 @@ export const RESUME = {
       resumeBullets: [
         'MES 생산과 GoodsFlow 송장·배송을 연동하고, 풀필먼트의 배송 상태 관리와 환자 공정의 완료 판단을 분리',
         '기존 API·DB 스키마를 유지하며 대기 상태인 행만 갱신해 후속 계획·이력 중복 생성 방지',
-        'GoodsFlow 출고지 조회에서 연속 503 시 반복 전송되는 문제를 로컬 재현하고, 자체 서킷브레이커로 외부 호출 20건 → 3건',
+        'GoodsFlow 출고지 조회에서 연속 503을 로컬 재현하고, 자체 서킷브레이커로 외부 호출 20건 → 3건',
       ],
       visualization: {
         kind: 'fulfillment-map',
