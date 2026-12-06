@@ -103,7 +103,6 @@ const printVisualProjects = [
     <div class="resume-document-intro">
       <h1>{RESUME.name}</h1>
       <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
-      <p class="resume-page-summary">{RESUME.resumeSummary}</p>
       <ul class="resume-contact-list" aria-label="연락처">
         {RESUME.contacts.map((contact) => (
           <li>
@@ -118,6 +117,10 @@ const printVisualProjects = [
           </li>
         ))}
       </ul>
+      <section class="resume-introduction" aria-labelledby="resume-introduction-title">
+        <h2 id="resume-introduction-title">소개</h2>
+        <p class="resume-page-summary">{RESUME.introduction}</p>
+      </section>
       <div class="resume-actions">
         <a class="secondary-link" href="#resume-case-studies">프로젝트 상세 보기</a>
         <button class="secondary-link configure-resume-print" type="button">
@@ -142,31 +145,30 @@ const printVisualProjects = [
         <div class="resume-entry-list">
           {experienceGroups.map((experience, index) => (
               <article class="resume-entry" data-print-company={experience.printKey}>
-                <div class="resume-entry-meta">
-                  <time>{experience.period}</time>
-                  <span>{experience.role}</span>
-                </div>
-                <div class="resume-entry-content">
+                <header class="resume-entry-meta">
                   <h3>{experience.company}</h3>
-                  <p class="resume-organization">{experience.organization}</p>
-                  <p>{experience.description}</p>
+                  <p class="resume-entry-role">
+                    {experience.role} <span class="resume-organization">{experience.organization}</span>
+                  </p>
+                  <p class="resume-entry-period">{experience.period}</p>
+                </header>
 
-                  {experience.projects.length > 0 && (
-                    <ul class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
-                      {experience.projects.flatMap((project) => project.careerHighlights.map((highlight) => {
-                        const portfolioHref = 'href' in highlight ? highlight.href : project.href;
-                        const href = 'href' in highlight ? highlight.href : resumeDetailLinks.get(project.href) ?? project.href;
-                        const Icon = href.startsWith('#') ? ArrowDown : ArrowUpRight;
-                        return (
-                          <li data-career-project-key={project.printKey}>
-                            <a href={href} data-portfolio-link={new URL(portfolioHref, Astro.site).href}>
-                              <strong>{highlight.lead}</strong>{highlight.detail} <Icon size={12} aria-hidden="true" />
-                            </a>
-                          </li>
-                        );
-                      }))}
-                    </ul>
-                  )}
+                <div class="resume-entry-content">
+                  <ul class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
+                    <li class="resume-entry-scope">{experience.description}</li>
+                    {experience.projects.flatMap((project) => project.careerHighlights.map((highlight) => {
+                      const portfolioHref = 'href' in highlight ? highlight.href : project.href;
+                      const href = 'href' in highlight ? highlight.href : resumeDetailLinks.get(project.href) ?? project.href;
+                      const Icon = href.startsWith('#') ? ArrowDown : ArrowUpRight;
+                      return (
+                        <li data-career-project-key={project.printKey}>
+                          <a href={href} data-portfolio-link={new URL(portfolioHref, Astro.site).href}>
+                            <strong>{highlight.lead}</strong>{highlight.detail} <Icon size={12} aria-hidden="true" />
+                          </a>
+                        </li>
+                      );
+                    }))}
+                  </ul>
 
                   {experience.additionalContributions.length > 0 && (
                     <div class="resume-additional-contributions">
@@ -514,21 +516,15 @@ const printVisualProjects = [
       experience.querySelectorAll('.resume-additional-contributions')
         .forEach((item) => item.remove());
       experience.querySelectorAll<HTMLUListElement>('.resume-entry-projects').forEach((list) => {
-        if (!detailed) {
-          list.remove();
-          return;
-        }
-
         list.removeAttribute('id');
         list.querySelectorAll<HTMLLIElement>('[data-career-project-key]').forEach((item) => {
-          if (!selectedKeySet.has(item.dataset.careerProjectKey ?? '')) {
+          if (!detailed || !selectedKeySet.has(item.dataset.careerProjectKey ?? '')) {
             item.remove();
             return;
           }
           const link = item.querySelector<HTMLAnchorElement>('[data-portfolio-link]');
           if (link?.dataset.portfolioLink) link.href = link.dataset.portfolioLink;
         });
-        if (list.childElementCount === 0) list.remove();
       });
     }
 
