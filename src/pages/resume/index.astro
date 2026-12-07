@@ -269,9 +269,8 @@ const printVisualProjects = [
 
   <section class="resume-print-document page-container" aria-hidden="true">
     <div class="resume-print-experience" data-resume-print-experience></div>
-    <p class="resume-print-skill-summary" data-resume-print-skill-summary={skillsPrintKey} hidden>
-      <strong>핵심 기술</strong> Java · Spring Boot · Spring Data JPA · MariaDB · PostgreSQL · OpenTelemetry
-    </p>
+    <!-- 상세 PDF에서는 기술 역량을 마지막 페이지 대신 경력 바로 아래(첫 페이지)에 둠 -->
+    <div class="resume-print-skills" data-resume-print-skills></div>
     <h2 class="resume-print-heading">프로젝트와 기술</h2>
     <div class="resume-print-freeform-list" data-resume-print-document></div>
   </section>
@@ -407,7 +406,7 @@ const printVisualProjects = [
   const printCount = document.querySelector<HTMLOutputElement>('.resume-print-count');
   const printOptionList = document.querySelector<HTMLOListElement>('.resume-print-option-list');
   const printExperience = document.querySelector<HTMLElement>('[data-resume-print-experience]');
-  const printSkillSummary = document.querySelector<HTMLElement>('[data-resume-print-skill-summary]');
+  const printSkills = document.querySelector<HTMLElement>('[data-resume-print-skills]');
   const printDocument = document.querySelector<HTMLElement>('[data-resume-print-document]');
   const printDetail = document.querySelector<HTMLInputElement>('input[name="resume-print-detail"]');
   const projectSummaries = new Map(
@@ -526,9 +525,6 @@ const printVisualProjects = [
     document.documentElement.dataset.printLayout = detailed
       ? 'detailed'
       : selectedKeySet.size <= 6 ? 'compact' : 'full';
-    if (printSkillSummary) {
-      printSkillSummary.hidden = !detailed || !selectedKeySet.has(printSkillSummary.dataset.resumePrintSkillSummary ?? '');
-    }
 
     const experienceSource = document.querySelector<HTMLElement>('#resume-experience');
     const experience = experienceSource?.cloneNode(true) as HTMLElement | null;
@@ -553,6 +549,7 @@ const printVisualProjects = [
     }
 
     printExperience.replaceChildren(...(experience ? [experience] : []));
+    printSkills?.replaceChildren();
     printDocument.replaceChildren();
 
     printOrder.forEach((printKey) => {
@@ -612,7 +609,9 @@ const printVisualProjects = [
         item.append(content);
       }
 
-      const parent = groupedProject ? getPrintGroup(printDocument, kind, 'h2') : printDocument;
+      const parent = groupedProject
+        ? getPrintGroup(printDocument, kind, 'h2')
+        : detailed && kind === '기술' && printSkills ? printSkills : printDocument;
       parent.append(item);
     });
   };

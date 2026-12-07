@@ -6060,17 +6060,8 @@ html[data-theme='dark'] .astro-code span {
     font-size: 9pt;
   }
 
-  .resume-print-skill-summary {
-    margin: 3mm 0 0;
-    color: var(--text);
-    font-size: 10pt;
-    line-height: 1.45;
-    break-inside: avoid;
-  }
-
-  .resume-print-skill-summary strong {
-    margin-inline-end: 2mm;
-    color: var(--text-strong);
+  .resume-print-skills > .resume-print-freeform-item {
+    padding-top: 0;
   }
 
   html[data-print-layout='detailed'] .resume-print-experience .resume-entry-projects {
