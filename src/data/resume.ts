@@ -10,8 +10,6 @@ export const RESUME = {
   photoShape: 'portrait' as 'square' | 'portrait',
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
   photoInPdf: true as boolean,
-  summary:
-    '위데이터랩에서 교정 운영 시스템(ODS)의 결제·생산·배송 백엔드를 개발합니다. EZIS APM에서는 운영자가 요청이 끝나기 전에 SQL과 스레드를 확인하는 기능을 만들었습니다.',
   introduction:
     'PG사, 택배사, 고객사 서버처럼 제가 통제할 수 없는 시스템과 데이터를 주고받는 백엔드를 만들어 왔습니다. 같은 요청이 다시 오거나 응답이 끊겨도 결제가 어긋나지 않게 했고, 고객사 서버에서 몰려드는 수집 데이터로는 진행 중인 요청의 SQL과 스레드를 끝나기 전에 보여주도록 했습니다.',
   contacts: [
@@ -44,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        'EZIS APM 수신·저장·조회 재설계와 요청 진단, ODS 결제 연동과 교정 공정 V2 전환, 풀필먼트 이전 담당',
+        'EZIS APM과 ODS 백엔드를 병행 개발',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -177,7 +175,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '생산 상태 입력과 송장 발급, 배송 추적 자동화',
-          detail: ' · MES, GoodsFlow 연동으로 관리자 수작업 없이 월 200건 이상 배송 완료 처리. 출고부터 배송까지는 기존 API와 DB 스키마를 유지한 채 풀필먼트 모듈로 이전',
+          detail: ' · MES, GoodsFlow 연동으로 관리자 수작업 없이 월 200건 이상 배송 완료 처리하고 풀필먼트 모듈로 분리',
         },
       ],
       resumeBullets: [
@@ -206,11 +204,11 @@ export const RESUME = {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
       period: EZIS_APM_PERIOD,
-      title: 'EZIS APM의 OpenTelemetry 전환과 진행 중 요청 진단',
+      title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
       careerHighlights: [
         {
           lead: '진행 중 요청의 SQL과 스레드 조회 기능 구현',
-          detail: ' · OpenTelemetry 전환을 이어받아 수신, 저장, 조회 구조를 다시 설계. 부하 테스트에서 찾은 Queue 수신 병목을 고쳐 1,000 TPS·15분 동안 큐 폐기 0건',
+          detail: ' · 부하 테스트에서 찾은 Queue 수신 병목을 고쳐 1,000 TPS·15분 동안 큐 폐기 0건',
         },
       ],
       resumeBullets: [

@@ -319,6 +319,7 @@ const printVisualProjects = [
     class="resume-print-dialog"
     aria-labelledby="resume-print-dialog-title"
     data-core-keys={JSON.stringify(corePrintKeys)}
+    data-print-file-name={`${RESUME.name}_백엔드_이력서`}
   >
     <form method="dialog" class="resume-print-form">
       <header class="resume-print-dialog-header">
@@ -550,6 +551,10 @@ const printVisualProjects = [
     document.documentElement.dataset.printLayout = detailed
       ? 'detailed'
       : selectedKeySet.size <= 6 ? 'compact' : 'full';
+
+    // PDF로 저장할 때 브라우저가 문서 제목을 기본 파일 이름으로 쓰므로, 인쇄하는 동안만 제출용 이름으로 바꿈
+    const printFileName = printDialog?.dataset.printFileName;
+    if (printFileName) document.title = detailed ? `${printFileName}_상세` : printFileName;
 
     const experienceSource = document.querySelector<HTMLElement>('#resume-experience');
     const experience = experienceSource?.cloneNode(true) as HTMLElement | null;
@@ -797,6 +802,10 @@ const printVisualProjects = [
     window.setTimeout(() => window.print(), 50);
   });
 
+  const pageTitle = document.title;
   window.addEventListener('beforeprint', buildPrintDocument);
+  window.addEventListener('afterprint', () => {
+    document.title = pageTitle;
+  });
 
 </script>
