@@ -140,7 +140,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   '/portfolio/#query-performance': {
-    summary: '날짜 컬럼이 들어간 인덱스가 있는데도 월 조회가 조인마다 측정 테이블 전체를 다시 읽는 원인을 실행계획에서 찾음',
+    summary: '날짜 컬럼이 들어간 인덱스가 있는데도 월 조회에서 측정 테이블을 전체 스캔하는 원인을 실행계획으로 진단',
     problem: [
       '해양 대기질 측정값이 5분마다 쌓여 월평균 12만 건이 넘었고, 측정 테이블은 수백만 행이었음',
       '측정소, 지역과 조인하는 월 조회 쿼리는 한 번 실행에 약 7분 40초가 걸렸음',
@@ -151,8 +151,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       {
         decisions: [
           {
-            title: '실행계획에서 조인마다 반복되는 Full Table Scan 확인',
-            rationale: '측정 테이블이 측정소, 지역 조인의 안쪽에서 매번 전체 스캔되고 있었음. 날짜가 포함된 복합 인덱스가 왜 쓰이지 않는지 WHERE 절을 살펴, 날짜를 TO_CHAR로 바꿔 비교하는 조건이 원인임을 확인',
+            title: '실행계획에서 측정 테이블의 Full Table Scan 확인',
+            rationale: '측정소·지역을 조인하는 월 조회에서 날짜 컬럼을 포함한 복합 인덱스가 쓰이지 않았음. WHERE 절을 대조해 TO_CHAR로 날짜를 바꿔 비교하는 조건으로 원인을 좁힘',
           },
           {
             title: '연월 문자열 비교를 날짜 범위 조건으로 변경',
@@ -162,7 +162,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '기존 복합 인덱스에서 날짜 컬럼을 맨 앞으로 이동',
             rationale: '월 조회에서 날짜 범위로 먼저 좁힐 수 있도록 날짜 컬럼을 인덱스 선두에 배치',
             details: [
-              '가정 데이터 재현: TO_CHAR 조건은 날짜 선두 인덱스가 있어도 전체 스캔(ALL)이었고, 날짜 범위 조건으로 바꾸자 범위 스캔(range)으로 바뀌며 읽은 행이 4,419,072 → 120,960으로 감소',
+              '가정 데이터에서는 날짜 선두 인덱스가 있어도 TO_CHAR 조건은 전체 스캔(ALL). 날짜 범위 조건으로 바꾸자 range로 접근하고 평균 읽은 행은 4,419,072 → 120,960으로 감소',
               '같은 조회에서 측정소를 선두에 둔 인덱스는 측정소마다 따로 접근(ref)해, 날짜 선두 인덱스보다 더 많은 행을 읽음',
             ],
           },

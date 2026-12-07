@@ -5233,10 +5233,9 @@ html[data-theme='dark'] .astro-code span {
   min-width: 0;
 }
 
-/* 사진이 있으면 왼쪽에 크게 두고, 연락처는 오른쪽에 두 줄(2열)로 정렬 */
 .resume-photo-slot {
   flex: none;
-  inline-size: 168px;
+  inline-size: 136px;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border: 1px solid var(--line);
@@ -5791,7 +5790,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-photo-slot {
-    inline-size: clamp(96px, 30vw, 128px);
+    inline-size: clamp(76px, 24vw, 104px);
   }
 
   .resume-identity:has(.resume-photo-slot) .resume-contact-list {

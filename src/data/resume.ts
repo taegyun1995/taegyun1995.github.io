@@ -9,11 +9,11 @@ export const RESUME = {
   photo: '/images/profile.png' as string,
   photoShape: 'square' as 'square' | 'portrait',
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
-  photoInPdf: true as boolean,
+  photoInPdf: false as boolean,
   summary:
     '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PortOne 결제의 장애 재처리 구조를 운영에 반영했습니다. OpenTelemetry로 전환 중인 EZIS APM에서는 요청이 끝나야 보이던 SQL과 스레드를 실행 중에 확인할 수 있게 했고, 부하 테스트에서 초당 약 3,600개의 Span을 유실 없이 저장했습니다. 월 조회 쿼리는 약 7분 40초에서 3.4초로 줄였습니다.',
   introduction:
-    '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PG 승인 뒤 저장이 실패하거나 취소 응답이 유실돼도 결제 상태를 바로잡는 재처리 구조를 운영에 반영했습니다. OpenTelemetry로 전환 중인 APM에서는 요청이 끝나야 보이던 SQL과 스레드를 실행 중에 확인할 수 있게 했고, 부하 테스트에서 초당 약 3,600 Span을 유실 없이 저장했습니다. 실행계획을 분석해 월 조회 쿼리를 7분 40초에서 3.4초로 줄였습니다.',
+    'PortOne 결제에서 승인 뒤 저장이 실패하거나 취소 응답이 유실됐을 때 PG 상태를 대조해 재처리하는 구조를 운영에 반영했습니다. EZIS APM에서는 요청이 끝나기 전 SQL과 스레드 상태를 운영 화면에서 확인하는 기능을 구현했습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -96,7 +96,7 @@ export const RESUME = {
     },
     {
       title: '쿼리 성능',
-      description: '실행계획에서 조인마다 반복되는 전체 스캔을 찾아, 7분 40초 걸리던 월 조회 쿼리를 3.4초로 줄였습니다.',
+      description: '실행계획에서 측정 테이블의 전체 스캔을 확인하고, 날짜 조회 조건과 인덱스를 조정해 월 조회 쿼리를 약 7분 40초에서 3.4초로 줄였습니다.',
       detail: 'MariaDB 실행계획 · 복합 인덱스',
     },
   ],
@@ -217,12 +217,12 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '요청이 끝나야 보이던 SQL과 스레드를 실행 중에 확인하는 진단 기능 구현',
-          detail: ' · 앞서 시작된 OpenTelemetry 전환을 이어받아 수신·저장·조회 구조를 다시 설계했고, 설계 기준 2.5배 부하에서 Span 유실 0건 (사내 테스트 서버에서 동작 중)',
+          detail: ' · OpenTelemetry 전환을 이어받아 수신·저장·조회 구조를 재설계. 사내 부하 테스트(약 1,250 TPS)에서 초당 약 3,600 Span 저장, 유실 0건',
         },
       ],
       resumeBullets: [
         {
-          lead: '설계 기준 평균의 2.5배인 약 1,250 TPS 부하에서 초당 약 3,600 Span을 유실 없이 저장',
+          lead: '사내 부하 테스트(약 1,250 TPS)에서 초당 약 3,600 Span 저장, 유실 0건',
           detail: ' · 소규모 조직(백엔드 2명)에서 앞서 시작된 OpenTelemetry 전환을 이어받아 수신·저장·조회 구조를 다시 설계',
         },
         {
@@ -246,7 +246,7 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '수백만 행 측정 테이블이 조인마다 전체 스캔되는 원인 진단',
+          lead: '월 조회의 조인 쿼리에서 측정 테이블 Full Table Scan 확인',
           detail: ' · 날짜 컬럼을 TO_CHAR로 변환해 비교하는 조건이 인덱스 사용을 막고 있음을 실행계획으로 확인',
         },
         {
