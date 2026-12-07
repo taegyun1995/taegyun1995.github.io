@@ -108,7 +108,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '출고나 포장 요청이 동시에 들어와도 후속 계획과 이력은 각각 1건만 생성',
-      evidence: '운영 반영 후 월 220건 이상(2026.07~10) 배송 완료 처리. 동시 요청은 MariaDB에서 재현해 최종 저장 상태 확인',
+      evidence: '운영 반영 후 월 200건 이상(2026.07~10) 배송 완료 처리. 동시 요청은 MariaDB에서 재현해 최종 저장 상태 확인',
     },
   },
   '/portfolio/#process-modernization': {
@@ -230,8 +230,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: 'WAS 50대, 약 1,250 TPS 부하 테스트에서 초당 약 3,600 Span을 유실 없이 저장하고, 상세 수집 상한에 걸려도 활성 목록은 빠짐없이 유지',
-      evidence: '납품 전, 사내 테스트 서버에서 동작 중. 부하 테스트는 2026.10에 단계별 180초로 직접 수행했고, 같은 Trace의 요청이 각각 갱신·종료되는 것은 실제 Agent와 JDBC를 연결한 통합 테스트로 확인',
+      outcome: '설계 기준 평균(500 TPS)의 2.5배인 약 1,250 TPS 부하 테스트(WAS 50대)에서 초당 약 3,600 Span을 유실 없이 저장하고, 상세 수집 상한에 걸려도 활성 목록은 빠짐없이 유지',
+      evidence: '납품 전, 사내 테스트 서버에서 동작 중. 부하 테스트는 2026.10에 직접 수행했고, 같은 Trace의 요청이 각각 갱신·종료되는 것은 실제 Agent와 JDBC를 연결한 통합 테스트로 확인',
     },
   },
 };

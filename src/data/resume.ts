@@ -187,13 +187,13 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '흩어져 있던 출고, 포장, 배송 처리를 풀필먼트 모듈로 이전',
-          detail: '하면서 기존 API와 DB 스키마는 유지하고, MES 생산 시스템과 GoodsFlow 배송 연동(월 220건 이상)',
+          detail: '하면서 기존 API와 DB 스키마는 유지하고, MES 생산 시스템과 GoodsFlow 배송을 연동해 월 200건 이상 배송 처리',
         },
       ],
       resumeBullets: [
         {
           lead: '배송 상태는 풀필먼트가, 공정 완료 판단은 환자 공정이 맡도록 분리',
-          detail: ' · MES 생산 완료부터 GoodsFlow 배송 완료까지 연동, 월 220건 이상 처리',
+          detail: ' · MES 생산 완료부터 GoodsFlow 배송 완료까지 연동, 월 200건 이상 처리',
         },
         {
           lead: '기존 API와 DB 스키마를 유지한 채 이전',
@@ -226,7 +226,7 @@ export const RESUME = {
       resumeBullets: [
         {
           lead: '기존 APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 소규모 조직(백엔드 2명)에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계. WAS 50대 부하 테스트에서 초당 약 3,600 Span을 유실 없이 저장',
+          detail: ' · 소규모 조직(백엔드 2명)에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계. 설계 기준 평균의 2.5배 부하(WAS 50대)에서 초당 약 3,600 Span을 유실 없이 저장',
         },
         {
           lead: '요청이 끝나기 전에 실행 중인 SQL과 스레드를 확인하는 기능 개발',
