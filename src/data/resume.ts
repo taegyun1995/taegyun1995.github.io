@@ -11,7 +11,7 @@ export const RESUME = {
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
   photoInPdf: true as boolean,
   introduction:
-    'PG사, 택배사, 고객사 서버처럼 제가 통제할 수 없는 시스템과 데이터를 주고받는 백엔드를 만들어 왔습니다. 같은 요청이 다시 오거나 응답이 끊겨도 결제가 어긋나지 않게 했고, 고객사 서버에서 쏟아지는 수집 데이터를 받아 진행 중인 요청의 SQL과 스레드를 요청이 끝나기 전에 보여주도록 했습니다.',
+    'PG사, 택배사, 고객사 서버처럼 제가 통제할 수 없는 시스템과 데이터를 주고받는 백엔드를 만들어 왔습니다. 같은 요청이 다시 오거나 응답이 끊겨도 결제가 어긋나지 않게 했고, 느린 요청은 끝나기 전에 SQL과 스레드를 볼 수 있게 했습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -42,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        '부하 테스트 1,000 TPS 버려진 데이터 0건 · 12개 도메인 전환 · 월 200건 배송 자동화',
+        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue 폐기\u00a00건 · 12개\u00a0도메인\u00a0전환\u00a0·\u00a0월\u00a0200건\u00a0배송\u00a0자동화',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -82,7 +82,7 @@ export const RESUME = {
     },
     {
       title: '운영 진단',
-      description: '운영 화면에서 진행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 부하 테스트에서 Queue 수신 병목을 찾아 고쳤고, 1,000 TPS로 15분 동안 큐에서 버려진 데이터가 없었습니다.',
+      description: '운영 화면에서 진행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 부하 테스트에서 Queue 수신 병목을 찾아 고쳤고, 1,000 TPS로 15분 동안 Receiver와 Queue에서 버려진 데이터가 없었습니다.',
       detail: 'OpenTelemetry Java Agent · OTLP',
     },
     {
@@ -246,7 +246,7 @@ export const RESUME = {
       resumeBullets: [
         {
           lead: '사내 부하 테스트에서 찾은 Queue 수신 병목 개선',
-          detail: ' · 기존 방식은 31초 만에 4.9만 건이 버려졌지만, 바꾼 뒤에는 1,000 TPS로 15분 동안 0건',
+          detail: ' · 기존 방식은 31초 만에 4.9만 건이 버려졌지만, 바꾼 뒤 1,000 TPS·15분 동안 Receiver·Queue 폐기 0건',
         },
         {
           lead: '진행 중 요청의 SQL과 스레드 상세를 3초마다 수집',

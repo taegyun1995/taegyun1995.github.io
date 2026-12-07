@@ -220,7 +220,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '진행 중 요청의 SQL과 스레드를 3초마다 확인. Queue 수신을 바꿔, 31초 만에 데이터가 버려져 멈추던 사내 부하 테스트(WAS 10대, 1,000 TPS)를 15분 동안 버려진 데이터 없이 통과',
+      outcome: '진행 중 요청의 SQL과 스레드를 3초마다 확인. Queue 수신을 바꿔, 31초 만에 데이터가 버려져 멈추던 사내 부하 테스트(WAS 10대, 1,000 TPS)를 15분 동안 Receiver·Queue 폐기 없이 통과',
     },
   },
 };
