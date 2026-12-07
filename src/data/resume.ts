@@ -96,7 +96,7 @@ export const RESUME = {
       printKey: 'experience-0-project-0',
       company: '위데이터랩',
       period: '2026.03 - 2026.05',
-      title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
+      title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응',
       careerHighlights: [
         {
           lead: '처리가 끊긴 결제를 PG 확인부터 다시 처리',
