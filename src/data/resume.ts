@@ -90,7 +90,7 @@ export const RESUME = {
     },
     {
       title: '운영 진단',
-      description: '운영 화면에서 실행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 사내 부하 테스트에서는 약 1,250 TPS에서 초당 약 3,600개의 Span을 유실 없이 저장했습니다.',
+      description: '운영 화면에서 진행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 사내 부하 테스트에서는 약 1,250 TPS에서 초당 약 3,600개의 Span을 유실 없이 저장했습니다.',
       detail: 'OpenTelemetry Java Agent · OTLP',
     },
     {
@@ -215,7 +215,7 @@ export const RESUME = {
       title: 'EZIS APM의 OpenTelemetry 전환과 진행 중 요청 진단',
       careerHighlights: [
         {
-          lead: '실행 중 요청의 SQL·스레드 조회 기능 구현',
+          lead: '진행 중 요청의 SQL·스레드 조회 기능 구현',
           detail: ' · OpenTelemetry 전환을 이어받아 수신·저장·조회 재설계. 사내 부하 테스트 약 1,250 TPS에서 초당 약 3,600 Span 저장(유실 0건)',
         },
       ],

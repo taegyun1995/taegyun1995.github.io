@@ -11,7 +11,7 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
   agent: {
     name: 'OpenTelemetry Java Agent',
     detail: 'HTTP·JDBC 자동 계측',
-    implementation: '활성 요청 · SQL·스레드 샘플러',
+    implementation: '진행 중 요청 · SQL·스레드 샘플러',
   },
   pipeline: [
     {
@@ -27,14 +27,14 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
       channel: '실시간 조회',
       name: 'WAS',
       detail: '최근 상태 캐시 · HTTP API · WebSocket',
-      implementation: '활성 요청 목록·상세 조회',
+      implementation: '진행 중 요청 목록·상세 조회',
       destination: '운영 화면',
     },
   ],
   stages: [
-    { phase: '시작', effect: '활성 목록 등록', agent: 'onStart에서 진입 Span의 시작 신호를 비동기 전송', server: 'Trace ID + Span ID로 진행 요청 등록' },
-    { phase: '처리 중', effect: 'SQL·스레드 상태 갱신', agent: '별도 스케줄러에서 SQL·스레드 스냅샷 전송', server: '등록된 요청의 최신 순번만 상세에 반영' },
-    { phase: '완료', effect: '목록에서 제거 · 완료 이력 저장', agent: 'BatchSpanProcessor로 완료 Span 전송', server: '활성 상태 제거 후 완료 집계와 이력에 반영' },
+    { phase: '시작', effect: '진행 중 목록 등록', agent: 'onStart에서 진입 Span의 시작 신호를 비동기 전송', server: 'Trace ID + Span ID로 진행 중 요청 등록' },
+    { phase: '진행 중', effect: 'SQL·스레드 상태 갱신', agent: '별도 스케줄러에서 SQL·스레드 스냅샷 전송', server: '등록된 요청의 최신 순번만 상세에 반영' },
+    { phase: '완료', effect: '목록에서 제거 · 완료 이력 저장', agent: 'BatchSpanProcessor로 완료 Span 전송', server: '진행 중 목록에서 제거 후 완료 집계와 이력에 반영' },
   ],
 } as const;
 
@@ -60,26 +60,26 @@ export const PORTFOLIO = {
       period: EZIS_APM_PERIOD,
       title: 'EZIS APM OpenTelemetry 전환과 진행 중 요청 진단',
       summary:
-        '운영 화면에서 실행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 진행 중이던 OpenTelemetry 전환을 이어받아, Agent가 수집한 정보가 화면에 도달하는 수신·저장·조회 구조를 다시 설계했습니다.',
+        '운영 화면에서 진행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 진행 중이던 OpenTelemetry 전환을 이어받아, Agent가 수집한 정보가 화면에 도달하는 수신·저장·조회 구조를 다시 설계했습니다.',
       problemLabel: '설계 과제',
       problem: [
-        '요청이 실행 중일 때는 건수만 볼 수 있었습니다. SQL은 종료 뒤에야 보였고, 스레드 스택은 JVM 전체를 10분마다 수집해 어떤 요청에서 실행됐는지 찾기 어려웠습니다.',
+        '요청이 진행 중일 때는 건수만 볼 수 있었습니다. SQL은 종료 뒤에야 보였고, 스레드 스택은 JVM 전체를 10분마다 수집해 어떤 요청에서 실행됐는지 찾기 어려웠습니다.',
         '기존 Agent의 Java 코드는 약 5만 6천 줄이었고 HTTP·JDBC 계측만 약 4,900줄이었습니다. 유지보수 부담 때문에 제가 합류하기 전인 2025년 7월부터 기본 계측을 OpenTelemetry로 옮기고 있었습니다.',
         'JVM 50개가 각각 평균 10 TPS를 내는 환경을 기준으로 잡았습니다. 하루 약 4,300만 건 규모에서 기존 완료 이력과 집계를 유지하면서 진행 중인 요청의 최신 상태도 보여줘야 했습니다.',
       ],
       role:
-        '기획 1명, 백엔드 2명, 프론트엔드 1명인 팀에서 전환을 이어받았습니다. Receiver·Queue·조회 서버(WAS)·PostgreSQL 사이의 데이터 흐름을 다시 설계했습니다. 제가 구현한 범위는 Agent 확장과 샘플러, Receiver의 요청 상태 처리, 활성 요청 목록·상세 API입니다.',
+        '기획 1명, 백엔드 2명, 프론트엔드 1명인 팀에서 전환을 이어받았습니다. Receiver·Queue·조회 서버(WAS)·PostgreSQL 사이의 데이터 흐름을 다시 설계했습니다. 제가 구현한 범위는 Agent 확장과 샘플러, Receiver의 요청 상태 처리, 진행 중 요청 목록·상세 API입니다.',
       decisionGroups: [
         {
           title: 'Agent 설계',
           decisions: [
             {
-              title: 'EZIS 진단은 OTel Agent 확장으로 구현',
+              title: 'EZIS 진단은 OpenTelemetry Agent 확장으로 구현',
               detail: 'HTTP·JDBC에는 OpenTelemetry 자동 계측을 쓰고, EZIS의 진행 중 요청 추적은 Agent 확장에 넣었습니다. JDBC Span의 이전 SQL 속성과 새 SQL 속성을 모두 읽게 했습니다.',
             },
             {
               title: '수집 건수와 전송 크기에 상한 설정',
-              detail: '활성 목록은 시작 이벤트로 관리하고, JVM 부담을 줄이기 위해 상세에만 상한을 뒀습니다. 3초 이상 진행 중인 요청을 3초마다 기본 30건까지 수집합니다. 이전 전송이 끝나지 않으면 그 주기는 건너뜁니다. OTLP 배치는 gRPC 수신 제한에 맞춰 압축 전 4 MiB 이하로 나눴습니다.',
+              detail: '진행 중 목록은 시작 이벤트로 관리하고, JVM 부담을 줄이기 위해 상세에만 상한을 뒀습니다. 3초 이상 진행 중인 요청을 3초마다 기본 30건까지 수집합니다. 이전 전송이 끝나지 않으면 그 주기는 건너뜁니다. OTLP 배치는 gRPC 수신 제한에 맞춰 압축 전 4 MiB 이하로 나눴습니다.',
             },
             {
               title: '실행 중인 JDBC 호출을 원래 요청에 연결',
@@ -92,11 +92,11 @@ export const PORTFOLIO = {
           decisions: [
             {
               title: '진행 중 상태와 완료 이력의 처리 경로 분리',
-              detail: '기존 OTLP 경로 안에서 시작·진행·완료를 구분했습니다. 시작 이벤트로 활성 목록에 등록하고, 진행 샘플은 메모리의 최신 상세를 갱신해 조회 서버에 전달합니다. 완료 Span이 오면 목록에서 빼고 완료 집계와 PostgreSQL 이력에 반영합니다.',
+              detail: '기존 OTLP 경로 안에서 시작·진행·완료를 구분했습니다. 시작 이벤트로 진행 중 목록에 등록하고, 진행 샘플은 메모리의 최신 상세를 갱신해 조회 서버에 전달합니다. 완료 Span이 오면 목록에서 빼고 완료 집계와 PostgreSQL 이력에 반영합니다.',
             },
             {
               title: '요청 키와 샘플 순번으로 역순 도착 처리',
-              detail: '한 Trace에 요청이 여럿 들어갈 수 있어 Trace ID와 진입 Span ID를 함께 키로 썼습니다. 진행 샘플이 뒤늦게 오면 활성 목록에 있는 요청의 더 큰 순번만 받습니다. 이렇게 하면 이전 샘플이 최신 상태를 덮거나 끝난 요청을 다시 목록에 올리지 않습니다.',
+              detail: '한 Trace에 요청이 여럿 들어갈 수 있어 Trace ID와 진입 Span ID를 함께 키로 썼습니다. 진행 샘플이 뒤늦게 오면 진행 중 목록에 있는 요청의 더 큰 순번만 받습니다. 이렇게 하면 이전 샘플이 최신 상태를 덮거나 끝난 요청을 다시 목록에 올리지 않습니다.',
             },
           ],
         },
@@ -104,7 +104,7 @@ export const PORTFOLIO = {
       evidenceLabel: '사내 테스트 결과',
       evidence: [
         '납품 전이며 사내 테스트 서버에서 동작 중입니다. 2026년 10월에 WAS 50대로 단계별 180초 부하 테스트를 진행했습니다. 설계 기준 500 TPS의 2.5배인 약 1,250 TPS에서 초당 약 3,600 Span을 저장했고, 유실은 0건이었습니다.',
-        'Agent와 JDBC를 연결한 통합 테스트에서 같은 Trace의 요청 2건을 각각 갱신하고 종료했습니다. 상세 수집을 1건으로 제한해도 활성 목록에는 2건이 남았습니다. 별도 샘플러 테스트에서는 스냅샷 300개를 4 MiB 이하로 나눠 테스트 exporter에 모두 전달했습니다.',
+        'Agent와 JDBC를 연결한 통합 테스트에서 같은 Trace의 요청 2건을 각각 갱신하고 종료했습니다. 상세 수집을 1건으로 제한해도 진행 중 목록에는 2건이 남았습니다. 별도 샘플러 테스트에서는 스냅샷 300개를 4 MiB 이하로 나눠 테스트 exporter에 모두 전달했습니다.',
       ],
       keywords: ['Java', 'OpenTelemetry Java Agent', 'OTLP', 'JDBC', 'WebSocket'],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
@@ -129,7 +129,7 @@ export const PORTFOLIO = {
         },
         {
           title: '같은 Trace 안에서도 진입 Span별로 진행 상태를 추적',
-          detail: 'Trace ID와 진입 Span ID를 함께 써서 같은 Trace 안의 여러 요청을 구분했습니다. 완료 이벤트가 먼저 도착하면 완료 건수에는 반영하고, 활성 건수에서는 진행 상태에 등록된 요청만 뺐습니다.',
+          detail: 'Trace ID와 진입 Span ID를 함께 써서 같은 Trace 안의 여러 요청을 구분했습니다. 완료 이벤트가 먼저 도착하면 완료 건수에는 반영하고, 진행 중 건수에서는 진행 중 목록에 등록된 요청만 뺐습니다.',
         },
         {
           title: '유입·처리 TPS와 오류율을 같은 5초 구간에 집계',
@@ -374,7 +374,7 @@ export const PORTFOLIO = {
         interpretation:
           'ANALYZE FORMAT=JSON에서 access_type과 r_rows를 비교했습니다. 날짜 선두 인덱스가 있어도 TO_CHAR 조건은 ALL로 접근해 평균 4,419,072행을 읽었습니다. 날짜 범위 조건을 쓰자 range로 바뀌고 평균 120,960행을 읽었습니다. 측정소 선두 인덱스는 ref로 접근해 같은 월 조회에서 측정소별로 더 넓은 범위를 읽었습니다.',
         limitation:
-          '표는 가정 데이터로 한 달을 조회한 실행계획입니다. 7분 40초와 3.4초는 운영 DB에서 측정한 시간입니다. 특정 지역이나 측정소만 조회하면 적합한 인덱스 순서가 달라질 수 있습니다.',
+          '표는 테스트 데이터로 한 달을 조회한 실행계획입니다. 7분 40초와 3.4초는 운영 DB에서 측정한 시간입니다. 특정 지역이나 측정소만 조회하면 적합한 인덱스 순서가 달라질 수 있습니다.',
       },
       keywords: ['SQL 실행 계획', '복합 인덱스'],
     },

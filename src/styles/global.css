@@ -5471,6 +5471,13 @@ html[data-theme='dark'] .astro-code span {
   color: var(--muted);
 }
 
+/* 웹은 주요 성과 줄이 모두 보이므로, 서비스 소개가 있는 회사는 요약 줄을 생략 (상세 PDF와 같은 규칙) */
+@media screen {
+  .resume-entry-projects:has(> .resume-entry-services) > .resume-entry-scope {
+    display: none;
+  }
+}
+
 .resume-entry-projects strong {
   color: var(--text-strong);
   font-weight: 700;
@@ -6224,15 +6231,18 @@ html[data-theme='dark'] .astro-code span {
     border-bottom: 0;
   }
 
+  /* 분류마다 한 줄씩: 왼쪽 분류명 칸을 실무 경력의 회사 칸과 같은 폭으로 맞춤 */
   html[data-print-layout='detailed'] .resume-print-freeform-item .resume-skill-list {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, 1.2fr);
-    column-gap: 5mm;
+    gap: 1.6mm;
     margin-top: 3mm;
   }
 
   html[data-print-layout='detailed'] .resume-print-freeform-item .resume-skill-list > div {
-    display: block;
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: baseline;
     padding-block: 0;
     border: 0;
   }

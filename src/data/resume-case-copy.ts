@@ -162,7 +162,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '기존 복합 인덱스에서 날짜 컬럼을 맨 앞으로 이동',
             rationale: '월 조회에서 날짜 범위로 먼저 좁힐 수 있도록 날짜 컬럼을 인덱스 선두에 배치',
             details: [
-              '가정 데이터에서 날짜 선두 인덱스로 비교. TO_CHAR는 ALL, 날짜 범위 조건은 range로 접근해 평균 읽은 행 4,419,072 → 120,960',
+              '테스트 데이터에서 날짜 선두 인덱스로 비교. TO_CHAR는 ALL, 날짜 범위 조건은 range로 접근해 평균 읽은 행 4,419,072 → 120,960',
               '측정소 선두 인덱스는 같은 월 조회에서 측정소별로 접근(ref)해 더 많은 행을 읽음',
             ],
           },
@@ -183,13 +183,13 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       'JVM 50개가 각각 평균 10 TPS를 처리하는 환경이 설계 기준. 하루 약 4,300만 건 규모',
       '완료 이력·집계를 유지하면서 운영 화면에 진행 중인 요청의 최신 상태도 보여줘야 했음',
     ],
-    role: '기획 1명·백엔드 2명·프론트엔드 1명인 팀에서 전환을 이어받아 수신·저장·조회 구조 재설계. Agent 확장, Receiver 상태 처리, 활성 요청 조회 API 직접 구현',
+    role: '기획 1명·백엔드 2명·프론트엔드 1명인 팀에서 전환을 이어받아 수신·저장·조회 구조 재설계. Agent 확장, Receiver 상태 처리, 진행 중 요청 조회 API 직접 구현',
     decisionGroups: [
       {
         title: 'Agent에서 SQL·스레드 수집',
         decisions: [
           {
-            title: 'EZIS 진단은 OTel Agent 확장으로 구현',
+            title: 'EZIS 진단은 OpenTelemetry Agent 확장으로 구현',
             rationale: 'HTTP·JDBC는 OpenTelemetry 자동 계측을 사용하고, 진행 중 요청 진단은 EZIS Agent 확장으로 구현',
             details: ['JDBC Span의 이전 SQL 속성과 새 SQL 속성을 모두 처리'],
           },
@@ -202,10 +202,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             ],
           },
           {
-            title: '활성 요청 목록은 유지하고 상세 수집에만 상한 적용',
-            rationale: '요청 시작 이벤트로 활성 목록을 관리. 대상 JVM의 부담을 줄이기 위해 SQL·스택 상세 수집에만 상한 적용',
+            title: '진행 중 요청 목록은 유지하고 상세 수집에만 상한 적용',
+            rationale: '요청 시작 이벤트로 진행 중 목록을 관리. 대상 JVM의 부담을 줄이기 위해 SQL·스택 상세 수집에만 상한 적용',
             details: [
-              '3초 이상 실행 중인 요청을 3초마다 기본 30건까지 상세 수집하고, 직전 전송이 끝나지 않았으면 그 주기는 건너뜀',
+              '3초 이상 진행 중인 요청을 3초마다 기본 30건까지 상세 수집하고, 직전 전송이 끝나지 않았으면 그 주기는 건너뜀',
               'OTLP 배치는 gRPC 수신 크기 제한에 맞춰 압축 전 4 MiB 이하로 나눠 전송',
             ],
           },
@@ -218,14 +218,14 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '진행 중 상태와 완료 이력의 처리 경로 분리',
             rationale: '완료 집계와 별도로 최신 진행 상태를 제공할 수 있게 OTLP에서 시작·진행·완료 이벤트를 분기',
             details: [
-              '시작 이벤트는 활성 목록에 등록하고, 진행 이벤트는 메모리의 최신 상세를 갱신해 조회 서버(WAS)로 전달',
-              '완료 Span이 오면 활성 목록에서 빼고 완료 집계와 PostgreSQL 이력에 반영',
+              '시작 이벤트는 진행 중 목록에 등록하고, 진행 이벤트는 메모리의 최신 상세를 갱신해 조회 서버(WAS)로 전달',
+              '완료 Span이 오면 진행 중 목록에서 빼고 완료 집계와 PostgreSQL 이력에 반영',
             ],
           },
           {
             title: '요청 키와 샘플 순번으로 늦게 도착한 데이터 처리',
             rationale: 'Trace ID와 진입 Span ID를 합쳐 같은 Trace의 여러 요청을 구분. 순서가 바뀌어 도착한 샘플은 순번으로 판단',
-            details: ['활성 상태인 요청에 더 큰 순번만 반영해, 오래된 샘플이 최신 상세를 덮거나 끝난 요청이 다시 활성화되는 것을 막음'],
+            details: ['진행 중 목록에 있는 요청에 더 큰 순번만 반영해, 오래된 샘플이 최신 상세를 덮거나 끝난 요청이 목록에 다시 올라오는 것을 막음'],
           },
         ],
       },
