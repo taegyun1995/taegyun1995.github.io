@@ -317,7 +317,7 @@ export const PORTFOLIO = {
       navLabel: '조회 성능 개선',
       context: '지오아이티 · 해양 대기질 측정 시스템',
       period: '2024.04',
-      title: '해양 대기질 월 조회, 약 7분 40초 → 3.4초',
+      title: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
       summary:
         '측정소와 지역을 조인하는 월 조회가 약 7분 40초 걸렸습니다. 날짜 비교 방식과 복합 인덱스 순서를 바꾼 뒤 운영 DB에서 3.4초로 줄었습니다.',
       problem: [
@@ -414,7 +414,7 @@ export const PORTFOLIO = {
       keywords: ['Apache POI', 'SXSSFWorkbook', 'QueryDSL'],
     },
     {
-      context: '지오아이티 · 운영 서비스',
+      context: '지오아이티',
       title: '고정 IP 허용 조건이 있는 외부 API 연동',
       description:
         '고정 IP만 허용하는 외부 API를 연동할 수 있도록 Spring Boot와 Netty로 프록시 통신 구조를 구축했습니다.',

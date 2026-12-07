@@ -3314,6 +3314,11 @@ html[data-theme='dark'] .astro-code span {
   line-height: 1.7;
 }
 
+/* 'OpenTelemetry Java Agent'처럼 여러 단어인 항목이 중간에서 줄바꿈되지 않게 */
+.resume-skill-item {
+  white-space: nowrap;
+}
+
 .resume-principles > p {
   max-width: 740px;
   margin: 0;
@@ -6359,10 +6364,11 @@ html[data-theme='dark'] .astro-code span {
     font-size: 11px;
   }
 
-  /* 기술 역량 5개 분류를 한 줄 5칸에 놓아 높이를 줄임. 항목이 긴 Backend는 넓게, 짧은 Database는 좁게 */
+  /* 기술 역량 5개 분류를 한 줄에 놓아 높이를 줄임. 칸마다 두 줄 안에 들어가도록
+     Backend는 넓게, 짧은 Database는 좁게, 나머지는 가장 긴 항목(min-content) 이상으로 */
   html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, .8fr) repeat(3, minmax(0, 1fr));
-    column-gap: 14px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(min-content, .7fr) repeat(3, minmax(min-content, 1fr));
+    column-gap: 12px;
   }
 
   /* 글자를 키운 만큼 블록 사이 간격을 조금 줄여 1장을 유지 */

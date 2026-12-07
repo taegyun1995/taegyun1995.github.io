@@ -245,7 +245,12 @@ const printVisualProjects = [
           {RESUME.skills.map((skill) => (
             <div>
               <dt>{skill.label}</dt>
-              <dd>{skill.items.join(' · ')}</dd>
+              <dd>
+                {skill.items.map((item, itemIndex) => {
+                  const isLast = itemIndex === skill.items.length - 1;
+                  return <><span class="resume-skill-item">{isLast ? item : `${item} ·`}</span>{!isLast && ' '}</>;
+                })}
+              </dd>
             </div>
           ))}
         </dl>
