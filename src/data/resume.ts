@@ -11,7 +11,7 @@ export const RESUME = {
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
   photoInPdf: true as boolean,
   introduction:
-    'PG사, 택배사, 고객사 서버처럼 제가 통제할 수 없는 시스템과 데이터를 주고받는 백엔드를 만들어 왔습니다. 같은 요청이 다시 오거나 응답이 끊겨도 결제가 어긋나지 않게 했고, 고객사 서버에서 몰려드는 수집 데이터로는 진행 중인 요청의 SQL과 스레드를 끝나기 전에 보여주도록 했습니다.',
+    'PG사, 택배사, 고객사 서버처럼 제가 통제할 수 없는 시스템과 데이터를 주고받는 백엔드를 만들어 왔습니다. 같은 요청이 다시 오거나 응답이 끊겨도 결제가 어긋나지 않게 했고, 고객사 서버에서 쏟아지는 수집 데이터를 받아 진행 중인 요청의 SQL과 스레드를 요청이 끝나기 전에 보여주도록 했습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -175,7 +175,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '도메인 이전 스킬로 12개 도메인을 Modular Monolith로 이전',
-          detail: ' · 서브 에이전트 분석, 사람 승인',
+          detail: ' · 분석은 서브 에이전트가, 파일 이동과 PR 승인은 사람이 맡도록 설계',
         },
       ],
       resumeBullets: [
@@ -207,7 +207,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '생산 상태 입력과 송장 발급, 배송 추적 자동화',
-          detail: ' · MES, GoodsFlow 연동으로 관리자 수작업 없이 월 200건 이상 배송 완료 처리하고 풀필먼트 모듈로 분리',
+          detail: ' · MES와 GoodsFlow 연동으로 월 200건 이상 배송을 관리자 수작업 없이 완료, 출고부터 배송까지는 풀필먼트 모듈로 분리',
         },
       ],
       resumeBullets: [
@@ -240,13 +240,13 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '진행 중 요청의 SQL과 스레드 조회 기능 구현',
-          detail: ' · 부하 테스트에서 찾은 Queue 수신 병목을 고쳐 1,000 TPS로 15분 동안 큐 폐기 0건',
+          detail: ' · 부하 테스트에서 찾은 Queue 수신 병목을 고쳐 1,000 TPS로 15분 동안 버려진 데이터 0건',
         },
       ],
       resumeBullets: [
         {
-          lead: '부하 테스트에서 찾은 수신 병목을 고쳐 1,000 TPS로 15분 동안 큐 폐기 0건',
-          detail: ' · 기존 방식은 31초 만에 4.9만 건이 폐기돼 중단',
+          lead: '부하 테스트에서 찾은 수신 병목을 고쳐 1,000 TPS로 15분 동안 버려진 데이터 0건',
+          detail: ' · 기존 방식은 31초 만에 4.9만 건이 버려져 테스트 중단',
         },
         {
           lead: '진행 중 요청의 SQL과 스레드 상세를 3초마다 수집',
@@ -270,7 +270,7 @@ export const RESUME = {
       resumeBullets: [
         {
           lead: '월 조회의 조인 쿼리에서 측정 테이블 Full Table Scan 발견',
-          detail: ' · 실행계획과 WHERE 절을 대조해 날짜를 TO_CHAR로 바꾸는 조건으로 원인을 좁힘',
+          detail: ' · 실행계획과 WHERE 절을 대조해 날짜 컬럼을 TO_CHAR로 감싼 조건이 원인임을 확인',
         },
         {
           lead: '연월 문자열 비교를 날짜 범위 조건으로 변경',

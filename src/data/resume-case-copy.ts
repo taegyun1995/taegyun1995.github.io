@@ -88,7 +88,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     summary: 'MES와 GoodsFlow를 연동해 생산 상태 입력, 송장 발급, 배송 추적을 자동화하고 출고부터 배송까지 풀필먼트 모듈로 이전',
     problem: [
       '고객사 관리자가 생산 진행 상태와 송장, 배송 상태를 직접 입력하고 확인했음',
-      '공정 서비스와 배송 서비스에 흩어진 코드를 옮기면서도 기존 API와 DB 스키마, 공동 배송은 그대로 유지해야 했음',
+      '공정 서비스와 배송 서비스에 흩어진 코드를 옮기면서도 기존 API와 DB 스키마, 묶음 배송은 그대로 유지해야 했음',
       '다른 장치의 배송이나 보증 기간이 남아 있으면 환자 공정을 끝낼 수 없었음',
       '출고나 포장 요청이 동시에 들어와도 후속 계획과 이력은 한 건만 만들어져야 했음',
     ],
@@ -133,7 +133,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '공정마다 상태와 접수 조건을 따로 관리',
-            rationale: '접수 조건, 보증 횟수, 상태 전이를 공정별 모델에서 관리',
+            rationale: '접수 조건, 보증 횟수, 허용하는 상태 전이를 공정마다 각자의 모델에 두어 기본 공정의 조건 분기를 없앰',
             details: ['치료계획서와 생산계획 API도 각 공정이 허용하는 상태 전이에 맞춰 나눔'],
           },
           {
@@ -145,7 +145,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: 'V2 전환 뒤 리셋업 보증 정책 같은 공정별 규칙 변경을 해당 공정 모델 안에서 마무리(2026년 8~9월). 이관을 마친 V1 테이블 11개, 엔티티 18개와 관련 API 제거',
+      outcome: 'V2 전환 뒤 리셋업 보증 정책 같은 공정별 규칙 변경을 해당 공정 모델 안에서 처리(2026년 8~9월). 이관을 마친 V1 테이블 11개, 엔티티 18개와 관련 API 제거',
     },
   },
   '/portfolio/#query-performance': {
@@ -191,7 +191,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건 규모',
       '완료 이력과 집계는 그대로 두면서 진행 중인 요청의 최신 상태를 운영 화면에 보여줘야 했음',
     ],
-    role: '기획 1명, 백엔드 2명, 프론트엔드 1명인 팀에서 전환을 이어받음. HTTP와 JDBC는 OpenTelemetry 자동 계측에 맡기고 Agent 확장, Receiver 상태 처리, 진행 중 요청 조회 API를 직접 구현',
+    role: '기획 1명, 백엔드 2명, 프론트엔드 1명인 팀에서 전환을 이어받음. HTTP와 JDBC는 OpenTelemetry 자동 계측에 맡기고 Agent 확장, Receiver의 요청 상태 처리, Queue 수신 개선, 진행 중 요청 조회 API를 직접 구현',
     decisionGroups: [
       {
         title: 'Agent에서 수집',
@@ -210,7 +210,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         title: 'APM 서버에서 처리',
         decisions: [
           {
-            title: 'Queue 수신을 주기 재실행에서 연결별 대기로 변경',
+            title: 'Queue 수신을 2ms 폴링에서 연결별 대기로 변경',
             rationale: 'Receiver는 메시지마다 ACK를 받은 뒤 다음 메시지를 보내는데, Queue는 데이터가 없으면 수신 작업을 반환하고 약 2ms 뒤 다시 실행해 그 사이 Receiver에 적체가 쌓였음. 연결마다 다음 데이터를 기다리도록 바꿈',
           },
           {
@@ -225,7 +225,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '진행 중 요청의 SQL과 스레드 상세를 3초마다 수집. Queue 수신 방식을 바꾼 뒤 사내 부하 테스트(WAS 10대, 총 1,000 TPS, 15분)에서 Receiver·Queue 구간 폐기 0건, 받은 Span 약 180만 개가 DB 저장 ID와 일치. 기존 방식은 31초 만에 폐기가 쌓여 중단',
+      outcome: '진행 중 요청의 SQL과 스레드 상세를 3초마다 수집. Queue 수신 방식을 바꾼 뒤 사내 부하 테스트(WAS 10대, 총 1,000 TPS, 15분)에서 Receiver와 Queue에서 버려진 데이터 0건, 받은 Span 약 180만 개가 DB 저장 ID와 일치. 기존 방식은 31초 만에 버려지는 데이터가 쌓여 테스트를 중단',
     },
   },
 };
