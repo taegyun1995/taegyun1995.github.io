@@ -213,13 +213,6 @@ const printVisualProjects = [
                         </li>
                       );
                     }))}
-                    {'highlights' in experience && experience.highlights.map((highlight) => (
-                      <li data-print-detail-only={'pdfCore' in highlight && !highlight.pdfCore ? '' : undefined}>
-                        <a href={highlight.href} data-portfolio-link={new URL(highlight.href, Astro.site).href}>
-                          <strong>{highlight.lead}</strong>{highlight.detail} <ArrowUpRight size={12} aria-hidden="true" />
-                        </a>
-                      </li>
-                    ))}
                   </ul>
 
                   {experience.additionalContributions.length > 0 && (
@@ -587,7 +580,6 @@ const printVisualProjects = [
       experience.querySelector('h2')?.removeAttribute('id');
       experience.querySelectorAll('.resume-additional-contributions')
         .forEach((item) => item.remove());
-      if (!detailed) experience.querySelectorAll('[data-print-detail-only]').forEach((item) => item.remove());
       experience.querySelectorAll<HTMLUListElement>('.resume-entry-projects').forEach((list) => {
         list.removeAttribute('id');
         list.querySelectorAll<HTMLLIElement>('[data-career-project-key]').forEach((item) => {

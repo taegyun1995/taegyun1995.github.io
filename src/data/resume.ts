@@ -75,15 +75,6 @@ export const RESUME = {
       period: '2023.11 - 2025.08',
       description:
         'SI·SM 프로젝트의 백엔드 개발과 운영 유지보수 담당',
-      highlights: [
-        {
-          lead: '고정 IP만 허용하는 외부 API를 연동',
-          detail: '할 수 있도록 Spring Boot와 Netty로 프록시 통신 구조 구축',
-          href: '/portfolio/#additional-work',
-          // 결과가 없는 줄이라 핵심 PDF(프로젝트 상세 제외)에서는 빼고, 웹과 상세 PDF에만 표시
-          pdfCore: false,
-        },
-      ],
       additionalContributions: [],
     },
   ],
