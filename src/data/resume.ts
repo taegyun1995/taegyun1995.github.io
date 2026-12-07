@@ -143,7 +143,7 @@ export const RESUME = {
       pdfCore: false,
       careerHighlights: [
         {
-          lead: '교정 공정 3종의 접수·보증 규칙 분리',
+          lead: '추가 교정 공정 3종의 접수·보증 규칙 분리',
           detail: ' · 공정별 V2 모델로 데이터를 옮긴 뒤 미사용 V1 테이블 11개와 엔티티 18개 제거',
         },
       ],
@@ -194,7 +194,7 @@ export const RESUME = {
         before: { title: '레이어드 구조', detail: 'api와 domain 패키지에 도메인 코드가 흩어져 있음' },
         after: { title: '도메인별 Modular Monolith', detail: '도메인 패키지 아래에 엔티티, 서비스, API를 모음' },
         stepsLabel: '이전 순서',
-        steps: ['7개 관점 병렬 분석', '사람이 결정하고 승인', '경계와 테스트로 완료 판정'],
+        steps: ['7개 관점 병렬 분석', '사람이 결정하고 승인', '빌드와 테스트로 완료 판정'],
       },
       href: '/portfolio/#domain-migration',
     },

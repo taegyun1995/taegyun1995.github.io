@@ -40,13 +40,13 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: 'EasyPay 승인 웹훅 재처리와 중복 반영 방지',
-            rationale: '주문 저장이 롤백돼도 웹훅 기록은 남도록 따로 두고, 끝나지 않은 건은 PG 승인 상태를 조회해 이어서 처리',
+            rationale: '웹훅은 받자마자 별도로 저장해 주문 저장이 롤백돼도 기록이 남게 하고, 끝나지 않은 건은 PG 승인 상태를 조회해 이어서 처리',
             details: ['결제 행을 잠근 채 주문, 포인트, 웹훅 완료 처리를 한 트랜잭션으로 커밋'],
           },
           {
             title: '취소 응답 유실 복구와 멱등 재시도',
             rationale: '취소 요청은 PG 호출 전에 저장. 응답이 없으면 PG 거래 상태를 조회해, 이미 취소됐으면 내부 상태만 확정하고 아직 승인 상태인 건만 재시도',
-            details: ['PayPal은 멱등 키와 요청 본문까지 저장해 키 유효 기간 안에는 같은 값으로 다시 보내고, 기간이 지나면 취소 내역을 조회한 뒤 결정'],
+            details: ['PayPal은 멱등 키와 요청 본문까지 저장해 키 유효 기간(3시간) 안에는 같은 값으로 다시 보내고, 기간이 지나면 취소 내역을 조회한 뒤 결정'],
           },
         ],
       },
@@ -61,7 +61,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       'api와 domain 패키지에 흩어진 코드를 도메인별 패키지로 옮겨야 했는데, 도메인마다 엔티티 관계와 외부 의존, 테스트 범위가 달랐음',
       '같은 구조 문제를 도메인마다 다르게 판단하면 옮긴 도메인끼리 구조가 어긋날 수 있었음',
     ],
-    role: '도메인 이전 스킬과 분석 워크플로, 이전 규칙을 만들고 address부터 contract까지 12개 도메인을 직접 이전',
+    role: '도메인 이전 스킬과 분석 워크플로, 이전 규칙을 만들고 12개 도메인을 직접 이전',
     decisionGroups: [
       {
         decisions: [
@@ -78,7 +78,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             rationale: '이동 단계에서는 경로와 import만 바꾸고 API URL, 로직, DB는 그대로 둠. 구 경로와 구 패키지 참조가 0개인지 스크립트로 확인하고, 전체 빌드와 테스트가 통과해야 완료로 판정',
             details: [
               '옮긴 도메인마다 테스트를 보강해 file 도메인은 라인 커버리지 43% → 89.5%',
-              '공유 설정을 정리하다 다른 도메인 테스트 컨트롤러 7개의 인증이 깨진 뒤, 공유 설정도 소유 확인 대상으로 규칙에 추가',
+              '공유 보안 설정의 인증 예외 경로를 지웠다가 다른 도메인 테스트 컨트롤러 7개가 인증을 요구하게 된 뒤, 공유 설정도 소유 확인 대상으로 규칙에 추가',
             ],
           },
         ],
@@ -89,11 +89,11 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   '/portfolio/#external-integrations': {
-    summary: 'MES와 GoodsFlow를 연동해 생산 상태 입력, 송장 발급, 배송 추적을 자동화하고 출고부터 배송까지 풀필먼트 모듈로 이전',
+    summary: '생산 관리 시스템(MES)과 택배 송장 서비스(GoodsFlow)를 연동해 생산 상태 입력, 송장 발급, 배송 추적을 자동화하고 출고부터 배송까지 풀필먼트 모듈로 이전',
     problem: [
       '고객사 관리자가 생산 진행 상태와 송장, 배송 상태를 직접 입력하고 확인했음',
       '공정 서비스와 배송 서비스에 흩어진 코드를 옮기면서도 기존 API와 DB 스키마, 묶음 배송은 그대로 유지해야 했음',
-      '다른 장치의 배송이나 보증 기간이 남아 있으면 환자 공정을 끝낼 수 없었음',
+      '다른 장치의 배송이나 보증 기간이 남아 있으면 환자 치료 공정을 끝낼 수 없었음',
       '출고나 포장 요청이 동시에 들어와도 후속 계획과 이력은 한 건만 만들어져야 했음',
     ],
     role: 'GoodsFlow 송장 발급과 배송 추적, MES 생산 콜백을 구현하고 이후 출고, 포장, 배송 모듈의 설계와 코드 이전을 맡음',
@@ -112,7 +112,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '배송 상태와 환자 공정의 완료 판단을 분리',
-            rationale: '풀필먼트는 생산계획 ID로 배송 결과만 넘기고, 남은 장치와 보증 기간을 보고 완료를 판단하는 일은 환자 공정에 둠',
+            rationale: '풀필먼트는 생산계획 ID로 배송 결과만 넘기고, 남은 장치와 보증 기간을 보고 완료를 판단하는 일은 환자 치료 공정에 둠',
           },
           {
             title: '동시 출고·포장 요청의 중복 생성 방지',
@@ -149,7 +149,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '리셋업 보증 정책처럼 공정별 규칙이 바뀌어도 해당 공정 모델 안에서 처리. 쓰지 않게 된 V1 테이블 11개와 엔티티 18개, 관련 API 제거',
+      outcome: '보증 횟수 정책처럼 공정별 규칙이 바뀌어도 해당 공정 모델 안에서 처리. 쓰지 않게 된 V1 테이블 11개와 엔티티 18개, 관련 API 제거',
     },
   },
   '/portfolio/#query-performance': {
@@ -192,21 +192,21 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     problem: [
       '자체 Agent의 Java 코드 약 5만 6천 줄 중 HTTP·JDBC 계측이 약 4,900줄이었고, 유지보수 부담 때문에 입사 전부터 OpenTelemetry로 전환하던 중이었음',
       '요청이 진행되는 동안에는 건수만 보였음. SQL은 요청이 끝나야 볼 수 있었고, 스레드 스택은 JVM 단위로 10분마다 수집돼 어느 요청의 것인지 알기 어려웠음',
-      '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건 규모',
+      '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건의 요청 규모',
       '완료 이력과 집계는 그대로 두면서 진행 중인 요청의 최신 상태를 운영 화면에 보여줘야 했음',
     ],
-    role: '기획 1명, 백엔드 2명, 프론트엔드 1명인 팀에서 전환을 이어받음. HTTP와 JDBC는 OpenTelemetry 자동 계측에 맡기고 Agent 확장, Receiver의 요청 상태 처리, Queue 수신 개선, 진행 중 요청 조회 API를 직접 구현',
+    role: '기획 1명, 백엔드 2명, 프론트엔드 1명인 팀에서 전환을 이어받음. HTTP와 JDBC는 OpenTelemetry 자동 계측에 맡기고 Agent 확장, Receiver의 시작·진행·완료 처리, Queue 수신 개선, 진행 중 요청 조회 API를 직접 구현',
     decisionGroups: [
       {
         title: 'Agent에서 수집',
         decisions: [
           {
             title: '실행 중인 JDBC 호출을 원래 요청에 연결',
-            rationale: 'JDBC는 다른 스레드에서 실행될 수 있고 풀의 스레드도 재사용되므로, 스레드가 아니라 부모 Span을 따라가 원래 요청을 찾음',
+            rationale: 'JDBC는 다른 스레드에서 실행될 수 있고 스레드 풀의 스레드도 재사용되므로, 스레드가 아니라 부모 Span을 따라가 원래 요청을 찾음',
           },
           {
             title: '진행 중 요청 목록은 모두 유지하고 상세 수집에만 상한 적용',
-            rationale: '대상 JVM에 부담을 주지 않도록 3초 이상 걸린 요청의 SQL과 스택만 3초마다 기본 30건까지 수집. 직전 전송이 끝나지 않았으면 그 주기는 건너뜀',
+            rationale: '대상 JVM에 부담을 주지 않도록 3초 이상 걸린 요청의 SQL과 스택만 3초마다 기본값 30건까지 수집. 직전 전송이 끝나지 않았으면 그 주기는 건너뜀',
           },
         ],
       },
@@ -221,8 +221,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '진행 중 상태와 완료 이력의 처리 경로 분리',
             rationale: '기존 완료 집계와 별도로 최신 상태를 보여줄 수 있게 OTLP 이벤트를 시작, 진행, 완료로 나눠 처리',
             details: [
-              '진행 샘플은 메모리의 최신 상세만 갱신해 조회 서버(WAS)로 보내고, 완료 Span이 오면 목록에서 빼서 완료 집계와 PostgreSQL 이력에 기록',
-              '늦게 도착한 샘플은 요청 키(Trace ID와 진입 Span ID)와 순번으로 걸러, 오래된 상세가 최신 값을 덮거나 끝난 요청이 목록에 다시 올라오지 않게 함',
+              '진행 중 요청의 스냅샷은 메모리의 최신 상세만 갱신해 조회 서버(WAS)로 보내고, 완료 Span이 오면 목록에서 빼서 완료 집계와 PostgreSQL 이력에 기록',
+              '늦게 도착한 스냅샷은 요청 키(Trace ID와 진입 Span ID)와 순번으로 걸러, 오래된 상세가 최신 값을 덮거나 끝난 요청이 목록에 다시 올라오지 않게 함',
             ],
           },
         ],
