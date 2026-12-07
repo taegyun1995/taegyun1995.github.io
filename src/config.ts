@@ -5,6 +5,8 @@ export const SITE = {
   role: 'Backend Engineer',
   url: 'https://taegyun1995.github.io',
   github: 'https://github.com/taegyun1995',
+  // 사이트에 기술 글이 없을 때 '기술 블로그' 메뉴가 연결되는 외부 블로그
+  blog: 'https://gyunny.tistory.com/',
 } as const;
 
 export const CATEGORY_NAMES = [

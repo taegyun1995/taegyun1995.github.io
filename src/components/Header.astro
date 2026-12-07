@@ -17,17 +17,17 @@ const path = Astro.url.pathname;
 const posts = await getPublishedPosts();
 const hasPosts = posts.length > 0;
 const hasTechnicalPosts = posts.some((post) => post.data.category !== RETROSPECTIVE_CATEGORY);
-const navigation = [
+const hasRetrospectives = posts.some((post) => post.data.category === RETROSPECTIVE_CATEGORY);
+// 글이 없는 섹션은 빈 페이지 대신: 기술 블로그는 외부 블로그로 연결하고, 회고는 숨김
+const navigation: { href: string; label: string; external?: boolean }[] = [
   { href: '/', label: '홈' },
   { href: '/resume/', label: '이력서' },
   { href: '/portfolio/', label: '포트폴리오' },
-  { href: '/posts/', label: '기술 블로그' },
-  { href: '/retrospectives/', label: '회고' },
-  ...(hasTechnicalPosts
-    ? [
-        { href: '/categories/', label: '기술 주제' },
-      ]
-    : []),
+  hasTechnicalPosts
+    ? { href: '/posts/', label: '기술 블로그' }
+    : { href: SITE.blog, label: '기술 블로그', external: true },
+  ...(hasRetrospectives ? [{ href: '/retrospectives/', label: '회고' }] : []),
+  ...(hasTechnicalPosts ? [{ href: '/categories/', label: '기술 주제' }] : []),
 ];
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
@@ -43,6 +43,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       {navigation.map((item) => (
         <a
           href={item.href}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noreferrer' : undefined}
           class:list={{ active: isActive(item.href) }}
           aria-current={isActive(item.href) ? 'page' : undefined}
         >
@@ -86,7 +88,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   </div>
 
   <nav id="mobile-navigation" class="mobile-nav" aria-label="모바일 메뉴" hidden>
-    {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    {navigation.map((item) => (
+      <a
+        href={item.href}
+        target={item.external ? '_blank' : undefined}
+        rel={item.external ? 'noreferrer' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
     <a class="github-link" href={SITE.github} target="_blank" rel="noreferrer">
       <GitHubMark size={18} />GitHub
     </a>

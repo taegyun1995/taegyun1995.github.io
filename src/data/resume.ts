@@ -9,7 +9,7 @@ export const RESUME = {
   summary:
     '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM의 OpenTelemetry 기반 재설계를 주도했고, 월 조회 쿼리를 약 7분 40초에서 3.4초로 줄였습니다.',
   introduction:
-    '외부 시스템과 맞물린 결제·배송 흐름에서 데이터가 어긋나지 않도록 설계하는 백엔드 개발자입니다. PG 승인 뒤 저장이 실패하거나 취소 응답이 유실돼도 결제 상태를 바로잡는 재처리 구조를 운영에 반영했고, 기존 APM을 OpenTelemetry 기반으로 재설계해 실행 중인 요청의 SQL과 스레드를 확인할 수 있게 했습니다. 실행계획을 분석해 7분 40초 걸리던 월 조회 쿼리를 3.4초로 줄이기도 했습니다.',
+    '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PG 승인 뒤 저장이 실패하거나 취소 응답이 유실돼도 결제 상태를 바로잡는 재처리 구조를 운영에 반영했고, 기존 APM을 OpenTelemetry 기반으로 재설계해 실행 중인 요청의 SQL과 스레드를 확인할 수 있게 했습니다. 실행계획을 분석해 7분 40초 걸리던 월 조회 쿼리를 3.4초로 줄이기도 했습니다.',
   contacts: [
     {
       label: 'Email',
@@ -35,7 +35,8 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        'EZIS APM 재설계와 교정 운영 시스템(ODS)의 결제, 공정, 외부 연동 백엔드 개발 담당',
+        'EZIS APM의 OpenTelemetry 기반 재설계를 주도하고, 교정 운영 시스템(ODS)에서 결제 연동, 교정 공정 V2 전환, 출고·배송 풀필먼트 이전을 담당',
+      // description이 없는 항목은 이력서에 표시하지 않음. 결과 한 줄을 채우면 '그 외 기여'에 나타남
       additionalContributions: [
         {
           printKey: 'experience-0-contribution-ods-operations',

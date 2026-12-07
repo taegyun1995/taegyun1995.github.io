@@ -24,7 +24,12 @@ const experienceGroups = RESUME.experiences.map((experience, experienceIndex) =>
     .filter((project) => project.company === experience.company)
     .toSorted((a, b) => Number(b.href === featuredHref) - Number(a.href === featuredHref));
 
-  return { ...experience, printKey: `experience-${experienceIndex}`, projects };
+  // 결과 설명이 없는 기여는 제목만 남아 빈 항목처럼 보이므로 숨김
+  const additionalContributions = experience.additionalContributions.filter(
+    (contribution) => 'description' in contribution && Boolean(contribution.description),
+  );
+
+  return { ...experience, printKey: `experience-${experienceIndex}`, projects, additionalContributions };
 });
 
 const personalProjectGroups = RESUME.personalProjects

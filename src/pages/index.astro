@@ -1,14 +1,15 @@
 ---
-import { ArrowRight } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 
 import PostList from '@/components/PostList.astro';
 import { SITE } from '@/config';
 import { RESUME } from '@/data/resume';
-import { getTechnicalPosts } from '@/lib/posts';
+import { getRetrospectivePosts, getTechnicalPosts } from '@/lib/posts';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 const posts = await getTechnicalPosts();
 const latestPosts = posts.slice(0, 3);
+const hasRetrospectives = (await getRetrospectivePosts()).length > 0;
 ---
 
 <BaseLayout bodyClass="home-page">
@@ -39,8 +40,12 @@ const latestPosts = posts.slice(0, 3);
       <div class="intro-actions">
         <a class="primary-link" href="/resume/">이력서<ArrowRight size={17} /></a>
         <a class="secondary-link" href="/portfolio/">포트폴리오<ArrowRight size={17} /></a>
-        <a class="secondary-link" href="/posts/">기술 블로그<ArrowRight size={17} /></a>
-        <a class="secondary-link" href="/retrospectives/">회고<ArrowRight size={17} /></a>
+        {posts.length > 0 ? (
+          <a class="secondary-link" href="/posts/">기술 블로그<ArrowRight size={17} /></a>
+        ) : (
+          <a class="secondary-link" href={SITE.blog} target="_blank" rel="noreferrer">기술 블로그<ArrowUpRight size={17} /></a>
+        )}
+        {hasRetrospectives && <a class="secondary-link" href="/retrospectives/">회고<ArrowRight size={17} /></a>}
       </div>
     </div>
 
@@ -80,17 +85,16 @@ const latestPosts = posts.slice(0, 3);
     </div>
   </section>
 
-  <section class="content-section page-container" aria-labelledby="latest-posts-title">
-    <div class="section-heading">
-      <div>
-        <p class="section-kicker">Technical Blog</p>
-        <h2 id="latest-posts-title">최근 기술 글</h2>
+  {latestPosts.length > 0 && (
+    <section class="content-section page-container" aria-labelledby="latest-posts-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Technical Blog</p>
+          <h2 id="latest-posts-title">최근 기술 글</h2>
+        </div>
+        <a href="/posts/">기술 블로그 보기<ArrowRight size={16} /></a>
       </div>
-      <a href="/posts/">기술 블로그 보기<ArrowRight size={16} /></a>
-    </div>
-    <PostList
-      posts={latestPosts}
-      emptyMessage="기술 블로그에 구현 과정과 문제 해결 기록을 올릴 예정입니다."
-    />
-  </section>
+      <PostList posts={latestPosts} />
+    </section>
+  )}
 </BaseLayout>
