@@ -46,7 +46,7 @@ export const RESUME = {
         {
           name: 'EZIS APM',
           description:
-            '위데이터랩이 개발한 온프레미스 APM 제품. 고객사의 개발팀과 운영팀이 서비스의 처리량과 오류율, 느린 요청을 실시간으로 확인하고 장애 원인을 찾는 데 사용',
+            '위데이터랩이 개발 중인 온프레미스 APM 제품(납품 전). 고객사 개발팀과 운영팀이 처리량과 오류율, 느린 요청을 실시간으로 보고 장애 원인을 찾도록 지원',
         },
         {
           name: 'ODS',
@@ -220,7 +220,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '기존 EZIS APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 소규모 조직(백엔드 2명)에서 데이터 수집부터 조회까지의 구조를 설계하고, 실행 중인 요청의 SQL과 스레드를 보여주는 진단 기능을 고객사 운영 환경에 배포',
+          detail: ' · 소규모 조직(백엔드 2명)에서 데이터 수집부터 조회까지의 구조를 설계하고, 실행 중인 요청의 SQL과 스레드를 보여주는 진단 기능을 구현해 사내 테스트 서버에서 동작 중',
         },
       ],
       resumeBullets: [
@@ -230,7 +230,7 @@ export const RESUME = {
         },
         {
           lead: '요청이 끝나기 전에 실행 중인 SQL과 스레드를 확인하는 기능 구현',
-          detail: ' · Agent 확장, 수신 서버의 상태 갱신, 조회 API까지 직접 구현해 고객사 운영에 배포',
+          detail: ' · Agent 확장, 수신 서버 상태 갱신, 조회 API를 구현해 사내 테스트 서버에서 동작 중',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,

@@ -1,5 +1,5 @@
 export const EZIS_APM_CASE_ID = 'ezis-apm-active-requests';
-export const EZIS_APM_PERIOD = '2026.01 ~ 진행 중';
+export const EZIS_APM_PERIOD = '2026.01 - 현재';
 export const ODS_FULFILLMENT_PERIOD = '2025.09 - 2025.11';
 
 export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
@@ -246,9 +246,9 @@ export const PORTFOLIO = {
           ],
         },
       ],
-      evidenceLabel: '운영 배포와 검증',
+      evidenceLabel: '검증 범위 (납품 전)',
       evidence:
-        '고객사 운영 환경에 배포했습니다. 실제 Agent와 JDBC를 연결한 통합 테스트에서는 같은 Trace 안의 요청 2건이 각각 갱신되고 종료되는 것을 확인했습니다. 상세 수집 상한을 1건으로 줄여도 활성 목록에는 2건이 그대로 남았습니다. 샘플러 회귀 테스트에서는 스냅샷 300개가 4 MiB 이하 배치로 나뉘어 테스트 exporter에 모두 전달됐습니다.',
+        'EZIS APM은 아직 납품 전이고, 사내 테스트 서버에서 동작하고 있습니다. 실제 Agent와 JDBC를 연결한 통합 테스트에서는 같은 Trace 안의 요청 2건이 각각 갱신되고 종료되는 것을 확인했습니다. 상세 수집 상한을 1건으로 줄여도 활성 목록에는 2건이 그대로 남았습니다. 샘플러 회귀 테스트에서는 스냅샷 300개가 4 MiB 이하 배치로 나뉘어 테스트 exporter에 모두 전달됐습니다.',
       keywords: ['Java', 'OpenTelemetry Java Agent', 'OTLP', 'JDBC', 'WebSocket'],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
     },
@@ -278,9 +278,9 @@ export const PORTFOLIO = {
           detail: '5초 구간마다 시작 건수와 완료 건수를 각각 5로 나눠 유입 TPS와 처리 TPS를 계산했습니다. 오류율은 완료가 있는 구간에서만 완료 대비 오류 비율로 발행하고, HTTP 4xx 건수는 별도 지표로 제공했습니다.',
         },
       ],
-      evidenceLabel: '검증 범위 (운영 배포 전)',
+      evidenceLabel: '검증 범위 (납품 전)',
       evidence:
-        '아직 운영 배포 전이라 로컬과 격리 환경에서 검증했습니다. 같은 로컬 회귀 입력으로 수신 서버의 요청 집계, 응답 집계, 완료 Span 전달 건수를 대조했습니다. 추적 헤더가 있는 요청과 시작, 완료 이벤트의 도착 순서도 회귀 테스트로 확인했습니다. 5초 지표는 격리 환경에서 HTTP 조회 결과, WebSocket 이벤트, PostgreSQL 저장값이 서로 같은지 비교했습니다.',
+        '아직 납품 전이라 로컬과 격리 환경에서 검증했습니다. 같은 로컬 회귀 입력으로 수신 서버의 요청 집계, 응답 집계, 완료 Span 전달 건수를 대조했습니다. 추적 헤더가 있는 요청과 시작, 완료 이벤트의 도착 순서도 회귀 테스트로 확인했습니다. 5초 지표는 격리 환경에서 HTTP 조회 결과, WebSocket 이벤트, PostgreSQL 저장값이 서로 같은지 비교했습니다.',
       keywords: ['Java', 'OpenTelemetry', 'OTLP', 'WebSocket', 'PostgreSQL'],
       visualization: EZIS_APM_COMPARISON,
     },

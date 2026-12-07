@@ -230,7 +230,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '같은 Trace 안의 여러 요청을 각각 추적하고, 상세 수집 상한에 걸려도 활성 목록은 빠짐없이 유지',
-      evidence: '고객사 운영 환경에 배포. Agent와 JDBC를 연결한 통합 테스트에서 요청 2건이 각각 갱신되고 종료되며, 상세 수집을 1건으로 제한해도 활성 목록 2건이 유지되는 것을 확인',
+      evidence: '납품 전, 사내 테스트 서버에서 동작 중. 실제 Agent와 JDBC를 연결한 통합 테스트로 같은 Trace의 요청이 각각 갱신·종료되고, 상세 수집 상한을 낮춰도 활성 목록이 유지되는 것을 확인',
     },
   },
 };

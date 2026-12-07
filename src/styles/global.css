@@ -6148,6 +6148,15 @@ html[data-theme='dark'] .astro-code span {
   }
 
   /* 상세 PDF는 주요 성과 줄이 모두 나오므로, 서비스 소개가 있는 회사는 요약 줄을 생략 */
+  /* PDF에서는 서비스 소개를 본문과 같은 크기로 (작은 회색 글씨가 깨알 글씨처럼 보이지 않게) */
+  .resume-entry-services :is(dt, dd) {
+    font-size: 0.88em;
+  }
+
+  .resume-entry-services dd {
+    color: var(--text);
+  }
+
   html[data-print-layout='detailed'] .resume-entry-projects:has(> .resume-entry-services) > .resume-entry-scope {
     display: none;
   }
