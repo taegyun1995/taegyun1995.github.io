@@ -113,7 +113,13 @@ const printVisualProjects = [
       <div class="resume-identity">
         {RESUME.photo && (
           <img
-            class:list={['resume-photo-slot', { 'resume-photo-square': RESUME.photoShape === 'square' }]}
+            class:list={[
+              'resume-photo-slot',
+              {
+                'resume-photo-square': RESUME.photoShape === 'square',
+                'resume-photo-screen-only': !RESUME.photoInPdf,
+              },
+            ]}
             src={RESUME.photo}
             alt={`${RESUME.name} 프로필 사진`}
           />
