@@ -19,6 +19,8 @@ const portfolioCases = PORTFOLIO.cases.map((item) => {
   return { ...item, visualization: project.visualization };
 });
 
+const services = RESUME.experiences.flatMap((experience) => ('services' in experience ? experience.services : []));
+
 const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context))].map((context) => {
   const [company, organization] = context.split(' · ');
 
@@ -26,6 +28,7 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
     context,
     company,
     organization,
+    service: services.find(({ name }) => name === organization),
     cases: portfolioCases.filter((item) => item.context === context),
   };
 });
@@ -58,6 +61,7 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
             <div>
               <h2>{group.company}</h2>
               <p>{group.organization}</p>
+              {group.service && <p class="portfolio-service-description">{group.service.description}</p>}
             </div>
           </header>
 

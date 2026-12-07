@@ -41,6 +41,19 @@ export const RESUME = {
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
         'EZIS APM의 OpenTelemetry 기반 재설계를 주도하고, 교정 운영 시스템(ODS)에서 결제 연동, 교정 공정 V2 전환, 출고·배송 풀필먼트 이전을 담당',
+      // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
+      services: [
+        {
+          name: 'EZIS APM',
+          description:
+            '위데이터랩이 개발한 온프레미스 APM 제품. 고객사의 개발팀과 운영팀이 서비스의 처리량과 오류율, 느린 요청을 실시간으로 확인하고 장애 원인을 찾는 데 사용',
+        },
+        {
+          name: 'ODS',
+          description:
+            '고객사에 납품한 교정 운영 시스템. 병원이 결제로 포인트를 충전해 교정 장치를 주문하고, 관리자가 생산과 배송을 관리',
+        },
+      ],
       // description이 없는 항목은 이력서에 표시하지 않음. 결과 한 줄을 채우면 '그 외 기여'에 나타남
       additionalContributions: [
         {

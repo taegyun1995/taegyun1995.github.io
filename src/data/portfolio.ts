@@ -278,9 +278,9 @@ export const PORTFOLIO = {
           detail: '5초 구간마다 시작 건수와 완료 건수를 각각 5로 나눠 유입 TPS와 처리 TPS를 계산했습니다. 오류율은 완료가 있는 구간에서만 완료 대비 오류 비율로 발행하고, HTTP 4xx 건수는 별도 지표로 제공했습니다.',
         },
       ],
-      evidenceLabel: '검증 범위',
+      evidenceLabel: '검증 범위 (운영 배포 전)',
       evidence:
-        '같은 로컬 회귀 입력으로 수신 서버의 요청 집계, 응답 집계, 완료 Span 전달 건수를 대조했습니다. 추적 헤더가 있는 요청과 시작, 완료 이벤트의 도착 순서도 회귀 테스트로 확인했습니다. 5초 지표는 격리 환경에서 HTTP 조회 결과, WebSocket 이벤트, PostgreSQL 저장값이 서로 같은지 비교했습니다.',
+        '아직 운영 배포 전이라 로컬과 격리 환경에서 검증했습니다. 같은 로컬 회귀 입력으로 수신 서버의 요청 집계, 응답 집계, 완료 Span 전달 건수를 대조했습니다. 추적 헤더가 있는 요청과 시작, 완료 이벤트의 도착 순서도 회귀 테스트로 확인했습니다. 5초 지표는 격리 환경에서 HTTP 조회 결과, WebSocket 이벤트, PostgreSQL 저장값이 서로 같은지 비교했습니다.',
       keywords: ['Java', 'OpenTelemetry', 'OTLP', 'WebSocket', 'PostgreSQL'],
       visualization: EZIS_APM_COMPARISON,
     },
@@ -389,13 +389,6 @@ export const PORTFOLIO = {
       description:
         '고정 IP만 허용하는 외부 API를 연동할 수 있도록 Spring Boot와 Netty로 프록시 통신 구조를 구축했습니다.',
       keywords: ['Spring Boot', 'Netty', 'Proxy'],
-    },
-    {
-      context: '지오아이티 · 협업 개선',
-      title: '운영 회의록 대시보드 도입',
-      description:
-        '서비스 개선안과 진행 상태를 기록하고 공유하는 대시보드를 도입해, 협업 중 정보가 누락되는 일을 줄였습니다.',
-      keywords: ['Dashboard', 'Workflow'],
     },
   ],
 } as const;

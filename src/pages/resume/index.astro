@@ -188,6 +188,18 @@ const printVisualProjects = [
                 <div class="resume-entry-content">
                   <ul class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
                     <li class="resume-entry-scope">{experience.description}</li>
+                    {'services' in experience && (
+                      <li class="resume-entry-services">
+                        <dl>
+                          {experience.services.map((service) => (
+                            <div>
+                              <dt>{service.name}</dt>
+                              <dd>{service.description}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </li>
+                    )}
                     {experience.projects.flatMap((project) => project.careerHighlights.map((highlight) => {
                       const highlightHref = (highlight as { href?: string }).href;
                       const portfolioHref = highlightHref ?? project.href;
