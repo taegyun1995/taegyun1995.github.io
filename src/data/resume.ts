@@ -13,7 +13,7 @@ export const RESUME = {
   summary:
     '위데이터랩에서 교정 운영 시스템(ODS)의 결제·생산·배송 백엔드를 개발합니다. EZIS APM에서는 운영자가 요청이 끝나기 전에 SQL과 스레드를 확인하는 기능을 만들었습니다.',
   introduction:
-    '교정 운영 시스템(ODS)에서 PortOne 결제를 맡았습니다. 주문 저장에 실패하거나 취소 응답이 오지 않으면 PG 상태를 확인해 처리를 이어가도록 만들었습니다. EZIS APM에서는 진행 중인 요청의 SQL과 스레드를 운영 화면에서 볼 수 있게 했습니다.',
+    '외부 시스템과 맞물리는 백엔드에서 데이터가 어긋나지 않게 만드는 일을 해 왔습니다. 결제가 중간에 끊겨도 PG 상태를 다시 확인해 주문과 포인트를 맞추고, 느린 요청은 끝나기 전에 SQL과 스레드를 볼 수 있게 했습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -44,7 +44,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        'EZIS APM 수신·저장·조회 구조 재설계와 요청 진단, ODS 결제 연동·교정 공정 V2 전환·풀필먼트 이전 담당',
+        'EZIS APM 수신·저장·조회 재설계와 요청 진단, ODS 결제 연동과 교정 공정 V2 전환, 풀필먼트 이전 담당',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -55,7 +55,7 @@ export const RESUME = {
         {
           name: 'ODS',
           description:
-            '병원의 교정 장치 주문·포인트 충전과 관리자의 생산·배송을 처리하는 시스템(납품 완료)',
+            '병원이 치아 교정 장치를 주문하고 포인트를 충전하면 관리자가 생산과 배송을 처리하는 시스템(납품 완료)',
         },
       ],
       // description이 없는 항목은 이력서에 표시하지 않음. 결과 한 줄을 채우면 '그 외 기여'에 나타남
@@ -63,12 +63,6 @@ export const RESUME = {
         {
           printKey: 'experience-0-contribution-ods-operations',
           title: 'ODS 운영 업무',
-        },
-        {
-          printKey: 'experience-0-contribution-scrum',
-          title: '데일리 스크럼 도입 제안',
-          description:
-            '한 사람이 프로젝트를 여러 개 맡아 일정을 맞추기 어려웠음. 진행 상황과 막힌 일을 매일 공유하자고 제안했고, 팀은 다른 프로젝트에서도 같은 방식을 사용 중',
         },
       ],
     },
@@ -78,7 +72,7 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        '공공 SI·SM 프로젝트의 백엔드 개발과 운영 유지보수 담당',
+        '공공 SI·SM 사업에서 해양 대기질 측정 시스템의 백엔드 개발과 운영 유지보수 담당',
       additionalContributions: [],
     },
   ],
@@ -90,7 +84,7 @@ export const RESUME = {
     },
     {
       title: '운영 진단',
-      description: '운영 화면에서 진행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 사내 부하 테스트에서는 약 1,250 TPS에서 초당 약 3,600개의 Span을 유실 없이 저장했습니다.',
+      description: '운영 화면에서 진행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 부하 테스트에서 Queue 수신 병목을 찾아 고쳤고, 1,000 TPS로 15분 동안 큐에서 버려진 데이터가 없었습니다.',
       detail: 'OpenTelemetry Java Agent · OTLP',
     },
     {
@@ -108,16 +102,16 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '처리가 끊긴 결제를 PG 확인부터 다시 처리',
-          detail: ' · PortOne EasyPay·PayPal 연동, 승인 웹훅 재처리와 멱등 취소 운영 반영',
+          detail: ' · PortOne으로 EasyPay와 PayPal을 연동하고 승인 웹훅 재처리와 멱등 취소를 운영에 반영',
         },
       ],
       resumeBullets: [
         {
-          lead: '중복 승인 웹훅에도 주문·포인트 1회 반영',
-          detail: ' · EasyPay 웹훅을 먼저 저장하고 결제 행 잠금으로 중복 반영 방지',
+          lead: '같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영',
+          detail: ' · EasyPay 웹훅을 저장해 두고 결제 행을 잠가 중복 반영을 막음',
         },
         {
-          lead: '취소 응답이 없으면 PG에서 취소 여부부터 확인',
+          lead: '취소 응답이 끊기면 PG에서 취소 여부를 확인',
           detail: ' · PayPal 취소 요청과 멱등 키를 호출 전에 저장하고, 이미 취소된 거래는 추가 요청 없이 확정',
         },
       ],
@@ -158,7 +152,7 @@ export const RESUME = {
       resumeBullets: [
         {
           lead: '기본 공정에 쌓인 분기를 공정별 V2 모델로 이전',
-          detail: ' · 서로 다른 접수 조건·보증 횟수·상태 흐름을 공정별 API와 모델에서 관리',
+          detail: ' · 공정마다 다른 접수 조건, 보증 횟수, 상태 흐름을 공정별 API와 모델에서 관리',
         },
         {
           lead: '기존 운영 데이터를 V2 모델로 이관',
@@ -182,17 +176,17 @@ export const RESUME = {
       title: '생산·배송 수작업 자동화와 풀필먼트 분리',
       careerHighlights: [
         {
-          lead: '생산 상태 입력·송장 발급·배송 추적 자동화',
-          detail: ' · MES·GoodsFlow 연동으로 월 200건 이상 배송 완료 처리. 출고·포장·배송은 기존 API·DB 스키마를 유지하며 풀필먼트 모듈로 이전',
+          lead: '생산 상태 입력과 송장 발급, 배송 추적 자동화',
+          detail: ' · MES, GoodsFlow 연동으로 관리자 수작업 없이 월 200건 이상 배송 완료 처리. 출고부터 배송까지는 기존 API와 DB 스키마를 유지한 채 풀필먼트 모듈로 이전',
         },
       ],
       resumeBullets: [
         {
-          lead: '생산·배송 수작업을 줄이고 월 200건 이상 배송 완료 처리',
-          detail: ' · MES 생산 완료 콜백과 GoodsFlow 송장 발급·배송 추적 연동',
+          lead: '관리자 수작업 없이 월 200건 이상 배송 완료까지 자동 처리',
+          detail: ' · MES 생산 완료 콜백, GoodsFlow 송장 발급과 배송 추적 연동',
         },
         {
-          lead: '기존 API·DB 스키마를 유지하며 풀필먼트 분리',
+          lead: '기존 API와 DB 스키마를 유지한 채 풀필먼트 분리',
           detail: ' · 대기 상태인 행만 갱신해 동시 출고·포장 요청의 후속 계획과 이력 중복 방지',
         },
       ],
@@ -215,18 +209,18 @@ export const RESUME = {
       title: 'EZIS APM의 OpenTelemetry 전환과 진행 중 요청 진단',
       careerHighlights: [
         {
-          lead: '진행 중 요청의 SQL·스레드 조회 기능 구현',
-          detail: ' · OpenTelemetry 전환을 이어받아 수신·저장·조회 재설계. 사내 부하 테스트 약 1,250 TPS에서 초당 약 3,600 Span 저장(유실 0건)',
+          lead: '진행 중 요청의 SQL과 스레드 조회 기능 구현',
+          detail: ' · OpenTelemetry 전환을 이어받아 수신, 저장, 조회 구조를 다시 설계. 부하 테스트에서 찾은 Queue 수신 병목을 고쳐 1,000 TPS·15분 동안 큐 폐기 0건',
         },
       ],
       resumeBullets: [
         {
-          lead: '사내 부하 테스트(약 1,250 TPS)에서 초당 약 3,600 Span 저장, 유실 0건',
-          detail: ' · 백엔드 2명인 팀에서 OpenTelemetry 전환을 이어받아 수신·저장·조회 구조 재설계',
+          lead: '부하 테스트에서 찾은 수신 병목을 고쳐 1,000 TPS·15분 동안 큐 폐기 0건',
+          detail: ' · 기존 방식은 31초 만에 4.9만 건이 폐기돼 중단',
         },
         {
-          lead: '진행 중 요청의 SQL·스레드 상세를 3초마다 수집',
-          detail: ' · Agent 확장, 수신 서버, 조회 API를 구현해 사내 테스트 서버에서 동작 중',
+          lead: '진행 중 요청의 SQL과 스레드 상세를 3초마다 수집',
+          detail: ' · 백엔드 2명인 팀에서 OpenTelemetry 전환을 이어받아 Agent 확장과 조회 API를 구현',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
