@@ -260,8 +260,8 @@ export const PORTFOLIO = {
       ],
       evidenceLabel: '결과',
       evidence: [
-        '2026년 6~8월에 PR 12개로 address, location, file, hospital, faq, holiday, inquiry, notice, popup, coupon, menu, contract 도메인을 옮겼고, 모두 develop에 병합됐습니다.',
-        '첫 도메인인 address는 스킬을 다듬으면서 4일이 걸렸습니다. 7월에는 holiday, inquiry, notice를 하루에 하나씩 옮겼습니다.',
+        'address, location, file, hospital, faq, holiday, inquiry, notice, popup, coupon, menu, contract까지 12개 도메인을 같은 규칙과 구조로 옮겼습니다.',
+        '스킬을 다듬으며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 옮겼습니다.',
       ],
       keywords: ['Claude Code', 'Sub-agent', 'Modular Monolith', 'Spring Boot', 'JPA'],
     },

@@ -81,7 +81,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '2026년 6~8월 PR 12개로 12개 도메인 이전. 첫 도메인(address)은 스킬을 다듬으며 4일, 7월에는 holiday, inquiry, notice를 하루에 하나씩 이전',
+      outcome: '12개 도메인을 같은 규칙과 구조로 이전. 스킬을 다듬으며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 이전',
     },
   },
   '/portfolio/#external-integrations': {
