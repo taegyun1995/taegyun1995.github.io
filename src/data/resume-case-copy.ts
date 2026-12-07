@@ -19,7 +19,6 @@ interface ResumeCaseCopy {
   }[];
   result: {
     outcome: string;
-    evidence: string;
   };
   pdfDesignOnNewPage?: boolean;
 }
@@ -53,8 +52,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영. 이미 취소된 거래에는 취소 요청을 다시 보내지 않음',
-      evidence: '보상 취소, 웹훅 서명 검증, 취소 시 비관적 락은 운영 반영. 웹훅 재처리와 취소 복구는 PG HTTP 스텁 통합 테스트로 검증',
+      outcome: '보상 취소, 웹훅 서명 검증, 취소 시 비관적 락은 운영 반영. 웹훅 재처리와 취소 복구는 PG HTTP 스텁 통합 테스트로 검증해, 같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영',
     },
   },
   '/portfolio/#domain-migration': {
@@ -84,7 +82,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '2026년 6~8월 PR 12개로 12개 도메인 이전. 첫 도메인(address)은 스킬을 다듬으며 4일, 7월에는 holiday, inquiry, notice를 하루에 하나씩 이전',
-      evidence: 'PR 12개 모두 develop에 병합. 도메인마다 경계와 테스트 기준으로 완료를 판정',
     },
   },
   '/portfolio/#external-integrations': {
@@ -122,7 +119,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '생산 상태 입력, 송장 발급, 배송 추적을 자동화해 관리자가 직접 하던 입력과 조회를 없앰. 2026년 7~10월 운영 기간에 수작업 없이 월 200건 이상 배송 완료 처리',
-      evidence: 'MariaDB에서 동시 출고·포장 요청을 재현해 후속 계획과 이력이 한 건씩만 저장되는 것을 확인',
     },
   },
   '/portfolio/#process-modernization': {
@@ -150,7 +146,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: 'V2 전환 뒤 리셋업 보증 정책 같은 공정별 규칙 변경을 해당 공정 모델 안에서 마무리(2026년 8~9월). 이관을 마친 V1 테이블 11개, 엔티티 18개와 관련 API 제거',
-      evidence: '이관 후 스키마를 검증 환경과 대조했고, 공정별 주요 상태 변경은 API 통합 테스트로 검증',
     },
   },
   '/portfolio/#query-performance': {
@@ -184,8 +179,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '월 조회 쿼리 실행 시간 459,532ms(약 7분 40초) → 3.4초',
-      evidence: '운영 DB에서 측정',
+      outcome: '운영 DB의 월 조회 쿼리 실행 시간 459,532ms(약 7분 40초) → 3.4초',
     },
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
@@ -232,7 +226,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '진행 중 요청의 SQL과 스레드 상세를 3초마다 수집. Queue 수신 방식을 바꾼 뒤 사내 부하 테스트(WAS 10대, 총 1,000 TPS, 15분)에서 Receiver·Queue 구간 폐기 0건, 받은 Span 약 180만 개가 DB 저장 ID와 일치. 기존 방식은 31초 만에 폐기가 쌓여 중단',
-      evidence: '납품 전이며 사내 테스트 서버에서 동작 중. 부하 테스트는 2026년 11월 실제 Tomcat WAS 10대로 수행. Agent에서 Receiver까지의 수신 확인은 남은 과제',
     },
   },
 };
