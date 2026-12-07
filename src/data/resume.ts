@@ -66,21 +66,22 @@ export const RESUME = {
       additionalContributions: [],
     },
   ],
+  // 홈 '핵심 역량': 이력서 소개 순서(정합성 → 운영 진단 → 성능)와 대표 성과에 맞춤
   strengths: [
     {
       title: '데이터 정합성',
-      description: 'PG 승인·DB 저장 실패와 중복 이벤트가 결제 상태를 어긋나게 하지 않도록 경계를 설계합니다.',
-      detail: '결제 검증 · 웹훅 · 상태 전이',
-    },
-    {
-      title: '외부 시스템 연동',
-      description: '요청 접수에서 끝내지 않고 웹훅·조회·콜백으로 실제 배송·생산 상태를 운영 흐름에 연결합니다.',
+      description: '결제와 배송 연동에서 응답이 유실되거나 요청이 중복으로 와도 상태가 한 번만 반영되도록 재처리 구조를 운영에 반영했습니다.',
       detail: 'PortOne · GoodsFlow · MES',
     },
     {
-      title: '도메인 모델링',
-      description: '기존 데이터를 단계적으로 이전하면서 공정별 생명주기와 API 경계를 분리합니다.',
-      detail: '추가 교정 공정 3종 V2 전환',
+      title: '운영 진단',
+      description: '기존 APM을 OpenTelemetry 기반으로 재설계해, 실행 중인 요청이 어떤 SQL과 스레드에서 오래 걸리는지 볼 수 있게 했습니다.',
+      detail: 'OpenTelemetry Java Agent · OTLP',
+    },
+    {
+      title: '쿼리 성능',
+      description: '실행계획에서 조인마다 반복되는 전체 스캔을 찾아, 7분 40초 걸리던 월 조회 쿼리를 3.4초로 줄였습니다.',
+      detail: 'MariaDB 실행계획 · 복합 인덱스',
     },
   ],
   projects: [
