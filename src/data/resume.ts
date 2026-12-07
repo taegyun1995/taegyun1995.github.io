@@ -205,13 +205,13 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '기존 EZIS APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 4명 팀(백엔드 2명)에서 데이터 수집부터 조회까지의 구조를 설계하고, 실행 중인 요청의 SQL과 스레드를 보여주는 진단 기능을 고객사 운영 환경에 배포',
+          detail: ' · 소규모 조직(백엔드 2명)에서 데이터 수집부터 조회까지의 구조를 설계하고, 실행 중인 요청의 SQL과 스레드를 보여주는 진단 기능을 고객사 운영 환경에 배포',
         },
       ],
       resumeBullets: [
         {
           lead: '기존 APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 4명 팀(백엔드 2명)에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계',
+          detail: ' · 소규모 조직(백엔드 2명)에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계',
         },
         {
           lead: '요청이 끝나기 전에 실행 중인 SQL과 스레드를 확인하는 기능 구현',
