@@ -306,7 +306,7 @@ export const RESUME = {
     },
     {
       label: 'Database',
-      items: ['MySQL', 'MariaDB', 'PostgreSQL'],
+      items: ['MariaDB', 'PostgreSQL'],
     },
     {
       label: 'Infra',
