@@ -297,6 +297,10 @@ export const RESUME = {
       items: ['MariaDB', 'PostgreSQL'],
     },
     {
+      label: 'Test',
+      items: ['JUnit 5', 'Testcontainers', 'Spring REST Docs'],
+    },
+    {
       label: 'Infra',
       items: ['AWS S3', 'Docker', 'GitHub Actions'],
     },
