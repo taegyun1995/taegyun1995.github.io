@@ -62,7 +62,9 @@ export const RESUME = {
         },
         {
           printKey: 'experience-0-contribution-scrum',
-          title: '팀에 스크럼 도입 제안',
+          title: '팀에 데일리 스크럼 도입',
+          description:
+            '한 사람이 프로젝트를 2개 이상 맡아 일정 산정과 소통이 어려웠던 상황에서 제안. 진행 상황과 막힌 부분을 매일 공유해 함께 풀었고, 지금은 다른 프로젝트에서도 같은 방식을 이어가는 중',
         },
       ],
     },

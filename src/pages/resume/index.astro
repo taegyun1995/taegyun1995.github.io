@@ -382,7 +382,7 @@ const printVisualProjects = [
                     type="checkbox"
                     name="resume-print-item"
                     value={item.key}
-                    checked
+                    checked={item.kind !== '추가 기여'}
                   />
                 <span>
                   <small>{item.kind} · {item.context}</small>
@@ -456,6 +456,12 @@ const printVisualProjects = [
   );
   const printOptionRows = Array.from(
     document.querySelectorAll<HTMLLIElement>('.resume-print-option'),
+  );
+  // '추가 기여'는 직접 체크할 때만 PDF에 넣음 (전체 상세가 7페이지를 넘지 않도록)
+  const optInPrintKeys = new Set(
+    printOptionRows
+      .filter((row) => row.dataset.printKind === '추가 기여')
+      .map((row) => row.dataset.printKey ?? ''),
   );
   const printPresetButtons = Array.from(
     document.querySelectorAll<HTMLButtonElement>('[data-print-preset]'),
@@ -679,7 +685,10 @@ const printVisualProjects = [
     if (savedOrder.length > 0 && !wasCompleteSelection) setPrintOrder(savedOrder);
 
     if (wasCompleteSelection) {
-      setPrintSelection([...availableKeys], false);
+      setPrintSelection(
+        [...availableKeys].filter((key) => !optInPrintKeys.has(key) || selectedKeys.has(key)),
+        false,
+      );
     } else if (validSelection) {
       setPrintSelection(validSelection, false);
     } else {
@@ -720,7 +729,9 @@ const printVisualProjects = [
       if (preset === 'all') {
         if (printDetail) printDetail.checked = true;
         setPrintOrder([]);
-        setPrintSelection(printCheckboxes.map((checkbox) => checkbox.value));
+        setPrintSelection(
+          printCheckboxes.map((checkbox) => checkbox.value).filter((key) => !optInPrintKeys.has(key)),
+        );
         return;
       }
       if (preset === 'none') {
