@@ -184,12 +184,12 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
     summary: 'OpenTelemetry 전환에 합류해 수집 구조를 다시 설계하고, 진행 중 요청의 SQL·스레드 진단 기능 구현',
     problem: [
-      '자체 Agent 코드 약 5만 6천 줄 중 계측 코드만 약 4,900줄이라 입사 전부터 OpenTelemetry로 전환 중이었음',
+      'HTTP·JDBC 계측 코드 약 4,900줄의 유지보수 부담 때문에 입사 전부터 OpenTelemetry로 전환 중이었음',
       '진행 중에는 요청 건수만 보였고, SQL은 요청이 끝나야, 스레드 스택은 10분마다 JVM 단위로만 볼 수 있었음',
       '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건의 요청 규모',
       '완료 이력과 집계는 그대로 두면서 진행 중인 요청의 최신 상태를 운영 화면에 보여줘야 했음',
     ],
-    role: '백엔드 2명인 팀에서 Agent 확장, Receiver의 시작·진행·완료 처리, Queue 수신 개선, 조회 API를 직접 구현',
+    role: 'Agent 확장, Receiver의 시작·진행·완료 처리, Queue 수신 개선, 진행 중 요청 조회 API를 직접 구현',
     decisionGroups: [
       {
         title: 'Agent에서 수집',

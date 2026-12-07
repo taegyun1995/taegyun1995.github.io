@@ -42,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue 폐기\u00a00건 · 12개\u00a0도메인\u00a0전환\u00a0·\u00a0생산과\u00a0배송\u00a0수작업\u00a0제거',
+        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue 폐기\u00a00건 · 12개\u00a0도메인\u00a0구조\u00a0전환\u00a0·\u00a0생산과\u00a0배송\u00a0수작업\u00a0제거',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -99,7 +99,7 @@ export const RESUME = {
       title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응',
       careerHighlights: [
         {
-          lead: '결제 저장 실패 시 PG 승인 보상 취소',
+          lead: '주문 저장 실패 시 PG 승인 보상 취소',
           detail: ' · PortOne EasyPay·PayPal 연동',
         },
       ],
@@ -142,8 +142,8 @@ export const RESUME = {
       title: '도메인 이전 스킬로 12개 도메인 Modular Monolith 전환',
       careerHighlights: [
         {
-          lead: '도메인 이전 스킬로 12개 도메인 Modular Monolith 전환',
-          detail: ' · 서브 에이전트 분석',
+          lead: '도메인 이전 스킬로 12개 도메인 구조 전환',
+          detail: ' · 서브 에이전트가 분석하고 사람이 승인',
         },
       ],
       resumeBullets: [
@@ -240,7 +240,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '부하 테스트로 Queue 수신 병목을 찾아 해결',
-          detail: ' · 요청이 끝나기 전에 SQL과 스레드 확인',
+          detail: ' · 운영자가 진행 중 요청의 SQL·스레드 확인',
         },
       ],
       resumeBullets: [
