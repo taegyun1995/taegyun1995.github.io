@@ -172,7 +172,6 @@ export const RESUME = {
       company: '위데이터랩',
       period: '2026.06 - 2026.08',
       title: '도메인 이전 스킬로 12개 도메인 Modular Monolith 전환',
-      pdfCore: false,
       careerHighlights: [
         {
           lead: '도메인 이전 스킬로 12개 도메인을 Modular Monolith로 이전',
@@ -204,6 +203,7 @@ export const RESUME = {
       company: '위데이터랩',
       period: ODS_FULFILLMENT_PERIOD,
       title: '생산·배송 수작업 자동화와 풀필먼트 분리',
+      pdfCore: false,
       careerHighlights: [
         {
           lead: '생산 상태 입력과 송장 발급, 배송 추적 자동화',
