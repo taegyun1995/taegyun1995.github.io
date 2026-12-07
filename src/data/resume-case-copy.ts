@@ -52,7 +52,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '보상 취소, 웹훅 서명 검증, 취소 시 비관적 락은 운영 반영. 웹훅 재처리와 취소 복구는 PG HTTP 스텁 통합 테스트로 검증해, 같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영',
+      outcome: '같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영. 보상 취소, 웹훅 서명 검증, 취소 시 비관적 락은 운영에 반영했고, 웹훅 재처리와 취소 복구는 PG 스텁 통합 테스트로 검증',
     },
   },
   '/portfolio/#domain-migration': {
@@ -122,7 +122,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '생산 상태 입력, 송장 발급, 배송 추적을 자동화해 관리자가 직접 하던 입력과 조회를 없앰. 2026년 7~10월 운영 기간에 수작업 없이 월 200건 이상 배송 완료 처리',
+      outcome: '관리자가 직접 하던 생산 상태 입력과 송장 발급, 배송 조회를 없애고, 운영에서 월 200건 이상 배송을 수작업 없이 완료',
     },
   },
   '/portfolio/#process-modernization': {
@@ -149,7 +149,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: 'V2 전환 뒤 리셋업 보증 정책 같은 공정별 규칙 변경을 해당 공정 모델 안에서 처리(2026년 8~9월). 이관을 마친 V1 테이블 11개, 엔티티 18개와 관련 API 제거',
+      outcome: '리셋업 보증 정책처럼 공정별 규칙이 바뀌어도 해당 공정 모델 안에서 처리. 쓰지 않게 된 V1 테이블 11개와 엔티티 18개, 관련 API 제거',
     },
   },
   '/portfolio/#query-performance': {
@@ -190,7 +190,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     pdfDesignOnNewPage: true,
     summary: 'OpenTelemetry 전환에 합류해 수신, 저장, 조회 구조를 다시 설계하고 요청이 끝나기 전에 SQL과 스레드를 보는 진단 기능 구현',
     problem: [
-      '자체 Agent의 Java 코드 약 5만 6천 줄 중 HTTP·JDBC 계측이 약 4,900줄이었음. 유지보수 부담 때문에 입사 전인 2025년 7월에 OpenTelemetry 전환을 시작한 상태였음',
+      '자체 Agent의 Java 코드 약 5만 6천 줄 중 HTTP·JDBC 계측이 약 4,900줄이었고, 유지보수 부담 때문에 입사 전부터 OpenTelemetry로 전환하던 중이었음',
       '요청이 진행되는 동안에는 건수만 보였음. SQL은 요청이 끝나야 볼 수 있었고, 스레드 스택은 JVM 단위로 10분마다 수집돼 어느 요청의 것인지 알기 어려웠음',
       '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건 규모',
       '완료 이력과 집계는 그대로 두면서 진행 중인 요청의 최신 상태를 운영 화면에 보여줘야 했음',
@@ -229,7 +229,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '진행 중 요청의 SQL과 스레드 상세를 3초마다 수집. Queue 수신 방식을 바꾼 뒤 사내 부하 테스트(WAS 10대, 총 1,000 TPS, 15분)에서 Receiver와 Queue에서 버려진 데이터 0건, 받은 Span 약 180만 개가 DB 저장 ID와 일치. 기존 방식은 31초 만에 버려지는 데이터가 쌓여 테스트를 중단',
+      outcome: '진행 중 요청의 SQL과 스레드를 3초마다 볼 수 있게 됨. Queue 수신 방식을 바꿔, 기존 방식으로는 31초 만에 데이터가 버려져 멈추던 사내 부하 테스트(WAS 10대, 총 1,000 TPS)를 15분 동안 버려진 데이터 없이 통과',
     },
   },
 };

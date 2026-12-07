@@ -64,7 +64,7 @@ export const PORTFOLIO = {
       problemLabel: '설계 과제',
       problem: [
         '요청이 진행 중일 때는 건수만 볼 수 있었습니다. SQL은 종료 뒤에야 보였고, 스레드 스택은 JVM 전체를 10분마다 수집해 어떤 요청에서 실행됐는지 찾기 어려웠습니다.',
-        '기존 Agent의 Java 코드는 약 5만 6천 줄이었고 HTTP와 JDBC 계측만 약 4,900줄이었습니다. 이 코드를 계속 고쳐 쓰기가 부담스러워, 제가 합류하기 전인 2025년 7월에 기본 계측을 OpenTelemetry로 옮기기 시작한 상태였습니다.',
+        '기존 Agent의 Java 코드는 약 5만 6천 줄이었고 HTTP와 JDBC 계측만 약 4,900줄이었습니다. 이 코드를 계속 고쳐 쓰기가 부담스러워, 제가 합류하기 전부터 기본 계측을 OpenTelemetry로 옮기는 중이었습니다.',
         'JVM 50개가 각각 평균 10 TPS를 내는 환경을 기준으로 잡았습니다. 하루 약 4,300만 건 규모에서 기존 완료 이력과 집계를 유지하면서 진행 중인 요청의 최신 상태도 보여줘야 했습니다.',
       ],
       role:
@@ -107,7 +107,7 @@ export const PORTFOLIO = {
       ],
       evidenceLabel: '사내 테스트 결과',
       evidence: [
-        '납품 전이며 사내 테스트 서버에서 동작 중입니다. 2026년 11월 실제 Tomcat WAS 10대에 총 1,000 TPS를 15분 동안 걸었습니다. 기존 Queue 수신 방식은 약 31초 만에 Receiver 폐기 49,428건이 쌓여 중단됐습니다. 바꾼 뒤에는 HTTP 요청 90만 건이 모두 정상 응답했고 Receiver와 Queue에서 폐기된 데이터는 0건이었습니다. Receiver가 받은 Span 1,798,146개는 DB에 저장된 ID와 일치했습니다. Agent에서 Receiver까지의 수신 확인은 남은 과제입니다.',
+        '납품 전이며 사내 테스트 서버에서 동작 중입니다. 실제 Tomcat WAS 10대에 총 1,000 TPS를 15분 동안 걸었습니다. 기존 Queue 수신 방식은 약 31초 만에 Receiver 폐기 49,428건이 쌓여 중단됐습니다. 바꾼 뒤에는 HTTP 요청 90만 건이 모두 정상 응답했고 Receiver와 Queue에서 폐기된 데이터는 0건이었습니다. Receiver가 받은 Span 1,798,146개는 DB에 저장된 ID와 일치했습니다. Agent에서 Receiver까지의 수신 확인은 남은 과제입니다.',
         'Agent와 JDBC를 연결한 통합 테스트에서는 같은 Trace의 요청 2건을 각각 갱신하고 종료해 봤고, 상세 수집을 1건으로 제한해도 진행 중 목록에는 2건이 그대로 남았습니다. 별도 샘플러 테스트에서는 스냅샷 300개가 4 MiB 이하 묶음으로 나뉘어 테스트 exporter에 모두 도착했습니다.',
       ],
       keywords: ['Java', 'OpenTelemetry Java Agent', 'OTLP', 'JDBC', 'WebSocket'],
@@ -225,7 +225,7 @@ export const PORTFOLIO = {
       ],
       evidenceLabel: '결과',
       evidence: [
-        '2026년 8~9월 리셋업 보증 정책처럼 공정마다 다른 규칙 변경은 해당 공정 모델 안에서 처리됐습니다. 이관 뒤에는 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API를 지웠습니다.',
+        '리셋업 보증 정책처럼 공정마다 다른 규칙 변경은 해당 공정 모델 안에서 처리됐습니다. 이관 뒤에는 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API를 지웠습니다.',
         '이관 후 스키마가 검증 환경과 일치하는지 확인했고, 공정별 주요 상태 전이는 API 통합 테스트로 확인했습니다.',
       ],
       keywords: ['Spring Boot', 'JPA', 'Flyway', 'Domain Modeling', 'Modular Monolith'],
@@ -347,7 +347,7 @@ export const PORTFOLIO = {
       ],
       evidenceLabel: '운영 처리와 동시 요청 테스트',
       evidence: [
-        '자동화 뒤에는 관리자가 손으로 입력하거나 조회하는 단계가 남지 않았습니다. 2026년 7~10월에 매달 200건 이상 배송이 이 흐름으로 완료됐습니다.',
+        '자동화 뒤에는 관리자가 손으로 입력하거나 조회하는 단계가 남지 않았습니다. 운영에서는 매달 200건 이상 배송이 이 흐름으로 완료됩니다.',
         'MariaDB에서 출고와 포장 요청이 동시에 들어오는 상황을 재현해, 포장 대기와 배송 계획, 공정 이력이 각각 한 건씩만 생기는 것을 확인했습니다.',
       ],
       keywords: ['GoodsFlow', 'MES', 'MariaDB', 'JPA', 'Webhook', 'Modular Monolith'],
