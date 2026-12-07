@@ -181,7 +181,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       '기존의 완료된 요청 추적 이력과 집계는 그대로 두면서, 운영 화면에는 아직 끝나지 않은 요청의 최신 상태도 보여줘야 했음',
       'OpenTelemetry 수집 경로에서 요청의 시작, 진행, 완료 이벤트를 구분하고 수신, 저장, 조회 단계가 각각 무엇을 맡을지 정해야 했음',
     ],
-    role: '2~3명 팀에서 OTel 기반 재설계의 수집부터 조회까지의 구조 설계를 주도하고, Agent 확장, 수신 서버(Receiver)의 상태 처리, 활성 요청 조회 API 구현',
+    role: '기획 1명, 백엔드 2명, 프론트엔드 1명인 팀에서 OTel 기반 재설계의 수집부터 조회까지의 구조 설계를 주도하고, Agent 확장, 수신 서버(Receiver)의 상태 처리, 활성 요청 조회 API 구현',
     decisionGroups: [
       {
         title: 'Agent 설계: 요청이 끝나기 전에 SQL과 스레드 진단',
