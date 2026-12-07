@@ -156,7 +156,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '교정 공정 3종의 접수와 보증 규칙을 공정별 모델로 분리',
-          detail: '하고, 기존 데이터를 새 모델로 이관한 뒤 쓰지 않는 V1 구조 제거',
+          detail: '하고, 기존 데이터를 새 모델로 이관한 뒤 쓰지 않는 V1 테이블 11개와 엔티티 18개 제거',
         },
       ],
       resumeBullets: [
@@ -166,7 +166,7 @@ export const RESUME = {
         },
         {
           lead: '기존 운영 데이터를 V2 모델로 이관',
-          detail: '한 뒤 쓰지 않는 V1 API, 엔티티, 테이블 제거',
+          detail: '한 뒤 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API 제거',
         },
       ],
       visualization: {
@@ -187,13 +187,13 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '흩어져 있던 출고, 포장, 배송 처리를 풀필먼트 모듈로 이전',
-          detail: '하면서 기존 API와 DB 스키마는 유지하고, MES 생산 시스템과 GoodsFlow 배송 연동',
+          detail: '하면서 기존 API와 DB 스키마는 유지하고, MES 생산 시스템과 GoodsFlow 배송 연동(월 220건 이상)',
         },
       ],
       resumeBullets: [
         {
           lead: '배송 상태는 풀필먼트가, 공정 완료 판단은 환자 공정이 맡도록 분리',
-          detail: ' · MES 생산 완료부터 GoodsFlow 송장 발급과 배송 완료까지 연동',
+          detail: ' · MES 생산 완료부터 GoodsFlow 배송 완료까지 연동, 월 220건 이상 처리',
         },
         {
           lead: '기존 API와 DB 스키마를 유지한 채 이전',
@@ -310,7 +310,7 @@ export const RESUME = {
     },
     {
       label: 'Infra',
-      items: ['AWS EC2', 'S3', 'Docker', 'GitHub Actions'],
+      items: ['AWS S3', 'Docker', 'GitHub Actions'],
     },
     {
       label: 'Observability',

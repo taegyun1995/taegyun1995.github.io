@@ -108,7 +108,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '출고나 포장 요청이 동시에 들어와도 후속 계획과 이력은 각각 1건만 생성',
-      evidence: '운영 서비스에 반영. 동시 요청은 MariaDB에서 재현해 최종 저장 상태 확인',
+      evidence: '운영 반영 후 월 220건 이상(2026.07~10) 배송 완료 처리. 동시 요청은 MariaDB에서 재현해 최종 저장 상태 확인',
     },
   },
   '/portfolio/#process-modernization': {
@@ -134,7 +134,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: 'V2로 데이터를 이관하고, 쓰지 않는 V1 API, 엔티티, 테이블 제거',
+      outcome: 'V2로 데이터를 이관한 뒤, 쓰지 않는 V1 테이블 11개와 엔티티 18개, 관련 API 제거',
       evidence: 'API 통합 테스트로 공정별 주요 상태 변경 확인',
     },
   },

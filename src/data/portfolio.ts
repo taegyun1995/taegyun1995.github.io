@@ -93,7 +93,7 @@ export const PORTFOLIO = {
           ],
         },
       ],
-      keywords: ['Spring Boot', 'PortOne', 'TransactionTemplate', 'JPA Lock', 'Webhook'],
+      keywords: ['Spring Boot', 'PortOne', 'WebClient', 'TransactionTemplate', 'JPA Lock', 'Webhook'],
     },
     {
       id: 'external-integrations',
@@ -102,7 +102,7 @@ export const PORTFOLIO = {
       period: ODS_FULFILLMENT_PERIOD,
       title: '출고·포장·배송 책임을 풀필먼트로 분리',
       summary:
-        'MES 생산 완료부터 GoodsFlow 배송 완료까지의 진행 상황을 ODS에서 확인할 수 있게 연동했습니다. 이후 여러 서비스에 흩어져 있던 출고, 포장, 송장, 배송의 상태 관리와 조회를 풀필먼트 모듈 하나로 옮겼습니다.',
+        'MES 생산 완료부터 GoodsFlow 배송 완료까지의 진행 상황을 ODS에서 확인할 수 있게 연동했습니다. 이후 여러 서비스에 흩어져 있던 출고, 포장, 송장, 배송의 상태 관리와 조회를 풀필먼트 모듈 하나로 옮겼습니다. 2026년 7~10월에는 매달 220건 이상의 배송이 이 흐름으로 완료됐습니다.',
       problem:
         '출고, 포장, 송장, 배송 처리가 공정 서비스와 배송 서비스에 흩어져 있었습니다. 이를 옮기면서도 기존 API와 DB 스키마, 여러 배송 계획이 같은 배송 건을 함께 쓰는 구조는 그대로 유지해야 했습니다. 또 장치 하나의 배송이 끝나도 다른 장치의 배송이나 보증 기간이 남아 있으면 환자 공정을 끝내면 안 됐고, 출고나 포장 요청이 동시에 들어와도 후속 계획과 이력은 한 건씩만 만들어져야 했습니다.',
       role:
@@ -198,7 +198,7 @@ export const PORTFOLIO = {
       ],
       evidenceLabel: '검증과 정리',
       evidence:
-        '공정별 주요 상태 변경을 API 통합 테스트로 검증했습니다. 데이터 이관이 끝난 뒤에는 쓰지 않는 V1 API, 엔티티, 테이블을 제거했습니다.',
+        '공정별 주요 상태 변경을 API 통합 테스트로 검증했습니다. 데이터 이관이 끝난 뒤에는 쓰지 않는 V1 테이블 11개와 엔티티 18개, 관련 API를 제거했습니다.',
       keywords: ['Spring Boot', 'JPA', 'Flyway', 'Domain Modeling', 'Modular Monolith'],
     },
     {
