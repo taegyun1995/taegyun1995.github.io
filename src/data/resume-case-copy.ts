@@ -182,26 +182,25 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
-    pdfDesignOnNewPage: true,
-    summary: 'OpenTelemetry 전환에 합류해 수신, 저장, 조회 구조를 다시 설계하고 요청이 끝나기 전에 SQL과 스레드를 보는 진단 기능 구현',
+    summary: 'OpenTelemetry 전환에 합류해 수집 구조를 다시 설계하고, 진행 중 요청의 SQL·스레드 진단 기능 구현',
     problem: [
-      '자체 Agent의 Java 코드 약 5만 6천 줄 중 HTTP·JDBC 계측이 약 4,900줄이었고, 유지보수 부담 때문에 입사 전부터 OpenTelemetry로 전환하던 중이었음',
-      '요청이 진행되는 동안에는 건수만 보였음. SQL은 요청이 끝나야 볼 수 있었고, 스레드 스택은 JVM 단위로 10분마다 수집돼 어느 요청의 것인지 알기 어려웠음',
+      '자체 Agent 코드 약 5만 6천 줄 중 계측 코드만 약 4,900줄이라 입사 전부터 OpenTelemetry로 전환 중이었음',
+      '진행 중에는 요청 건수만 보였고, SQL은 요청이 끝나야, 스레드 스택은 10분마다 JVM 단위로만 볼 수 있었음',
       '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건의 요청 규모',
       '완료 이력과 집계는 그대로 두면서 진행 중인 요청의 최신 상태를 운영 화면에 보여줘야 했음',
     ],
-    role: '기획 1명, 백엔드 2명, 프론트엔드 1명인 팀에서 전환을 이어받음. HTTP와 JDBC는 OpenTelemetry 자동 계측에 맡기고 Agent 확장, Receiver의 시작·진행·완료 처리, Queue 수신 개선, 진행 중 요청 조회 API를 직접 구현',
+    role: '백엔드 2명인 팀에서 Agent 확장, Receiver의 시작·진행·완료 처리, Queue 수신 개선, 조회 API를 직접 구현',
     decisionGroups: [
       {
         title: 'Agent에서 수집',
         decisions: [
           {
             title: '실행 중인 JDBC 호출을 원래 요청에 연결',
-            rationale: 'JDBC는 다른 스레드에서 실행될 수 있고 스레드 풀의 스레드도 재사용되므로, 스레드가 아니라 부모 Span을 따라가 원래 요청을 찾음',
+            rationale: 'JDBC가 다른 스레드에서 실행되고 스레드 풀도 재사용돼, 부모 Span을 따라가 원래 요청을 찾음',
           },
           {
             title: '진행 중 요청 목록은 모두 유지하고 상세 수집에만 상한 적용',
-            rationale: '대상 JVM에 부담을 주지 않도록 3초 이상 걸린 요청의 SQL과 스택만 3초마다 기본값 30건까지 수집. 직전 전송이 끝나지 않았으면 그 주기는 건너뜀',
+            rationale: '대상 JVM 부담을 줄이려 3초 이상 걸린 요청의 SQL과 스택만 3초마다 기본값 30건까지 수집',
           },
         ],
       },
@@ -210,21 +209,18 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: 'Queue 수신을 2ms 폴링에서 연결별 대기로 변경',
-            rationale: 'Receiver는 메시지마다 ACK를 받은 뒤 다음 메시지를 보내는데, Queue는 데이터가 없으면 수신 작업을 반환하고 약 2ms 뒤 다시 실행해 그 사이 Receiver에 적체가 쌓였음. 연결마다 다음 데이터를 기다리도록 바꿈',
+            rationale: 'Queue가 빈 연결을 2ms마다 다시 확인하는 사이 Receiver에 적체가 쌓여, 연결마다 데이터를 기다리도록 바꿈',
           },
           {
             title: '진행 중 상태와 완료 이력의 처리 경로 분리',
-            rationale: '기존 완료 집계와 별도로 최신 상태를 보여줄 수 있게 OTLP 이벤트를 시작, 진행, 완료로 나눠 처리',
-            details: [
-              '진행 중 요청의 스냅샷은 메모리의 최신 상세만 갱신해 조회 서버(WAS)로 보내고, 완료 Span이 오면 목록에서 빼서 완료 집계와 PostgreSQL 이력에 기록',
-              '늦게 도착한 스냅샷은 요청 키(Trace ID와 진입 Span ID)와 순번으로 걸러, 오래된 상세가 최신 값을 덮거나 끝난 요청이 목록에 다시 올라오지 않게 함',
-            ],
+            rationale: '최신 상태는 메모리에서 갱신해 조회 서버(WAS)로 보내고, 완료 Span만 완료 집계와 PostgreSQL 이력에 기록',
+            details: ['늦게 도착한 스냅샷은 요청 키와 순번으로 걸러, 오래된 상세가 최신 값을 덮지 않게 함'],
           },
         ],
       },
     ],
     result: {
-      outcome: '진행 중 요청의 SQL과 스레드를 3초마다 볼 수 있게 됨. Queue 수신 방식을 바꿔, 기존 방식으로는 31초 만에 데이터가 버려져 멈추던 사내 부하 테스트(WAS 10대, 총 1,000 TPS)를 15분 동안 버려진 데이터 없이 통과',
+      outcome: '진행 중 요청의 SQL과 스레드를 3초마다 확인. Queue 수신을 바꿔, 31초 만에 데이터가 버려져 멈추던 사내 부하 테스트(WAS 10대, 1,000 TPS)를 15분 동안 버려진 데이터 없이 통과',
     },
   },
 };

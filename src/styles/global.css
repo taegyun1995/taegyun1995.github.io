@@ -2449,6 +2449,18 @@ html[data-theme='dark'] .astro-code span {
   color: var(--muted);
 }
 
+/* PDF에서는 APM 케이스를 한 쪽에 담으려고 요청 상태 전이 줄을 뺌.
+   같은 내용이 설계 판단(진행 중 상태와 완료 이력의 처리 경로 분리)에 있고, 웹에는 그대로 둠 */
+@media print {
+  .resume-print-document .apm-lifecycle {
+    display: none;
+  }
+
+  .resume-print-document .apm-architecture {
+    zoom: 0.82;
+  }
+}
+
 .resume-cursor-diagram {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr);
