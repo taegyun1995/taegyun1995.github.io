@@ -90,7 +90,9 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                   {'executionPlan' in item && <PortfolioExecutionPlan plan={item.executionPlan} />}
                   <section>
                     <h4>{'problemLabel' in item ? item.problemLabel : '문제와 제약'}</h4>
-                    <p>{item.problem}</p>
+                    <div class="portfolio-case-paragraphs">
+                      {item.problem.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
                   </section>
                   <section>
                     <h4>담당 역할</h4>
@@ -112,12 +114,12 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
                       </div>
                     </section>
                   ))}
-                  {'evidence' in item && (
-                    <section class="portfolio-case-result">
-                      <h4>{item.evidenceLabel}</h4>
-                      <p>{item.evidence}</p>
-                    </section>
-                  )}
+                  <section class="portfolio-case-result">
+                    <h4>{item.evidenceLabel}</h4>
+                    <div class="portfolio-case-paragraphs">
+                      {item.evidence.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                  </section>
                 </div>
 
                 <div class="portfolio-keywords" aria-label="사용 기술">

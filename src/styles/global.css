@@ -3600,11 +3600,18 @@ html[data-theme='dark'] .astro-code span {
   content: '';
 }
 
-.portfolio-case-result > p {
+.portfolio-case-paragraphs > p + p {
+  margin-top: 0.6em;
+}
+
+.portfolio-case-result > .portfolio-case-paragraphs {
   padding-left: 16px;
   border-left: 2px solid var(--accent);
-  color: var(--text-strong);
   font-weight: 560;
+}
+
+.portfolio-case-result .portfolio-case-paragraphs > p {
+  color: var(--text-strong);
 }
 
 .portfolio-keywords {
@@ -4483,7 +4490,7 @@ html[data-theme='dark'] .astro-code span {
     gap: 9px;
   }
 
-  .portfolio-case-result > p {
+  .portfolio-case-result > .portfolio-case-paragraphs {
     padding-left: 13px;
   }
 
@@ -5726,7 +5733,7 @@ html[data-theme='dark'] .astro-code span {
   content: none;
 }
 
-.portfolio-document-layout .portfolio-case-result > p {
+.portfolio-document-layout .portfolio-case-result > .portfolio-case-paragraphs {
   padding-left: 12px;
 }
 
