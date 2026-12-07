@@ -7,9 +7,9 @@ export const RESUME = {
   // 증명사진 경로 (예: '/images/resume-photo.jpg', public 폴더 기준). 비워 두면 사진 칸을 표시하지 않음
   photo: '' as string,
   summary:
-    '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM의 OpenTelemetry 기반 재설계를 주도했고, 월 단위 조회를 약 460초에서 3.4초로 줄였습니다.',
+    '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM의 OpenTelemetry 기반 재설계를 주도했고, 월 조회 쿼리를 약 7분 40초에서 3.4초로 줄였습니다.',
   introduction:
-    '중단된 결제 처리를 복구하고, 실행 중인 요청을 진단하는 백엔드를 개발해 왔습니다. 교정 운영 시스템(ODS)에서는 승인 웹훅과 취소 작업을 저장해 PG 상태를 대조한 뒤 재처리하는 흐름을 구현했습니다. EZIS APM에서는 요청 종료 전 SQL·스레드를 확인하도록 Agent 계측부터 운영 화면 조회까지 설계했습니다.',
+    '외부 시스템과 맞물린 결제·배송 흐름에서 데이터가 어긋나지 않도록 설계하는 백엔드 개발자입니다. PG 승인 뒤 저장이 실패하거나 취소 응답이 유실돼도 결제 상태를 바로잡는 재처리 구조를 운영에 반영했고, 기존 APM을 OpenTelemetry 기반으로 재설계해 실행 중인 요청의 SQL과 스레드를 확인할 수 있게 했습니다. 실행계획을 분석해 7분 40초 걸리던 월 조회 쿼리를 3.4초로 줄이기도 했습니다.',
   contacts: [
     {
       label: 'Email',
@@ -35,7 +35,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        'EZIS APM 설계와 교정 운영 시스템(ODS)의 결제·공정·외부 연동 백엔드 개발 담당',
+        'EZIS APM 재설계와 교정 운영 시스템(ODS)의 결제, 공정, 외부 연동 백엔드 개발 담당',
       additionalContributions: [
         {
           printKey: 'experience-0-contribution-ods-operations',
@@ -53,11 +53,11 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        'SI·SM 프로젝트의 백엔드 개발 및 운영·유지보수 담당',
+        'SI·SM 프로젝트의 백엔드 개발과 운영 유지보수 담당',
       highlights: [
         {
-          lead: '고정 IP만 허용하는 외부 API 연동',
-          detail: ' · Spring Boot와 Netty 기반 프록시 통신 구조 구축',
+          lead: '고정 IP만 허용하는 외부 API를 연동',
+          detail: '할 수 있도록 Spring Boot와 Netty로 프록시 통신 구조 구축',
           href: '/portfolio/#additional-work',
         },
       ],
@@ -89,22 +89,22 @@ export const RESUME = {
       title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
       careerHighlights: [
         {
-          lead: 'PortOne EasyPay·PayPal 결제 연동과 승인·취소 복구를 운영에 반영',
-          detail: ' · 중복 웹훅에도 주문·포인트를 한 번만 반영하고, 취소 응답이 유실돼도 PG 상태를 확인해 추가 요청 없이 취소 확정',
+          lead: 'PortOne(EasyPay, PayPal) 결제 연동과 장애 재처리 구조를 운영에 반영',
+          detail: ' · 웹훅이 중복으로 와도 주문과 포인트는 한 번만 반영하고, 취소 응답이 유실되면 PG에서 취소 여부를 확인해 다시 요청하지 않고 확정',
         },
       ],
       resumeBullets: [
         {
           lead: 'EasyPay 승인 웹훅을 먼저 저장',
-          detail: '해 중단 뒤 재처리하고, 결제 행 잠금으로 주문·포인트 중복 반영 방지',
+          detail: '해 처리가 중단돼도 다시 이어서 반영하고, 결제 행을 잠근 상태로 처리해 주문과 포인트 중복 반영 방지',
         },
         {
-          lead: 'PayPal 취소 작업·멱등 키를 미리 저장',
-          detail: '하고, 응답 유실 시 PG에서 취소를 확인해 추가 요청 없이 확정',
+          lead: 'PayPal 취소 요청과 멱등 키를 호출 전에 저장',
+          detail: '하고, 응답이 유실되면 PG에서 취소 여부부터 확인해 이미 취소된 건은 다시 요청하지 않고 확정',
         },
         {
           lead: '운영 서비스에 반영',
-          detail: ' · 중복 웹훅과 취소 응답 유실은 PG HTTP 스텁 통합 테스트로 재현해 주문·포인트·취소 상태 검증',
+          detail: ' · 중복 웹훅과 취소 응답 유실 상황은 PG 응답을 대신하는 HTTP 스텁으로 통합 테스트를 만들어 검증',
         },
       ],
       visualization: {
@@ -137,18 +137,18 @@ export const RESUME = {
       pdfCore: false,
       careerHighlights: [
         {
-          lead: '교정 공정 3종의 접수·보증 규칙을 공정별로 분리',
-          detail: '하고, 기존 데이터를 V2로 이관한 뒤 미사용 V1 구조 제거',
+          lead: '교정 공정 3종의 접수와 보증 규칙을 공정별 모델로 분리',
+          detail: '하고, 기존 데이터를 새 모델로 이관한 뒤 쓰지 않는 V1 구조 제거',
         },
       ],
       resumeBullets: [
         {
-          lead: '접수·보증·상태 전이를 공정별로 관리',
-          detail: '하도록 기본 공정에 쌓인 조건 분기를 V2 모델과 API로 분리',
+          lead: '기본 공정 한 곳에 쌓인 조건 분기를 공정별 V2 모델로 분리',
+          detail: ' · 공정마다 다른 접수 조건, 보증 횟수, 상태 흐름을 각 모델과 API에서 관리',
         },
         {
-          lead: '기존 데이터를 V2 모델로 이관',
-          detail: '한 뒤 미사용 V1 API·엔티티·테이블 제거',
+          lead: '기존 운영 데이터를 V2 모델로 이관',
+          detail: '한 뒤 쓰지 않는 V1 API, 엔티티, 테이블 제거',
         },
       ],
       visualization: {
@@ -168,18 +168,18 @@ export const RESUME = {
       title: '출고·포장·배송 책임을 풀필먼트로 분리',
       careerHighlights: [
         {
-          lead: '출고·포장·배송을 풀필먼트로 분리',
-          detail: '하면서 기존 API·DB 스키마를 유지하고, MES 생산과 GoodsFlow 송장·배송 흐름 연동',
+          lead: '흩어져 있던 출고, 포장, 배송 처리를 풀필먼트 모듈로 이전',
+          detail: '하면서 기존 API와 DB 스키마는 유지하고, MES 생산 시스템과 GoodsFlow 배송 연동',
         },
       ],
       resumeBullets: [
         {
-          lead: '배송 상태 관리와 환자 공정의 완료 판단을 분리',
-          detail: '하고, MES 생산과 GoodsFlow 송장·배송 흐름 연동',
+          lead: '배송 상태는 풀필먼트가, 공정 완료 판단은 환자 공정이 맡도록 분리',
+          detail: ' · MES 생산 완료부터 GoodsFlow 송장 발급과 배송 완료까지 연동',
         },
         {
-          lead: '기존 API·DB 스키마 유지',
-          detail: ' · 대기 상태인 행만 갱신해 동시 요청에도 후속 계획·이력 중복 생성 방지',
+          lead: '기존 API와 DB 스키마를 유지한 채 이전',
+          detail: ' · 대기 상태인 행만 갱신하게 해 같은 요청이 동시에 와도 후속 계획과 이력은 한 번만 생성',
         },
       ],
       visualization: {
@@ -198,21 +198,21 @@ export const RESUME = {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
       period: EZIS_APM_PERIOD,
-      title: 'EZIS APM OpenTelemetry 기반 재설계 · 진행 중 요청 진단',
+      title: 'EZIS APM의 OpenTelemetry 기반 재설계와 진행 중 요청 진단',
       careerHighlights: [
         {
           lead: '기존 EZIS APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 2~3명 팀에서 수집·처리·저장·조회 구조를 설계하고, 진행 중 요청의 SQL·스레드 진단 기능을 구현해 고객사 운영 환경에 배포',
+          detail: ' · 2~3명 팀에서 데이터 수집부터 조회까지의 구조를 설계하고, 실행 중인 요청의 SQL과 스레드를 보여주는 진단 기능을 고객사 운영 환경에 배포',
         },
       ],
       resumeBullets: [
         {
           lead: '기존 APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 2~3명 팀에서 HTTP·JDBC 기본 계측을 OTel로 전환해 자체 계측 코드를 줄이고 수집·처리·저장·조회 구조 설계',
+          detail: ' · 2~3명 팀에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계',
         },
         {
-          lead: '진행 중 요청의 SQL·스레드 진단 구현',
-          detail: ' · Agent 확장부터 Receiver 상태 갱신, WAS 활성 요청 조회까지 직접 구현해 고객사 운영에 배포',
+          lead: '요청이 끝나기 전에 실행 중인 SQL과 스레드를 확인하는 기능 구현',
+          detail: ' · Agent 확장, 수신 서버의 상태 갱신, 조회 API까지 직접 구현해 고객사 운영에 배포',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
@@ -226,17 +226,17 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '해양 대기질 월 조회 쿼리 약 7분 40초 → 3.4초',
-          detail: ' · 운영 DB 실행계획을 근거로 날짜 범위 조건과 복합 인덱스 순서 조정',
+          detail: ' · 운영 DB 실행계획에서 원인을 찾아 조회 조건과 인덱스 컬럼 순서 조정',
         },
       ],
       resumeBullets: [
         {
-          lead: '실행계획에서 조인마다 반복되는 Full Table Scan 확인',
-          detail: ' · 수백만 행 측정 테이블의 인덱스를 TO_CHAR 조건이 막고 있던 원인 진단',
+          lead: '수백만 행 측정 테이블이 조인마다 전체 스캔되는 원인 진단',
+          detail: ' · 날짜 컬럼을 TO_CHAR로 변환해 비교하는 조건이 인덱스 사용을 막고 있음을 실행계획으로 확인',
         },
         {
-          lead: 'TO_CHAR 연·월 비교를 날짜 범위로 전환',
-          detail: '하고, 기존 복합 인덱스의 날짜 컬럼을 선두로 재배치',
+          lead: '연월 문자열 비교를 날짜 범위 조건으로 변경',
+          detail: '하고, 기존 복합 인덱스에서 날짜 컬럼을 맨 앞으로 이동',
         },
       ],
       visualization: {
