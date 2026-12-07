@@ -42,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        'EZIS APM과 ODS 백엔드를 병행 개발',
+        'EZIS APM과 ODS 병행 개발 · 1,000 TPS에서 버려진 데이터 0건 · 12개 도메인 전환 · 월 200건 배송 자동화',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -99,8 +99,8 @@ export const RESUME = {
       title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응',
       careerHighlights: [
         {
-          lead: '처리가 끊긴 결제를 PG 상태와 대조해 복구',
-          detail: ' · PortOne으로 EasyPay와 PayPal을 연동하고 저장 실패 시 보상 취소와 웹훅 서명 검증을 운영에 반영',
+          lead: '결제 저장 실패 시 PG 승인 보상 취소',
+          detail: ' · PortOne EasyPay·PayPal 연동',
         },
       ],
       resumeBullets: [
@@ -136,46 +136,14 @@ export const RESUME = {
       href: '/portfolio/#payment-consistency',
     },
     {
-      printKey: 'experience-0-project-2',
-      company: '위데이터랩',
-      period: '2025.12 - 2026.10',
-      title: '교정 공정 3종의 접수·보증 규칙을 V2로 분리',
-      pdfCore: false,
-      careerHighlights: [
-        {
-          lead: '추가 교정 공정 3종의 접수·보증 규칙 분리',
-          detail: ' · 공정별 V2 모델로 데이터를 옮긴 뒤 미사용 V1 테이블 11개와 엔티티 18개 제거',
-        },
-      ],
-      resumeBullets: [
-        {
-          lead: '기본 공정에 쌓인 분기를 공정별 V2 모델로 이전',
-          detail: ' · 공정마다 다른 접수 조건, 보증 횟수, 상태 흐름을 공정별 API와 모델에서 관리',
-        },
-        {
-          lead: '기존 운영 데이터를 V2 모델로 이관',
-          detail: '한 뒤 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API 제거',
-        },
-      ],
-      visualization: {
-        kind: 'process-model',
-        caption: '접수·보증 규칙을 공정별 모델로 이동',
-        before: { title: '기본 공정에 조건 분기 집중', detail: '한 경로에서 추가 공정 3종의 접수·보증 규칙 처리' },
-        after: { title: '추가 공정 3종에 독립 모델 적용', detail: '공정별로 접수 조건·보증 규칙·상태 전이 관리' },
-        stepsLabel: '데이터 이전 순서',
-        steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
-      },
-      href: '/portfolio/#process-modernization',
-    },
-    {
       printKey: 'experience-0-project-4',
       company: '위데이터랩',
       period: '2026.06 - 2026.08',
       title: '도메인 이전 스킬로 12개 도메인 Modular Monolith 전환',
       careerHighlights: [
         {
-          lead: '도메인 이전 스킬로 12개 도메인을 Modular Monolith로 이전',
-          detail: ' · 분석은 서브 에이전트가, 파일 이동과 PR 승인은 사람이 맡도록 설계',
+          lead: '도메인 이전 스킬로 12개 도메인 Modular Monolith 전환',
+          detail: ' · 서브 에이전트 분석',
         },
       ],
       resumeBullets: [
@@ -185,7 +153,7 @@ export const RESUME = {
         },
         {
           lead: '분석은 서브 에이전트, 완료는 빌드와 테스트로 판정',
-          detail: ' · 경로만 옮기고 API와 DB는 그대로 둔 채 옛 경로와 패키지 참조 0개, 전체 테스트 통과를 확인',
+          detail: ' · 경로만 옮기고 API와 DB는 유지, 옛 패키지 참조 0개와 전체 테스트 통과를 확인',
         },
       ],
       visualization: {
@@ -206,8 +174,8 @@ export const RESUME = {
       pdfCore: false,
       careerHighlights: [
         {
-          lead: '생산 상태 입력과 송장 발급, 배송 추적 자동화',
-          detail: ' · MES와 GoodsFlow 연동으로 월 200건 이상 배송을 관리자 수작업 없이 완료',
+          lead: 'MES·GoodsFlow 연동으로 생산·배송 수작업 제거',
+          detail: ' · 월 200건 이상',
         },
       ],
       resumeBullets: [
@@ -233,14 +201,46 @@ export const RESUME = {
       href: '/portfolio/#external-integrations',
     },
     {
+      printKey: 'experience-0-project-2',
+      company: '위데이터랩',
+      period: '2025.12 - 2026.10',
+      title: '교정 공정 3종의 접수·보증 규칙을 V2로 분리',
+      pdfCore: false,
+      careerHighlights: [
+        {
+          lead: '교정 공정 3종의 규칙을 V2 모델로 분리',
+          detail: ' · V1 테이블 11개 제거',
+        },
+      ],
+      resumeBullets: [
+        {
+          lead: '기본 공정에 쌓인 분기를 공정별 V2 모델로 이전',
+          detail: ' · 공정마다 다른 접수 조건, 보증 횟수, 상태 흐름을 공정별 API와 모델에서 관리',
+        },
+        {
+          lead: '기존 운영 데이터를 V2 모델로 이관',
+          detail: '한 뒤 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API 제거',
+        },
+      ],
+      visualization: {
+        kind: 'process-model',
+        caption: '접수·보증 규칙을 공정별 모델로 이동',
+        before: { title: '기본 공정에 조건 분기 집중', detail: '한 경로에서 추가 공정 3종의 접수·보증 규칙 처리' },
+        after: { title: '추가 공정 3종에 독립 모델 적용', detail: '공정별로 접수 조건·보증 규칙·상태 전이 관리' },
+        stepsLabel: '데이터 이전 순서',
+        steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
+      },
+      href: '/portfolio/#process-modernization',
+    },
+    {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
       period: EZIS_APM_PERIOD,
       title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
       careerHighlights: [
         {
-          lead: '진행 중 요청의 SQL과 스레드 조회 기능 구현',
-          detail: ' · 부하 테스트에서 찾은 Queue 수신 병목을 고쳐 1,000 TPS로 15분 동안 버려진 데이터 0건',
+          lead: '진행 중 요청의 SQL·스레드 진단 기능 구현',
+          detail: ' · Queue 수신 병목 개선',
         },
       ],
       resumeBullets: [
@@ -264,7 +264,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '해양 대기질 월 조회 쿼리 약 7분 40초 → 3.4초',
-          detail: ' · 실행계획에서 전체 스캔을 찾아 날짜 범위 조건으로 변경하고 복합 인덱스 순서 조정',
+          detail: ' · 날짜 조건과 인덱스 순서 조정',
         },
       ],
       resumeBullets: [

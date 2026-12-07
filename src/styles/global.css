@@ -5473,7 +5473,11 @@ html[data-theme='dark'] .astro-code span {
   color: var(--accent);
 }
 
-.resume-entry-scope,
+/* 회사 줄은 대표 성과 숫자를 담으므로 본문색으로, 글머리표만 흐리게 */
+.resume-entry-scope {
+  color: var(--text-strong);
+}
+
 .resume-entry-projects > .resume-entry-scope::marker {
   color: var(--muted);
 }
