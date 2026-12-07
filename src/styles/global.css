@@ -5488,6 +5488,8 @@ html[data-theme='dark'] .astro-code span {
 /* 회사 줄은 대표 성과 숫자를 담으므로 본문색으로, 글머리표만 흐리게 */
 .resume-entry-scope {
   color: var(--text-strong);
+  /* 좁은 화면에서 '배송 추/적'처럼 한국어 단어 중간이 끊기지 않게 공백에서만 줄바꿈 */
+  word-break: keep-all;
 }
 
 .resume-entry-projects > .resume-entry-scope::marker {

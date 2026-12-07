@@ -42,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue 폐기\u00a00건 · 12개\u00a0도메인\u00a0구조\u00a0전환\u00a0·\u00a0생산\u00a0상태,\u00a0송장,\u00a0배송\u00a0추적\u00a0자동화',
+        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue\u00a0폐기\u00a00건\u00a0· 12개\u00a0도메인\u00a0구조\u00a0전환\u00a0· 생산\u00a0상태,\u00a0송장,\u00a0배송\u00a0추적\u00a0자동화',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
