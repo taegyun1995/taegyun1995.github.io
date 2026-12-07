@@ -201,7 +201,7 @@ export const PORTFOLIO = {
       navLabel: '교정 공정 전환',
       context: '위데이터랩 · ODS',
       period: '2025.12 - 2026.10',
-      title: '교정 공정 3종의 접수·보증 규칙을 V2로 분리',
+      title: '교정 공정 3종의 접수·보증 규칙을 공정별 모델로 설계',
       summary:
         '추가 교정 공정 3종의 접수와 보증 규칙을 공정별 V2 모델로 옮기고, 기존 데이터도 새 모델로 이관했습니다.',
       problem: [

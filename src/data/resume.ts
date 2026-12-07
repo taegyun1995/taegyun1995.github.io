@@ -204,12 +204,12 @@ export const RESUME = {
       printKey: 'experience-0-project-2',
       company: '위데이터랩',
       period: '2025.12 - 2026.10',
-      title: '교정 공정 3종의 접수·보증 규칙을 V2로 분리',
+      title: '교정 공정 3종의 접수·보증 규칙을 공정별 모델로 설계',
       pdfCore: false,
       careerHighlights: [
         {
-          lead: '교정 공정 3종의 규칙을 V2 모델로 분리',
-          detail: ' · V1 테이블 11개 제거',
+          lead: '교정 공정 3종의 접수·보증 규칙을 공정별 모델로 설계',
+          detail: ' · 기본 공정의 조건 분기 제거',
         },
       ],
       resumeBullets: [
@@ -239,8 +239,8 @@ export const RESUME = {
       title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
       careerHighlights: [
         {
-          lead: '진행 중 요청의 SQL·스레드 진단 기능 구현',
-          detail: ' · Queue 수신 병목 개선',
+          lead: '부하 테스트로 Queue 수신 병목을 찾아 해결',
+          detail: ' · 요청이 끝나기 전에 SQL과 스레드 확인',
         },
       ],
       resumeBullets: [
