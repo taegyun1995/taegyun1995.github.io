@@ -6353,9 +6353,10 @@ html[data-theme='dark'] .astro-code span {
     font-size: 11px;
   }
 
-  /* 기술 역량은 4개 분류를 한 줄에 놓아 한 행을 줄임 */
+  /* 기술 역량은 4개 분류를 한 줄에 놓아 한 행을 줄임. 짧은 세 분류는 한 줄로, 남는 폭은 Backend에 */
   html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, .75fr) minmax(0, 1.1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1fr) repeat(3, max-content);
+    column-gap: 18px;
   }
 
   /* 글자를 키운 만큼 블록 사이 간격을 조금 줄여 1장을 유지 */
@@ -6381,6 +6382,13 @@ html[data-theme='dark'] .astro-code span {
   html[data-print-layout='compact'] .resume-print-document .resume-project-visual-caption strong,
   html[data-print-layout='compact'] .resume-identity .resume-contact-list span {
     font-size: 10.4px;
+  }
+}
+
+/* PDF 문단의 마지막 줄에 한 단어만 남지 않도록 줄바꿈 위치를 조정 */
+@media print {
+  .resume-print-document :is(p, li, dd) {
+    text-wrap: pretty;
   }
 }
 
