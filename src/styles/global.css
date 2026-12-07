@@ -1355,6 +1355,8 @@ html[data-theme='dark'] .astro-code span {
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   object-fit: cover;
+  /* 3:4 증명사진을 정사각형으로 자르므로 머리가 잘리지 않게 위쪽 기준 */
+  object-position: 50% 20%;
 }
 
 .resume-hero-profile dl {

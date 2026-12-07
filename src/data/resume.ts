@@ -5,11 +5,11 @@ export const RESUME = {
   title: 'Java·Spring 백엔드 개발자',
   experienceLabel: '경력 3년+',
   // 사진 경로 (public 폴더 기준). 비워 두면 사진 칸을 표시하지 않음
-  // 지금은 GitHub 프로필 이미지(정사각형). 증명사진으로 바꾸면 photoShape를 'portrait'(3:4)로 변경
-  photo: '/images/profile.png' as string,
-  photoShape: 'square' as 'square' | 'portrait',
+  // 지금은 증명사진(3:4). 정사각형 이미지로 바꾸면 photoShape를 'square'로 변경
+  photo: '/images/resume-photo.jpg' as string,
+  photoShape: 'portrait' as 'square' | 'portrait',
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
-  photoInPdf: false as boolean,
+  photoInPdf: true as boolean,
   summary:
     '위데이터랩에서 교정 운영 시스템(ODS)의 결제·생산·배송 백엔드를 개발합니다. EZIS APM에서는 운영자가 요청이 끝나기 전에 SQL과 스레드를 확인하는 기능을 만들었습니다.',
   introduction:
