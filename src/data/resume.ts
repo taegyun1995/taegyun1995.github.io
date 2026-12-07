@@ -48,7 +48,7 @@ export const RESUME = {
         {
           name: 'EZIS APM',
           description:
-            '고객사 개발·운영팀이 느린 요청과 오류를 확인하는 온프레미스 APM 제품(납품 전)',
+            '고객사 개발·운영팀이 느린 요청과 오류를 추적하는 온프레미스 APM 제품(납품 전)',
         },
         {
           name: 'ODS',
@@ -99,17 +99,17 @@ export const RESUME = {
       title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응',
       careerHighlights: [
         {
-          lead: '처리가 끊긴 결제를 PG 확인부터 다시 처리',
+          lead: '처리가 끊긴 결제를 PG 상태와 대조해 복구',
           detail: ' · PortOne으로 EasyPay와 PayPal을 연동하고 저장 실패 시 보상 취소와 웹훅 서명 검증을 운영에 반영',
         },
       ],
       resumeBullets: [
         {
           lead: '같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영',
-          detail: ' · EasyPay 웹훅을 저장해 두고 결제 행을 잠가 중복 반영을 막음',
+          detail: ' · EasyPay 웹훅을 저장해 두고 결제 행을 잠가 두 번 처리되지 않게 함',
         },
         {
-          lead: '취소 응답이 끊기면 PG에서 취소 여부를 확인',
+          lead: '취소 응답이 끊겨도 PG 조회로 취소 여부를 판단',
           detail: ' · PayPal 취소 요청과 멱등 키를 호출 전에 저장하고, 이미 취소된 거래는 추가 요청 없이 확정',
         },
       ],
@@ -186,7 +186,7 @@ export const RESUME = {
         },
         {
           lead: '분석은 서브 에이전트, 결정과 이동은 사람',
-          detail: ' · 규칙으로 정해지지 않는 구조 결정만 사람에게 묻고, 도메인마다 회고를 규칙에 반영',
+          detail: ' · 규칙으로 정해지지 않는 구조 결정만 사람에게 묻고, 도메인마다 회고를 규칙에 추가',
         },
       ],
       visualization: {
@@ -269,7 +269,7 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '월 조회의 조인 쿼리에서 측정 테이블 Full Table Scan 확인',
+          lead: '월 조회의 조인 쿼리에서 측정 테이블 Full Table Scan 발견',
           detail: ' · 실행계획과 WHERE 절을 대조해 날짜를 TO_CHAR로 바꾸는 조건으로 원인을 좁힘',
         },
         {
