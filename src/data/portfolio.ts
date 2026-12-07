@@ -334,7 +334,7 @@ export const PORTFOLIO = {
       ],
       evidenceLabel: '운영 결과',
       evidence: [
-        '자동화 뒤에는 생산 완료부터 배송 완료까지 관리자가 손으로 입력하거나 조회하는 단계가 남지 않았습니다.',
+        '자동화 뒤에는 관리자가 생산 상태를 입력하거나 송장을 발급하고 배송을 조회하는 일을 손으로 하지 않게 됐습니다.',
         '배송 추적 재시도 동작은 단위 테스트로 검증했습니다.',
       ],
       keywords: ['MES', 'GoodsFlow', 'WebClient', 'JPA', 'MariaDB'],

@@ -42,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue 폐기\u00a00건 · 12개\u00a0도메인\u00a0구조\u00a0전환\u00a0·\u00a0생산과\u00a0배송\u00a0수작업\u00a0제거',
+        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue 폐기\u00a00건 · 12개\u00a0도메인\u00a0구조\u00a0전환\u00a0·\u00a0생산\u00a0상태,\u00a0송장,\u00a0배송\u00a0추적\u00a0자동화',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -174,14 +174,14 @@ export const RESUME = {
       pdfCore: false,
       careerHighlights: [
         {
-          lead: 'MES·GoodsFlow 연동으로 생산·배송 수작업 제거',
-          detail: ' · 송장 발급과 배송 추적까지 자동화',
+          lead: 'MES·GoodsFlow 연동으로 생산 상태 반영·송장 발급·배송 추적 자동화',
+          detail: ' · 관리자 수작업 대체',
         },
       ],
       resumeBullets: [
         {
-          lead: '관리자 수작업 없이 생산 완료부터 배송 완료까지 자동 처리',
-          detail: ' · MES 생산 계획 전달과 상태 수신, GoodsFlow 송장 발급과 배송 추적 연동',
+          lead: '생산 상태 반영, 송장 발급, 배송 추적을 관리자 수작업 없이 자동화',
+          detail: ' · MES 생산 계획 연동, GoodsFlow 송장·배송 추적 연동',
         },
         {
           lead: '여러 품목을 배송 한 건으로 묶고 송장 주소를 등록 시점 값으로 고정',
@@ -249,8 +249,8 @@ export const RESUME = {
           detail: ' · 기존 방식은 31초 만에 4.9만 건이 버려졌지만, 바꾼 뒤 1,000 TPS·15분 동안 Receiver·Queue 폐기 0건',
         },
         {
-          lead: '진행 중 요청의 SQL과 스레드 상세를 3초마다 수집',
-          detail: ' · 백엔드 2명인 팀에서 OpenTelemetry 전환을 이어받아 Agent 확장과 조회 API를 구현',
+          lead: '3초 이상 걸린 요청의 SQL·스레드 상세를 3초마다 수집',
+          detail: ' · OpenTelemetry 전환을 이어받아 Agent 확장과 조회 API를 구현',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
