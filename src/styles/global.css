@@ -5243,6 +5243,10 @@ html[data-theme='dark'] .astro-code span {
   border: 1px solid var(--line);
 }
 
+.resume-photo-slot.resume-photo-square {
+  aspect-ratio: 1;
+}
+
 .resume-document-intro > .section-kicker,
 .portfolio-document-intro > .section-kicker {
   margin: 0;

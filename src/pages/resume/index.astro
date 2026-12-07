@@ -133,7 +133,13 @@ const printVisualProjects = [
             <strong class="resume-contact-text">{RESUME.military}</strong>
           </li>
         </ul>
-        {RESUME.photo && <img class="resume-photo-slot" src={RESUME.photo} alt={`${RESUME.name} 사진`} />}
+        {RESUME.photo && (
+          <img
+            class:list={['resume-photo-slot', { 'resume-photo-square': RESUME.photoShape === 'square' }]}
+            src={RESUME.photo}
+            alt={`${RESUME.name} 프로필 사진`}
+          />
+        )}
       </div>
       <section class="resume-introduction" aria-labelledby="resume-introduction-title">
         <h2 id="resume-introduction-title">소개</h2>

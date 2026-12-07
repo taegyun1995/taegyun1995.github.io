@@ -4,8 +4,10 @@ export const RESUME = {
   name: '이태균',
   title: 'Java·Spring 백엔드 개발자',
   experienceLabel: '경력 3년+',
-  // 증명사진 경로 (예: '/images/resume-photo.jpg', public 폴더 기준). 비워 두면 사진 칸을 표시하지 않음
-  photo: '' as string,
+  // 사진 경로 (public 폴더 기준). 비워 두면 사진 칸을 표시하지 않음
+  // 지금은 GitHub 프로필 이미지(정사각형). 증명사진으로 바꾸면 photoShape를 'portrait'(3:4)로 변경
+  photo: '/images/profile.png' as string,
+  photoShape: 'square' as 'square' | 'portrait',
   summary:
     '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM의 OpenTelemetry 기반 재설계를 주도했고, 월 조회 쿼리를 약 7분 40초에서 3.4초로 줄였습니다.',
   introduction:
