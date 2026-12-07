@@ -139,9 +139,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   '/portfolio/#query-performance': {
-    summary: '날짜 컬럼이 포함된 인덱스가 있는데도 월 조회가 테이블 전체를 읽는 원인을 실행계획에서 진단',
+    summary: '날짜 컬럼이 포함된 인덱스가 있는데도 월 조회가 조인마다 측정 테이블 전체를 다시 읽는 원인을 실행계획에서 진단',
     problem: [
-      '5분마다 쌓이는 해양 대기질 측정값이 월평균 12만 건을 넘었고, 조회는 연·월 단위였음',
+      '5분마다 쌓이는 해양 대기질 측정값이 월평균 12만 건을 넘어 측정 테이블이 수백만 행이었고, 조회는 연·월 단위였음',
+      '측정소·지역과 조인하는 월 조회 쿼리 한 번의 실행 시간이 약 7분 40초였음',
       '기존 쿼리는 같은 달의 측정값을 찾기 위해 WHERE 절에서 TO_CHAR로 측정 시각을 연·월 문자열로 변환해 비교했음',
     ],
     role: '실행계획과 WHERE 절을 대조해 월 조회 병목을 진단하고, 조회 조건과 기존 복합 인덱스의 컬럼 순서 조정',
@@ -149,8 +150,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       {
         decisions: [
           {
-            title: '실행계획에서 Full Table Scan 확인',
-            rationale: '날짜가 포함된 복합 인덱스가 있는데도 스캔이 발생해 WHERE 절을 대조하고, TO_CHAR로 날짜를 변환한 값과 비교하는 조건으로 원인을 좁힘',
+            title: '실행계획에서 조인마다 반복되는 Full Table Scan 확인',
+            rationale: '측정 테이블이 측정소·지역 조인 안쪽에서 반복해서 전체 스캔되고 있었음. 날짜가 포함된 복합 인덱스가 쓰이지 않는 이유를 WHERE 절에서 찾아, TO_CHAR로 날짜를 변환한 값과 비교하는 조건으로 원인을 좁힘',
           },
           {
             title: '연·월 문자열 비교를 날짜 범위 조건으로 변경',
@@ -168,8 +169,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '월 조회 459,532ms(약 7분 40초) → 3.4초',
-      evidence: '운영 서비스에서 측정',
+      outcome: '월 조회 쿼리 실행 시간 459,532ms(약 7분 40초) → 3.4초',
+      evidence: '운영 DB에서 측정',
     },
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {

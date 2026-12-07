@@ -225,14 +225,14 @@ export const RESUME = {
       title: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
       careerHighlights: [
         {
-          lead: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
-          detail: ' · 운영 서비스의 실행계획을 근거로 날짜 범위 조건과 복합 인덱스 순서 조정',
+          lead: '해양 대기질 월 조회 쿼리 약 7분 40초 → 3.4초',
+          detail: ' · 운영 DB 실행계획을 근거로 날짜 범위 조건과 복합 인덱스 순서 조정',
         },
       ],
       resumeBullets: [
         {
-          lead: '실행계획에서 Full Table Scan 확인',
-          detail: ' · 월평균 12만 건 이상 적재되는 데이터에서 기존 인덱스 미사용 원인 진단',
+          lead: '실행계획에서 조인마다 반복되는 Full Table Scan 확인',
+          detail: ' · 수백만 행 측정 테이블의 인덱스를 TO_CHAR 조건이 막고 있던 원인 진단',
         },
         {
           lead: 'TO_CHAR 연·월 비교를 날짜 범위로 전환',
@@ -243,7 +243,7 @@ export const RESUME = {
         kind: 'performance',
         before: 460,
         after: 3.4,
-        context: '운영 측정값 · 5분 간격 적재 · 월평균 12만 건 이상',
+        context: '운영 DB 쿼리 실행 시간 · 5분 간격 적재 · 월평균 12만 건 이상',
       },
       href: '/portfolio/#query-performance',
     },
