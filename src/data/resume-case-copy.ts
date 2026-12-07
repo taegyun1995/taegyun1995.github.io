@@ -177,7 +177,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     pdfDesignOnNewPage: true,
     summary: '기존 APM을 OpenTelemetry 기반으로 재설계하면서, 기본 HTTP와 JDBC 계측은 OTel에 맡기고 실행 중인 요청의 SQL과 스레드 진단은 EZIS 확장으로 구현',
     problem: [
-      '소규모 팀이 자체 HTTP, JDBC 계측 코드를 직접 유지하고 있었음',
+      '기존 자체 에이전트는 Java 약 5만 6천 줄(그중 HTTP·JDBC 계측 약 4,900줄) 규모였고, 소규모 팀이 이를 직접 유지해야 했음',
+      '요구사항의 설계 기준은 JVM 50개, 평균 10 TPS로 하루 약 4,300만 건의 거래였음',
       '기존의 완료된 요청 추적 이력과 집계는 그대로 두면서, 운영 화면에는 아직 끝나지 않은 요청의 최신 상태도 보여줘야 했음',
       'OpenTelemetry 수집 경로에서 요청의 시작, 진행, 완료 이벤트를 구분하고 수신, 저장, 조회 단계가 각각 무엇을 맡을지 정해야 했음',
     ],
@@ -229,8 +230,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '같은 Trace 안의 여러 요청을 각각 추적하고, 상세 수집 상한에 걸려도 활성 목록은 빠짐없이 유지',
-      evidence: '납품 전, 사내 테스트 서버에서 동작 중. 실제 Agent와 JDBC를 연결한 통합 테스트로 같은 Trace의 요청이 각각 갱신·종료되고, 상세 수집 상한을 낮춰도 활성 목록이 유지되는 것을 확인',
+      outcome: 'WAS 50대, 약 1,250 TPS 부하 테스트에서 초당 약 3,600 Span을 유실 없이 저장하고, 상세 수집 상한에 걸려도 활성 목록은 빠짐없이 유지',
+      evidence: '납품 전, 사내 테스트 서버에서 동작 중. 부하 테스트는 2026.10에 단계별 180초로 직접 수행했고, 같은 Trace의 요청이 각각 갱신·종료되는 것은 실제 Agent와 JDBC를 연결한 통합 테스트로 확인',
     },
   },
 };

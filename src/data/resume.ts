@@ -226,7 +226,7 @@ export const RESUME = {
       resumeBullets: [
         {
           lead: '기존 APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 소규모 조직(백엔드 2명)에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계',
+          detail: ' · 소규모 조직(백엔드 2명)에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계. WAS 50대 부하 테스트에서 초당 약 3,600 Span을 유실 없이 저장',
         },
         {
           lead: '요청이 끝나기 전에 실행 중인 SQL과 스레드를 확인하는 기능 구현',
