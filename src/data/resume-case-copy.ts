@@ -54,7 +54,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영. 이미 취소된 거래에는 취소 요청을 다시 보내지 않음',
-      evidence: '운영 서비스에 반영. 승인 처리 중단과 취소 응답 유실은 PG HTTP 스텁을 붙인 통합 테스트로 재현',
+      evidence: '보상 취소, 웹훅 서명 검증, 취소 시 비관적 락은 운영 반영. 웹훅 재처리와 취소 복구는 PG HTTP 스텁 통합 테스트로 검증',
     },
   },
   '/portfolio/#external-integrations': {

@@ -100,7 +100,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '처리가 끊긴 결제를 PG 확인부터 다시 처리',
-          detail: ' · PortOne으로 EasyPay와 PayPal을 연동하고 승인 웹훅 재처리와 멱등 취소를 운영에 반영',
+          detail: ' · PortOne으로 EasyPay와 PayPal을 연동하고 저장 실패 시 보상 취소와 웹훅 서명 검증을 운영에 반영',
         },
       ],
       resumeBullets: [
