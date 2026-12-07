@@ -70,7 +70,7 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        '공공 SI·SM 사업에서 해양 대기질 측정 시스템과 마리나 예약 시스템의 백엔드 개발, 운영 유지보수 담당',
+        'SI·SM 사업에서 해양 대기질 측정 시스템과 마리나 예약 시스템의 백엔드 개발, 운영 유지보수 담당',
       additionalContributions: [],
     },
   ],
