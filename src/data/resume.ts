@@ -4,8 +4,10 @@ export const RESUME = {
   name: '이태균',
   title: 'Java·Spring 백엔드 개발자',
   experienceLabel: '경력 3년+',
+  // 증명사진 경로 (예: '/images/resume-photo.jpg', public 폴더 기준). 비워 두면 사진 칸을 표시하지 않음
+  photo: '' as string,
   summary:
-    '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM 전체 아키텍처를 주도했고, 월 단위 조회를 약 460초에서 3.4초로 줄였습니다.',
+    '결제 승인과 내부 저장의 불일치, 파트너별 상태 차이, 운영 데이터 이관처럼 정합성이 중요한 백엔드 문제를 해결해 왔습니다. 교정 공정 V2 전환과 EZIS APM의 OpenTelemetry 기반 재설계를 주도했고, 월 단위 조회를 약 460초에서 3.4초로 줄였습니다.',
   introduction:
     '중단된 결제 처리를 복구하고, 실행 중인 요청을 진단하는 백엔드를 개발해 왔습니다. 교정 운영 시스템(ODS)에서는 승인 웹훅과 취소 작업을 저장해 PG 상태를 대조한 뒤 재처리하는 흐름을 구현했습니다. EZIS APM에서는 요청 종료 전 SQL·스레드를 확인하도록 Agent 계측부터 운영 화면 조회까지 설계했습니다.',
   contacts: [
@@ -52,14 +54,14 @@ export const RESUME = {
       period: '2023.11 - 2025.08',
       description:
         'SI·SM 프로젝트의 백엔드 개발 및 운영·유지보수 담당',
-      additionalContributions: [
+      highlights: [
         {
-          printKey: 'experience-1-contribution-1',
-          title: '운영 개선 과제 공유 대시보드 도입',
-          description:
-            '운영 회의에서 나온 개선안별 담당자와 진행 상태를 한곳에 기록해 협업 과정의 정보 누락을 줄임',
+          lead: '고정 IP만 허용하는 외부 API 연동',
+          detail: ' · Spring Boot와 Netty 기반 프록시 통신 구조 구축',
+          href: '/portfolio/#additional-work',
         },
       ],
+      additionalContributions: [],
     },
   ],
   strengths: [
@@ -87,8 +89,8 @@ export const RESUME = {
       title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
       careerHighlights: [
         {
-          lead: 'PortOne EasyPay·PayPal 결제 연동',
-          detail: ' · 로컬에서 EasyPay 중복 웹훅의 주문·포인트 1회 반영과 PayPal 취소 응답 유실 뒤 추가 요청 없는 취소 확정을 검증',
+          lead: 'PortOne EasyPay·PayPal 결제 연동과 승인·취소 복구를 운영에 반영',
+          detail: ' · 중복 웹훅에도 주문·포인트를 한 번만 반영하고, 취소 응답이 유실돼도 PG 상태를 확인해 추가 요청 없이 취소 확정',
         },
       ],
       resumeBullets: [
@@ -101,8 +103,8 @@ export const RESUME = {
           detail: '하고, 응답 유실 시 PG에서 취소를 확인해 추가 요청 없이 확정',
         },
         {
-          lead: '로컬 PG HTTP 스텁으로 실패 흐름 재현',
-          detail: ' · 중복 웹훅과 취소 응답 유실 후 주문·포인트·취소 상태 검증',
+          lead: '운영 서비스에 반영',
+          detail: ' · 중복 웹훅과 취소 응답 유실은 PG HTTP 스텁 통합 테스트로 재현해 주문·포인트·취소 상태 검증',
         },
       ],
       visualization: {
@@ -169,11 +171,6 @@ export const RESUME = {
           lead: '출고·포장·배송을 풀필먼트로 분리',
           detail: '하면서 기존 API·DB 스키마를 유지하고, MES 생산과 GoodsFlow 송장·배송 흐름 연동',
         },
-        {
-          lead: '연속 503 로컬 실험에서 외부 호출 20건 → 3건',
-          detail: ' · GoodsFlow 출고지 조회에 Java로 구현한 서킷브레이커 적용',
-          href: '/portfolio/#goodsflow-circuit-breaker',
-        },
       ],
       resumeBullets: [
         {
@@ -183,10 +180,6 @@ export const RESUME = {
         {
           lead: '기존 API·DB 스키마 유지',
           detail: ' · 대기 상태인 행만 갱신해 동시 요청에도 후속 계획·이력 중복 생성 방지',
-        },
-        {
-          lead: '로컬 실험에서 외부 호출 20건 → 3건',
-          detail: ' · GoodsFlow 출고지 조회의 연속 503을 재현해 자체 서킷브레이커 적용',
         },
       ],
       visualization: {
@@ -205,21 +198,21 @@ export const RESUME = {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
       period: EZIS_APM_PERIOD,
-      title: 'EZIS APM 설계 · 요청 종료 전 SQL·스레드 진단',
+      title: 'EZIS APM OpenTelemetry 기반 재설계 · 진행 중 요청 진단',
       careerHighlights: [
         {
-          lead: 'EZIS APM 전체 아키텍처 설계 주도',
-          detail: ' · 진행 중 요청의 SQL·스레드를 Agent에서 수집하고 운영 화면에서 조회하는 흐름 구현',
+          lead: '기존 EZIS APM을 OpenTelemetry 기반으로 재설계 주도',
+          detail: ' · 2~3명 팀에서 수집·처리·저장·조회 구조를 설계하고, 진행 중 요청의 SQL·스레드 진단 기능을 구현해 고객사 운영 환경에 배포',
         },
       ],
       resumeBullets: [
         {
-          lead: '전체 아키텍처 설계 주도',
-          detail: ' · Agent 수집부터 Receiver 상태 갱신과 WAS 활성 요청 조회까지 직접 구현',
+          lead: '기존 APM을 OpenTelemetry 기반으로 재설계 주도',
+          detail: ' · 2~3명 팀에서 HTTP·JDBC 기본 계측을 OTel로 전환해 자체 계측 코드를 줄이고 수집·처리·저장·조회 구조 설계',
         },
         {
-          lead: 'HTTP·JDBC 자동 계측을 OpenTelemetry로 전환',
-          detail: '해 자체 계측 코드를 줄이고, EZIS 확장으로 요청 진단 구현',
+          lead: '진행 중 요청의 SQL·스레드 진단 구현',
+          detail: ' · Agent 확장부터 Receiver 상태 갱신, WAS 활성 요청 조회까지 직접 구현해 고객사 운영에 배포',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
@@ -259,6 +252,7 @@ export const RESUME = {
     {
       title: 'Twincle 북마크 피드 백엔드 개발',
       context: 'Twincle · 개인 프로젝트',
+      hideOnResume: true,
       period: '2023.04 - 2023.10',
       role: '백엔드 파트장',
       resumeHighlight:
@@ -298,7 +292,11 @@ export const RESUME = {
     },
     {
       label: 'Infra',
-      items: ['AWS EC2', 'S3', 'Docker', 'GitHub Actions', 'OpenTelemetry'],
+      items: ['AWS EC2', 'S3', 'Docker', 'GitHub Actions'],
+    },
+    {
+      label: 'Observability',
+      items: ['OpenTelemetry Java Agent', 'OTLP'],
     },
   ],
 } as const;

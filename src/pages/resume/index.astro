@@ -27,10 +27,12 @@ const experienceGroups = RESUME.experiences.map((experience, experienceIndex) =>
   return { ...experience, printKey: `experience-${experienceIndex}`, projects };
 });
 
-const personalProjectGroups = RESUME.personalProjects.map((project, projectIndex) => ({
-  ...project,
-  printKey: `personal-project-${projectIndex}`,
-}));
+const personalProjectGroups = RESUME.personalProjects
+  .map((project, projectIndex) => ({
+    ...project,
+    printKey: `personal-project-${projectIndex}`,
+  }))
+  .filter((project) => !('hideOnResume' in project && project.hideOnResume));
 
 const employmentProjects = experienceGroups.flatMap(({ projects }) => projects);
 
@@ -98,6 +100,8 @@ const printVisualProjects = [
 <BaseLayout
   title={`${RESUME.name} 이력서`}
   description={`Java와 Spring을 사용하는 ${RESUME.experienceLabel} 백엔드 개발자 ${RESUME.name}의 경력과 기술 경험입니다.`}
+  image="/images/og-resume.png"
+  largeImage
 >
   <header class="resume-page-header resume-document-header page-container">
     <div class="resume-document-intro">
@@ -120,7 +124,7 @@ const printVisualProjects = [
             </li>
           ))}
         </ul>
-        <div class="resume-photo-slot" aria-hidden="true"></div>
+        {RESUME.photo && <img class="resume-photo-slot" src={RESUME.photo} alt={`${RESUME.name} 사진`} />}
       </div>
       <section class="resume-introduction" aria-labelledby="resume-introduction-title">
         <h2 id="resume-introduction-title">소개</h2>
@@ -162,8 +166,9 @@ const printVisualProjects = [
                   <ul class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
                     <li class="resume-entry-scope">{experience.description}</li>
                     {experience.projects.flatMap((project) => project.careerHighlights.map((highlight) => {
-                      const portfolioHref = 'href' in highlight ? highlight.href : project.href;
-                      const href = 'href' in highlight ? highlight.href : resumeDetailLinks.get(project.href) ?? project.href;
+                      const highlightHref = (highlight as { href?: string }).href;
+                      const portfolioHref = highlightHref ?? project.href;
+                      const href = highlightHref ?? resumeDetailLinks.get(project.href) ?? project.href;
                       const Icon = href.startsWith('#') ? ArrowDown : ArrowUpRight;
                       return (
                         <li data-career-project-key={project.printKey}>
@@ -173,6 +178,13 @@ const printVisualProjects = [
                         </li>
                       );
                     }))}
+                    {'highlights' in experience && experience.highlights.map((highlight) => (
+                      <li>
+                        <a href={highlight.href} data-portfolio-link={new URL(highlight.href, Astro.site).href}>
+                          <strong>{highlight.lead}</strong>{highlight.detail} <ArrowUpRight size={12} aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
                   </ul>
 
                   {experience.additionalContributions.length > 0 && (
@@ -229,22 +241,24 @@ const printVisualProjects = [
         </div>
       </section>
 
-      <section
-        id="resume-personal-project"
-        class="resume-section"
-        data-resume-section
-        aria-labelledby="resume-personal-project-title"
-      >
-        <div class="resume-section-title">
-          <h2 id="resume-personal-project-title">개인 프로젝트</h2>
-        </div>
+      {personalProjectGroups.length > 0 && (
+        <section
+          id="resume-personal-project"
+          class="resume-section"
+          data-resume-section
+          aria-labelledby="resume-personal-project-title"
+        >
+          <div class="resume-section-title">
+            <h2 id="resume-personal-project-title">개인 프로젝트</h2>
+          </div>
 
-        <div class="resume-personal-projects">
-          {personalProjectGroups.map((project) => (
-            <ResumeProjectSummary project={project} heading="h3" />
-          ))}
-        </div>
-      </section>
+          <div class="resume-personal-projects">
+            {personalProjectGroups.map((project) => (
+              <ResumeProjectSummary project={project} heading="h3" />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   </div>
 

@@ -60,14 +60,14 @@ export const PORTFOLIO = {
       period: '2026.03 - 2026.05',
       title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응',
       summary:
-        '운영 서비스에서 PortOne 결제 연동을 담당했습니다. 이후 승인 웹훅과 취소 작업을 먼저 저장해, 처리 중단이나 PG 취소 응답 유실 뒤에도 재처리할 수 있도록 구현했습니다.',
+        '운영 서비스에서 PortOne 결제 연동을 담당했습니다. 이후 승인 웹훅과 취소 작업을 먼저 저장해, 처리 중단이나 PG 취소 응답 유실 뒤에도 재처리할 수 있도록 구현하고 운영에 반영했습니다.',
       problem:
         'PG 승인이 끝난 뒤 ODS 저장이 실패할 수 있었습니다. 또 PG가 취소를 처리했더라도 응답이 유실되면 ODS에 남은 상태만으로는 취소 여부를 알기 어려웠습니다.',
       role:
         'PortOne EasyPay·PayPal 연동, 결제 검증, 내부 상태 반영과 실패 처리까지 담당했습니다.',
       decisionGroups: [
         {
-          title: '운영 서비스 설계',
+          title: '결제 승인 처리',
           decisions: [
             {
               title: 'PG 승인 검증과 ODS 내부 반영을 분리',
@@ -88,7 +88,7 @@ export const PORTFOLIO = {
             },
             {
               title: 'PayPal 관리자·보상 취소의 멱등 재처리',
-              detail: '첫 PG 요청 전에 취소 작업·멱등 키·본문을 저장했습니다. PortOne REST API V2의 멱등 키는 3시간 보장되므로, 그 안에는 같은 키와 본문으로 재요청하고 만료 후에는 PG 취소 내역을 대조했습니다. 관리자 취소가 확인되면 결제·취소 정보·주문 상품 상태와 작업 완료를 함께 커밋했습니다. 2026년 12월 로컬 PG HTTP 스텁으로 이미 취소된 건을 추가 POST 없이 확정하는 경로를 확인했습니다.',
+              detail: '첫 PG 요청 전에 취소 작업·멱등 키·본문을 저장했습니다. PortOne REST API V2의 멱등 키는 3시간 보장되므로, 그 안에는 같은 키와 본문으로 재요청하고 만료 후에는 PG 취소 내역을 대조했습니다. 관리자 취소가 확인되면 결제·취소 정보·주문 상품 상태와 작업 완료를 함께 커밋했습니다. PG HTTP 스텁 통합 테스트로 이미 취소된 건을 추가 POST 없이 확정하는 경로를 확인했습니다.',
             },
           ],
         },
@@ -109,7 +109,7 @@ export const PORTFOLIO = {
         'GoodsFlow 송장·배송 연동과 MES 생산 콜백을 구현하고, 출고·포장·배송의 모듈 경계를 설계해 이전했습니다.',
       decisionGroups: [
         {
-          title: '운영 연동',
+          title: '외부 생산·배송 연동',
           decisions: [
             {
               title: '외부 생산·배송 상태를 ODS에 반영',
@@ -134,13 +134,13 @@ export const PORTFOLIO = {
             },
             {
               title: '동시 출고·포장 요청에서도 후속 계획을 한 번만 생성',
-              detail: '대기 상태인 행만 조건부로 갱신하고, 전이에 성공한 요청의 후속 계획과 공정 이력을 한 트랜잭션에서 저장했습니다. 2026년 12월 로컬 MariaDB에서 동시 요청을 재현해 포장 대기나 배송 계획과 이력이 한 건씩 생성되는지 확인했습니다.',
+              detail: '대기 상태인 행만 조건부로 갱신하고, 전이에 성공한 요청의 후속 계획과 공정 이력을 한 트랜잭션에서 저장했습니다. MariaDB에서 동시 요청을 재현해 포장 대기나 배송 계획과 이력이 한 건씩 생성되는지 확인했습니다.',
             },
           ],
         },
         {
           id: 'goodsflow-circuit-breaker',
-          title: 'GoodsFlow 출고지 조회 장애 실험',
+          title: 'GoodsFlow 출고지 조회 장애 대응',
           visualization: {
             kind: 'request-count-comparison',
             caption: '연속 503에 대한 외부 전송 비교',
@@ -155,7 +155,7 @@ export const PORTFOLIO = {
           decisions: [
             {
               title: '타임아웃으로 대기를 제한하고, 연속 실패가 쌓이면 전송을 차단',
-              detail: '타임아웃은 느린 응답의 대기 시간을 제한합니다. 503이 즉시 돌아오는 동안에는 후속 조회가 계속 외부로 나갔습니다. ODS HTTP 클라이언트를 로컬 스텁에 연결하고 5xx와 타임아웃을 집계하는 서킷브레이커를 추가했습니다. 400 응답이 이어지는 경우에는 회로가 열리지 않는 것도 확인했습니다.',
+              detail: '타임아웃은 느린 응답의 대기 시간을 제한합니다. 503이 즉시 돌아오는 동안에는 후속 조회가 계속 외부로 나갔습니다. 5xx와 타임아웃을 집계하는 서킷브레이커를 ODS HTTP 클라이언트에 추가해 운영에 적용했고, 로컬 스텁에 연결해 타임아웃만 둔 구성과 비교했습니다. 400 응답이 이어지는 경우에는 회로가 열리지 않는 것도 확인했습니다.',
             },
             {
               title: '첫 복구 호출만 허용하고 늦게 도착한 이전 결과는 제외',
@@ -203,17 +203,17 @@ export const PORTFOLIO = {
     },
     {
       id: EZIS_APM_CASE_ID,
-      navLabel: 'APM 전체 설계',
+      navLabel: 'APM 재설계',
       context: '위데이터랩 · EZIS APM',
       period: EZIS_APM_PERIOD,
-      title: 'EZIS APM 전체 아키텍처 설계와 진행 중 요청 진단',
+      title: 'EZIS APM OpenTelemetry 기반 재설계와 진행 중 요청 진단',
       summary:
-        '운영자가 요청이 끝나기 전에 실행 중 SQL과 스레드 상태를 확인할 수 있도록 Agent부터 서버 조회까지 연결했습니다.',
+        '기존 APM을 OpenTelemetry 기반으로 재설계하면서, 운영자가 요청이 끝나기 전에 실행 중 SQL과 스레드 상태를 확인할 수 있도록 Agent부터 서버 조회까지 연결했습니다.',
       problemLabel: '설계 과제',
       problem:
         '기존 APM의 완료 추적 이력과 집계를 유지하면서, 운영 화면에는 진행 중인 요청의 최신 상태도 제공해야 했습니다. OpenTelemetry 수집 경로에서 시작·진행·완료 이벤트를 구분하고 수신·저장·조회 단계의 책임을 정해야 했습니다.',
       role:
-        'Agent에서 Receiver·Queue·WAS·PostgreSQL로 이어지는 전체 데이터 흐름의 설계를 주도했습니다. 진행 중 요청 진단의 Java Agent 확장·샘플러, Receiver의 상태 처리, WAS의 활성 요청 목록·상세 조회를 직접 구현했습니다.',
+        '2~3명으로 구성된 팀에서 Agent부터 Receiver·Queue·WAS·PostgreSQL까지 이어지는 전체 데이터 흐름의 재설계를 주도했습니다. 진행 중 요청 진단의 Java Agent 확장·샘플러, Receiver의 상태 처리, WAS의 활성 요청 목록·상세 조회를 직접 구현했습니다.',
       decisionGroups: [
         {
           title: 'Agent 설계',
@@ -246,9 +246,9 @@ export const PORTFOLIO = {
           ],
         },
       ],
-      evidenceLabel: '로컬 통합·회귀 검증',
+      evidenceLabel: '운영 배포와 검증',
       evidence:
-        '실제 Agent·JDBC의 OTLP로 같은 Trace 안의 요청 2건이 각각 갱신·종료되는 것을 검증했습니다. 상세 수집 상한 1건에서도 활성 목록은 2건이었고, 샘플러 회귀에서는 300개 스냅샷을 4 MiB 이하 배치로 나눠 테스트 exporter에 모두 넘겼습니다.',
+        '고객사 운영 환경에 배포했습니다. 통합 테스트에서는 실제 Agent·JDBC의 OTLP로 같은 Trace 안의 요청 2건이 각각 갱신·종료되는 것을 검증했습니다. 상세 수집 상한 1건에서도 활성 목록은 2건이었고, 샘플러 회귀에서는 300개 스냅샷을 4 MiB 이하 배치로 나눠 테스트 exporter에 모두 넘겼습니다.',
       keywords: ['Java', 'OpenTelemetry Java Agent', 'OTLP', 'JDBC', 'WebSocket'],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
     },

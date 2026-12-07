@@ -32,7 +32,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     role: 'PortOne EasyPay·PayPal 연동, 결제 대조·PayPal 웹훅 서명 검증, 주문·포인트 반영과 보상 취소 구현',
     decisionGroups: [
       {
-        title: '운영 서비스 설계',
+        title: '결제 승인 처리',
         decisions: [
           {
             title: 'PG 승인과 내부 반영의 트랜잭션 경계 분리',
@@ -63,7 +63,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '중복 웹훅에도 주문·포인트 1회 반영, PG 취소 확인 후 추가 요청 없이 결제·주문 상품 취소 확정',
-      evidence: 'PG HTTP 스텁을 쓴 로컬 통합 테스트에서 승인 처리 중단과 취소 응답 유실 재현',
+      evidence: '운영 서비스 반영 · 승인 처리 중단과 취소 응답 유실은 PG HTTP 스텁 통합 테스트로 재현해 검증',
     },
   },
   '/portfolio/#external-integrations': {
@@ -76,7 +76,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     role: 'GoodsFlow 송장·배송 연동과 MES 생산 콜백을 담당하고, 이후 출고·포장·배송 모듈 설계와 이전 구현',
     decisionGroups: [
       {
-        title: '운영 연동',
+        title: '외부 생산·배송 연동',
         decisions: [
           {
             title: 'MES 생산 진행과 GoodsFlow 배송 상태를 ODS에 반영',
@@ -108,7 +108,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '동시 출고·포장 요청에도 후속 계획과 이력이 각각 1건만 생성',
-      evidence: '로컬 MariaDB에서 동시 요청을 보내고 최종 저장 상태 확인',
+      evidence: '운영 서비스 반영 · 동시 요청은 MariaDB에서 재현해 최종 저장 상태 확인',
     },
   },
   '/portfolio/#process-modernization': {
@@ -174,12 +174,13 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
     pdfDesignOnNewPage: true,
-    summary: 'HTTP·JDBC 기본 계측을 OpenTelemetry로 전환하고, EZIS 확장으로 활성 요청의 SQL·스레드 진단 구현',
+    summary: '기존 APM을 OpenTelemetry 기반으로 재설계하면서 HTTP·JDBC 기본 계측은 OTel로 전환하고, EZIS 확장으로 진행 중 요청의 SQL·스레드 진단 구현',
     problem: [
+      '소규모 팀이 자체 HTTP·JDBC 계측 코드를 직접 유지하고 있었음',
       '기존 APM의 완료 추적 이력과 집계를 유지하면서 운영 화면에 진행 중인 요청의 최신 상태도 제공해야 했음',
       'OpenTelemetry 수집 경로에서 시작·진행·완료 이벤트를 구분하고 수신·저장·조회 단계의 책임을 정해야 했음',
     ],
-    role: '전체 수집·처리·저장·조회 아키텍처 설계를 주도하고, Agent 확장·Receiver 상태 처리·WAS 활성 요청 API 구현',
+    role: '2~3명 팀에서 OTel 기반 재설계의 수집·처리·저장·조회 구조 설계를 주도하고, Agent 확장·Receiver 상태 처리·WAS 활성 요청 API 구현',
     decisionGroups: [
       {
         title: 'Agent 설계 · 요청 종료 전 SQL·스레드 진단',
@@ -228,7 +229,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     ],
     result: {
       outcome: '같은 Trace의 요청을 개별 추적하고, 상세 수집 상한에 도달해도 활성 목록 유지',
-      evidence: '로컬 Agent·JDBC 연동에서 요청 2건을 개별 갱신·종료하고, 상세 수집을 1건으로 제한했을 때도 활성 목록 2건 유지 확인',
+      evidence: '고객사 운영 환경 배포 · Agent·JDBC 통합 테스트에서 요청 2건을 개별 갱신·종료하고, 상세 수집을 1건으로 제한했을 때도 활성 목록 2건 유지 확인',
     },
   },
 };

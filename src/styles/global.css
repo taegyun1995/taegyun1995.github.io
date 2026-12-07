@@ -5239,7 +5239,8 @@ html[data-theme='dark'] .astro-code span {
   grid-row: 1 / span 2;
   inline-size: 84px;
   aspect-ratio: 3 / 4;
-  border: 1px dashed var(--line-strong);
+  object-fit: cover;
+  border: 1px solid var(--line);
 }
 
 .resume-document-intro > .section-kicker,
