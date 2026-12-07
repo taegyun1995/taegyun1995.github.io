@@ -115,7 +115,7 @@ const printVisualProjects = [
           <h1>{RESUME.name}</h1>
           <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
         </div>
-        <ul class="resume-contact-list" aria-label="연락처">
+        <ul class="resume-contact-list" aria-label="연락처와 병역">
           {RESUME.contacts.map((contact) => (
             <li>
               <span>{contact.label}</span>
@@ -128,6 +128,10 @@ const printVisualProjects = [
               </a>
             </li>
           ))}
+          <li>
+            <span>병역</span>
+            <strong class="resume-contact-text">{RESUME.military}</strong>
+          </li>
         </ul>
         {RESUME.photo && <img class="resume-photo-slot" src={RESUME.photo} alt={`${RESUME.name} 사진`} />}
       </div>

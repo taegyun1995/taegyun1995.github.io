@@ -1528,7 +1528,7 @@ html[data-theme='dark'] .astro-code span {
   text-transform: uppercase;
 }
 
-.resume-contact-list a {
+.resume-contact-list :is(a, .resume-contact-text) {
   color: var(--text);
   font-size: 12px;
   font-weight: 600;
@@ -4674,7 +4674,7 @@ html[data-theme='dark'] .astro-code span {
     font-size: 6.5px;
   }
 
-  .resume-contact-list a {
+  .resume-contact-list :is(a, .resume-contact-text) {
     color: black;
     font-size: 8px;
   }
@@ -5310,8 +5310,8 @@ html[data-theme='dark'] .astro-code span {
   font-size: 10px;
 }
 
-.resume-document-header .resume-contact-list a,
-.portfolio-document-header .resume-contact-list a {
+.resume-document-header .resume-contact-list :is(a, .resume-contact-text),
+.portfolio-document-header .resume-contact-list :is(a, .resume-contact-text) {
   font-size: 11px;
   font-weight: 500;
 }
@@ -5853,8 +5853,8 @@ html[data-theme='dark'] .astro-code span {
     font-size: 9.5px;
   }
 
-  .resume-document-header .resume-contact-list a,
-  .portfolio-document-header .resume-contact-list a {
+  .resume-document-header .resume-contact-list :is(a, .resume-contact-text),
+  .portfolio-document-header .resume-contact-list :is(a, .resume-contact-text) {
     font-size: 10.5px;
   }
 
@@ -6033,7 +6033,7 @@ html[data-theme='dark'] .astro-code span {
     line-height: 1.5;
   }
 
-  html[data-print-layout='detailed'] .resume-document-header .resume-contact-list a {
+  html[data-print-layout='detailed'] .resume-document-header .resume-contact-list :is(a, .resume-contact-text) {
     font-size: 9pt;
   }
 
