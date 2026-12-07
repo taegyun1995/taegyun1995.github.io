@@ -208,12 +208,12 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '진행 중 요청의 SQL과 스레드 조회 기능 구현',
-          detail: ' · 부하 테스트에서 찾은 Queue 수신 병목을 고쳐 1,000 TPS·15분 동안 큐 폐기 0건',
+          detail: ' · 부하 테스트에서 찾은 Queue 수신 병목을 고쳐 1,000 TPS로 15분 동안 큐 폐기 0건',
         },
       ],
       resumeBullets: [
         {
-          lead: '부하 테스트에서 찾은 수신 병목을 고쳐 1,000 TPS·15분 동안 큐 폐기 0건',
+          lead: '부하 테스트에서 찾은 수신 병목을 고쳐 1,000 TPS로 15분 동안 큐 폐기 0건',
           detail: ' · 기존 방식은 31초 만에 4.9만 건이 폐기돼 중단',
         },
         {
