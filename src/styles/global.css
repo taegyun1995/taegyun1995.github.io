@@ -5931,17 +5931,6 @@ html[data-theme='dark'] .astro-code span {
     inline-size: 12mm;
   }
 
-  /* 연락처 5개(전화·이메일·GitHub·블로그·병역)를 3열로 놓아 머리글을 두 줄로 유지 */
-  .resume-identity:has(.resume-photo-slot) .resume-contact-list {
-    grid-template-columns: repeat(3, max-content);
-    column-gap: 5mm;
-  }
-
-  .resume-identity:has(.resume-photo-slot) .resume-contact-list span {
-    inline-size: auto;
-    min-inline-size: 9mm;
-  }
-
   /* 웹 전용 사진은 PDF에서 빼고, 연락처를 사진 없는 한 줄 배치로 되돌림 */
   .resume-photo-screen-only {
     display: none;
@@ -6333,5 +6322,79 @@ html[data-theme='dark'] .astro-code span {
   html[data-print-layout='detailed'] .resume-print-freeform-item .resume-cursor-diagram {
     grid-template-columns:
       minmax(0, .9fr) 12px minmax(0, 1.2fr) 12px minmax(0, 1fr) 12px minmax(0, .9fr);
+  }
+}
+
+/* 핵심 PDF(1장)의 글자를 약 9% 키움: 본문 11px(8.3pt) → 12px(9pt), 보조 글자도 같은 비율 */
+@media print {
+  html[data-print-layout='compact'] .resume-page-summary,
+  html[data-print-layout='compact'] .resume-project-summary-bullets li {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  html[data-print-layout='compact'] .resume-print-experience .resume-entry-projects {
+    font-size: 11.5px;
+  }
+
+  html[data-print-layout='compact'] .resume-print-experience .resume-section .resume-entry-meta h3,
+  html[data-print-layout='compact'] .resume-print-experience .resume-section-title h2,
+  html[data-print-layout='compact'] .resume-print-heading,
+  html[data-print-layout='compact'] .resume-print-freeform-item .resume-section-title h2,
+  html[data-print-layout='compact'] .resume-introduction h2,
+  html[data-print-layout='compact'] .resume-print-document .resume-project-summary header h4,
+  html[data-print-layout='compact'] .resume-identity .resume-page-role {
+    font-size: 14px;
+  }
+
+  html[data-print-layout='compact'] .resume-print-experience .resume-section :is(.resume-entry-role, .resume-entry-period, .resume-organization),
+  html[data-print-layout='compact'] .resume-print-document .resume-performance-comparison,
+  html[data-print-layout='compact'] .resume-identity .resume-contact-list :is(a, .resume-contact-text) {
+    font-size: 11px;
+  }
+
+  /* 기술 역량은 4개 분류를 한 줄에 놓아 한 행을 줄임 */
+  html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .75fr) minmax(0, 1.1fr) minmax(0, 1.05fr);
+  }
+
+  /* 글자를 키운 만큼 블록 사이 간격을 조금 줄여 1장을 유지 */
+  html[data-print-layout='compact'] .resume-print-document .resume-print-freeform-item {
+    padding-block: 3px;
+  }
+
+  html[data-print-layout='compact'] .resume-print-document .resume-print-heading {
+    margin-top: 6px !important;
+  }
+
+  html[data-print-layout='compact'] .resume-print-document .resume-print-experience .resume-section {
+    padding-block: 4px;
+  }
+
+  html[data-print-layout='compact'] .resume-print-document .resume-print-experience .resume-section .resume-entry {
+    padding-block: 5px;
+  }
+
+  html[data-print-layout='compact'] .resume-print-document .resume-skill-list :is(dt, dd),
+  html[data-print-layout='compact'] .resume-print-document .resume-print-item-context,
+  html[data-print-layout='compact'] .resume-print-document .resume-project-visual-note,
+  html[data-print-layout='compact'] .resume-print-document .resume-project-visual-caption strong,
+  html[data-print-layout='compact'] .resume-identity .resume-contact-list span {
+    font-size: 10.4px;
+  }
+}
+
+/* 상세 PDF는 본문 글자만 3% 키움 (도식은 그대로 두어 7페이지 유지) */
+@media print {
+  html[data-print-layout='detailed'] .resume-print-document :is(
+    .case-summary,
+    .case-points,
+    .case-decision-points,
+    .case-result,
+    .resume-introduction,
+    .resume-entry-projects,
+    .resume-skill-list
+  ) {
+    zoom: 1.03;
   }
 }

@@ -62,7 +62,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '웹훅이 중복으로 와도 주문과 포인트는 한 번만 반영되고, 취소 응답이 유실돼도 PG 확인 뒤 다시 요청하지 않고 취소 확정',
+      outcome: '웹훅이 중복으로 와도 주문과 포인트는 한 번만 반영되고, 취소 응답이 유실돼도 PG 확인 뒤 다시 요청하지 않고 확정',
       evidence: '운영 서비스에 반영. 승인 처리 중단과 취소 응답 유실은 PG HTTP 스텁 통합 테스트로 재현해 검증',
     },
   },
