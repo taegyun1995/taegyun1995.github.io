@@ -53,7 +53,7 @@ export const RESUME = {
         {
           name: 'ODS',
           description:
-            '병원이 치아 교정 장치를 주문하고 포인트를 충전하면 관리자가 생산과 배송을 처리하는 시스템(납품 완료)',
+            '병원의 치아 교정 장치 주문과 관리자의 생산·배송을 처리하는 시스템(납품 완료)',
         },
       ],
       // description이 없는 항목은 이력서에 표시하지 않음. 결과 한 줄을 채우면 '그 외 기여'에 나타남
@@ -70,7 +70,7 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        'SI·SM 사업에서 해양 대기질 측정 시스템과 마리나 예약 시스템의 백엔드 개발, 운영 유지보수 담당',
+        '해양 대기질 측정 시스템과 마리나 예약 시스템의 백엔드 개발, 운영 유지보수(SI·SM)',
       additionalContributions: [],
     },
   ],
@@ -166,6 +166,38 @@ export const RESUME = {
         steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
       },
       href: '/portfolio/#process-modernization',
+    },
+    {
+      printKey: 'experience-0-project-4',
+      company: '위데이터랩',
+      period: '2026.06 - 2026.08',
+      title: '도메인 이전 스킬로 12개 도메인 Modular Monolith 전환',
+      pdfCore: false,
+      careerHighlights: [
+        {
+          lead: '도메인 이전 스킬로 12개 도메인을 Modular Monolith로 이전',
+          detail: ' · 서브 에이전트 분석, 사람 승인',
+        },
+      ],
+      resumeBullets: [
+        {
+          lead: '도메인 이전 스킬을 만들어 PR 12개로 12개 도메인 이전',
+          detail: ' · api와 domain 패키지에 흩어진 코드를 도메인별 패키지로 옮김',
+        },
+        {
+          lead: '분석은 서브 에이전트, 결정과 이동은 사람',
+          detail: ' · 규칙으로 정해지지 않는 구조 결정만 사람에게 묻고, 도메인마다 회고를 규칙에 반영',
+        },
+      ],
+      visualization: {
+        kind: 'process-model',
+        caption: '도메인마다 같은 순서로 이전',
+        before: { title: '레이어드 구조', detail: 'api와 domain 패키지에 도메인 코드가 흩어져 있음' },
+        after: { title: '도메인별 Modular Monolith', detail: '도메인 패키지 아래에 엔티티, 서비스, API를 모음' },
+        stepsLabel: '이전 순서',
+        steps: ['7개 관점 병렬 분석', '사람이 결정하고 승인', '경계와 테스트로 완료 판정'],
+      },
+      href: '/portfolio/#domain-migration',
     },
     {
       printKey: 'experience-0-project-1',

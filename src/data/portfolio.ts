@@ -231,6 +231,41 @@ export const PORTFOLIO = {
       keywords: ['Spring Boot', 'JPA', 'Flyway', 'Domain Modeling', 'Modular Monolith'],
     },
     {
+      id: 'domain-migration',
+      navLabel: '도메인 이전',
+      context: '위데이터랩 · ODS',
+      period: '2026.06 - 2026.08',
+      title: '도메인 이전 스킬로 12개 도메인 Modular Monolith 전환',
+      summary:
+        '도메인을 옮길 때마다 반복되는 분석과 판단을 Claude Code 스킬로 만들었습니다. 이 스킬로 12개 도메인을 레이어드 구조에서 Modular Monolith로 옮겼습니다.',
+      problem: [
+        'api와 domain 패키지에 흩어진 코드를 도메인별 패키지로 옮겨야 했습니다. 도메인마다 엔티티 관계와 외부 의존, 테스트 범위가 달라서 옮길 때마다 같은 분석을 처음부터 반복했습니다.',
+        '같은 구조 문제를 도메인마다 다르게 판단하면, 옮긴 도메인끼리 폴더 구조와 의존 방향이 어긋날 수 있었습니다.',
+      ],
+      role:
+        '도메인 이전 스킬과 분석 워크플로, 이전 규칙을 만들었습니다. 이 스킬로 address부터 contract까지 12개 도메인을 직접 옮겼습니다.',
+      decisions: [
+        {
+          title: '분석은 서브 에이전트가 읽기 전용으로 병렬 수행',
+          detail: '엔티티, 들어오는 의존, 나가는 의존, API, 테스트, 경계, 부수 효과의 7개 관점을 읽기 전용 에이전트가 하나씩 맡아 분석하게 했습니다. 결과를 합쳐 어떤 파일을 어디로 옮길지 이동 계획을 제안합니다.',
+        },
+        {
+          title: '규칙으로 정해지는 결정은 자동, 애매한 결정만 사람에게',
+          detail: '폴더 구조처럼 규칙으로 정해지는 결정은 근거 규칙을 밝히고 그대로 적용합니다. 규칙이 없는 구조 결정만 사람에게 묻습니다. 파일 이동과 이슈 등록, PR은 사람이 승인해야 진행됩니다.',
+        },
+        {
+          title: '도메인마다 회고를 규칙에 반영',
+          detail: '규칙을 스킬 문서에 복사하지 않고 매번 원문을 다시 읽어 판단하게 했습니다. 도메인 하나를 옮길 때마다 회고 내용을 규칙에 더해 다음 도메인에 적용했습니다.',
+        },
+      ],
+      evidenceLabel: '결과',
+      evidence: [
+        '2026년 6~8월에 PR 12개로 address, location, file, hospital, faq, holiday, inquiry, notice, popup, coupon, menu, contract 도메인을 옮겼고, 모두 develop에 병합됐습니다.',
+        '첫 도메인인 address는 스킬을 다듬으면서 4일이 걸렸습니다. 7월에는 holiday, inquiry, notice를 하루에 하나씩 옮겼습니다.',
+      ],
+      keywords: ['Claude Code', 'Sub-agent', 'Modular Monolith', 'Spring Boot', 'JPA'],
+    },
+    {
       id: 'external-integrations',
       navLabel: '풀필먼트',
       context: '위데이터랩 · ODS',

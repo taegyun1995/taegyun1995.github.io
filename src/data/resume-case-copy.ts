@@ -57,6 +57,36 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       evidence: '보상 취소, 웹훅 서명 검증, 취소 시 비관적 락은 운영 반영. 웹훅 재처리와 취소 복구는 PG HTTP 스텁 통합 테스트로 검증',
     },
   },
+  '/portfolio/#domain-migration': {
+    summary: '도메인을 옮길 때마다 반복되던 분석과 판단을 스킬로 만들고, 이 스킬로 12개 도메인을 레이어드 구조에서 Modular Monolith로 옮김',
+    problem: [
+      'api와 domain 패키지에 흩어진 코드를 도메인별 패키지로 옮겨야 했는데, 도메인마다 엔티티 관계와 외부 의존, 테스트 범위가 달랐음',
+      '같은 구조 문제를 도메인마다 다르게 판단하면 옮긴 도메인끼리 구조가 어긋날 수 있었음',
+    ],
+    role: '도메인 이전 스킬과 분석 워크플로, 이전 규칙을 만들고 address부터 contract까지 12개 도메인을 직접 이전',
+    decisionGroups: [
+      {
+        decisions: [
+          {
+            title: '분석은 서브 에이전트가 읽기 전용으로 병렬 수행',
+            rationale: '엔티티, 들어오는 의존, 나가는 의존, API, 테스트, 경계, 부수 효과의 7개 관점을 읽기 전용 에이전트가 하나씩 맡아 분석하고, 결과를 합쳐 이동 계획을 제안',
+          },
+          {
+            title: '규칙으로 정해지는 결정은 자동, 애매한 결정만 사람에게',
+            rationale: '폴더 구조처럼 규칙으로 정해지는 결정은 근거 규칙과 함께 적용하고, 규칙이 없는 구조 결정만 질문. 파일 이동, 이슈 등록, PR은 사람이 승인',
+          },
+          {
+            title: '도메인마다 회고를 규칙에 반영',
+            rationale: '규칙 본문을 매번 다시 읽어 판단하고, 이전을 마칠 때마다 회고 내용을 규칙에 더해 다음 도메인에 적용',
+          },
+        ],
+      },
+    ],
+    result: {
+      outcome: '2026년 6~8월 PR 12개로 12개 도메인 이전. 첫 도메인(address)은 스킬을 다듬으며 4일, 7월에는 holiday, inquiry, notice를 하루에 하나씩 이전',
+      evidence: 'PR 12개 모두 develop에 병합. 도메인마다 경계와 테스트 기준으로 완료를 판정',
+    },
+  },
   '/portfolio/#external-integrations': {
     summary: 'MES와 GoodsFlow를 연동해 생산 상태 입력, 송장 발급, 배송 추적을 자동화하고 출고부터 배송까지 풀필먼트 모듈로 이전',
     problem: [
