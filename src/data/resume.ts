@@ -11,9 +11,9 @@ export const RESUME = {
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
   photoInPdf: true as boolean,
   summary:
-    '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PortOne 결제의 장애 재처리 구조를 운영에 반영했습니다. EZIS APM의 OpenTelemetry 기반 재설계를 주도했고, 새 구조는 부하 테스트에서 초당 약 3,600개의 Span을 유실 없이 저장했습니다. 월 조회 쿼리는 약 7분 40초에서 3.4초로 줄였습니다.',
+    '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PortOne 결제의 장애 재처리 구조를 운영에 반영했습니다. OpenTelemetry로 전환 중인 EZIS APM에서는 요청이 끝나야 보이던 SQL과 스레드를 실행 중에 확인할 수 있게 했고, 부하 테스트에서 초당 약 3,600개의 Span을 유실 없이 저장했습니다. 월 조회 쿼리는 약 7분 40초에서 3.4초로 줄였습니다.',
   introduction:
-    '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PG 승인 뒤 저장이 실패하거나 취소 응답이 유실돼도 결제 상태를 바로잡는 재처리 구조를 운영에 반영했습니다. 기존 APM은 OpenTelemetry 기반으로 재설계해 실행 중인 요청의 SQL과 스레드를 확인할 수 있게 했고, 부하 테스트에서 초당 약 3,600 Span을 유실 없이 저장했습니다. 실행계획을 분석해 월 조회 쿼리를 7분 40초에서 3.4초로 줄였습니다.',
+    '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PG 승인 뒤 저장이 실패하거나 취소 응답이 유실돼도 결제 상태를 바로잡는 재처리 구조를 운영에 반영했습니다. OpenTelemetry로 전환 중인 APM에서는 요청이 끝나야 보이던 SQL과 스레드를 실행 중에 확인할 수 있게 했고, 부하 테스트에서 초당 약 3,600 Span을 유실 없이 저장했습니다. 실행계획을 분석해 월 조회 쿼리를 7분 40초에서 3.4초로 줄였습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -44,7 +44,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        'EZIS APM의 OpenTelemetry 기반 재설계 주도, ODS의 결제 연동, 교정 공정 V2 전환, 풀필먼트 이전 담당',
+        'EZIS APM의 수집 구조 재설계와 진행 중 요청 진단, ODS의 결제 연동, 교정 공정 V2 전환, 풀필먼트 이전 담당',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -91,7 +91,7 @@ export const RESUME = {
     },
     {
       title: '운영 진단',
-      description: '기존 APM을 OpenTelemetry 기반으로 재설계해, 실행 중인 요청이 어떤 SQL과 스레드에서 오래 걸리는지 볼 수 있게 했습니다. 부하 테스트에서는 초당 약 3,600개의 Span을 유실 없이 저장했습니다.',
+      description: '요청이 끝나야 보이던 SQL과 스레드를, 실행 중인 요청 단위로 볼 수 있게 했습니다. 이어받아 다시 설계한 수집 구조는 부하 테스트에서 초당 약 3,600개의 Span을 유실 없이 저장했습니다.',
       detail: 'OpenTelemetry Java Agent · OTLP',
     },
     {
@@ -108,18 +108,18 @@ export const RESUME = {
       title: 'PortOne 결제 연동과 승인·취소 정합성 개선',
       careerHighlights: [
         {
-          lead: 'PortOne(EasyPay, PayPal) 결제 연동과 장애 재처리 구조를 운영에 반영',
-          detail: ' · 웹훅이 중복으로 와도 주문과 포인트는 한 번만 반영하고, 취소 응답이 유실되면 PG에서 취소 여부를 확인해 다시 요청하지 않고 확정',
+          lead: '승인 처리가 끊기거나 취소 응답이 유실돼도 결제 상태가 어긋나지 않게 함',
+          detail: ' · PortOne(EasyPay, PayPal) 결제를 연동하고, 승인 웹훅 재처리와 멱등 취소를 운영에 반영',
         },
       ],
       resumeBullets: [
         {
-          lead: '승인·취소 장애 재처리 구조를 운영 서비스에 반영',
-          detail: ' · 승인 웹훅을 먼저 저장해 중단돼도 이어서 처리하고, 결제 행을 잠가 주문·포인트 중복 방지',
+          lead: '승인 처리가 중간에 끊겨도 주문과 포인트는 한 번만 반영',
+          detail: ' · 승인 웹훅을 먼저 저장해 이어서 처리하고, 결제 행을 잠가 중복 반영 방지',
         },
         {
-          lead: 'PayPal 취소 요청과 멱등 키를 호출 전에 저장',
-          detail: '하고, 응답이 유실되면 PG에서 취소 여부부터 확인해 이미 취소된 건은 다시 요청하지 않고 확정',
+          lead: '취소 응답이 유실돼도 중복 취소 없이 상태 확정',
+          detail: ' · PayPal 취소 요청과 멱등 키를 호출 전에 저장하고, PG에서 취소 여부부터 확인',
         },
       ],
       visualization: {
@@ -180,21 +180,21 @@ export const RESUME = {
       printKey: 'experience-0-project-1',
       company: '위데이터랩',
       period: ODS_FULFILLMENT_PERIOD,
-      title: '출고·포장·배송 책임을 풀필먼트로 분리',
+      title: '생산·배송 수작업 자동화와 풀필먼트 분리',
       careerHighlights: [
         {
-          lead: '흩어져 있던 출고, 포장, 배송 처리를 풀필먼트 모듈로 이전',
-          detail: '하면서 기존 API와 DB 스키마는 유지하고, MES 생산 시스템과 GoodsFlow 배송을 연동해 월 200건 이상 배송 처리',
+          lead: '사람이 하던 생산 상태 입력과 송장 발급·배송 추적을 자동화',
+          detail: ' · MES·GoodsFlow를 연동해 월 200건 이상 처리하고, 출고·포장·배송 처리는 기존 API와 DB 스키마를 유지한 채 풀필먼트 모듈로 이전',
         },
       ],
       resumeBullets: [
         {
-          lead: '배송 상태는 풀필먼트가, 공정 완료 판단은 환자 공정이 맡도록 분리',
-          detail: ' · MES 생산 완료부터 GoodsFlow 배송 완료까지 연동, 월 200건 이상 처리',
+          lead: '생산 상태 입력과 송장 발급·배송 추적 수작업을 자동화',
+          detail: ' · MES 생산 완료 콜백과 GoodsFlow 송장·배송 추적을 연동해 월 200건 이상 처리',
         },
         {
-          lead: '기존 API와 DB 스키마를 유지한 채 이전',
-          detail: ' · 대기 상태인 행만 갱신하게 해 같은 요청이 동시에 와도 후속 계획과 이력은 한 번만 생성',
+          lead: '기존 API와 DB 스키마를 바꾸지 않고 풀필먼트 모듈로 이전',
+          detail: ' · 대기 상태인 행만 갱신해 동시 요청에도 후속 계획과 이력은 한 번만 생성',
         },
       ],
       visualization: {
@@ -213,21 +213,21 @@ export const RESUME = {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
       period: EZIS_APM_PERIOD,
-      title: 'EZIS APM의 OpenTelemetry 기반 재설계와 진행 중 요청 진단',
+      title: 'EZIS APM의 OpenTelemetry 전환과 진행 중 요청 진단',
       careerHighlights: [
         {
-          lead: '기존 EZIS APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 소규모 조직(백엔드 2명)에서 데이터 수집부터 조회까지의 구조를 설계하고, 실행 중인 요청의 SQL과 스레드를 보여주는 진단 기능을 구현해 사내 테스트 서버에서 동작 중',
+          lead: '요청이 끝나야 보이던 SQL과 스레드를 실행 중에 확인하는 진단 기능 구현',
+          detail: ' · 앞서 시작된 OpenTelemetry 전환을 이어받아 수신·저장·조회 구조를 다시 설계했고, 설계 기준 2.5배 부하에서 Span 유실 0건 (사내 테스트 서버에서 동작 중)',
         },
       ],
       resumeBullets: [
         {
-          lead: '기존 APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 소규모 조직(백엔드 2명)에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계. 설계 기준 평균의 2.5배인 약 1,250 TPS 부하에서 초당 약 3,600 Span을 유실 없이 저장',
+          lead: '설계 기준 평균의 2.5배인 약 1,250 TPS 부하에서 초당 약 3,600 Span을 유실 없이 저장',
+          detail: ' · 소규모 조직(백엔드 2명)에서 앞서 시작된 OpenTelemetry 전환을 이어받아 수신·저장·조회 구조를 다시 설계',
         },
         {
-          lead: '실행 중인 요청의 SQL과 스레드를 확인하는 기능 개발',
-          detail: ' · Agent 확장, 수신 서버 상태 갱신, 조회 API를 구현해 사내 테스트 서버에서 동작 중',
+          lead: '요청이 끝나야 보이던 SQL과 스레드를 실행 중에 3초 주기로 확인',
+          detail: ' · Agent 확장, 수신 서버, 조회 API를 구현해 사내 테스트 서버에서 동작 중',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,

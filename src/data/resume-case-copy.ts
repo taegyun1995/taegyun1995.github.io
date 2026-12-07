@@ -24,7 +24,7 @@ interface ResumeCaseCopy {
 
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   '/portfolio/#payment-consistency': {
-    summary: '승인 웹훅과 취소 요청을 먼저 저장해 두고, 처리가 중간에 끊겨도 PG 상태를 다시 확인해 이어서 반영하도록 구현',
+    summary: '승인 처리가 끊기거나 취소 응답이 유실돼도 결제 상태가 어긋나지 않도록, 승인 웹훅과 취소 요청을 먼저 저장하고 PG 상태를 다시 확인해 이어서 반영',
     problem: [
       'PG 승인과 ODS 저장은 한 트랜잭션으로 묶을 수 없어, PG에서는 승인됐는데 주문 저장만 실패할 수 있었음',
       '웹훅이 중복으로 와도 주문과 포인트는 한 번만 반영하고, 취소 응답이 유실되면 PG에서 취소 여부를 확인해야 했음',
@@ -67,8 +67,9 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   '/portfolio/#external-integrations': {
-    summary: '출고와 배송 데이터는 풀필먼트 모듈로 옮기고, 배송 결과는 환자 공정에 전달해 공정 완료 판단에 사용',
+    summary: '사람이 입력하던 생산 상태와 송장 발급·배송 추적을 MES·GoodsFlow 연동으로 자동화하고, 출고·포장·배송 처리를 풀필먼트 모듈로 분리',
     problem: [
+      '생산 진행 상태와 송장 발급, 배송 상태를 담당자가 직접 입력하고 확인했음',
       '흩어진 공정·배송 코드를 옮기면서도 기존 API와 DB 스키마, 공동 배송 구조는 그대로 유지해야 했음',
       '장치 하나가 배송돼도 다른 장치의 배송이나 보증 기간이 남아 있으면 환자 공정을 끝내면 안 됐음',
       '출고나 포장 요청이 동시에 들어와도 후속 계획과 이력은 한 건씩만 생성해야 했음',
@@ -107,7 +108,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '출고나 포장 요청이 동시에 들어와도 후속 계획과 이력은 각각 1건만 생성',
+      outcome: '생산 상태 입력과 송장 발급·배송 추적을 자동화했고, 출고나 포장 요청이 동시에 들어와도 후속 계획과 이력은 각각 1건만 생성',
       evidence: '운영 반영 후 월 200건 이상(2026.07~10) 배송 완료 처리. 동시 요청은 MariaDB에서 재현해 최종 저장 상태 확인',
     },
   },
@@ -175,21 +176,22 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
     pdfDesignOnNewPage: true,
-    summary: '기존 APM을 OpenTelemetry 기반으로 재설계하면서, 기본 HTTP와 JDBC 계측은 OTel에 맡기고 실행 중인 요청의 SQL과 스레드 진단은 EZIS 확장으로 구현',
+    summary: '앞서 시작된 OpenTelemetry 전환을 이어받아 수신·저장·조회 구조를 다시 설계하고, 요청이 끝나야 보이던 SQL과 스레드를 실행 중에 확인하는 진단 기능을 EZIS 확장으로 구현',
     problem: [
-      '기존 자체 에이전트는 Java 약 5만 6천 줄(그중 HTTP·JDBC 계측 약 4,900줄) 규모였고, 소규모 팀이 이를 직접 유지해야 했음',
+      '기존 자체 에이전트는 Java 약 5만 6천 줄(그중 HTTP·JDBC 계측 약 4,900줄) 규모라 소규모 팀이 유지하기 어려워, 입사 전인 2025년 7월부터 기본 계측을 OpenTelemetry로 옮기는 전환이 시작됐음',
+      '기존 APM에서는 실행 중인 요청의 건수만 보였고, SQL은 요청이 끝난 뒤에야 조회됐으며, 스레드 스택은 10분마다 JVM 전체로만 수집돼 어느 요청의 것인지 알 수 없었음',
       '요구사항의 설계 기준은 JVM 50개, 평균 10 TPS로 하루 약 4,300만 건의 거래였음',
       '기존의 완료된 요청 추적 이력과 집계는 그대로 두면서, 운영 화면에는 아직 끝나지 않은 요청의 최신 상태도 보여줘야 했음',
       'OpenTelemetry 수집 경로에서 요청의 시작, 진행, 완료 이벤트를 구분하고 수신, 저장, 조회 단계가 각각 무엇을 맡을지 정해야 했음',
     ],
-    role: '기획 1명, 백엔드 2명, 프론트엔드 1명인 소규모 조직에서 OTel 기반 재설계의 수집부터 조회까지의 구조 설계를 주도하고, Agent 확장, 수신 서버(Receiver)의 상태 처리, 활성 요청 조회 API 구현',
+    role: '기획 1명, 백엔드 2명, 프론트엔드 1명인 소규모 조직에서 앞서 시작된 OTel 전환을 이어받아 수신·저장·조회 구조를 다시 설계하고, 진행 중 요청 진단의 Agent 확장, 수신 서버(Receiver) 상태 처리, 활성 요청 조회 API 구현',
     decisionGroups: [
       {
         title: 'Agent 설계: 요청이 끝나기 전에 SQL과 스레드 진단',
         decisions: [
           {
-            title: 'HTTP와 JDBC 기본 계측을 OpenTelemetry로 전환',
-            rationale: '소규모 팀이 관리할 계측 코드를 줄이기 위해 기본 계측은 OTel에 맡기고, 진행 중 요청 진단만 EZIS 확장으로 구현',
+            title: 'EZIS 진단은 OTel Agent 확장으로 구현',
+            rationale: '기본 HTTP·JDBC 계측은 OTel 자동 계측을 그대로 쓰고, OTel에 없는 진행 중 요청 진단만 Agent 확장으로 구현',
             details: ['JDBC Span의 이전 SQL 속성과 새 SQL 속성을 모두 처리'],
           },
           {
@@ -230,7 +232,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '설계 기준 평균(500 TPS)의 2.5배인 약 1,250 TPS 부하 테스트(WAS 50대)에서 초당 약 3,600 Span을 유실 없이 저장하고, 상세 수집 상한에 걸려도 활성 목록은 빠짐없이 유지',
+      outcome: '요청이 끝나야 보이던 SQL과 스레드를 실행 중에 3초 주기로 확인하게 했고, 설계 기준 평균(500 TPS)의 2.5배인 약 1,250 TPS 부하 테스트(WAS 50대)에서 초당 약 3,600 Span을 유실 없이 저장',
       evidence: '납품 전, 사내 테스트 서버에서 동작 중. 부하 테스트는 2026.10에 직접 수행했고, 같은 Trace의 요청이 각각 갱신·종료되는 것은 실제 Agent와 JDBC를 연결한 통합 테스트로 확인',
     },
   },
