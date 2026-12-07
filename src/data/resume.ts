@@ -80,6 +80,8 @@ export const RESUME = {
           lead: '고정 IP만 허용하는 외부 API를 연동',
           detail: '할 수 있도록 Spring Boot와 Netty로 프록시 통신 구조 구축',
           href: '/portfolio/#additional-work',
+          // 결과가 없는 줄이라 핵심 PDF(프로젝트 상세 제외)에서는 빼고, 웹과 상세 PDF에만 표시
+          pdfCore: false,
         },
       ],
       additionalContributions: [],
@@ -226,7 +228,7 @@ export const RESUME = {
       resumeBullets: [
         {
           lead: '기존 APM을 OpenTelemetry 기반으로 재설계 주도',
-          detail: ' · 소규모 조직(백엔드 2명)에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계. 설계 기준 평균의 2.5배 부하(WAS 50대)에서 초당 약 3,600 Span을 유실 없이 저장',
+          detail: ' · 소규모 조직(백엔드 2명)에서 직접 관리하던 HTTP와 JDBC 계측을 OpenTelemetry로 넘기고, 수집부터 조회까지의 구조 설계. 설계 기준 평균의 2.5배인 약 1,250 TPS 부하에서 초당 약 3,600 Span을 유실 없이 저장',
         },
         {
           lead: '요청이 끝나기 전에 실행 중인 SQL과 스레드를 확인하는 기능 개발',

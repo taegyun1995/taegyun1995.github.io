@@ -2674,8 +2674,46 @@ html[data-theme='dark'] .astro-code span {
   accent-color: var(--accent);
 }
 
+/* PDF에만 넣는 전화번호 입력칸 */
+.resume-print-phone-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 220px);
+  justify-content: start;
+  align-items: center;
+  gap: 5px 10px;
+  padding: 12px 24px 0;
+  font-size: 13px;
+}
+
+.resume-print-phone-option input {
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.resume-print-phone-option input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.resume-print-phone-option small {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* 화면에서는 숨기고 PDF에서만 보이는 연락처 (전화번호) */
+.resume-contact-list > .resume-contact-print-only {
+  display: none;
+}
+
 @media (max-width: 560px) {
-  .resume-print-detail-option {
+  .resume-print-detail-option,
+  .resume-print-phone-option {
     padding-inline: 16px;
   }
 }
@@ -4670,6 +4708,10 @@ html[data-theme='dark'] .astro-code span {
     gap: 4px;
   }
 
+  .resume-contact-list > .resume-contact-print-only {
+    display: flex;
+  }
+
   .resume-contact-list span {
     font-size: 6.5px;
   }
@@ -5929,6 +5971,17 @@ html[data-theme='dark'] .astro-code span {
 
   .resume-identity:has(.resume-photo-slot) .resume-contact-list span {
     inline-size: 12mm;
+  }
+
+  /* 전화번호를 넣으면 연락처가 5개라 3열로 놓아 머리글 높이를 그대로 유지 */
+  .resume-identity:has(.resume-photo-slot) .resume-contact-list:has(> .resume-contact-print-only) {
+    grid-template-columns: repeat(3, max-content);
+    column-gap: 5mm;
+  }
+
+  .resume-identity:has(.resume-photo-slot) .resume-contact-list:has(> .resume-contact-print-only) span {
+    inline-size: auto;
+    min-inline-size: 9mm;
   }
 
   /* 웹 전용 사진은 PDF에서 빼고, 연락처를 사진 없는 한 줄 배치로 되돌림 */
