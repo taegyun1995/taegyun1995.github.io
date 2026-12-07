@@ -42,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue 폐기\u00a00건 · 12개\u00a0도메인\u00a0전환\u00a0·\u00a0월\u00a0200건\u00a0배송\u00a0자동화',
+        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue 폐기\u00a00건 · 12개\u00a0도메인\u00a0전환\u00a0·\u00a0생산과\u00a0배송\u00a0수작업\u00a0제거',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -175,12 +175,12 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: 'MES·GoodsFlow 연동으로 생산·배송 수작업 제거',
-          detail: ' · 월 200건 이상',
+          detail: ' · 송장 발급과 배송 추적까지 자동화',
         },
       ],
       resumeBullets: [
         {
-          lead: '관리자 수작업 없이 월 200건 이상 배송 완료까지 자동 처리',
+          lead: '관리자 수작업 없이 생산 완료부터 배송 완료까지 자동 처리',
           detail: ' · MES 생산 계획 전달과 상태 수신, GoodsFlow 송장 발급과 배송 추적 연동',
         },
         {

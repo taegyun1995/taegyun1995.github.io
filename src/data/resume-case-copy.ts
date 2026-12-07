@@ -117,7 +117,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '관리자가 직접 하던 생산 상태 입력과 송장 발급, 배송 조회를 없애고, 운영에서 월 200건 이상 배송을 수작업 없이 완료',
+      outcome: '관리자가 직접 하던 생산 상태 입력과 송장 발급, 배송 조회를 없애고, 생산 완료부터 배송 완료까지 수작업 없이 처리',
     },
   },
   '/portfolio/#process-modernization': {
