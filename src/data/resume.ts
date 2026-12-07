@@ -8,8 +8,8 @@ export const RESUME = {
   // 지금은 GitHub 프로필 이미지(정사각형). 증명사진으로 바꾸면 photoShape를 'portrait'(3:4)로 변경
   photo: '/images/profile.png' as string,
   photoShape: 'square' as 'square' | 'portrait',
-  // PDF에도 사진을 넣을지. 실제 사진으로 바꾸기 전까지는 웹 이력서에만 표시
-  photoInPdf: false as boolean,
+  // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
+  photoInPdf: true as boolean,
   summary:
     '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PortOne 결제의 장애 재처리 구조를 운영에 반영했고, EZIS APM의 OpenTelemetry 기반 재설계를 주도했습니다. 월 조회 쿼리는 약 7분 40초에서 3.4초로 줄였습니다.',
   introduction:
