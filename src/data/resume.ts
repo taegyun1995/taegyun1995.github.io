@@ -14,8 +14,13 @@ export const RESUME = {
     '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PortOne 결제의 장애 재처리 구조를 운영에 반영했습니다. EZIS APM의 OpenTelemetry 기반 재설계를 주도했고, 새 구조는 부하 테스트에서 초당 약 3,600개의 Span을 유실 없이 저장했습니다. 월 조회 쿼리는 약 7분 40초에서 3.4초로 줄였습니다.',
   introduction:
     '장애가 나도 데이터가 어긋나지 않게 하고, 느려지거나 멈춘 요청의 원인을 찾아내는 백엔드 개발자입니다. PG 승인 뒤 저장이 실패하거나 취소 응답이 유실돼도 결제 상태를 바로잡는 재처리 구조를 운영에 반영했습니다. 기존 APM은 OpenTelemetry 기반으로 재설계해 실행 중인 요청의 SQL과 스레드를 확인할 수 있게 했고, 부하 테스트에서 초당 약 3,600 Span을 유실 없이 저장했습니다. 실행계획을 분석해 월 조회 쿼리를 7분 40초에서 3.4초로 줄였습니다.',
-  military: '육군 병장 만기 전역',
+  military: '필',
   contacts: [
+    {
+      label: 'Phone',
+      value: '010-5035-4188',
+      href: 'tel:010-5035-4188',
+    },
     {
       label: 'Email',
       value: 'needle12s@gmail.com',
@@ -74,7 +79,7 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        'SI·SM 프로젝트의 백엔드 개발과 운영 유지보수 담당',
+        '공공 SI·SM 프로젝트의 백엔드 개발과 운영 유지보수 담당',
       additionalContributions: [],
     },
   ],
@@ -295,7 +300,7 @@ export const RESUME = {
   skills: [
     {
       label: 'Backend',
-      items: ['Java', 'Spring Boot', 'Spring Data JPA', 'QueryDSL', 'WebClient', 'Flyway', 'JUnit'],
+      items: ['Java', 'Spring Boot', 'Spring Data JPA', 'QueryDSL', 'WebClient', 'Flyway'],
     },
     {
       label: 'Database',

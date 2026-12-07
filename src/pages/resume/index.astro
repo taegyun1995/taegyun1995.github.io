@@ -351,26 +351,10 @@ const printVisualProjects = [
         <output class="resume-print-count" aria-live="polite">0개 선택</output>
       </div>
 
-      <!-- 대화상자 grid의 한 행을 차지하도록 옵션들을 한 묶음으로 둠 -->
-      <div class="resume-print-settings">
       <label class="resume-print-detail-option">
         <input type="checkbox" name="resume-print-detail" checked />
         프로젝트 상세 포함
       </label>
-
-      <label class="resume-print-phone-option">
-        <span>전화번호</span>
-        <input
-          type="tel"
-          name="resume-print-phone"
-          inputmode="tel"
-          autocomplete="tel"
-          maxlength="20"
-          placeholder="010-0000-0000"
-        />
-        <small>PDF에만 표시되고, 이 브라우저에만 저장됩니다</small>
-      </label>
-      </div>
 
       <div class="resume-print-options" data-print-options>
         <ol class="resume-print-option-list" aria-label="PDF 출력 순서">
@@ -818,46 +802,5 @@ const printVisualProjects = [
   });
 
   window.addEventListener('beforeprint', buildPrintDocument);
-
-  // 전화번호는 공개 페이지(HTML)에 남기지 않고, 이 브라우저에 저장해 두었다가 PDF에만 넣음
-  const PRINT_PHONE_STORAGE_KEY = 'resume-print-phone';
-  const printPhoneInput = document.querySelector<HTMLInputElement>('input[name="resume-print-phone"]');
-  const headerContactList = document.querySelector<HTMLUListElement>('.resume-identity .resume-contact-list');
-  const normalizePhone = (value: string) => value.replace(/[^\d+\-\s()]/g, '').trim().slice(0, 20);
-
-  const renderPrintPhone = (phone: string) => {
-    headerContactList?.querySelector('[data-print-phone]')?.remove();
-    if (!phone || !headerContactList) return;
-    const item = document.createElement('li');
-    item.className = 'resume-contact-print-only';
-    item.dataset.printPhone = '';
-    const label = document.createElement('span');
-    label.textContent = 'Phone';
-    const link = document.createElement('a');
-    link.href = `tel:${phone.replace(/[^\d+]/g, '')}`;
-    link.textContent = phone;
-    item.append(label, link);
-    headerContactList.prepend(item);
-  };
-
-  let savedPhone = '';
-  try {
-    savedPhone = normalizePhone(localStorage.getItem(PRINT_PHONE_STORAGE_KEY) ?? '');
-  } catch {
-    savedPhone = '';
-  }
-  if (printPhoneInput) printPhoneInput.value = savedPhone;
-  renderPrintPhone(savedPhone);
-
-  printPhoneInput?.addEventListener('input', () => {
-    const phone = normalizePhone(printPhoneInput.value);
-    try {
-      if (phone) localStorage.setItem(PRINT_PHONE_STORAGE_KEY, phone);
-      else localStorage.removeItem(PRINT_PHONE_STORAGE_KEY);
-    } catch {
-      // 저장할 수 없어도 이번 PDF에는 반영
-    }
-    renderPrintPhone(phone);
-  });
 
 </script>
