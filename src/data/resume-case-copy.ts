@@ -101,7 +101,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: 'MES와 GoodsFlow 상태를 ODS 공정과 연동',
-            rationale: 'ODS가 MES에 생산 계획을 보내고 MES의 상태 업데이트를 받아 공정을 넘김. GoodsFlow 송장 발급과 배송 추적 결과로 출고, 포장, 배송 단계를 진행하고 단계마다 공정 이력을 남김',
+            rationale: 'ODS가 MES에 생산 계획을 보내고 MES의 상태 업데이트를 받아 공정 단계를 전환. GoodsFlow 송장 발급과 배송 추적 결과로 출고, 포장, 배송 단계를 진행하고 단계마다 공정 이력을 남김',
             details: ['로컬에서는 실제 MES 대신 가짜 클라이언트가 동작하도록 프로필로 분리'],
           },
           {
