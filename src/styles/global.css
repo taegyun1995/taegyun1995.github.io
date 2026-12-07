@@ -5223,24 +5223,34 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-identity {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto 1fr;
-  align-items: start;
-  column-gap: 18px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 
-.resume-identity > .resume-contact-list {
-  grid-column: 1;
+.resume-identity-text {
+  flex: 1;
+  min-width: 0;
 }
 
+/* 사진이 있으면 왼쪽에 크게 두고, 연락처는 오른쪽에 두 줄(2열)로 정렬 */
 .resume-photo-slot {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  inline-size: 84px;
+  flex: none;
+  inline-size: 168px;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border: 1px solid var(--line);
+}
+
+.resume-identity:has(.resume-photo-slot) .resume-contact-list {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 8px 32px;
+}
+
+.resume-identity:has(.resume-photo-slot) .resume-contact-list span {
+  flex: none;
+  inline-size: 52px;
 }
 
 .resume-photo-slot.resume-photo-square {
@@ -5738,16 +5748,21 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-identity {
-    column-gap: 12px;
-  }
-
-  .resume-identity > .resume-contact-list {
-    grid-column: 1 / -1;
+    align-items: start;
+    gap: 16px;
   }
 
   .resume-photo-slot {
-    grid-row: 1;
-    inline-size: clamp(52px, 16vw, 64px);
+    inline-size: clamp(96px, 30vw, 128px);
+  }
+
+  .resume-identity:has(.resume-photo-slot) .resume-contact-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .resume-identity:has(.resume-photo-slot) .resume-contact-list span {
+    inline-size: 44px;
   }
 
   .resume-document-layout .resume-section {
@@ -5862,8 +5877,20 @@ html[data-theme='dark'] .astro-code span {
     font-size: 10.5px;
   }
 
+  .resume-identity {
+    gap: 6mm;
+  }
+
   .resume-photo-slot {
-    inline-size: 19mm;
+    inline-size: 30mm;
+  }
+
+  .resume-identity:has(.resume-photo-slot) .resume-contact-list {
+    gap: 1.2mm 8mm;
+  }
+
+  .resume-identity:has(.resume-photo-slot) .resume-contact-list span {
+    inline-size: 12mm;
   }
 
   .portfolio-document-layout {
@@ -6029,7 +6056,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   html[data-print-layout='detailed'] .resume-photo-slot {
-    inline-size: 24mm;
+    inline-size: 36mm;
   }
 
   html[data-print-layout='detailed'] .resume-document-header .resume-page-summary {

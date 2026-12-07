@@ -111,28 +111,6 @@ const printVisualProjects = [
   <header class="resume-page-header resume-document-header page-container">
     <div class="resume-document-intro">
       <div class="resume-identity">
-        <div>
-          <h1>{RESUME.name}</h1>
-          <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
-        </div>
-        <ul class="resume-contact-list" aria-label="연락처와 병역">
-          {RESUME.contacts.map((contact) => (
-            <li>
-              <span>{contact.label}</span>
-              <a
-                href={contact.href}
-                target={contact.href.startsWith('http') ? '_blank' : undefined}
-                rel={contact.href.startsWith('http') ? 'noreferrer' : undefined}
-              >
-                {contact.value}
-              </a>
-            </li>
-          ))}
-          <li>
-            <span>병역</span>
-            <strong class="resume-contact-text">{RESUME.military}</strong>
-          </li>
-        </ul>
         {RESUME.photo && (
           <img
             class:list={['resume-photo-slot', { 'resume-photo-square': RESUME.photoShape === 'square' }]}
@@ -140,6 +118,30 @@ const printVisualProjects = [
             alt={`${RESUME.name} 프로필 사진`}
           />
         )}
+        <div class="resume-identity-text">
+          <div>
+            <h1>{RESUME.name}</h1>
+            <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
+          </div>
+          <ul class="resume-contact-list" aria-label="연락처와 병역">
+            {RESUME.contacts.map((contact) => (
+              <li>
+                <span>{contact.label}</span>
+                <a
+                  href={contact.href}
+                  target={contact.href.startsWith('http') ? '_blank' : undefined}
+                  rel={contact.href.startsWith('http') ? 'noreferrer' : undefined}
+                >
+                  {contact.value}
+                </a>
+              </li>
+            ))}
+            <li>
+              <span>병역</span>
+              <strong class="resume-contact-text">{RESUME.military}</strong>
+            </li>
+          </ul>
+        </div>
       </div>
       <section class="resume-introduction" aria-labelledby="resume-introduction-title">
         <h2 id="resume-introduction-title">소개</h2>
