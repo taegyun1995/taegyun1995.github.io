@@ -1,6 +1,17 @@
 ---
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  GripVertical,
+  ListChecks,
+  Printer,
+  Square,
+  X,
+} from '@lucide/astro';
 
+import PortfolioCaseBody from '@/components/PortfolioCaseBody.astro';
 import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
 import { PORTFOLIO } from '@/data/portfolio';
 import { RESUME } from '@/data/resume';
@@ -8,10 +19,26 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   CASES_WITH_SLIDES,
   PORTFOLIO_ANCHOR_REDIRECTS,
+  PORTFOLIO_CASES,
   PORTFOLIO_GROUPS,
   portfolioCasePath,
 } from '@/lib/portfolio-cases';
 import '@/styles/portfolio-cards.css';
+
+// 제출용 PDF에 넣을 수 있는 항목. 사례마다 새 쪽에서 시작하고, 추가 기술 경험은 한 묶음으로 넣는다
+const ADDITIONAL_WORK_KEY = 'additional-work';
+const printItems = [
+  ...PORTFOLIO_CASES.map((item) => ({
+    key: item.id,
+    meta: `${item.context} · ${item.period}`,
+    title: item.title,
+  })),
+  {
+    key: ADDITIONAL_WORK_KEY,
+    meta: '추가 기술 경험',
+    title: `추가 기술 경험 ${PORTFOLIO.additionalWork.length + RESUME.personalProjects.length}건`,
+  },
+];
 ---
 
 <BaseLayout
@@ -20,17 +47,22 @@ import '@/styles/portfolio-cards.css';
   image="/images/og-resume.png"
   largeImage
 >
-  <header class="portfolio-page-header portfolio-document-header page-container">
+  <header class="portfolio-page-header portfolio-document-header page-container portfolio-screen-only">
     <div class="portfolio-document-intro">
       <h1>백엔드 포트폴리오</h1>
       <p class="portfolio-page-role">{RESUME.title} {RESUME.name}</p>
     </div>
-    <a class="portfolio-resume-link" href="/resume/">
-      이력서 보기 <ArrowUpRight size={15} />
-    </a>
+    <div class="portfolio-header-actions">
+      <button class="portfolio-resume-link configure-portfolio-print" type="button">
+        <Printer size={15} /> PDF 구성
+      </button>
+      <a class="portfolio-resume-link" href="/resume/">
+        이력서 보기 <ArrowUpRight size={15} />
+      </a>
+    </div>
   </header>
 
-  <div class="portfolio-document portfolio-document-layout page-container portfolio-card-page">
+  <div class="portfolio-document portfolio-document-layout page-container portfolio-card-page portfolio-screen-only">
     {PORTFOLIO_GROUPS.map((group) => (
       <section class="portfolio-card-group" aria-label={`${group.context} 프로젝트`}>
         <header class="portfolio-company-heading">
@@ -91,6 +123,115 @@ import '@/styles/portfolio-cards.css';
       </div>
     </section>
   </div>
+
+  {/* 인쇄할 때만 보이는 제출용 문서. PDF 구성에서 고른 항목과 순서대로 채운다 */}
+  <section class="portfolio-print-document page-container" aria-hidden="true">
+    <header class="portfolio-page-header portfolio-document-header">
+      <div class="portfolio-document-intro">
+        <h1>백엔드 포트폴리오</h1>
+        <p class="portfolio-page-role">{RESUME.title} {RESUME.name}</p>
+        <ul class="resume-contact-list" aria-label="연락처">
+          {RESUME.contacts.map((contact) => (
+            <li>
+              <span>{contact.label}</span>
+              <a href={contact.href}>{contact.value}</a>
+            </li>
+          ))}
+        </ul>
+        <ol class="portfolio-print-contents" data-portfolio-print-contents></ol>
+      </div>
+    </header>
+
+    <div class="portfolio-document portfolio-document-layout" data-portfolio-print-items>
+      {PORTFOLIO_CASES.map((item) => (
+        <article class="portfolio-case portfolio-print-item" data-print-item={item.id} data-print-title={item.title}>
+          <header class="portfolio-case-header">
+            <div class="portfolio-case-meta">
+              <span>{item.context}</span>
+              <time>{item.period}</time>
+            </div>
+            <h3>{item.title}</h3>
+            <p class="portfolio-case-summary">{item.summary}</p>
+            <div class="portfolio-keywords" aria-label="사용 기술">
+              {item.keywords.map((keyword) => <span>{keyword}</span>)}
+            </div>
+          </header>
+          <PortfolioCaseBody item={item} anchorIds={false} />
+        </article>
+      ))}
+      <div
+        class="portfolio-print-item"
+        data-print-item={ADDITIONAL_WORK_KEY}
+        data-print-title="추가 기술 경험"
+        data-portfolio-print-additional
+      ></div>
+    </div>
+  </section>
+
+  <dialog
+    class="resume-print-dialog portfolio-print-dialog"
+    aria-labelledby="portfolio-print-dialog-title"
+    data-print-file-name={`${RESUME.name}_백엔드_포트폴리오`}
+  >
+    <form method="dialog" class="resume-print-form portfolio-print-form">
+      <header class="resume-print-dialog-header">
+        <div>
+          <p class="section-kicker">PDF Builder</p>
+          <h2 id="portfolio-print-dialog-title">PDF 구성</h2>
+          <p>제출할 사례만 골라 원하는 순서로 PDF를 만듭니다. 사례마다 새 쪽에서 시작합니다.</p>
+        </div>
+        <button class="icon-button" type="submit" value="cancel" aria-label="닫기" title="닫기">
+          <X size={19} />
+        </button>
+      </header>
+
+      <div class="resume-print-toolbar">
+        <div role="group" aria-label="PDF 구성 프리셋">
+          <button class="secondary-link" type="button" data-print-preset="all">
+            <ListChecks size={16} />전체 선택
+          </button>
+          <button class="secondary-link" type="button" data-print-preset="none">
+            <Square size={16} />선택 해제
+          </button>
+        </div>
+        <output class="resume-print-count" aria-live="polite">0개 선택</output>
+      </div>
+
+      <div class="resume-print-options">
+        <ol class="resume-print-option-list" aria-label="PDF 출력 순서">
+          {printItems.map((item) => (
+            <li class="resume-print-option" data-print-key={item.key} draggable="true">
+              <span class="resume-print-drag-handle" aria-hidden="true">
+                <GripVertical size={18} />
+              </span>
+              <label>
+                <input type="checkbox" name="portfolio-print-item" value={item.key} checked />
+                <span>
+                  <small>{item.meta}</small>
+                  <strong>{item.title}</strong>
+                </span>
+              </label>
+              <span class="resume-print-order-controls" aria-label={`${item.title} 순서 변경`}>
+                <button class="icon-button" type="button" data-print-move="up" aria-label={`${item.title} 위로 이동`} title="위로 이동">
+                  <ArrowUp size={15} />
+                </button>
+                <button class="icon-button" type="button" data-print-move="down" aria-label={`${item.title} 아래로 이동`} title="아래로 이동">
+                  <ArrowDown size={15} />
+                </button>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <footer class="resume-print-dialog-footer">
+        <button class="secondary-link" type="submit" value="cancel">취소</button>
+        <button class="primary-link resume-print-confirm" type="button">
+          <Printer size={17} />PDF로 인쇄
+        </button>
+      </footer>
+    </form>
+  </dialog>
 </BaseLayout>
 
 {/* 이력서와 PDF에 남아 있는 /portfolio/#사례id 링크를 사례 페이지로 보낸다 */}
@@ -101,4 +242,199 @@ import '@/styles/portfolio-cards.css';
   };
   moveToCasePage();
   window.addEventListener('hashchange', moveToCasePage);
+</script>
+
+<script>
+  // 이력서의 PDF 구성과 같은 방식: 고르고 순서를 정한 뒤 인쇄한다. 고른 구성은 이 브라우저에 저장해 다음에도 쓴다
+  const STORAGE_KEY = 'portfolio-print-builder-v1';
+  const dialog = document.querySelector<HTMLDialogElement>('.portfolio-print-dialog');
+  const openButton = document.querySelector<HTMLButtonElement>('.configure-portfolio-print');
+  const confirmButton = dialog?.querySelector<HTMLButtonElement>('.resume-print-confirm');
+  const countOutput = dialog?.querySelector<HTMLOutputElement>('.resume-print-count');
+  const optionList = dialog?.querySelector<HTMLOListElement>('.resume-print-option-list');
+  const optionRows = [...(optionList?.querySelectorAll<HTMLLIElement>('.resume-print-option') ?? [])];
+  const checkboxes = [...(optionList?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]') ?? [])];
+  const printItemsContainer = document.querySelector<HTMLElement>('[data-portfolio-print-items]');
+  const printItems = [...document.querySelectorAll<HTMLElement>('[data-print-item]')];
+  const printContents = document.querySelector<HTMLOListElement>('[data-portfolio-print-contents]');
+  const additionalSlot = document.querySelector<HTMLElement>('[data-portfolio-print-additional]');
+  const allKeys = optionRows.map((row) => row.dataset.printKey ?? '');
+  let selectionBeforeDialog: string[] = [];
+  let orderBeforeDialog: string[] = [];
+  let draggedRow: HTMLLIElement | null = null;
+
+  const getSelectedKeys = () => checkboxes.filter((box) => box.checked).map((box) => box.value);
+  const getOrder = () =>
+    [...(optionList?.querySelectorAll<HTMLLIElement>('.resume-print-option') ?? [])].map(
+      (row) => row.dataset.printKey ?? '',
+    );
+
+  const setOrder = (order: string[]) => {
+    const known = order.filter((key, index) => allKeys.includes(key) && order.indexOf(key) === index);
+    [...known, ...allKeys.filter((key) => !known.includes(key))].forEach((key) => {
+      const row = optionRows.find((option) => option.dataset.printKey === key);
+      if (row) optionList?.append(row);
+    });
+  };
+
+  const updateState = () => {
+    const selected = new Set(getSelectedKeys());
+    if (countOutput) countOutput.value = `${selected.size}개 선택`;
+    if (confirmButton) confirmButton.disabled = selected.size === 0;
+    optionRows.forEach((row) => {
+      const isSelected = selected.has(row.dataset.printKey ?? '');
+      row.dataset.printSelected = String(isSelected);
+      row.draggable = isSelected;
+      row.querySelectorAll<HTMLButtonElement>('[data-print-move]').forEach((button) => {
+        button.disabled = !isSelected;
+      });
+    });
+  };
+
+  const setSelection = (keys: string[]) => {
+    const selected = new Set(keys);
+    checkboxes.forEach((box) => {
+      box.checked = selected.has(box.value);
+    });
+    updateState();
+  };
+
+  // 인쇄용 문서를 고른 순서대로 다시 배치한다. 단축키(Ctrl+P)로 인쇄해도 같은 구성이 나오도록 beforeprint에서도 부른다
+  const buildPrintDocument = () => {
+    const selected = new Set(getSelectedKeys());
+    const order = getOrder().filter((key) => selected.has(key));
+
+    if (additionalSlot) {
+      const copy = document.querySelector<HTMLElement>('#additional-work')?.cloneNode(true) as HTMLElement | undefined;
+      copy?.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+      copy?.removeAttribute('id');
+      copy?.removeAttribute('aria-labelledby');
+      additionalSlot.replaceChildren(...(copy && selected.has('additional-work') ? [copy] : []));
+    }
+
+    printItems.forEach((item) => {
+      const key = item.dataset.printItem ?? '';
+      item.dataset.printSelected = String(selected.has(key));
+      item.classList.toggle('is-first', key === order[0]);
+    });
+    order.forEach((key) => {
+      const item = printItems.find((element) => element.dataset.printItem === key);
+      if (item) printItemsContainer?.append(item);
+    });
+
+    printContents?.replaceChildren(
+      ...order.map((key, index) => {
+        const entry = document.createElement('li');
+        const number = document.createElement('span');
+        number.textContent = String(index + 1).padStart(2, '0');
+        const title = printItems.find((element) => element.dataset.printItem === key)?.dataset.printTitle ?? '';
+        entry.append(number, title);
+        return entry;
+      }),
+    );
+
+    // PDF로 저장할 때 브라우저가 문서 제목을 파일 이름으로 쓰므로, 인쇄하는 동안만 제출용 이름으로 바꾼다
+    const fileName = dialog?.dataset.printFileName;
+    if (fileName) document.title = fileName;
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+    const savedOrder: string[] = Array.isArray(saved?.order)
+      ? saved.order.filter((key: unknown): key is string => typeof key === 'string')
+      : [];
+    if (savedOrder.length > 0) setOrder(savedOrder);
+    if (Array.isArray(saved?.selectedKeys)) {
+      // 저장한 뒤에 새로 생긴 사례는 기본으로 선택한다
+      const savedKeys = saved.selectedKeys.filter((key: unknown): key is string => typeof key === 'string');
+      setSelection([...savedKeys, ...allKeys.filter((key) => !savedOrder.includes(key))]);
+    } else {
+      updateState();
+    }
+  } catch {
+    updateState();
+  }
+
+  openButton?.addEventListener('click', () => {
+    selectionBeforeDialog = getSelectedKeys();
+    orderBeforeDialog = getOrder();
+    if (dialog) dialog.returnValue = 'cancel';
+    updateState();
+    dialog?.showModal();
+  });
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close('cancel');
+  });
+
+  dialog?.addEventListener('close', () => {
+    if (dialog.returnValue === 'print') return;
+    setOrder(orderBeforeDialog);
+    setSelection(selectionBeforeDialog);
+  });
+
+  checkboxes.forEach((box) => box.addEventListener('change', updateState));
+
+  dialog?.querySelectorAll<HTMLButtonElement>('[data-print-preset]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.dataset.printPreset === 'all') {
+        setOrder([]);
+        setSelection(allKeys);
+      } else {
+        setSelection([]);
+      }
+    });
+  });
+
+  const rowFrom = (target: EventTarget | null) =>
+    target instanceof Element ? target.closest<HTMLLIElement>('.resume-print-option') : null;
+
+  optionList?.addEventListener('click', (event) => {
+    const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-print-move]') : null;
+    const row = rowFrom(event.target);
+    if (!button || !row || row.dataset.printSelected !== 'true') return;
+    if (button.dataset.printMove === 'up') row.previousElementSibling?.before(row);
+    if (button.dataset.printMove === 'down') row.nextElementSibling?.after(row);
+  });
+
+  optionList?.addEventListener('dragstart', (event) => {
+    const row = rowFrom(event.target);
+    if (!row || row.dataset.printSelected !== 'true') {
+      event.preventDefault();
+      return;
+    }
+    draggedRow = row;
+    row.classList.add('is-dragging');
+    event.dataTransfer?.setData('text/plain', row.dataset.printKey ?? '');
+    if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+  });
+
+  optionList?.addEventListener('dragover', (event) => {
+    if (!draggedRow) return;
+    event.preventDefault();
+    const target = rowFrom(event.target);
+    if (!target || target === draggedRow) return;
+    const bounds = target.getBoundingClientRect();
+    if (event.clientY < bounds.top + bounds.height / 2) target.before(draggedRow);
+    else target.after(draggedRow);
+  });
+
+  optionList?.addEventListener('dragend', () => {
+    draggedRow?.classList.remove('is-dragging');
+    draggedRow = null;
+  });
+
+  confirmButton?.addEventListener('click', () => {
+    if (getSelectedKeys().length === 0) return;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ selectedKeys: getSelectedKeys(), order: getOrder() }));
+    buildPrintDocument();
+    dialog?.close('print');
+    window.setTimeout(() => window.print(), 50);
+  });
+
+  const pageTitle = document.title;
+  window.addEventListener('beforeprint', buildPrintDocument);
+  window.addEventListener('afterprint', () => {
+    document.title = pageTitle;
+  });
 </script>

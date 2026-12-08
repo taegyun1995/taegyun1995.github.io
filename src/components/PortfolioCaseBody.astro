@@ -6,9 +6,11 @@ import type { PortfolioCase } from '@/lib/portfolio-cases';
 // 사례 하나의 상세 설명 (시각 자료, 문제, 역할, 설계 판단, 결과)
 interface Props {
   item: PortfolioCase;
+  // 한 페이지에 같은 사례를 두 번 그릴 때(인쇄용 사본) id가 겹치지 않도록 끈다
+  anchorIds?: boolean;
 }
 
-const { item } = Astro.props;
+const { item, anchorIds = true } = Astro.props;
 ---
 
 <div class="portfolio-case-body">
@@ -34,7 +36,7 @@ const { item } = Astro.props;
     <p>{item.role}</p>
   </section>
   {('decisionGroups' in item ? item.decisionGroups : [{ title: '설계 판단', decisions: item.decisions }]).map((group) => (
-    <section id={'id' in group ? group.id : undefined}>
+    <section id={anchorIds && 'id' in group ? group.id : undefined}>
       <h4>{group.title}</h4>
       <div class="portfolio-case-decision-content">
         {'visualization' in group && <ResumeProjectVisual visualization={group.visualization} />}

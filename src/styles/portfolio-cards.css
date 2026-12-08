@@ -89,6 +89,53 @@
   margin-top: 44px;
 }
 
+.portfolio-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 18px;
+}
+
+.portfolio-document-header .configure-portfolio-print {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* 제출용 PDF 구성 창. 이력서 창에 있는 '상세 포함' 줄이 없어 행 하나를 뺀다.
+   global.css가 이 파일보다 늦게 실리므로 클래스를 둘 써서 이력서 창 규칙보다 앞서게 한다 */
+.resume-print-form.portfolio-print-form {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+/* 인쇄할 때만 쓰는 제출용 문서 */
+.portfolio-print-document {
+  display: none;
+}
+
+.portfolio-print-contents {
+  display: grid;
+  gap: 3px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+}
+
+.portfolio-print-contents li {
+  display: flex;
+  gap: 10px;
+  color: var(--text);
+}
+
+.portfolio-print-contents span {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
 /* 사례 페이지 */
 
 /* 상세 설명(.portfolio-document-layout)과 같은 폭으로 맞춘다 */
@@ -247,6 +294,62 @@
 }
 
 @media print {
+  .portfolio-screen-only,
+  .portfolio-print-dialog {
+    display: none !important;
+  }
+
+  .portfolio-print-document {
+    display: block;
+    width: 100%;
+  }
+
+  /* 고른 사례는 각각 새 쪽에서 시작한다. 고르지 않은 항목은 global.css의 [data-print-selected='false'] 규칙이 숨긴다 */
+  .portfolio-print-item:not(.is-first) {
+    break-before: page;
+  }
+
+  /* 사례 하나가 한 쪽보다 길어서, 통째로 다음 쪽에 넘기지 않고 이어서 찍는다. 대신 항목 하나(섹션)는 쪽에서 나누지 않는다 */
+  .portfolio-document-layout .portfolio-case {
+    break-inside: auto;
+  }
+
+  .portfolio-document-layout .portfolio-case-body > section {
+    break-inside: avoid;
+  }
+
+  .portfolio-print-item .portfolio-case-header h3 {
+    font-weight: 700;
+  }
+
+  .portfolio-document-layout .portfolio-print-item .portfolio-case-summary {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  /* 실행계획 표는 화면에서는 좌우 스크롤이지만 종이에는 스크롤이 없으므로 폭에 맞춰 줄인다 */
+  .portfolio-document-layout .portfolio-plan-reconstruction .portfolio-plan-table-wrap {
+    overflow: visible;
+  }
+
+  .portfolio-document-layout .portfolio-plan-reconstruction .portfolio-plan-table {
+    min-width: 0;
+    font-size: 8.5px;
+  }
+
+  .portfolio-document-layout .portfolio-plan-reconstruction .portfolio-plan-table :is(th, td) {
+    padding: 5px 6px;
+  }
+
+  .portfolio-document-layout .portfolio-plan-reconstruction .portfolio-plan-table code {
+    font-size: 8px;
+  }
+
+  .portfolio-document-layout .portfolio-plan-reconstruction :is(.portfolio-plan-dataset, .portfolio-plan-reading p, .portfolio-plan-limitation) {
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
   /* 슬라이드가 첫 쪽 위에서 바로 시작해야 장마다 한 쪽에 들어간다 */
   .case-page.page-container {
     padding-top: 0;
