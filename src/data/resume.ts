@@ -11,7 +11,7 @@ export const RESUME = {
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
   photoInPdf: true as boolean,
   introduction:
-    '결제와 주문이 어긋나거나, 수집 데이터가 버려지거나, 조회가 몇 분씩 걸리는 문제를 막고 고쳐 왔습니다. 주문 저장이 실패하면 PG 승인을 취소하게 했고, 사내 부하 테스트에서 수집 서버가 버리던 데이터를 0건으로 줄였고, 월 조회 쿼리를 약\u00a07분\u00a040초에서 3.4초로 줄였습니다.',
+    '결제와 주문이 어긋나거나, 수집 데이터가 버려지거나, 조회가 몇 분씩 걸리는 문제를 막고 고쳐 왔습니다. 주문 저장이 실패하면 PG 승인을 취소하게 했고, 사내 부하 테스트에서 수집 서버의 데이터 폐기를 0건으로 만들었으며, 월 조회 쿼리를 약\u00a07분\u00a040초에서 3.4초로 줄였습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -42,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        'EZIS APM의 Agent와 서버, ODS 백엔드 개발',
+        'EZIS APM의 Agent와 서버, ODS 백엔드 개발을 병행',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -148,8 +148,8 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '도메인 이전용 AI 에이전트 스킬을 만들어 12개 도메인을 같은 구조로 이전',
-          detail: '. 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 이전',
+          lead: '도메인 이전용 AI 에이전트 스킬을 만들어 12개 도메인을 같은 구조로 전환',
+          detail: '. 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 완료',
         },
         {
           lead: '분석은 서브 에이전트, 완료는 빌드와 테스트로 판정',
@@ -239,14 +239,14 @@ export const RESUME = {
       title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
       careerHighlights: [
         {
-          lead: '사내 부하 테스트로 수집 서버의 수신 병목을 찾아 해결',
-          detail: '하고 진행 중 요청의 SQL과 스레드를 확인하는 기능 구현',
+          lead: '사내 부하 테스트로 수집 서버의 수신 병목 해결',
+          detail: ', 진행 중 요청의 SQL과 스레드 조회 구현',
         },
       ],
       resumeBullets: [
         {
           lead: '사내 부하 테스트에서 찾은 수집 서버의 수신 병목 개선',
-          detail: '. 개선 전 31초 만에 4.9만 건 폐기, 개선 후 1,000 TPS로 15분간 폐기 0건',
+          detail: '. 1,000 TPS에서 개선 전 31초 만에 4.9만 건 폐기, 개선 후 15분간 폐기 0건',
         },
         {
           lead: '3초 이상 걸린 요청의 SQL과 스레드 상세를 3초마다 수집',
@@ -327,10 +327,6 @@ export const RESUME = {
     {
       label: 'Database',
       items: ['MariaDB', 'PostgreSQL'],
-    },
-    {
-      label: 'Test',
-      items: ['JUnit 5', 'Testcontainers', 'Spring REST Docs'],
     },
     {
       label: 'Infra',

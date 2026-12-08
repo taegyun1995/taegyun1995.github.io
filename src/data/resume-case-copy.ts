@@ -37,6 +37,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           {
             title: 'PG 승인과 내부 저장의 트랜잭션 분리',
             rationale: 'PG 거래와 금액을 대조한 다음 주문과 포인트를 커밋. 저장에 실패하면 승인을 되돌리는 보상 취소를 요청',
+            details: ['보상 취소를 포함한 PortOne 호출은 실패하면 2초부터 최대 10초 간격의 지수 백오프로 3회까지 재시도'],
           },
           {
             title: 'EasyPay 승인 웹훅 재처리와 중복 반영 방지',
@@ -75,7 +76,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: '경로만 옮기고, 스크립트와 빌드로 확인한 뒤 완료 판정',
-            rationale: '이동 단계에서는 경로와 import만 바꾸고 API URL, 로직, DB는 그대로 둠. 구 경로와 구 패키지 참조가 0개인지 스크립트로 확인하고, 전체 빌드와 테스트가 통과해야 완료로 판정',
+            rationale: '이동 단계에서는 경로와 import만 바꾸고 API URL, 로직, DB는 그대로 둠. 기존 경로와 기존 패키지 참조가 0건인지 스크립트로 확인하고, 전체 빌드와 테스트가 통과해야 완료로 판정',
             details: [
               '옮긴 도메인마다 테스트를 보강해 file 도메인은 라인 커버리지 43% → 89.5%',
               '공유 보안 설정의 인증 예외 경로를 지웠다가 다른 도메인 테스트 컨트롤러 7개가 인증을 요구하게 된 뒤, 공유 설정도 소유 확인 대상으로 규칙에 추가',
@@ -85,7 +86,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: 'API URL과 DB는 그대로 둔 채 12개 도메인을 같은 규칙과 구조로 이전. 스킬을 다듬으며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 이전',
+      outcome: 'API URL과 DB는 그대로 둔 채 12개 도메인을 같은 규칙과 구조로 이전. 스킬을 다듬으며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 완료',
     },
   },
   '/portfolio/#external-integrations': {
@@ -117,7 +118,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '관리자가 직접 하던 생산 상태 입력과 송장 발급, 배송 조회를 자동화',
+      outcome: '관리자가 직접 하던 생산 상태 입력과 송장 발급, 배송 추적을 자동화. 한 병원으로 가는 여러 품목은 배송 한 건으로 나가고, 이미 발급한 송장의 주소는 병의원 정보가 바뀌어도 그대로 유지',
     },
   },
   '/portfolio/#process-modernization': {
@@ -222,7 +223,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. 사내 부하 테스트(JVM 10개, 1,000 TPS)는 개선 전 31초 만에 데이터 폐기로 중단. 개선 후 15분간 Receiver와 Queue에서 폐기 0건',
+      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. 사내 부하 테스트(JVM 10개, 1,000 TPS)는 개선 전 31초 만에 4.9만 건이 폐기돼 중단. 개선 후 15분간 Receiver와 Queue에서 폐기 0건',
     },
   },
 };
