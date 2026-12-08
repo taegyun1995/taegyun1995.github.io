@@ -1,0 +1,208 @@
+---
+import Slide from '@/components/slides/Slide.astro';
+
+// 결제 정합성 사례. 운영 반영과 통합 테스트 검증을 섞지 않는다 (운영: 보상 취소, 웹훅 서명 검증, 취소 시 비관적 락)
+const section = '01 결제 정합성';
+---
+
+<Slide
+  section={section}
+  kicker="위데이터랩 · ODS · 2026.03 - 2026.05"
+  title="PG 승인 후 저장 실패와 취소 응답 유실 대응"
+  lead="승인 웹훅과 취소 작업을 DB에 먼저 남겨, 처리가 끊겨도 PG 상태와 다시 대조해 결제를 마무리했습니다."
+>
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-label">서비스</p>
+      <p class="s-text">병원이 결제로 포인트를 사서 교정 장치를 주문하는 ODS. PortOne으로 EasyPay와 PayPal을 연동했습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">맡은 일</p>
+      <p class="s-text">결제 금액 대조와 웹훅 처리, 주문과 포인트 반영, 저장 실패 시 보상 취소</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">기술</p>
+      <p class="s-text">Spring Boot · PortOne · WebClient · TransactionTemplate · JPA Lock · Webhook</p>
+    </div>
+  </div>
+
+  <div class="s-metrics">
+    <div class="s-metric">
+      <strong>1회</strong>
+      <span>같은 승인 웹훅이 다시 와도 주문과 포인트 반영</span>
+      <em class="s-badge is-test">통합 테스트</em>
+    </div>
+    <div class="s-metric">
+      <strong>0회</strong>
+      <span>PG에서 이미 취소된 거래에 보낸 추가 취소 요청</span>
+      <em class="s-badge is-test">통합 테스트</em>
+    </div>
+    <div class="s-metric">
+      <strong>운영 반영</strong>
+      <span>저장 실패 시 보상 취소, 웹훅 서명 검증, 취소 시 비관적 락</span>
+      <em class="s-badge is-prod">운영 코드</em>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} kicker="문제" title="PG 승인과 ODS 저장은 한 트랜잭션으로 묶을 수 없었다">
+  <div class="s-boundary">
+    <div class="s-boundary-zone is-external">
+      <span class="s-zone-label">외부 시스템 · DB 롤백이 닿지 않음</span>
+      <div class="s-flow">
+        <div class="s-node"><small>병원</small><strong>결제 요청</strong></div>
+        <span class="s-arrow" aria-hidden="true">→</span>
+        <div class="s-node"><small>PG</small><strong>승인</strong><span>여기서 돈이 빠져나감</span></div>
+      </div>
+    </div>
+    <span class="s-arrow" aria-hidden="true">→</span>
+    <div class="s-boundary-zone">
+      <span class="s-zone-label">ODS 서버</span>
+      <div class="s-flow">
+        <div class="s-node"><small>PG 조회</small><strong>금액 대조</strong></div>
+        <span class="s-arrow" aria-hidden="true">→</span>
+        <div class="s-node is-tx"><small>DB 트랜잭션</small><strong>결제, 주문, 포인트 저장</strong><span>실패하면 여기만 롤백</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s-grid s-grid-2">
+    <div class="s-card">
+      <p class="s-card-title">승인 뒤 저장이 실패하면</p>
+      <dl class="s-states">
+        <div><dt>PG</dt><dd>승인됨</dd></div>
+        <div><dt>ODS</dt><dd>주문과 포인트 없음</dd></div>
+        <div><dt>병원</dt><dd>결제는 됐는데 포인트가 없음</dd></div>
+      </dl>
+      <p class="s-note">보상 취소로 되돌릴 수 있지만, 보상 기록을 남기기 전에 처리가 멈추면 복구 작업이 이 거래를 찾을 수 없었습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">취소 응답이 오지 않으면</p>
+      <dl class="s-states">
+        <div><dt>PG</dt><dd>이미 취소됐을 수도 있음</dd></div>
+        <div><dt>ODS</dt><dd>취소 여부를 알 수 없음</dd></div>
+      </dl>
+      <p class="s-note">ODS 기록만으로는 취소가 끝났는지도, 다시 보내도 되는지도 판단할 수 없었습니다.</p>
+    </div>
+  </div>
+
+  <p class="s-takeaway"><strong>DB 롤백은 ODS 안만 되돌립니다.</strong> 이미 끝난 PG 승인은 PG에 취소를 따로 요청해야 되돌릴 수 있습니다.</p>
+</Slide>
+
+<Slide section={section} kicker="설계 1 · 승인" title="승인 웹훅을 먼저 커밋해, 처리가 끊겨도 PG 조회부터 다시 시작하게 했다">
+  <ol class="s-steps">
+    <li class="s-step">
+      <span class="s-step-no">1</span>
+      <strong>수신 기록 커밋</strong>
+      <span>PG 거래번호와 이벤트 유형을 유니크 키로 저장</span>
+      <code>RECEIVED</code>
+    </li>
+    <li class="s-step">
+      <span class="s-step-no">2</span>
+      <strong>처리 선점</strong>
+      <span>수신 행을 잠그고 처리 중으로 전환</span>
+      <code>PROCESSING</code>
+    </li>
+    <li class="s-step">
+      <span class="s-step-no">3</span>
+      <strong>PG 상태 대조</strong>
+      <span>거래번호로 다시 조회해 거래와 금액 확인. DB 잠금 밖에서 호출</span>
+    </li>
+    <li class="s-step is-key">
+      <span class="s-step-no">4</span>
+      <strong>내부 반영</strong>
+      <span>결제 행을 잠그고 최신 상태 확인. 결제, 주문, 포인트와 이벤트 완료를 한 트랜잭션으로 커밋</span>
+      <code>COMPLETED</code>
+    </li>
+  </ol>
+
+  <div class="s-grid s-grid-2 s-branches">
+    <div class="s-branch">
+      <p><strong>저장이 실패하면</strong> PG에 보상 취소를 요청하고, 지수 백오프로 재시도</p>
+      <em class="s-badge is-prod">운영 코드</em>
+    </div>
+    <div class="s-branch">
+      <p><strong>처리가 멈추면</strong> 복구 작업이 대기 건과 5분 넘게 처리 중인 건을 찾아 3단계부터 재개</p>
+      <em class="s-badge is-test">통합 테스트</em>
+    </div>
+  </div>
+
+  <dl class="s-why">
+    <div><dt>유니크 키</dt><dd>같은 웹훅이 여러 번 와도 수신 기록은 한 행</dd></div>
+    <div><dt>결제 행 잠금</dt><dd>결제 결과 처리, 웹훅, 복구 작업이 겹쳐도 포인트는 한&nbsp;번만 적립</dd></div>
+    <div><dt>같은 트랜잭션</dt><dd>반영과 완료 표시가 함께 커밋되고 함께 롤백</dd></div>
+  </dl>
+</Slide>
+
+<Slide section={section} kicker="설계 2 · 취소" title="취소 응답이 없으면, 다시 보내기 전에 PG에 먼저 물어봤다">
+  <div class="s-cancel">
+    <ol class="s-steps s-steps-compact">
+      <li class="s-step">
+        <span class="s-step-no">1</span>
+        <strong>취소 작업 먼저 커밋</strong>
+        <span>요청값 저장. PayPal은 멱등 키와 요청 본문까지</span>
+      </li>
+      <li class="s-step">
+        <span class="s-step-no">2</span>
+        <strong>PG 취소 호출</strong>
+        <span>DB 트랜잭션 밖에서 호출</span>
+      </li>
+      <li class="s-step is-failed">
+        <span class="s-step-no">3</span>
+        <strong>응답 유실</strong>
+        <span>PG에서는 이미 취소됐을 수 있음</span>
+      </li>
+      <li class="s-step">
+        <span class="s-step-no">4</span>
+        <strong>PG 조회</strong>
+        <span>거래와 취소 내역을 다시 확인</span>
+      </li>
+    </ol>
+
+    <dl class="s-outcomes" aria-label="PG 조회 결과에 따른 처리">
+      <div class="is-confirmed"><dt>취소가 확인됨</dt><dd>추가 요청 없이 내부 결제와 주문 상태만 확정</dd></div>
+      <div><dt>아직 승인 상태, 재요청 조건 충족</dt><dd>저장해 둔 같은 요청으로 다시 보냄 (PayPal은 같은 멱등 키와 본문)</dd></div>
+      <div><dt>결과를 확정할 수 없음</dt><dd>대기 상태로 남기고 복구 작업이 다시 조회</dd></div>
+    </dl>
+  </div>
+
+  <div class="s-grid s-grid-2">
+    <div class="s-card">
+      <p class="s-card-title">PayPal 멱등 키 (PortOne V2)</p>
+      <p class="s-text">같은 키로 3시간 안에 다시 보내면 이미 처리된 요청은 새로 처리하지 않고 기존 응답을 돌려줍니다. 그래서 3시간 안에는 같은 키와 본문으로 재요청하고, 지나면 조회로만 대조했습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">잠금과 멱등 키는 막는 곳이 다름</p>
+      <p class="s-text">결제 행 잠금은 ODS DB 안의 동시 변경을, 멱등 키는 PG 쪽 중복 취소를 막습니다. 취소 시 결제 행 비관적 락은 운영 코드에 들어가 있습니다.</p>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} kicker="결과와 검증" title="같은 웹훅은 한 번만 반영되고, 이미 취소된 거래는 다시 취소하지 않는다">
+  <div class="s-results">
+    <div class="s-result-col">
+      <p class="s-result-head"><em class="s-badge is-prod">운영 코드</em> 반영된 것</p>
+      <ul class="s-list">
+        <li>저장 실패 시 PG 보상 취소, 지수 백오프 재시도</li>
+        <li>PayPal 웹훅 서명 검증</li>
+        <li>취소 시 결제 행 비관적 락</li>
+      </ul>
+    </div>
+    <div class="s-result-col">
+      <p class="s-result-head"><em class="s-badge is-test">통합 테스트</em> 실패 상황을 재현해 확인한 것</p>
+      <table class="s-table">
+        <thead>
+          <tr><th>재현한 상황</th><th>확인한 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>첫 내부 반영이 롤백된 뒤 같은 웹훅 재전달</td><td>재처리 뒤 주문 완료, 포인트 적립 1건</td></tr>
+          <tr><td>보상 기록을 남기기 전에 처리 중단</td><td>수신 기록에서 PG 조회부터 재개, 적립 1건 유지</td></tr>
+          <tr><td>PG 취소는 됐지만 응답 유실</td><td>조회로 취소 확인, 추가 취소 요청 0회</td></tr>
+          <tr><td>응답 유실 뒤 PG가 아직 승인 상태</td><td>같은 멱등 키와 본문으로 재요청해 완료</td></tr>
+        </tbody>
+      </table>
+      <p class="s-note">MariaDB Testcontainers에서 실제 트랜잭션을 열고, PG HTTP 스텁으로 저장 오류와 응답 유실을 재현했습니다.</p>
+    </div>
+  </div>
+  <p class="s-footnote">실제 사고에 대응한 작업이 아니라, 승인 처리 중단과 취소 응답 유실을 미리 재현해 대비한 작업입니다.</p>
+</Slide>

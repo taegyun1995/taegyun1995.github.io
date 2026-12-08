@@ -1,0 +1,27 @@
+---
+// 슬라이드 한 장. 1280×720 캔버스에 맞춰 그리고, 화면에서는 페이지 스크립트가 크기를 맞춘다
+interface Props {
+  section?: string;
+  kicker?: string;
+  title?: string;
+  lead?: string;
+  variant?: 'default' | 'cover';
+}
+
+const { section, kicker, title, lead, variant = 'default' } = Astro.props;
+---
+
+<section class:list={['slide', `slide-${variant}`]} aria-roledescription="slide" data-slide>
+  {variant === 'default' && (
+    <header class="slide-head">
+      <span class="slide-section">{section}</span>
+      <span class="slide-count" data-slide-count></span>
+    </header>
+  )}
+  {kicker && <p class="slide-kicker">{kicker}</p>}
+  {title && <h2 class="slide-title">{title}</h2>}
+  {lead && <p class="slide-lead">{lead}</p>}
+  <div class="slide-body">
+    <slot />
+  </div>
+</section>

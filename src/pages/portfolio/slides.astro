@@ -1,0 +1,163 @@
+---
+import PaymentSlides from '@/components/slides/PaymentSlides.astro';
+import Slide from '@/components/slides/Slide.astro';
+import { RESUME } from '@/data/resume';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import '@/styles/slides.css';
+
+// 표지에는 소개의 첫 문장만 쓴다
+const [coverIntro] = RESUME.introduction.split(/(?<=습니다\.)\s/);
+
+const contents = [{ no: '01', name: '결제 정합성', title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응' }];
+---
+
+<BaseLayout
+  title={`${RESUME.name} 포트폴리오 슬라이드`}
+  description={`${RESUME.title} ${RESUME.name}의 프로젝트를 한 장씩 넘겨 보는 포트폴리오입니다.`}
+  bodyClass="deck-page"
+>
+  <div class="deck" data-deck>
+    <div class="deck-stage" data-deck-stage>
+      <div class="deck-frame">
+        <Slide variant="cover">
+          <div class="cover">
+            <div class="cover-main">
+              <p class="cover-eyebrow">BACKEND PORTFOLIO</p>
+              <h1 class="cover-name">{RESUME.name}</h1>
+              <p class="cover-role">{RESUME.title} · {RESUME.experienceLabel}</p>
+              <p class="cover-intro">{coverIntro}</p>
+            </div>
+            <div class="cover-contents">
+              <p class="cover-contents-label">CONTENTS</p>
+              <ol>
+                {contents.map((item) => (
+                  <li>
+                    <span>{item.no}</span>
+                    <div>
+                      <strong>{item.name}</strong>
+                      <small>{item.title}</small>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <dl class="cover-contacts">
+              {RESUME.contacts.map((contact) => (
+                <div>
+                  <dt>{contact.label}</dt>
+                  <dd><a href={contact.href}>{contact.value}</a></dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Slide>
+        <PaymentSlides />
+      </div>
+    </div>
+
+    <p class="deck-hint">화면을 가로로 돌리면 슬라이드를 더 크게 볼 수 있습니다.</p>
+
+    <nav class="deck-controls" aria-label="슬라이드 이동">
+      <a class="deck-link" href="/portfolio/">상세 포트폴리오</a>
+      <div class="deck-pager">
+        <button type="button" class="deck-button" data-deck-prev aria-label="이전 슬라이드">←</button>
+        <span class="deck-counter" data-deck-counter aria-live="polite"></span>
+        <button type="button" class="deck-button" data-deck-next aria-label="다음 슬라이드">→</button>
+      </div>
+      <div class="deck-actions">
+        <button type="button" class="deck-link" data-deck-fullscreen>전체 화면</button>
+        <button type="button" class="deck-link" data-deck-print>PDF로 저장</button>
+      </div>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  const deck = document.querySelector<HTMLElement>('[data-deck]');
+  const stage = deck?.querySelector<HTMLElement>('[data-deck-stage]');
+
+  if (deck && stage) {
+    const slides = [...deck.querySelectorAll<HTMLElement>('[data-slide]')];
+    const counter = deck.querySelector<HTMLElement>('[data-deck-counter]');
+    const prevButton = deck.querySelector<HTMLButtonElement>('[data-deck-prev]');
+    const nextButton = deck.querySelector<HTMLButtonElement>('[data-deck-next]');
+    const SLIDE_WIDTH = 1280;
+    const SLIDE_HEIGHT = 720;
+    let current = 0;
+
+    slides.forEach((slide, index) => {
+      slide.setAttribute('aria-label', `${index + 1} / ${slides.length}`);
+      const count = slide.querySelector('[data-slide-count]');
+      if (count) count.textContent = `${index + 1} / ${slides.length}`;
+    });
+
+    const fit = () => {
+      const { width, height } = stage.getBoundingClientRect();
+      const scale = Math.min(width / SLIDE_WIDTH, height / SLIDE_HEIGHT);
+      deck.style.setProperty('--deck-scale', String(Math.max(scale, 0.1)));
+    };
+
+    const show = (index: number) => {
+      current = Math.min(Math.max(index, 0), slides.length - 1);
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === current;
+        slide.classList.toggle('is-active', active);
+        slide.toggleAttribute('inert', !active);
+      });
+      if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+      if (prevButton) prevButton.disabled = current === 0;
+      if (nextButton) nextButton.disabled = current === slides.length - 1;
+      history.replaceState(null, '', `#${current + 1}`);
+    };
+
+    const toggleFullscreen = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else stage.requestFullscreen?.();
+    };
+
+    prevButton?.addEventListener('click', () => show(current - 1));
+    nextButton?.addEventListener('click', () => show(current + 1));
+    deck.querySelector('[data-deck-fullscreen]')?.addEventListener('click', toggleFullscreen);
+    deck.querySelector('[data-deck-print]')?.addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"], dialog')) return;
+
+      const actions: Record<string, () => void> = {
+        ArrowRight: () => show(current + 1),
+        ArrowDown: () => show(current + 1),
+        PageDown: () => show(current + 1),
+        ' ': () => show(current + (event.shiftKey ? -1 : 1)),
+        ArrowLeft: () => show(current - 1),
+        ArrowUp: () => show(current - 1),
+        PageUp: () => show(current - 1),
+        Home: () => show(0),
+        End: () => show(slides.length - 1),
+        f: toggleFullscreen,
+      };
+      const action = actions[event.key];
+      if (!action) return;
+      event.preventDefault();
+      action();
+    });
+
+    let touchStartX: number | undefined;
+    stage.addEventListener('touchstart', (event) => {
+      touchStartX = event.touches[0]?.clientX;
+    }, { passive: true });
+    stage.addEventListener('touchend', (event) => {
+      const endX = event.changedTouches[0]?.clientX;
+      if (touchStartX === undefined || endX === undefined) return;
+      const distance = endX - touchStartX;
+      if (Math.abs(distance) > 48) show(current + (distance < 0 ? 1 : -1));
+      touchStartX = undefined;
+    });
+
+    new ResizeObserver(fit).observe(stage);
+    fit();
+    const fromHash = Number.parseInt(location.hash.slice(1), 10);
+    show(Number.isNaN(fromHash) ? 0 : fromHash - 1);
+  }
+</script>
