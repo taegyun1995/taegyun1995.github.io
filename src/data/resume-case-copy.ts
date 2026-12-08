@@ -56,7 +56,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   '/portfolio/#domain-migration': {
-    summary: '도메인을 옮길 때마다 반복되던 분석과 판단을 스킬로 만들고, 이 스킬로 12개 도메인을 레이어드 구조에서 Modular Monolith로 옮김',
+    summary: '도메인을 옮길 때마다 반복되던 분석과 판단을 스킬로 만들고, 이\u00a0스킬로 12개 도메인을 레이어드 구조에서 Modular Monolith로 옮김',
     problem: [
       'api와 domain 패키지에 흩어진 코드를 도메인별 패키지로 옮겨야 했는데, 도메인마다 엔티티 관계와 외부 의존, 테스트 범위가 달랐음',
       '같은 구조 문제를 도메인마다 다르게 판단하면 옮긴 도메인끼리 구조가 어긋날 수 있었음',
@@ -121,10 +121,12 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   '/portfolio/#process-modernization': {
-    summary: '기본 공정에 섞여 있던 추가 교정 공정 3종의 접수·보증 규칙을 공정별 모델로 분리하고 기존 데이터를 이관',
+    summary: '기본 공정에 섞여 있던 추가 교정 공정 3종의 접수\u2060·\u2060보증 규칙을 공정별 모델로 분리하고 기존 데이터를 이관',
     problem: [
       '추가 공정마다 접수 조건, 보증 횟수, 이후 상태 흐름이 달랐음',
-      '이 차이가 기본 공정 한 곳에 조건 분기로 쌓여 있었고, 운영 데이터와 V1 API를 살려 둔 채 구조를 바꿔야 했음',
+      '이 차이가 기본 공정 한 곳에 조건 분기로 쌓여 있었음',
+      '보증 횟수 같은 공정 정책이 자주 바뀌었는데, 바뀔 때마다 세 공정이 섞인 기본 공정의 분기를 고쳐야 했음',
+      '운영 데이터와 V1 API를 살려 둔 채 구조를 바꿔야 했음',
     ],
     role: '추가 교정 공정 3종의 상태 흐름을 정리하고 V2 엔티티, 사용자와 관리자 API, DB 마이그레이션 구현',
     decisionGroups: [
@@ -144,7 +146,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '보증 횟수 정책처럼 공정별 규칙이 바뀌어도 해당 공정 모델 안에서 처리. 쓰지 않게 된 V1 테이블 11개와 엔티티 18개, 관련 API 제거',
+      outcome: '정책이 바뀌면 해당 공정 모델만 고치도록 공정별 규칙을 분리. 쓰지 않게 된 V1 테이블 11개와 엔티티 18개, 관련 API 제거',
     },
   },
   '/portfolio/#query-performance': {
@@ -220,7 +222,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. Queue 수신을 바꿔, 31초 만에 데이터가 버려져 멈추던 사내 부하 테스트(WAS 10대, 1,000 TPS)를 15분 동안 Receiver·Queue 폐기 없이 통과',
+      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. Queue 수신을 바꿔, 31초 만에 데이터가 버려져 멈추던 사내 부하 테스트(대상 JVM 10개, 1,000 TPS)를 15분 동안 Receiver·Queue 폐기 없이 통과',
     },
   },
 };

@@ -107,7 +107,7 @@ export const PORTFOLIO = {
       ],
       evidenceLabel: '사내 테스트 결과',
       evidence: [
-        '납품 전이며 사내 테스트 서버에서 동작 중입니다. 실제 Tomcat WAS 10대에 총 1,000 TPS를 15분 동안 걸었습니다. 기존 Queue 수신 방식은 약 31초 만에 Receiver 폐기 49,428건이 쌓여 중단됐습니다. 바꾼 뒤에는 HTTP 요청 90만 건이 모두 정상 응답했고 Receiver와 Queue에서 폐기된 데이터는 0건이었습니다. Receiver가 받은 Span 1,798,146개는 DB에 저장된 ID와 일치했습니다. Agent에서 Receiver까지의 수신 확인은 남은 과제입니다.',
+        '납품 전이며 사내 테스트 서버에서 동작 중입니다. 대상 JVM 10개에 총 1,000 TPS를 15분 동안 걸었습니다. 기존 Queue 수신 방식은 약 31초 만에 Receiver 폐기 49,428건이 쌓여 중단됐습니다. 바꾼 뒤에는 HTTP 요청 90만 건이 모두 정상 응답했고 Receiver와 Queue에서 폐기된 데이터는 0건이었습니다. Receiver가 받은 Span 1,798,146개는 DB에 저장된 ID와 일치했습니다. Agent에서 Receiver까지의 수신 확인은 남은 과제입니다.',
         'Agent와 JDBC를 연결한 통합 테스트에서는 같은 Trace의 요청 2건을 각각 갱신하고 종료해 봤고, 상세 수집을 1건으로 제한해도 진행 중 목록에는 2건이 그대로 남았습니다. 별도 샘플러 테스트에서는 스냅샷 300개가 4 MiB 이하 묶음으로 나뉘어 테스트 exporter에 모두 도착했습니다.',
       ],
       keywords: ['Java', 'OpenTelemetry Java Agent', 'OTLP', 'JDBC', 'WebSocket'],
@@ -205,7 +205,7 @@ export const PORTFOLIO = {
       summary:
         '추가 교정 공정 3종의 접수와 보증 규칙을 공정별 V2 모델로 옮기고, 기존 데이터도 새 모델로 이관했습니다.',
       problem: [
-        '세 공정은 접수 조건과 보증 횟수, 다음 상태로 넘어가는 조건이 달랐습니다. 기본 공정 한 곳에서 이 차이를 모두 분기로 처리하고 있었습니다. 기존 운영 데이터와 V1 API를 유지하면서 분기를 걷어내야 했습니다.',
+        '세 공정은 접수 조건과 보증 횟수, 다음 상태로 넘어가는 조건이 달랐습니다. 기본 공정 한 곳에서 이 차이를 모두 분기로 처리하고 있었습니다. 보증 횟수 같은 공정 정책이 자주 바뀌었는데, 바뀔 때마다 세 공정이 섞인 이 분기를 고쳐야 했습니다. 기존 운영 데이터와 V1 API를 유지하면서 분기를 걷어내야 했습니다.',
       ],
       role:
         '공정별 상태 전이를 정리하고 V2 엔티티와 사용자, 관리자 API를 구현했습니다. 기존 데이터를 옮기는 DB 마이그레이션도 맡았습니다.',
@@ -225,7 +225,7 @@ export const PORTFOLIO = {
       ],
       evidenceLabel: '결과',
       evidence: [
-        '보증 횟수 정책처럼 공정마다 다른 규칙 변경은 해당 공정 모델 안에서 처리됐습니다. 이관 뒤에는 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API를 지웠습니다.',
+        '정책이 바뀌면 해당 공정 모델만 고치도록 공정별 규칙을 분리했습니다. 이관 뒤에는 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API를 지웠습니다.',
         '이관 후 스키마가 검증 환경과 일치하는지 확인했고, 공정별 주요 상태 전이는 API 통합 테스트로 확인했습니다.',
       ],
       keywords: ['Spring Boot', 'JPA', 'Flyway', 'Domain Modeling', 'Modular Monolith'],
@@ -235,9 +235,9 @@ export const PORTFOLIO = {
       navLabel: '도메인 이전',
       context: '위데이터랩 · ODS',
       period: '2026.06 - 2026.08',
-      title: '도메인 이전 스킬로 12개 도메인 Modular Monolith 전환',
+      title: 'AI 에이전트 스킬로 12개 도메인 Modular Monolith 전환',
       summary:
-        '도메인을 옮길 때마다 반복되는 분석과 판단을 Claude Code 스킬로 만들었습니다. 이 스킬로 12개 도메인을 레이어드 구조에서 Modular Monolith로 옮겼습니다.',
+        '도메인을 옮길 때마다 반복되는 분석과 판단을 Claude Code와 Codex에서 쓰는 AI 에이전트 스킬로 만들었습니다. 이 스킬로 12개 도메인을 레이어드 구조에서 Modular Monolith로 옮겼습니다.',
       problem: [
         'api와 domain 패키지에 흩어진 코드를 도메인별 패키지로 옮기는 일이었습니다. 도메인마다 엔티티 관계와 외부 의존, 테스트 범위가 달라 옮길 때마다 같은 분석을 처음부터 되풀이해야 했습니다.',
         '같은 구조 문제를 도메인마다 다르게 판단하면, 옮긴 도메인끼리 폴더 구조와 의존 방향이 어긋날 수 있었습니다.',
@@ -268,7 +268,7 @@ export const PORTFOLIO = {
         '스킬을 다듬으며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 옮겼습니다.',
         '옮기면서 테스트도 보강했습니다. file 도메인은 라인 커버리지가 43%에서 89.5%로 올랐고, contract 도메인은 정책 테스트를 10개에서 45개로 늘리면서 관리자 목록 페이징 오류와 제목 길이 검증 누락을 찾아 고쳤습니다.',
       ],
-      keywords: ['Claude Code', 'Sub-agent', 'Modular Monolith', 'Spring Boot', 'JPA'],
+      keywords: ['Claude Code', 'Codex', 'Sub-agent', 'Modular Monolith', 'Spring Boot', 'JPA'],
     },
     {
       id: 'external-integrations',

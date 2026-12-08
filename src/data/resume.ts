@@ -11,7 +11,7 @@ export const RESUME = {
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
   photoInPdf: true as boolean,
   introduction:
-    'PG사, 택배사, 고객사 서버처럼 제가 통제할 수 없는 시스템과 데이터를 주고받는 백엔드를 만들어 왔습니다. 같은 요청이 다시 오거나 응답이 끊겨도 결제가 어긋나지 않게 했고, 느린 요청은 끝나기 전에 SQL과 스레드를 볼 수 있게 했습니다.',
+    '결제와 주문이 어긋나거나, 수집 데이터가 버려지거나, 조회가 몇 분씩 걸리는 문제를 막고 고쳐 왔습니다. 주문 저장이 실패하면 PG 승인을 취소하게 했고, 사내 부하 테스트에서 수집 서버가 버리던 데이터를 0건으로 줄였고, 월 조회 쿼리를 약\u00a07분\u00a040초에서 3.4초로 줄였습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -42,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        '사내 부하 테스트 1,000 TPS·15분 Receiver·Queue\u00a0폐기\u00a00건\u00a0· 12개\u00a0도메인\u00a0구조\u00a0전환\u00a0· 생산\u00a0상태,\u00a0송장,\u00a0배송\u00a0추적\u00a0자동화',
+        'EZIS APM의 Agent 확장과 수집·조회 서버, ODS의 결제\u2060·\u2060생산\u2060·\u2060배송 백엔드 개발',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -82,7 +82,7 @@ export const RESUME = {
     },
     {
       title: '운영 진단',
-      description: '운영 화면에서 진행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 부하 테스트에서 Queue 수신 병목을 찾아 고쳤고, 1,000 TPS로 15분 동안 Receiver와 Queue에서 버려진 데이터가 없었습니다.',
+      description: '운영 화면에서 진행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 사내 부하 테스트에서 수집 서버의 수신 병목을 찾아 고쳤고, 1,000 TPS로 15분 동안 버려진 데이터가 없었습니다.',
       detail: 'OpenTelemetry Java Agent · OTLP',
     },
     {
@@ -139,16 +139,16 @@ export const RESUME = {
       printKey: 'experience-0-project-4',
       company: '위데이터랩',
       period: '2026.06 - 2026.08',
-      title: '도메인 이전 스킬로 12개 도메인 Modular Monolith 전환',
+      title: 'AI 에이전트 스킬로 12개 도메인 Modular Monolith 전환',
       careerHighlights: [
         {
-          lead: '도메인 이전 스킬로 12개 도메인 구조 전환',
+          lead: 'AI 에이전트 스킬로 12개 도메인 구조 전환',
           detail: ' · 서브 에이전트가 분석하고 사람이 승인',
         },
       ],
       resumeBullets: [
         {
-          lead: '도메인 이전 스킬을 만들어 12개 도메인을 같은 구조로 이전',
+          lead: '도메인 이전용 AI 에이전트 스킬을 만들어 12개 도메인을 같은 구조로 이전',
           detail: ' · 첫 도메인은 4일, 이후에는 빠르면 하루에 하나씩',
         },
         {
@@ -239,14 +239,14 @@ export const RESUME = {
       title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
       careerHighlights: [
         {
-          lead: '부하 테스트로 Queue 수신 병목을 찾아 해결',
-          detail: ' · 운영자가 진행 중 요청의 SQL·스레드 확인',
+          lead: '부하 테스트로 수집 서버의 수신 병목을 찾아 해결',
+          detail: ' · 진행 중 요청의 SQL·스레드를 운영 화면에서 확인',
         },
       ],
       resumeBullets: [
         {
-          lead: '사내 부하 테스트에서 찾은 Queue 수신 병목 개선',
-          detail: ' · 기존 방식은 31초 만에 4.9만 건이 버려졌지만, 바꾼 뒤 1,000 TPS·15분 동안 Receiver·Queue 폐기 0건',
+          lead: '사내 부하 테스트에서 찾은 수집 서버의 수신 병목 개선',
+          detail: ' · 기존 방식은 31초 만에 4.9만 건을 버렸지만, 바꾼 뒤 1,000 TPS로 15분간 폐기 0건',
         },
         {
           lead: '3초 이상 걸린 요청의 SQL·스레드 상세를 3초마다 수집',

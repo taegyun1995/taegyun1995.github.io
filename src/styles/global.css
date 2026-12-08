@@ -6383,9 +6383,10 @@ html[data-theme='dark'] .astro-code span {
   }
 
   /* 기술 역량 5개 분류를 한 줄에 놓아 높이를 줄임. 칸마다 두 줄 안에 들어가도록
-     Backend는 넓게, 짧은 Database는 좁게, 나머지는 가장 긴 항목(min-content) 이상으로 */
+     Backend는 넓게, 항목이 둘뿐인 Database는 한 줄 폭(max-content), 짧은 Infra는 좁게,
+     나머지는 가장 긴 항목(min-content) 이상으로. 항목을 바꾸면 줄 수를 다시 확인 */
   html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list {
-    grid-template-columns: minmax(0, 1.6fr) minmax(min-content, .7fr) repeat(3, minmax(min-content, 1fr));
+    grid-template-columns: minmax(0, 1.7fr) max-content minmax(min-content, 1.1fr) minmax(min-content, .8fr) minmax(min-content, 1fr);
     column-gap: 12px;
   }
 
