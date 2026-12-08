@@ -42,7 +42,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        'EZIS APM의 Agent 확장과 수집·조회 서버, ODS의 결제\u2060·\u2060생산\u2060·\u2060배송 백엔드 개발',
+        'EZIS APM의 Agent와 서버, ODS 백엔드 개발',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
