@@ -19,7 +19,11 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
       detail: 'OTLP 수신, 상태 및 통계 처리',
       implementation: '이벤트 분기와 요청 상태 갱신',
     },
-    { name: 'Queue', detail: '내부 TCP 수신 · 이력 저장과 최신 상태 전달 분기' },
+    {
+      name: 'Queue',
+      detail: '내부 TCP 수신 · 이력 저장과 최신 상태 전달 분기',
+      implementation: '수신을 2ms 폴링에서 연결별 대기로 변경',
+    },
   ],
   outputs: [
     { channel: '이력 저장', name: 'PostgreSQL', detail: '완료 Span, Metric, Log 이력' },
