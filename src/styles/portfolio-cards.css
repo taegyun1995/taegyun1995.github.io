@@ -1,0 +1,264 @@
+/* 포트폴리오 카드 목록(/portfolio/)과 사례 페이지(/portfolio/[id]/) */
+
+/* 카드 목록 */
+
+.portfolio-card-group {
+  margin-top: 28px;
+}
+
+.portfolio-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.portfolio-card:hover,
+.portfolio-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.portfolio-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.portfolio-card-top time {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.portfolio-card-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.portfolio-card h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.portfolio-card-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.portfolio-card .portfolio-keywords {
+  margin-top: 2px;
+}
+
+.portfolio-card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.portfolio-card-page .portfolio-additional {
+  margin-top: 44px;
+}
+
+/* 사례 페이지 */
+
+/* 상세 설명(.portfolio-document-layout)과 같은 폭으로 맞춘다 */
+.case-page.page-container {
+  width: min(960px, calc(100% - 48px));
+  padding-top: 28px;
+}
+
+.case-page-topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.case-page-topbar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.case-page-topbar a:hover {
+  color: var(--accent);
+}
+
+.case-page-header {
+  max-width: 900px;
+  margin-top: 28px;
+}
+
+.case-page-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.case-page-context time {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.case-page-header h1 {
+  margin: 8px 0 0;
+  color: var(--text-strong);
+  font-size: 28px;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.case-page-summary {
+  margin: 12px 0 0;
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.case-page-service {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.case-page-header .portfolio-keywords {
+  margin-top: 14px;
+}
+
+.case-page-deck {
+  margin-top: 28px;
+}
+
+.case-page-details {
+  margin-top: 20px;
+}
+
+.case-page-details-title {
+  margin: 28px 0 0;
+  color: var(--text-strong);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.case-page-details .portfolio-case {
+  padding-block: 8px 0;
+  border-bottom: 0;
+}
+
+.case-page-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.case-page-pager a {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.case-page-pager a:hover {
+  border-color: var(--accent);
+}
+
+.case-page-pager span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.case-page-pager strong {
+  color: var(--text-strong);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.case-page-pager-next {
+  text-align: right;
+}
+
+.case-page-pager-next span {
+  justify-content: flex-end;
+}
+
+@media (max-width: 720px) {
+  .portfolio-card-grid,
+  .case-page-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-page-header h1 {
+    font-size: 23px;
+  }
+
+  .case-page-pager-next {
+    text-align: left;
+  }
+
+  .case-page-pager-next span {
+    justify-content: flex-start;
+  }
+}
+
+@media print {
+  /* 슬라이드가 첫 쪽 위에서 바로 시작해야 장마다 한 쪽에 들어간다 */
+  .case-page.page-container {
+    padding-top: 0;
+  }
+
+  .case-page-deck {
+    margin-top: 0;
+  }
+
+  .portfolio-card {
+    break-inside: avoid;
+    box-shadow: none;
+    transform: none;
+  }
+}

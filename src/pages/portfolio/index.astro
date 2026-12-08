@@ -1,37 +1,17 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 
+import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
 import { PORTFOLIO } from '@/data/portfolio';
 import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
-import PortfolioExecutionPlan from '@/components/PortfolioExecutionPlan.astro';
-
-const portfolioCases = PORTFOLIO.cases.map((item) => {
-  if ('visualization' in item) return item;
-
-  const project = RESUME.projects.find(({ href }) => href === `/portfolio/#${item.id}`);
-
-  if (!project) {
-    throw new Error(`Missing resume project visualization for portfolio case: ${item.id}`);
-  }
-
-  return { ...item, visualization: project.visualization };
-});
-
-const services = RESUME.experiences.flatMap((experience) => ('services' in experience ? experience.services : []));
-
-const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context))].map((context) => {
-  const [company, organization] = context.split(' · ');
-
-  return {
-    context,
-    company,
-    organization,
-    service: services.find(({ name }) => name === organization),
-    cases: portfolioCases.filter((item) => item.context === context),
-  };
-});
+import {
+  CASES_WITH_SLIDES,
+  PORTFOLIO_ANCHOR_REDIRECTS,
+  PORTFOLIO_GROUPS,
+  portfolioCasePath,
+} from '@/lib/portfolio-cases';
+import '@/styles/portfolio-cards.css';
 ---
 
 <BaseLayout
@@ -44,123 +24,81 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
     <div class="portfolio-document-intro">
       <h1>백엔드 포트폴리오</h1>
       <p class="portfolio-page-role">{RESUME.title} {RESUME.name}</p>
-      <nav class="portfolio-case-index" aria-label="대표 프로젝트 목차">
-        {portfolioCases.map((item) => <a href={`#${item.id}`}>{item.navLabel}</a>)}
-      </nav>
     </div>
     <a class="portfolio-resume-link" href="/resume/">
       이력서 보기 <ArrowUpRight size={15} />
     </a>
   </header>
 
-  <div class="portfolio-document portfolio-document-layout page-container">
-    <div class="portfolio-content">
-      {portfolioGroups.map((group) => (
-        <section class="portfolio-company-group" aria-label={`${group.context} 프로젝트`}>
-          <header class="portfolio-company-heading">
-            <div>
-              <h2>{group.company}</h2>
-              <p>{group.organization}</p>
-              {group.service && <p class="portfolio-service-description">{group.service.description}</p>}
-            </div>
-          </header>
-
-          <div class="portfolio-case-list">
-            {group.cases.map((item) => (
-              <article id={item.id} class="portfolio-case" aria-labelledby={`${item.id}-title`}>
-                <header class="portfolio-case-header">
-                  <div class="portfolio-case-meta">
-                    <time>{item.period}</time>
-                  </div>
-                  <h3 id={`${item.id}-title`}>{item.title}</h3>
-                  <p class="portfolio-case-summary">{item.summary}</p>
-                </header>
-
-                <div class="portfolio-case-body">
-                  <section class:list={['portfolio-case-visual', { 'portfolio-case-visual-wide': item.visualization.kind === 'apm-active-request-flow' }]}>
-                    {item.visualization.kind !== 'apm-active-request-flow' && (
-                      <h4>
-                        {item.visualization.kind === 'performance' || item.visualization.kind === 'request-count-comparison'
-                          ? '전후 비교'
-                          : '구조와 흐름'}
-                      </h4>
-                    )}
-                    <ResumeProjectVisual visualization={item.visualization} showApmRequestStages />
-                  </section>
-                  {'executionPlan' in item && <PortfolioExecutionPlan plan={item.executionPlan} />}
-                  <section>
-                    <h4>{'problemLabel' in item ? item.problemLabel : '문제와 제약'}</h4>
-                    <div class="portfolio-case-paragraphs">
-                      {item.problem.map((paragraph) => <p>{paragraph}</p>)}
-                    </div>
-                  </section>
-                  <section>
-                    <h4>담당 역할</h4>
-                    <p>{item.role}</p>
-                  </section>
-                  {('decisionGroups' in item ? item.decisionGroups : [{ title: '설계 판단', decisions: item.decisions }]).map((group) => (
-                    <section id={'id' in group ? group.id : undefined}>
-                      <h4>{group.title}</h4>
-                      <div class="portfolio-case-decision-content">
-                        {'visualization' in group && <ResumeProjectVisual visualization={group.visualization} />}
-                        <ul class="portfolio-case-decisions">
-                          {group.decisions.map((decision) => (
-                            <li>
-                              <strong>{decision.title}</strong>
-                              <p>{decision.detail}</p>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </section>
-                  ))}
-                  <section class="portfolio-case-result">
-                    <h4>{item.evidenceLabel}</h4>
-                    <div class="portfolio-case-paragraphs">
-                      {item.evidence.map((paragraph) => <p>{paragraph}</p>)}
-                    </div>
-                  </section>
-                </div>
-
-                <div class="portfolio-keywords" aria-label="사용 기술">
-                  {item.keywords.map((keyword) => <span>{keyword}</span>)}
-                </div>
-              </article>
-            ))}
+  <div class="portfolio-document portfolio-document-layout page-container portfolio-card-page">
+    {PORTFOLIO_GROUPS.map((group) => (
+      <section class="portfolio-card-group" aria-label={`${group.context} 프로젝트`}>
+        <header class="portfolio-company-heading">
+          <div>
+            <h2>{group.company}</h2>
+            <p>{group.organization}</p>
+            {group.service && <p class="portfolio-service-description">{group.service.description}</p>}
           </div>
-        </section>
-      ))}
-
-      <section id="additional-work" class="portfolio-additional" aria-labelledby="additional-work-title">
-        <header class="portfolio-additional-heading">
-          <h2 id="additional-work-title">추가 기술 경험</h2>
         </header>
-        <div class="portfolio-additional-list">
-          {PORTFOLIO.additionalWork.map((item) => (
-            <article>
-              <p>{item.context}</p>
+
+        <div class="portfolio-card-grid">
+          {group.cases.map((item) => (
+            <a class="portfolio-card" href={portfolioCasePath(item.id)}>
+              <div class="portfolio-card-top">
+                <time>{item.period}</time>
+                {CASES_WITH_SLIDES.has(item.id) && <span class="portfolio-card-badge">슬라이드</span>}
+              </div>
               <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <p class="portfolio-card-summary">{item.summary}</p>
               <div class="portfolio-keywords" aria-label="사용 기술">
-                {item.keywords.map((keyword) => <span>{keyword}</span>)}
+                {item.keywords.slice(0, 4).map((keyword) => <span>{keyword}</span>)}
               </div>
-            </article>
-          ))}
-          {RESUME.personalProjects.map((project) => (
-            <article id={new URL(project.href, Astro.site).hash.slice(1)}>
-              <p>{project.context}</p>
-              <h3>{project.title}</h3>
-              <p>{project.portfolioSummary}</p>
-              <div class="portfolio-keywords" aria-label="사용 기술">
-                {project.keywords.map((keyword) => <span>{keyword}</span>)}
-              </div>
-              <div class="portfolio-additional-visual">
-                <ResumeProjectVisual visualization={project.visualization} />
-              </div>
-            </article>
+              <span class="portfolio-card-more">자세히 보기 <ArrowRight size={14} /></span>
+            </a>
           ))}
         </div>
       </section>
-    </div>
+    ))}
+
+    <section id="additional-work" class="portfolio-additional" aria-labelledby="additional-work-title">
+      <header class="portfolio-additional-heading">
+        <h2 id="additional-work-title">추가 기술 경험</h2>
+      </header>
+      <div class="portfolio-additional-list">
+        {PORTFOLIO.additionalWork.map((item) => (
+          <article>
+            <p>{item.context}</p>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <div class="portfolio-keywords" aria-label="사용 기술">
+              {item.keywords.map((keyword) => <span>{keyword}</span>)}
+            </div>
+          </article>
+        ))}
+        {RESUME.personalProjects.map((project) => (
+          <article id={new URL(project.href, Astro.site).hash.slice(1)}>
+            <p>{project.context}</p>
+            <h3>{project.title}</h3>
+            <p>{project.portfolioSummary}</p>
+            <div class="portfolio-keywords" aria-label="사용 기술">
+              {project.keywords.map((keyword) => <span>{keyword}</span>)}
+            </div>
+            <div class="portfolio-additional-visual">
+              <ResumeProjectVisual visualization={project.visualization} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   </div>
 </BaseLayout>
+
+{/* 이력서와 PDF에 남아 있는 /portfolio/#사례id 링크를 사례 페이지로 보낸다 */}
+<script is:inline define:vars={{ redirects: PORTFOLIO_ANCHOR_REDIRECTS }}>
+  const moveToCasePage = () => {
+    const target = redirects[decodeURIComponent(location.hash.slice(1))];
+    if (target) location.replace(target);
+  };
+  moveToCasePage();
+  window.addEventListener('hashchange', moveToCasePage);
+</script>

@@ -1,0 +1,58 @@
+---
+import PortfolioExecutionPlan from '@/components/PortfolioExecutionPlan.astro';
+import ResumeProjectVisual from '@/components/ResumeProjectVisual.astro';
+import type { PortfolioCase } from '@/lib/portfolio-cases';
+
+// 사례 하나의 상세 설명 (시각 자료, 문제, 역할, 설계 판단, 결과)
+interface Props {
+  item: PortfolioCase;
+}
+
+const { item } = Astro.props;
+---
+
+<div class="portfolio-case-body">
+  <section class:list={['portfolio-case-visual', { 'portfolio-case-visual-wide': item.visualization.kind === 'apm-active-request-flow' }]}>
+    {item.visualization.kind !== 'apm-active-request-flow' && (
+      <h4>
+        {item.visualization.kind === 'performance' || item.visualization.kind === 'request-count-comparison'
+          ? '전후 비교'
+          : '구조와 흐름'}
+      </h4>
+    )}
+    <ResumeProjectVisual visualization={item.visualization} showApmRequestStages />
+  </section>
+  {'executionPlan' in item && <PortfolioExecutionPlan plan={item.executionPlan} />}
+  <section>
+    <h4>{'problemLabel' in item ? item.problemLabel : '문제와 제약'}</h4>
+    <div class="portfolio-case-paragraphs">
+      {item.problem.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+  <section>
+    <h4>담당 역할</h4>
+    <p>{item.role}</p>
+  </section>
+  {('decisionGroups' in item ? item.decisionGroups : [{ title: '설계 판단', decisions: item.decisions }]).map((group) => (
+    <section id={'id' in group ? group.id : undefined}>
+      <h4>{group.title}</h4>
+      <div class="portfolio-case-decision-content">
+        {'visualization' in group && <ResumeProjectVisual visualization={group.visualization} />}
+        <ul class="portfolio-case-decisions">
+          {group.decisions.map((decision) => (
+            <li>
+              <strong>{decision.title}</strong>
+              <p>{decision.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <section class="portfolio-case-result">
+    <h4>{item.evidenceLabel}</h4>
+    <div class="portfolio-case-paragraphs">
+      {item.evidence.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+</div>

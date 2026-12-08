@@ -6,10 +6,23 @@
 
 .deck {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto;
   gap: 14px;
+}
+
+/* 발표용 페이지: 헤더 아래 화면을 다 쓴다 */
+.deck-mode-page {
+  grid-template-rows: minmax(0, 1fr) auto auto;
   height: calc(100dvh - 65px);
   padding: 20px 24px 14px;
+}
+
+/* 사례 페이지 안: 폭에 맞춘 16:9 */
+.deck-mode-embedded .deck-stage {
+  aspect-ratio: 16 / 9;
+}
+
+.deck-mode-embedded .slide {
+  box-shadow: none;
 }
 
 .deck-stage {
@@ -758,7 +771,7 @@ html[data-theme='dark'] .s-node.is-tx span {
 
 /* 좁은 화면: 전체 화면과 PDF 저장은 빼고, 가로 보기를 안내한다 */
 @media (max-width: 640px) {
-  .deck {
+  .deck-mode-page {
     padding: 16px 12px 12px;
   }
 
@@ -783,12 +796,8 @@ html[data-theme='dark'] .s-node.is-tx span {
 
 /* 인쇄: 한 장이 PDF 한 쪽. 다크 모드여도 밝은 색으로 찍는다 */
 
-/* 이 CSS는 슬라이드 페이지에만 실린다. 사이트 공통 @page(A4)가 뒤에 로드돼도 이기도록 !important를 쓴다.
+/* 16:9 쪽 크기(@page)는 SlideDeck 컴포넌트가 직접 넣는다. 이 CSS는 슬라이드가 없는 사례 페이지에도 실리기 때문이다.
    이름 붙은 @page로는 Chrome PDF가 A4로 남았다 */
-@page {
-  size: 1280px 720px !important;
-  margin: 0 !important;
-}
 
 @media print {
   html[data-theme='dark'] {
@@ -814,8 +823,13 @@ html[data-theme='dark'] .s-node.is-tx span {
   }
 
   .deck-controls,
-  .deck-hint {
+  .deck-hint,
+  .deck-print-hide {
     display: none !important;
+  }
+
+  .deck-mode-embedded .deck-stage {
+    aspect-ratio: auto;
   }
 
   .deck-stage,

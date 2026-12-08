@@ -1,0 +1,153 @@
+---
+import '@/styles/slides.css';
+
+// 슬라이드를 한 장씩 넘겨 보는 뷰어
+// page: 화면 전체를 쓰는 발표용 페이지. ←/→ 외에 스페이스, PageUp/PageDown, Home/End로도 넘기고 주소에 #장번호를 남긴다
+// embedded: 사례 페이지 안에 넣는 뷰어. 페이지 스크롤을 막지 않도록 ←/→로만 넘긴다
+interface Props {
+  mode?: 'page' | 'embedded';
+  label?: string;
+}
+
+const { mode = 'page', label = '슬라이드' } = Astro.props;
+---
+
+{/* 이 컴포넌트가 있는 페이지만 16:9로 인쇄한다. 사이트 공통 @page(A4)보다 뒤에 나와서 우선한다 */}
+<style is:inline>
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+</style>
+
+<div class:list={['deck', `deck-mode-${mode}`]} data-deck data-deck-mode={mode} role="region" aria-label={label}>
+  <div class="deck-stage" data-deck-stage>
+    <div class="deck-frame">
+      <slot />
+    </div>
+  </div>
+
+  <p class="deck-hint">화면을 가로로 돌리면 슬라이드를 더 크게 볼 수 있습니다.</p>
+
+  <nav class="deck-controls" aria-label="슬라이드 이동">
+    <div class="deck-start">
+      <slot name="start" />
+    </div>
+    <div class="deck-pager">
+      <button type="button" class="deck-button" data-deck-prev aria-label="이전 슬라이드">←</button>
+      <span class="deck-counter" data-deck-counter aria-live="polite"></span>
+      <button type="button" class="deck-button" data-deck-next aria-label="다음 슬라이드">→</button>
+    </div>
+    <div class="deck-actions">
+      <button type="button" class="deck-link" data-deck-fullscreen>전체 화면</button>
+      <button type="button" class="deck-link" data-deck-print>PDF로 저장</button>
+    </div>
+  </nav>
+</div>
+
+<script>
+  const SLIDE_WIDTH = 1280;
+  const SLIDE_HEIGHT = 720;
+
+  const setUpDeck = (deck: HTMLElement) => {
+    const stage = deck.querySelector<HTMLElement>('[data-deck-stage]');
+    if (!stage) return;
+
+    const isPageMode = deck.dataset.deckMode === 'page';
+    const slides = [...deck.querySelectorAll<HTMLElement>('[data-slide]')];
+    const counter = deck.querySelector<HTMLElement>('[data-deck-counter]');
+    const prevButton = deck.querySelector<HTMLButtonElement>('[data-deck-prev]');
+    const nextButton = deck.querySelector<HTMLButtonElement>('[data-deck-next]');
+    let current = 0;
+
+    slides.forEach((slide, index) => {
+      slide.setAttribute('aria-label', `${index + 1} / ${slides.length}`);
+      const count = slide.querySelector('[data-slide-count]');
+      if (count) count.textContent = `${index + 1} / ${slides.length}`;
+    });
+
+    const fit = () => {
+      const { width, height } = stage.getBoundingClientRect();
+      const scale = Math.min(width / SLIDE_WIDTH, height / SLIDE_HEIGHT);
+      deck.style.setProperty('--deck-scale', String(Math.max(scale, 0.1)));
+    };
+
+    const show = (index: number) => {
+      current = Math.min(Math.max(index, 0), slides.length - 1);
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === current;
+        slide.classList.toggle('is-active', active);
+        slide.toggleAttribute('inert', !active);
+      });
+      if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+      if (prevButton) prevButton.disabled = current === 0;
+      if (nextButton) nextButton.disabled = current === slides.length - 1;
+      if (isPageMode) history.replaceState(null, '', `#${current + 1}`);
+    };
+
+    const toggleFullscreen = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else stage.requestFullscreen?.();
+    };
+
+    // 사례 페이지에서는 뷰어가 화면에 절반 이상 보일 때만 키보드로 넘긴다
+    const isInView = () => {
+      if (isPageMode || document.fullscreenElement === stage) return true;
+      const rect = stage.getBoundingClientRect();
+      const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+      return visible > rect.height / 2;
+    };
+
+    prevButton?.addEventListener('click', () => show(current - 1));
+    nextButton?.addEventListener('click', () => show(current + 1));
+    deck.querySelector('[data-deck-fullscreen]')?.addEventListener('click', toggleFullscreen);
+    deck.querySelector('[data-deck-print]')?.addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"], dialog')) return;
+      if (!isInView()) return;
+
+      const next = () => show(current + 1);
+      const prev = () => show(current - 1);
+      const actions: Record<string, () => void> = isPageMode || document.fullscreenElement === stage
+        ? {
+            ArrowRight: next,
+            ArrowDown: next,
+            PageDown: next,
+            ' ': event.shiftKey ? prev : next,
+            ArrowLeft: prev,
+            ArrowUp: prev,
+            PageUp: prev,
+            Home: () => show(0),
+            End: () => show(slides.length - 1),
+            f: toggleFullscreen,
+          }
+        : { ArrowRight: next, ArrowLeft: prev };
+      const action = actions[event.key];
+      if (!action) return;
+      event.preventDefault();
+      action();
+    });
+
+    let touchStartX: number | undefined;
+    stage.addEventListener('touchstart', (event) => {
+      touchStartX = event.touches[0]?.clientX;
+    }, { passive: true });
+    stage.addEventListener('touchend', (event) => {
+      const endX = event.changedTouches[0]?.clientX;
+      if (touchStartX === undefined || endX === undefined) return;
+      const distance = endX - touchStartX;
+      if (Math.abs(distance) > 48) show(current + (distance < 0 ? 1 : -1));
+      touchStartX = undefined;
+    });
+
+    new ResizeObserver(fit).observe(stage);
+    fit();
+    const fromHash = isPageMode ? Number.parseInt(location.hash.slice(1), 10) : Number.NaN;
+    show(Number.isNaN(fromHash) ? 0 : fromHash - 1);
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-deck]').forEach(setUpDeck);
+</script>

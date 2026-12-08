@@ -1,0 +1,98 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/astro';
+
+import PortfolioCaseBody from '@/components/PortfolioCaseBody.astro';
+import PaymentSlides from '@/components/slides/PaymentSlides.astro';
+import SlideDeck from '@/components/slides/SlideDeck.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  CASES_WITH_SLIDES,
+  PORTFOLIO_CASES,
+  PORTFOLIO_GROUPS,
+  portfolioCasePath,
+  type PortfolioCase,
+} from '@/lib/portfolio-cases';
+import '@/styles/portfolio-cards.css';
+
+export function getStaticPaths() {
+  return PORTFOLIO_CASES.map((item, index) => ({ params: { id: item.id }, props: { item, index } }));
+}
+
+interface Props {
+  item: PortfolioCase;
+  index: number;
+}
+
+// 사례별 슬라이드. 새로 만들면 여기와 CASES_WITH_SLIDES에 함께 추가한다
+const CASE_SLIDES = {
+  'payment-consistency': PaymentSlides,
+};
+
+const { item, index } = Astro.props;
+const group = PORTFOLIO_GROUPS.find(({ context }) => context === item.context);
+const Slides = CASES_WITH_SLIDES.has(item.id) ? CASE_SLIDES[item.id as keyof typeof CASE_SLIDES] : undefined;
+const previousCase = PORTFOLIO_CASES[index - 1];
+const nextCase = PORTFOLIO_CASES[index + 1];
+---
+
+<BaseLayout
+  title={`${item.title} | 포트폴리오`}
+  description={item.summary}
+  image="/images/og-resume.png"
+  largeImage
+>
+  <div class="case-page page-container">
+    <nav class:list={['case-page-topbar', { 'deck-print-hide': Slides }]} aria-label="포트폴리오 이동">
+      <a href="/portfolio/"><ArrowLeft size={15} /> 포트폴리오 목록</a>
+      <a href="/resume/">이력서 보기 <ArrowUpRight size={15} /></a>
+    </nav>
+
+    <header class:list={['case-page-header', { 'deck-print-hide': Slides }]}>
+      <p class="case-page-context">
+        <span>{group?.company} · {group?.organization}</span>
+        <time>{item.period}</time>
+      </p>
+      <h1>{item.title}</h1>
+      {/* 슬라이드가 있으면 첫 장이 요약, 서비스, 기술을 보여 주므로 제목만 둔다 */}
+      {!Slides && (
+        <>
+          <p class="case-page-summary">{item.summary}</p>
+          {group?.service && <p class="case-page-service">{group.organization}: {group.service.description}</p>}
+          <div class="portfolio-keywords" aria-label="사용 기술">
+            {item.keywords.map((keyword) => <span>{keyword}</span>)}
+          </div>
+        </>
+      )}
+    </header>
+
+    {Slides && (
+      <section class="case-page-deck" aria-label="슬라이드">
+        <SlideDeck mode="embedded" label={`${item.navLabel} 슬라이드`}>
+          <Slides />
+        </SlideDeck>
+      </section>
+    )}
+  </div>
+
+  <div class:list={['portfolio-document portfolio-document-layout page-container case-page-details', { 'deck-print-hide': Slides }]}>
+    {Slides && <h2 class="case-page-details-title">상세 설명</h2>}
+    <article id={item.id} class="portfolio-case" aria-label={`${item.title} 상세 설명`}>
+      <PortfolioCaseBody item={item} />
+    </article>
+
+    <nav class="case-page-pager" aria-label="다른 사례">
+      {previousCase ? (
+        <a href={portfolioCasePath(previousCase.id)}>
+          <span><ArrowLeft size={14} /> 이전 사례</span>
+          <strong>{previousCase.title}</strong>
+        </a>
+      ) : <span></span>}
+      {nextCase && (
+        <a class="case-page-pager-next" href={portfolioCasePath(nextCase.id)}>
+          <span>다음 사례 <ArrowRight size={14} /></span>
+          <strong>{nextCase.title}</strong>
+        </a>
+      )}
+    </nav>
+  </div>
+</BaseLayout>
