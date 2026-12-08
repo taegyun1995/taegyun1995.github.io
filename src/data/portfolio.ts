@@ -6,35 +6,35 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
   kind: 'apm-active-request-flow',
   controller: {
     name: 'Main',
-    detail: 'Receiver · Queue · WAS 기동·상태 관리',
+    detail: 'Receiver, Queue, WAS 기동과 상태 관리',
   },
   agent: {
     name: 'OpenTelemetry Java Agent',
-    detail: 'HTTP·JDBC 자동 계측',
-    implementation: '진행 중 요청 · SQL·스레드 샘플러',
+    detail: 'HTTP와 JDBC 자동 계측',
+    implementation: '진행 중 요청 추적, SQL과 스레드 샘플러',
   },
   pipeline: [
     {
       name: 'Receiver',
-      detail: 'OTLP 수신 · 상태·통계 처리',
-      implementation: '이벤트 분기·요청 상태 갱신',
+      detail: 'OTLP 수신, 상태 및 통계 처리',
+      implementation: '이벤트 분기와 요청 상태 갱신',
     },
     { name: 'Queue', detail: '내부 TCP 수신 · 이력 저장과 최신 상태 전달 분기' },
   ],
   outputs: [
-    { channel: '이력 저장', name: 'PostgreSQL', detail: '완료 Span · Metric · Log 이력' },
+    { channel: '이력 저장', name: 'PostgreSQL', detail: '완료 Span, Metric, Log 이력' },
     {
       channel: '실시간 조회',
       name: 'WAS',
       detail: '최근 상태 캐시 · HTTP API · WebSocket',
-      implementation: '진행 중 요청 목록·상세 조회',
+      implementation: '진행 중 요청 목록과 상세 조회',
       destination: '운영 화면',
     },
   ],
   stages: [
     { phase: '시작', effect: '진행 중 목록 등록', agent: 'onStart에서 진입 Span의 시작 신호를 비동기 전송', server: 'Trace ID + Span ID로 진행 중 요청 등록' },
-    { phase: '진행 중', effect: 'SQL·스레드 상태 갱신', agent: '별도 스케줄러에서 SQL·스레드 스냅샷 전송', server: '등록된 요청의 최신 순번만 상세에 반영' },
-    { phase: '완료', effect: '목록에서 제거 · 완료 이력 저장', agent: 'BatchSpanProcessor로 완료 Span 전송', server: '진행 중 목록에서 제거 후 완료 집계와 이력에 반영' },
+    { phase: '진행 중', effect: 'SQL과 스레드 상태 갱신', agent: '별도 스케줄러에서 SQL과 스레드 스냅샷 전송', server: '등록된 요청의 최신 순번만 상세에 반영' },
+    { phase: '완료', effect: '목록에서 제거하고 완료 이력 저장', agent: 'BatchSpanProcessor로 완료 Span 전송', server: '진행 중 목록에서 제거 후 완료 집계와 이력에 반영' },
   ],
 } as const;
 

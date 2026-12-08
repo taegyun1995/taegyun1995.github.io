@@ -32,10 +32,10 @@ const { visualization, showApmRequestStages = false } = Astro.props;
         aria-label={`월 단위 조회 시간이 약 ${visualization.before}초에서 ${visualization.after}초로 감소`}
       >
         {[
-          { label: '개선 전', seconds: visualization.before, approximate: true },
-          { label: '개선 후', seconds: visualization.after, approximate: false },
-        ].map(({ label, seconds, approximate }) => (
-          <div class="resume-performance-row">
+          { stage: 'before', label: '개선 전', seconds: visualization.before, approximate: true },
+          { stage: 'after', label: '개선 후', seconds: visualization.after, approximate: false },
+        ].map(({ stage, label, seconds, approximate }) => (
+          <div class="resume-performance-row" data-performance-stage={stage}>
             <span>{label}</span>
             <span class="resume-performance-track">
               <span style={`width: ${(seconds / visualization.before) * 100}%`}></span>
@@ -56,7 +56,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
         <div class="query-plan-choice-step">
           <span>조회 조건 변경</span>
           <strong>날짜 범위로 직접 비교</strong>
-          <small>월 시작 이상 · 다음 달 시작 미만</small>
+          <small>월 시작 이상, 다음 달 시작 미만</small>
         </div>
         <div class="query-plan-choice-step query-plan-choice-selected">
           <span>인덱스 조정</span>
@@ -108,13 +108,13 @@ const { visualization, showApmRequestStages = false } = Astro.props;
           <div class="apm-architecture-node">
             <strong>{visualization.agent.name}</strong>
             <span>{visualization.agent.detail}</span>
-            <small class="apm-architecture-implementation">직접 구현 · {visualization.agent.implementation}</small>
+            <small class="apm-architecture-implementation">구현 · {visualization.agent.implementation}</small>
           </div>
         </div>
 
         <div class="apm-architecture-bridge">
           <strong>OTLP/gRPC</strong>
-          <span>시작 · 진행 · 완료</span>
+          <span>시작, 진행, 완료</span>
         </div>
 
         <div class="apm-architecture-panel apm-architecture-server" role="group" aria-label="APM 서버">
@@ -130,7 +130,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
               <li class="apm-architecture-node">
                 <strong>{node.name}</strong>
                 <span>{node.detail}</span>
-                {'implementation' in node && <small class="apm-architecture-implementation">직접 구현 · {node.implementation}</small>}
+                {'implementation' in node && <small class="apm-architecture-implementation">구현 · {node.implementation}</small>}
               </li>
             ))}
           </ol>
@@ -140,7 +140,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
                 <small>{output.channel}</small>
                 <strong>{output.name}</strong>
                 <span>{output.detail}</span>
-                {'implementation' in output && <small class="apm-architecture-implementation">직접 구현 · {output.implementation}</small>}
+                {'implementation' in output && <small class="apm-architecture-implementation">구현 · {output.implementation}</small>}
                 {'destination' in output && (
                   <small class="apm-architecture-destination"><span aria-hidden="true">→ </span>{output.destination}</small>
                 )}

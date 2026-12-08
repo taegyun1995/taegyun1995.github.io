@@ -95,7 +95,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       '한 병원으로 나가는 여러 장치가 포장 완료 시 품목마다 따로 배송으로 생성됐음',
       '외부 API는 일시적으로 실패할 수 있었고, 송장 주소를 출력할 때마다 병의원 정보에서 다시 조회해 주소가 바뀌면 결과도 달라졌음',
     ],
-    role: 'MES 연동(생산 계획 전달, 상태 수신), GoodsFlow 송장 발급과 배송 추적, 출고·포장·배송 API 구현',
+    role: 'MES와 GoodsFlow를 연동해 생산 계획 전달, 생산 상태 수신, 송장 발급, 배송 추적 구현. 출고, 포장, 배송 API 개발',
     decisionGroups: [
       {
         decisions: [
@@ -121,7 +121,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   '/portfolio/#process-modernization': {
-    summary: '기본 공정에 섞여 있던 추가 교정 공정 3종의 접수\u2060·\u2060보증 규칙을 공정별 모델로 분리하고 기존 데이터를 이관',
+    summary: '기본 공정에 섞여 있던 추가 교정 공정 3종의 접수와 보증 규칙을 공정별 모델로 분리하고 기존 데이터를 이관',
     problem: [
       '추가 공정마다 접수 조건, 보증 횟수, 이후 상태 흐름이 달랐음',
       '이 차이가 기본 공정 한 곳에 조건 분기로 쌓여 있었음',
@@ -184,14 +184,14 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
-    summary: 'OpenTelemetry 전환에 합류해 수집 구조를 다시 설계하고, 진행 중 요청의 SQL·스레드 진단 기능 구현',
+    summary: 'OpenTelemetry 전환에 합류해 수집 구조를 다시 설계하고, 진행 중 요청의 SQL과 스레드를 진단하는 기능 구현',
     problem: [
-      '예전 자체 Agent의 HTTP·JDBC 계측 코드(약 4,900줄)를 OpenTelemetry 자동 계측으로 바꾸는 전환이 입사 전부터 진행 중이었음',
+      '예전 자체 Agent의 HTTP와 JDBC 계측 코드(약 4,900줄)를 OpenTelemetry 자동 계측으로 바꾸는 전환이 진행 중이었음',
       '진행 중에는 요청 건수만 보였고, SQL은 요청이 끝나야, 스레드 스택은 10분마다 JVM 단위로만 볼 수 있었음',
       '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건의 요청 규모',
       '완료 이력과 집계는 그대로 두면서 진행 중인 요청의 최신 상태를 운영 화면에 보여줘야 했음',
     ],
-    role: 'Agent 확장, Receiver의 시작·진행·완료 처리, Queue 수신 개선, 진행 중 요청 조회 API를 직접 구현',
+    role: 'Agent 확장, Receiver의 요청 상태 처리(시작, 진행, 완료), Queue 수신 개선, 진행 중 요청 조회 API를 구현',
     decisionGroups: [
       {
         title: 'Agent에서 수집',
@@ -222,7 +222,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. Queue 수신을 바꿔, 31초 만에 데이터가 버려져 멈추던 사내 부하 테스트(대상 JVM 10개, 1,000 TPS)를 15분 동안 Receiver·Queue 폐기 없이 통과',
+      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. Queue 수신을 바꾼 뒤 사내 부하 테스트(대상 JVM 10개, 1,000 TPS)에서 15분 동안 Receiver와 Queue의 데이터 폐기 0건. 변경 전에는 데이터 폐기로 31초 만에 테스트 중단',
     },
   },
 };

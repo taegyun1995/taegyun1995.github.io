@@ -1731,6 +1731,8 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-performance-comparison {
+  --plot-before: var(--amber);
+  --plot-after: var(--accent);
   --plot-label: 3.5em;
   --plot-value: 5em;
   --plot-gap: 8px;
@@ -1738,6 +1740,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-performance-row {
+  --plot-fill: var(--plot-after);
   display: grid;
   grid-template-columns: var(--plot-label) minmax(0, 1fr) var(--plot-value);
   gap: var(--plot-gap);
@@ -1745,8 +1748,16 @@ html[data-theme='dark'] .astro-code span {
   margin-block: 4px;
 }
 
+.resume-performance-row[data-performance-stage='before'] {
+  --plot-fill: var(--plot-before);
+}
+
+.resume-performance-row > :is(:first-child, strong) {
+  color: var(--plot-fill);
+  font-weight: 700;
+}
+
 .resume-performance-row > strong {
-  color: var(--text-strong);
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
@@ -1757,17 +1768,18 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-performance-track > span {
+  position: relative;
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--plot-fill);
 }
 
-.resume-performance-row:first-child .resume-performance-track > span {
-  background: var(--line-strong);
-}
-
-.resume-performance-row + .resume-performance-row > strong {
-  color: var(--accent);
+.resume-performance-row[data-performance-stage='after'] .resume-performance-track > span::after {
+  position: absolute;
+  inset-block: -2px;
+  inset-inline-end: -1px;
+  border-inline-start: 2px solid var(--plot-fill);
+  content: '';
 }
 
 .resume-performance-axis {
@@ -4731,6 +4743,8 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-performance-comparison {
+    --plot-before: #8a4f16;
+    --plot-after: #234d84;
     color: #20252d;
     font-size: 10px;
     print-color-adjust: exact;
@@ -4739,10 +4753,6 @@ html[data-theme='dark'] .astro-code span {
   .resume-performance-track {
     height: 6px;
     background: #e2e5e8;
-  }
-
-  .resume-performance-track > span {
-    background: #333a43;
   }
 
   .resume-project-visual .payment-steps > li,

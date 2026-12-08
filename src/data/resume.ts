@@ -48,12 +48,12 @@ export const RESUME = {
         {
           name: 'EZIS APM',
           description:
-            '고객사 개발·운영팀이 느린 요청과 오류를 추적하는 온프레미스 APM 제품',
+            '고객사의 개발팀과 운영팀이 느린 요청과 오류를 추적하는 온프레미스 APM 제품',
         },
         {
           name: 'ODS',
           description:
-            '병원의 치아 교정 장치 주문과 관리자의 생산·배송을 처리하는 시스템',
+            '병원의 치아 교정 장치 주문부터 관리자의 생산과 배송 처리까지 지원하는 시스템',
         },
       ],
       // description이 없는 항목은 이력서에 표시하지 않음. 결과 한 줄을 채우면 '그 외 기여'에 나타남
@@ -70,7 +70,7 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        '해양 대기질 측정 시스템과 마리나 예약 시스템의 백엔드 개발, 운영 유지보수(SI·SM)',
+        '해양 대기질 측정 시스템과 마리나 예약 시스템의 백엔드 개발 및 운영 유지보수(SI, SM)',
       additionalContributions: [],
     },
   ],
@@ -100,17 +100,17 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '주문 저장 실패 시 PG 승인 보상 취소',
-          detail: ' · PortOne EasyPay·PayPal 연동',
+          detail: ' (PortOne으로 EasyPay와 PayPal 연동)',
         },
       ],
       resumeBullets: [
         {
           lead: '주문 저장이 실패하면 PG 승인을 보상 취소',
-          detail: ' · 지수 백오프로 재시도하고, 웹훅 서명 검증과 취소 시 비관적 락까지 운영에 반영',
+          detail: '하고 지수 백오프로 재시도. 웹훅 서명 검증과 취소 시 비관적 락도 운영에 반영',
         },
         {
           lead: '같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영',
-          detail: ' · 웹훅 재처리와 취소 응답 유실 복구는 PG 스텁 통합 테스트로 검증',
+          detail: '. 웹훅 재처리와 취소 응답 유실 복구는 PG 스텁 통합 테스트로 검증',
         },
       ],
       visualization: {
@@ -120,14 +120,14 @@ export const RESUME = {
         scenarios: [
           {
             name: 'EasyPay 승인 처리 중단',
-            steps: ['승인 웹훅 저장', '중단 후 PG 승인 대조', '주문·적립·웹훅 완료 함께 커밋'],
+            steps: ['승인 웹훅 저장', '중단 후 PG 승인 대조', '주문, 적립, 웹훅 완료 함께 커밋'],
           },
           {
             name: 'PayPal 관리자 취소 응답 유실',
-            steps: ['취소 작업·멱등 키·본문 저장', '취소 응답 유실', 'PG 결제·취소 내역 조회'],
+            steps: ['취소 작업, 멱등 키, 본문 저장', '취소 응답 유실', 'PG 결제 및 취소 내역 조회'],
             outcomes: [
               { condition: '전체 취소 확인', action: '추가 요청 없이 내부 취소 확정', confirmed: true },
-              { condition: '승인 상태 · 재시도 가능', action: '같은 멱등 키·본문으로 재요청' },
+              { condition: '재시도 가능한 승인 상태', action: '같은 멱등 키와 본문으로 재요청' },
               { condition: '상태 확정 불가', action: '미완료 상태로 남기고 PG 재조회' },
             ],
           },
@@ -143,17 +143,17 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: 'AI 에이전트 스킬로 12개 도메인 구조 전환',
-          detail: ' · 서브 에이전트가 분석하고 사람이 승인',
+          detail: ' (서브 에이전트가 분석하고 사람이 승인)',
         },
       ],
       resumeBullets: [
         {
           lead: '도메인 이전용 AI 에이전트 스킬을 만들어 12개 도메인을 같은 구조로 이전',
-          detail: ' · 첫 도메인은 4일, 이후에는 빠르면 하루에 하나씩',
+          detail: '. 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 이전',
         },
         {
           lead: '분석은 서브 에이전트, 완료는 빌드와 테스트로 판정',
-          detail: ' · 경로만 옮기고 API와 DB는 유지, 옛 패키지 참조 0개와 전체 테스트 통과를 확인',
+          detail: '. API와 DB는 유지하고, 기존 패키지 참조 0건과 전체 테스트 통과를 확인',
         },
       ],
       visualization: {
@@ -170,29 +170,29 @@ export const RESUME = {
       printKey: 'experience-0-project-1',
       company: '위데이터랩',
       period: ODS_FULFILLMENT_PERIOD,
-      title: 'MES·GoodsFlow 연동으로 생산·배송 수작업 자동화',
+      title: 'MES와 GoodsFlow를 연동해 생산 및 배송 업무 자동화',
       pdfCore: false,
       careerHighlights: [
         {
-          lead: 'MES·GoodsFlow 연동으로 생산 상태 반영·송장 발급·배송 추적 자동화',
-          detail: ' · 관리자 수작업 대체',
+          lead: '생산 상태 반영, 송장 발급, 배송 추적 자동화',
+          detail: ' (MES와 GoodsFlow 연동)',
         },
       ],
       resumeBullets: [
         {
-          lead: '생산 상태 반영, 송장 발급, 배송 추적을 관리자 수작업 없이 자동화',
-          detail: ' · MES 생산 계획 연동, GoodsFlow 송장·배송 추적 연동',
+          lead: '관리자가 하던 생산 상태 반영, 송장 발급, 배송 추적을 자동화',
+          detail: '. 생산은 MES, 송장과 배송 추적은 GoodsFlow와 연동',
         },
         {
           lead: '여러 품목을 배송 한 건으로 묶고 송장 주소를 등록 시점 값으로 고정',
-          detail: ' · 배송 추적은 타임아웃과 5xx만 지수 백오프로 최대 3회 재시도',
+          detail: '. 배송 추적은 타임아웃과 5xx 응답에만 지수 백오프로 최대 3회 재시도',
         },
       ],
       visualization: {
         kind: 'fulfillment-map',
         caption: '생산 완료부터 배송 완료까지의 흐름',
         production: { name: 'ODS 생산계획', event: 'MES 생산 완료 반영 후 출고 요청' },
-        shipment: { name: 'GoodsFlow · 외부 연동', event: '송장 요청 · 배송 웹훅' },
+        shipment: { name: 'GoodsFlow · 외부 연동', event: '송장 요청과 배송 웹훅' },
         stages: ['출고', '포장', '송장', '배송'],
         handoff: '배송 결과를 생산계획 단위로 공정에 전달',
         completion: '배송이 끝나면 공정 단계와 이력을 갱신',
@@ -204,18 +204,18 @@ export const RESUME = {
       printKey: 'experience-0-project-2',
       company: '위데이터랩',
       period: '2025.12 - 2026.10',
-      title: '교정 공정 3종의 접수·보증 규칙을 공정별 모델로 설계',
+      title: '교정 공정 3종의 접수와 보증 규칙을 공정별 모델로 설계',
       pdfCore: false,
       careerHighlights: [
         {
-          lead: '교정 공정 3종의 접수·보증 규칙을 공정별 모델로 설계',
-          detail: ' · 기본 공정의 조건 분기 제거',
+          lead: '교정 공정 3종의 접수와 보증 규칙을 공정별 모델로 분리',
+          detail: '해 기본 공정의 조건 분기 제거',
         },
       ],
       resumeBullets: [
         {
-          lead: '기본 공정에 쌓인 분기를 공정별 V2 모델로 이전',
-          detail: ' · 공정마다 다른 접수 조건, 보증 횟수, 상태 흐름을 공정별 API와 모델에서 관리',
+          lead: '기본 공정의 조건 분기를 공정별 V2 모델로 이전',
+          detail: '. 접수 조건, 보증 횟수, 상태 흐름을 각 공정의 API와 모델에서 관리',
         },
         {
           lead: '기존 운영 데이터를 V2 모델로 이관',
@@ -224,9 +224,9 @@ export const RESUME = {
       ],
       visualization: {
         kind: 'process-model',
-        caption: '접수·보증 규칙을 공정별 모델로 이동',
-        before: { title: '기본 공정에 조건 분기 집중', detail: '한 경로에서 추가 공정 3종의 접수·보증 규칙 처리' },
-        after: { title: '추가 공정 3종에 독립 모델 적용', detail: '공정별로 접수 조건·보증 규칙·상태 전이 관리' },
+        caption: '접수와 보증 규칙을 공정별 모델로 이동',
+        before: { title: '기본 공정에 조건 분기 집중', detail: '한 경로에서 추가 공정 3종의 접수와 보증 규칙 처리' },
+        after: { title: '추가 공정 3종에 독립 모델 적용', detail: '공정별로 접수 조건, 보증 규칙, 상태 전이 관리' },
         stepsLabel: '데이터 이전 순서',
         steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
       },
@@ -240,17 +240,17 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '사내 부하 테스트로 수집 서버의 수신 병목을 찾아 해결',
-          detail: ' · 진행 중 요청의 SQL·스레드 확인',
+          detail: '하고 진행 중 요청의 SQL과 스레드를 확인하는 기능 구현',
         },
       ],
       resumeBullets: [
         {
           lead: '사내 부하 테스트에서 찾은 수집 서버의 수신 병목 개선',
-          detail: ' · 기존 방식은 31초 만에 4.9만 건을 버렸지만, 바꾼 뒤 1,000 TPS로 15분간 폐기 0건',
+          detail: '. 개선 전 31초 만에 4.9만 건 폐기, 개선 후 1,000 TPS로 15분간 폐기 0건',
         },
         {
-          lead: '3초 이상 걸린 요청의 SQL·스레드 상세를 3초마다 수집',
-          detail: ' · OpenTelemetry 전환을 이어받아 Agent 확장과 조회 API를 구현',
+          lead: '3초 이상 걸린 요청의 SQL과 스레드 상세를 3초마다 수집',
+          detail: '. OpenTelemetry 전환을 이어받아 Agent 확장과 조회 API를 구현',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
@@ -264,13 +264,13 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '해양 대기질 월 조회 쿼리 약 7분 40초 → 3.4초',
-          detail: ' · 날짜 조건과 인덱스 순서 조정',
+          detail: ' (날짜 조건과 인덱스 순서 조정)',
         },
       ],
       resumeBullets: [
         {
           lead: '월 조회의 조인 쿼리에서 측정 테이블 Full Table Scan 발견',
-          detail: ' · 실행계획과 WHERE 절을 대조해 날짜 컬럼을 TO_CHAR로 감싼 조건이 원인임을 확인',
+          detail: '. 실행계획과 WHERE 절을 대조해 날짜 컬럼을 TO_CHAR로 감싼 조건이 원인임을 확인',
         },
         {
           lead: '연월 문자열 비교를 날짜 범위 조건으로 변경',
