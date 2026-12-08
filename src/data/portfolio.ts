@@ -328,7 +328,7 @@ export const PORTFOLIO = {
           ],
         },
       ],
-      evidenceLabel: '운영 결과',
+      evidenceLabel: '운영 결과와 검증',
       evidence: [
         '자동화 뒤에는 관리자가 생산 상태를 입력하거나 송장을 발급하고 배송을 조회하는 일을 손으로 하지 않게 됐습니다.',
         '배송 추적 재시도 동작은 단위 테스트로 검증했습니다.',
