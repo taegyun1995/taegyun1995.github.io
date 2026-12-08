@@ -172,7 +172,7 @@ export const PORTFOLIO = {
           ],
         },
         {
-          title: '장애 뒤 재처리',
+          title: '처리 중단 뒤 재처리',
           decisions: [
             {
               title: 'EasyPay 승인 웹훅 재처리',
