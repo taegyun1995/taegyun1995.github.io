@@ -1768,18 +1768,9 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-performance-track > span {
-  position: relative;
   display: block;
   height: 100%;
   background: var(--plot-fill);
-}
-
-.resume-performance-row[data-performance-stage='after'] .resume-performance-track > span::after {
-  position: absolute;
-  inset-block: -2px;
-  inset-inline-end: -1px;
-  border-inline-start: 2px solid var(--plot-fill);
-  content: '';
 }
 
 .resume-performance-axis {
