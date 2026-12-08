@@ -53,7 +53,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영. 보상 취소, 웹훅 서명 검증, 취소 시 비관적 락은 운영에 반영했고, 웹훅 재처리와 취소 복구는 PG 스텁 통합 테스트로 검증',
+      outcome: '같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영. 보상 취소, 웹훅 서명 검증, 취소 시 비관적 락은 운영에 배포했고, 웹훅 재처리와 취소 복구는 PG 스텁 통합 테스트로 검증',
     },
   },
   '/portfolio/#domain-migration': {
@@ -71,8 +71,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             rationale: '엔티티, 이 도메인을 참조하는 코드, 이 도메인이 참조하는 도메인, API, 테스트, 경계 위반, 이동 부작용의 7개 관점을 읽기 전용 에이전트가 하나씩 맡아 분석하고, 결과를 합쳐 이동 계획을 제안',
           },
           {
-            title: '규칙으로 정해지는 결정은 자동, 애매한 결정만 사람에게',
-            rationale: '폴더 구조처럼 규칙으로 정해지는 결정은 근거 규칙과 함께 적용하고, 규칙이 없는 구조 결정과 파일 이동, 이슈 등록, PR은 사람이 승인',
+            title: '규칙에 있으면 자동 적용, 애매하면 사람에게',
+            rationale: '폴더 구조처럼 이미 정해 둔 것은 근거가 된 규칙을 밝혀 바로 적용하고, 그 밖의 구조 판단과 파일 이동, 이슈 등록, PR은 사람이 승인',
           },
           {
             title: '경로만 옮기고, 스크립트와 빌드로 확인한 뒤 완료 판정',
@@ -147,7 +147,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '정책이 바뀌면 해당 공정 모델만 고치도록 공정별 규칙을 분리. 쓰지 않게 된 V1 테이블 11개와 엔티티 18개, 관련 API 제거',
+      outcome: '정책이 바뀌어도 해당 공정 모델만 고치면 되도록 구조를 나눴고, 쓰지 않게 된 V1 테이블 11개와 엔티티 18개, 관련 API까지 정리',
     },
   },
   '/portfolio/#query-performance': {
@@ -167,7 +167,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: '연월 문자열 비교를 날짜 범위 조건으로 변경',
-            rationale: '날짜 컬럼을 가공하지 않고 월 시작 이상, 다음 달 시작 미만으로 직접 비교',
+            rationale: '날짜 컬럼을 가공하지 않고 해당 월 1일부터 다음 달 1일 전까지의 범위로 직접 비교',
           },
           {
             title: '기존 복합 인덱스에서 날짜 컬럼을 맨 앞으로 이동',
