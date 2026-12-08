@@ -2470,6 +2470,15 @@ html[data-theme='dark'] .astro-code span {
 
   .resume-print-document .apm-architecture {
     zoom: 0.82;
+    line-height: 1.35;
+  }
+
+  .resume-print-document .apm-architecture-panel {
+    padding-block: 6px;
+  }
+
+  .resume-print-document .apm-architecture .apm-architecture-node {
+    padding-block: 4px;
   }
 }
 

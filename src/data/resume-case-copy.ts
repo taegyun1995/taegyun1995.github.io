@@ -186,8 +186,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
     summary: 'OpenTelemetry 전환에 합류해 수집 구조를 다시 설계하고, 진행 중 요청의 SQL과 스레드를 진단하는 기능 구현',
     problem: [
-      '예전 자체 Agent의 HTTP와 JDBC 계측 코드(약 4,900줄)를 OpenTelemetry 자동 계측으로 바꾸는 전환이 진행 중이었음',
-      '진행 중에는 요청 건수만 보였고, SQL은 요청이 끝나야, 스레드 스택은 10분마다 JVM 단위로만 볼 수 있었음',
+      '자체 Agent의 HTTP와 JDBC 계측 코드(약 4,900줄)를 OpenTelemetry로 옮기는 작업이 진행 중이었음',
+      '진행 중에는 요청 건수만 확인 가능. SQL은 요청 종료 후, 스레드 스택은 10분마다 JVM 단위로 확인',
       '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건의 요청 규모',
       '완료 이력과 집계는 그대로 두면서 진행 중인 요청의 최신 상태를 운영 화면에 보여줘야 했음',
     ],
@@ -222,7 +222,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. Queue 수신을 바꾼 뒤 사내 부하 테스트(대상 JVM 10개, 1,000 TPS)에서 15분 동안 Receiver와 Queue의 데이터 폐기 0건. 변경 전에는 데이터 폐기로 31초 만에 테스트 중단',
+      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. 사내 부하 테스트(JVM 10개, 1,000 TPS)는 개선 전 31초 만에 데이터 폐기로 중단. 개선 후 15분간 Receiver와 Queue에서 폐기 0건',
     },
   },
 };
