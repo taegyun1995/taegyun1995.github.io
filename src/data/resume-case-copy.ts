@@ -68,7 +68,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '분석은 서브 에이전트가 읽기 전용으로 병렬 수행',
-            rationale: '엔티티, 들어오는 의존, 나가는 의존, API, 테스트, 경계, 부수 효과의 7개 관점을 읽기 전용 에이전트가 하나씩 맡아 분석하고, 결과를 합쳐 이동 계획을 제안',
+            rationale: '엔티티, 이 도메인을 참조하는 코드, 이 도메인이 참조하는 도메인, API, 테스트, 경계 위반, 이동 부작용의 7개 관점을 읽기 전용 에이전트가 하나씩 맡아 분석하고, 결과를 합쳐 이동 계획을 제안',
           },
           {
             title: '규칙으로 정해지는 결정은 자동, 애매한 결정만 사람에게',
@@ -223,7 +223,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. 사내 부하 테스트(JVM 10개, 1,000 TPS)는 개선 전 31초 만에 4.9만 건이 폐기돼 중단. 개선 후 15분간 Receiver와 Queue에서 폐기 0건',
+      outcome: '3초 이상 진행 중인 요청의 SQL과 스레드를 3초마다 확인. 사내 부하 테스트(JVM 10개, 1,000 TPS)에서 개선 전에는 31초 만에 4.9만 건이 버려지며 중단됐고, 개선 후에는 15분간 Receiver와 Queue 모두 폐기 0건',
     },
   },
 };
