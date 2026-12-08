@@ -1,20 +1,22 @@
 ---
-// 슬라이드 한 장. 1280×720 캔버스에 맞춰 그리고, 화면에서는 페이지 스크립트가 크기를 맞춘다
+// 슬라이드 한 장. 1280×720 캔버스에 맞춰 그리고, 화면에서는 SlideDeck이 크기를 맞춘다
+// caseId: 이 장이 속한 사례. 여러 사례를 넘겨 보는 덱에서 SlideDeck이 사례 번호(01, 02 …)를 채우고, 고른 사례만 남길 때 쓴다
 interface Props {
   section?: string;
+  caseId?: string;
   kicker?: string;
   title?: string;
   lead?: string;
   variant?: 'default' | 'cover';
 }
 
-const { section, kicker, title, lead, variant = 'default' } = Astro.props;
+const { section, caseId, kicker, title, lead, variant = 'default' } = Astro.props;
 ---
 
-<section class:list={['slide', `slide-${variant}`]} aria-roledescription="slide" data-slide>
+<section class:list={['slide', `slide-${variant}`]} aria-roledescription="slide" data-slide data-case={caseId}>
   {variant === 'default' && (
     <header class="slide-head">
-      <span class="slide-section">{section}</span>
+      <span class="slide-section"><span class="slide-case-no" data-case-no></span>{section}</span>
       <span class="slide-count" data-slide-count></span>
     </header>
   )}

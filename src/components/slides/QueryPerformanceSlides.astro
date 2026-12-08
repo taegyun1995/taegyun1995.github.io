@@ -1,0 +1,131 @@
+---
+import Slide from '@/components/slides/Slide.astro';
+import { PORTFOLIO } from '@/data/portfolio';
+
+// 조회 성능 개선. 시간(7분 40초 → 3.4초)은 운영 DB 측정값, 실행계획 표는 테스트 데이터 재현이라 둘을 구분해 쓴다
+const section = '조회 성능 개선';
+const caseId = 'query-performance';
+const queryCase = PORTFOLIO.cases.find((item) => item.id === caseId);
+const plan = queryCase && 'executionPlan' in queryCase ? queryCase.executionPlan : undefined;
+const planLabels = ['TO_CHAR 비교', 'TO_CHAR 비교', '날짜 범위', '날짜 범위'];
+---
+
+<Slide
+  section={section}
+  caseId={caseId}
+  kicker="지오아이티 · 해양 대기질 측정 시스템 · 2024.04"
+  title="해양 대기질 월 조회 약 7분 40초 → 3.4초"
+  lead="측정소와 지역을 조인하는 월 조회가 약 7분 40초 걸렸습니다. 날짜 비교 방식과 복합 인덱스 순서를 바꾼 뒤 운영 DB에서 3.4초로 줄었습니다."
+>
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-label">서비스</p>
+      <p class="s-text">해양 대기질 측정값을 5분 간격으로 적재하고 조회하는 측정 시스템</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">맡은 일</p>
+      <p class="s-text">운영 DB의 실행계획을 읽고 조회 조건과 기존 복합 인덱스의 순서 변경</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">기술</p>
+      <p class="s-text">MariaDB · SQL 실행계획 · 복합 인덱스</p>
+    </div>
+  </div>
+
+  <div class="s-metrics">
+    <div class="s-metric">
+      <strong>약 7분 40초 → 3.4초</strong>
+      <span>월 조회 쿼리 실행 시간 (459,532ms → 3.4초)</span>
+      <em class="s-badge is-prod">운영 DB</em>
+    </div>
+    <div class="s-metric">
+      <strong>ALL → range</strong>
+      <span>측정 테이블 접근 방식</span>
+      <em class="s-badge is-test">실행계획 재현</em>
+    </div>
+    <div class="s-metric">
+      <strong>약 442만 → 12만 행</strong>
+      <span>한 달 조회에서 평균으로 읽은 행 (4,419,072 → 120,960)</span>
+      <em class="s-badge is-test">실행계획 재현</em>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="문제" title="날짜 컬럼을 TO_CHAR로 감싸 비교해, 날짜가 든 복합 인덱스를 쓰지 못했다">
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-card-title">데이터</p>
+      <p class="s-text">측정값이 5분마다 들어와 월평균 12만 건을 넘었고, 측정 테이블은 수백만 행이었습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">월 조회</p>
+      <p class="s-text">측정 데이터에 측정소와 지역 테이블을 조인해 한 달 치를 조회했습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">실행계획</p>
+      <p class="s-text">측정 테이블을 Full Table Scan으로 읽었고, 날짜 컬럼을 포함한 복합 인덱스는 쓰이지 않았습니다.</p>
+    </div>
+  </div>
+
+  <div class="s-code-block">
+    <p class="s-label">기존 WHERE 절 · 같은 달을 찾으려고 측정 시각을 연월 문자열로 바꿔 비교</p>
+    <code>WHERE TO_CHAR(m.measured_at, 'YYYY-MM') = '2024-06'</code>
+  </div>
+
+  <p class="s-takeaway"><strong>컬럼을 함수로 감싸면</strong> 그 컬럼의 인덱스로 범위를 좁힐 수 없어, 한 달을 찾으려고 측정 테이블 전체를 읽었습니다.</p>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="설계" title="날짜 범위 조건으로 바꾸고, 복합 인덱스의 날짜 컬럼을 맨 앞으로 옮겼다">
+  <div class="s-compare">
+    <div class="s-code-block">
+      <p class="s-label">변경 전 · 연월 문자열 비교</p>
+      <code>TO_CHAR(m.measured_at, 'YYYY-MM') = '2024-06'</code>
+    </div>
+    <span class="s-arrow" aria-hidden="true">→</span>
+    <div class="s-code-block is-key">
+      <p class="s-label">변경 후 · 날짜 범위 비교</p>
+      <code>m.measured_at &gt;= '2024-06-01'<br />AND m.measured_at &lt; '2024-07-01'</code>
+    </div>
+  </div>
+
+  <div class="s-grid s-grid-2">
+    <div class="s-card">
+      <p class="s-card-title">날짜 범위 조건</p>
+      <p class="s-text">날짜 컬럼을 월 시작 이상, 다음 달 시작 미만으로 직접 비교했습니다. 같은 달을 조회하면서 날짜 인덱스를 쓸 수 있게 됐습니다.</p>
+    </div>
+    <div class="s-card is-key">
+      <p class="s-card-title">날짜 컬럼을 인덱스 선두로</p>
+      <p class="s-text">월 조회에서 날짜 범위로 먼저 좁힐 수 있도록 기존 복합 인덱스의 맨 앞에 날짜 컬럼을 두었습니다.</p>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="결과와 검증" title="운영 DB 월 조회 459,532ms → 3.4초">
+  <div class="s-bars" aria-label="운영 DB 월 조회 실행 시간">
+    <div class="s-bar-row">
+      <span>개선 전</span>
+      <div class="s-bar is-before"><i style="width: 100%"></i></div>
+      <strong>약 460초</strong>
+    </div>
+    <div class="s-bar-row">
+      <span>개선 후</span>
+      <div class="s-bar"><i style={`width: ${(3.4 / 460) * 100}%`}></i></div>
+      <strong>3.4초</strong>
+    </div>
+  </div>
+
+  <div class="s-result-col">
+    <p class="s-result-head"><em class="s-badge is-test">실행계획 재현</em> MariaDB 11.6, 테스트 데이터 4,419,072행 중 한 달 120,960행 조회</p>
+    <table class="s-table s-table-compact">
+      <thead>
+        <tr><th>날짜 조건</th><th>인덱스</th><th>access_type</th><th>평균 읽은 행</th></tr>
+      </thead>
+      <tbody>
+        {plan?.rows.map((row, index) => (
+          <tr><td>{planLabels[index]}</td><td>{row.index.startsWith('(') ? <code>{row.index}</code> : row.index}</td><td>{row.access}</td><td>{row.scanned}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="s-footnote">시간은 운영 DB에서 측정했고, 표는 테스트 데이터로 재현한 실행계획입니다. 특정 지역이나 측정소만 조회하면 적합한 인덱스 순서가 달라질 수 있습니다.</p>
+</Slide>

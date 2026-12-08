@@ -1,0 +1,34 @@
+---
+import Slide from '@/components/slides/Slide.astro';
+import { PORTFOLIO } from '@/data/portfolio';
+import { RESUME } from '@/data/resume';
+
+// 추가 기술 경험 한 장. 포트폴리오 목록의 '추가 기술 경험'과 같은 데이터를 쓴다
+const items = [
+  ...PORTFOLIO.additionalWork.map((item) => ({
+    context: item.context,
+    title: item.title,
+    description: item.description,
+    keywords: item.keywords,
+  })),
+  ...RESUME.personalProjects.map((project) => ({
+    context: project.context,
+    title: project.title,
+    description: project.portfolioSummary,
+    keywords: project.keywords,
+  })),
+];
+---
+
+<Slide section="추가 기술 경험" caseId="additional-work" title="추가 기술 경험">
+  <div class="s-grid s-grid-3 s-extra">
+    {items.map((item) => (
+      <div class="s-card">
+        <p class="s-label">{item.context}</p>
+        <p class="s-card-title">{item.title}</p>
+        <p class="s-text">{item.description}</p>
+        <p class="s-keywords">{item.keywords.join(' · ')}</p>
+      </div>
+    ))}
+  </div>
+</Slide>

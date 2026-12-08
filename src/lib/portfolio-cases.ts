@@ -32,10 +32,6 @@ export const PORTFOLIO_GROUPS = [...new Set(PORTFOLIO_CASES.map(({ context }) =>
 
 export const portfolioCasePath = (id: string) => `/portfolio/${id}/`;
 
-// 슬라이드를 만든 사례. 사례 페이지는 이 사례에서 슬라이드를 먼저 보여 준다
-// 새 사례를 추가하면 src/pages/portfolio/[id].astro의 CASE_SLIDES에도 컴포넌트를 연결한다
-export const CASES_WITH_SLIDES = new Set(['payment-consistency']);
-
 // 예전 /portfolio/#id 링크(이력서, PDF)를 사례 페이지로 옮기기 위한 표. 사례 안의 묶음 id도 포함한다
 export const PORTFOLIO_ANCHOR_REDIRECTS: Record<string, string> = Object.fromEntries(
   PORTFOLIO_CASES.flatMap((item) => {

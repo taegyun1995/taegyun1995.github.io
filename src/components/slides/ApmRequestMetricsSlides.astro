@@ -1,0 +1,118 @@
+---
+import Slide from '@/components/slides/Slide.astro';
+import { PORTFOLIO } from '@/data/portfolio';
+
+// EZIS APM 요청 집계. 납품 전 로컬 회귀 테스트와 격리 환경에서 확인한 결과만 쓴다
+const section = 'APM 지표 정합성';
+const caseId = 'ezis-apm-request-metrics';
+const metricsCase = PORTFOLIO.cases.find((item) => item.id === caseId);
+const comparison = metricsCase && 'visualization' in metricsCase ? metricsCase.visualization : undefined;
+const counts = comparison?.kind === 'request-count-comparison' ? comparison.counts : [];
+---
+
+<Slide
+  section={section}
+  caseId={caseId}
+  kicker="위데이터랩 · EZIS APM · 2026.01 - 현재 · 납품 전"
+  title="내부 작업이 HTTP 요청 수에 섞이던 APM 집계 개선"
+  lead="내부 작업이 HTTP 요청 건수에 섞이던 집계를 고치고, 같은 5초 구간에서 유입 TPS와 처리 TPS, 오류율을 함께 볼 수 있게 했습니다."
+>
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-label">서비스</p>
+      <p class="s-text">고객사의 개발팀과 운영팀이 느린 요청과 오류를 추적하는 온프레미스 APM 제품</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">맡은 일</p>
+      <p class="s-text">Agent 확장과 수신 서버의 요청 판정, 진행 상태 처리 수정. 유입 TPS와 오류율의 집계와 조회</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">기술</p>
+      <p class="s-text">Java · OpenTelemetry · OTLP · WebSocket · PostgreSQL</p>
+    </div>
+  </div>
+
+  <div class="s-metrics">
+    <div class="s-metric">
+      <strong>3건 → 1건</strong>
+      <span>HTTP 요청 1건과 내부 작업·메시지 2건을 넣었을 때 HTTP 요청 시작 집계</span>
+      <em class="s-badge is-test">로컬 회귀 테스트</em>
+    </div>
+    <div class="s-metric">
+      <strong>3건 유지</strong>
+      <span>같은 입력에서 기존 추적 경로로 전달된 완료 Span</span>
+      <em class="s-badge is-test">로컬 회귀 테스트</em>
+    </div>
+    <div class="s-metric">
+      <strong>5초 구간</strong>
+      <span>유입 TPS, 처리 TPS, 오류율을 같은 구간으로 집계</span>
+      <em class="s-badge is-test">격리 환경</em>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="문제" title="부모 Span이 있는지만 보고는 HTTP 요청인지 판정할 수 없었다">
+  <table class="s-table">
+    <thead>
+      <tr><th>들어온 이벤트</th><th>부모 Span</th><th>부모가 없으면 진입으로 본 기존 판정</th><th>맞는 판정</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>서비스로 들어온 HTTP 요청</td><td>없음</td><td>HTTP 요청</td><td>HTTP 요청</td></tr>
+      <tr class="is-wrong"><td>내부 작업, 메시지 처리</td><td>없음</td><td>HTTP 요청으로 집계됨</td><td>HTTP 요청 수에서 제외</td></tr>
+      <tr class="is-wrong"><td>다른 서비스에서 추적 정보를 넘겨받은 HTTP 요청</td><td>있음</td><td>서비스 진입에서 빠짐</td><td>HTTP 요청</td></tr>
+    </tbody>
+  </table>
+
+  <p class="s-takeaway"><strong>부모 Span 유무가 아니라 서버 진입 Span인지로 판정해야 했습니다.</strong> 그래야 내부 작업은 빠지고, 추적 헤더가 있는 정상 요청은 집계됩니다.</p>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="설계" title="서버 진입 Span으로 판정하고, 진입 Span마다 진행 상태를 따로 셌다">
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-card-title">요청 집계와 추적 전달을 분리</p>
+      <p class="s-text">Agent와 수신 서버에서 서버 진입 Span인지 판정했습니다. 내부 작업과 메시지 처리는 HTTP 요청 수에서 빼고, 완료 Span은 기존 추적 경로로 그대로 전달합니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">진입 Span별 진행 상태</p>
+      <p class="s-text">Trace ID와 진입 Span ID를 함께 써서 같은 Trace 안의 여러 요청을 구분했습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">완료가 먼저 도착하면</p>
+      <p class="s-text">완료 건수에는 반영하고, 진행 중 건수에서는 진행 중 목록에 등록된 요청만 뺐습니다.</p>
+    </div>
+  </div>
+
+  <dl class="s-why">
+    <div><dt>유입 TPS</dt><dd>5초 구간의 시작 건수 ÷ 5</dd></div>
+    <div><dt>처리 TPS</dt><dd>5초 구간의 완료 건수 ÷ 5</dd></div>
+    <div><dt>오류율</dt><dd>완료가 있는 구간에서만 완료 대비 오류 비율. HTTP 4xx 건수는 별도 지표</dd></div>
+  </dl>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="결과와 검증" title="같은 입력에서 HTTP 요청 집계는 3건에서 1건으로, 완료 Span 전달은 그대로">
+  <div class="s-results">
+    <div class="s-result-col">
+      <p class="s-result-head"><em class="s-badge is-test">로컬 회귀 테스트</em> 같은 입력 비교</p>
+      <table class="s-table">
+        <thead>
+          <tr><th>검증 항목</th><th>변경 전</th><th>변경 후</th></tr>
+        </thead>
+        <tbody>
+          {counts.map((count) => (
+            <tr><td>{count.label}</td><td>{count.before}건</td><td>{count.after}건</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="s-note">{comparison?.kind === 'request-count-comparison' ? comparison.input : ''}</p>
+    </div>
+    <div class="s-result-col">
+      <p class="s-result-head">재현하고 비교한 것</p>
+      <ul class="s-list">
+        <li>추적 헤더가 있는 요청</li>
+        <li>시작과 완료 이벤트가 거꾸로 오는 경우</li>
+        <li>5초 지표의 HTTP 조회, WebSocket 이벤트, PostgreSQL 저장값 비교 (격리 환경)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="s-footnote">납품 전 로컬 회귀 테스트와 격리 환경에서 확인한 결과입니다.</p>
+</Slide>

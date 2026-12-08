@@ -17,7 +17,6 @@ import { PORTFOLIO } from '@/data/portfolio';
 import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
-  CASES_WITH_SLIDES,
   PORTFOLIO_ANCHOR_REDIRECTS,
   PORTFOLIO_CASES,
   PORTFOLIO_GROUPS,
@@ -78,7 +77,6 @@ const printItems = [
             <a class="portfolio-card" href={portfolioCasePath(item.id)}>
               <div class="portfolio-card-top">
                 <time>{item.period}</time>
-                {CASES_WITH_SLIDES.has(item.id) && <span class="portfolio-card-badge">슬라이드</span>}
               </div>
               <h3>{item.title}</h3>
               <p class="portfolio-card-summary">{item.summary}</p>
@@ -178,7 +176,7 @@ const printItems = [
         <div>
           <p class="section-kicker">PDF Builder</p>
           <h2 id="portfolio-print-dialog-title">PDF 구성</h2>
-          <p>제출할 사례만 골라 원하는 순서로 PDF를 만듭니다. 사례마다 새 쪽에서 시작합니다.</p>
+          <p>제출할 사례만 골라 원하는 순서로 PDF를 만듭니다. 고른 구성은 이 브라우저에 저장됩니다.</p>
         </div>
         <button class="icon-button" type="submit" value="cancel" aria-label="닫기" title="닫기">
           <X size={19} />
@@ -196,6 +194,18 @@ const printItems = [
         </div>
         <output class="resume-print-count" aria-live="polite">0개 선택</output>
       </div>
+
+      <fieldset class="portfolio-print-format">
+        <legend>형식</legend>
+        <label>
+          <input type="radio" name="portfolio-print-format" value="slides" checked />
+          <span><strong>슬라이드</strong> 16:9 · 표지와 사례별 슬라이드. 슬라이드 페이지에서 인쇄 창이 열립니다</span>
+        </label>
+        <label>
+          <input type="radio" name="portfolio-print-format" value="document" />
+          <span><strong>문서</strong> A4 · 사례별 상세 설명. 사례마다 새 쪽에서 시작합니다</span>
+        </label>
+      </fieldset>
 
       <div class="resume-print-options">
         <ol class="resume-print-option-list" aria-label="PDF 출력 순서">
@@ -259,6 +269,14 @@ const printItems = [
   const printContents = document.querySelector<HTMLOListElement>('[data-portfolio-print-contents]');
   const additionalSlot = document.querySelector<HTMLElement>('[data-portfolio-print-additional]');
   const allKeys = optionRows.map((row) => row.dataset.printKey ?? '');
+  const formatInputs = [...(dialog?.querySelectorAll<HTMLInputElement>('input[name="portfolio-print-format"]') ?? [])];
+  const getFormat = () => formatInputs.find((input) => input.checked)?.value ?? 'slides';
+  const setFormat = (format: string) => {
+    formatInputs.forEach((input) => {
+      input.checked = input.value === format;
+    });
+  };
+  let formatBeforeDialog = 'slides';
   let selectionBeforeDialog: string[] = [];
   let orderBeforeDialog: string[] = [];
   let draggedRow: HTMLLIElement | null = null;
@@ -344,6 +362,7 @@ const printItems = [
       ? saved.order.filter((key: unknown): key is string => typeof key === 'string')
       : [];
     if (savedOrder.length > 0) setOrder(savedOrder);
+    if (typeof saved?.format === 'string') setFormat(saved.format);
     if (Array.isArray(saved?.selectedKeys)) {
       // 저장한 뒤에 새로 생긴 사례는 기본으로 선택한다
       const savedKeys = saved.selectedKeys.filter((key: unknown): key is string => typeof key === 'string');
@@ -358,6 +377,7 @@ const printItems = [
   openButton?.addEventListener('click', () => {
     selectionBeforeDialog = getSelectedKeys();
     orderBeforeDialog = getOrder();
+    formatBeforeDialog = getFormat();
     if (dialog) dialog.returnValue = 'cancel';
     updateState();
     dialog?.showModal();
@@ -371,6 +391,7 @@ const printItems = [
     if (dialog.returnValue === 'print') return;
     setOrder(orderBeforeDialog);
     setSelection(selectionBeforeDialog);
+    setFormat(formatBeforeDialog);
   });
 
   checkboxes.forEach((box) => box.addEventListener('change', updateState));
@@ -425,10 +446,22 @@ const printItems = [
   });
 
   confirmButton?.addEventListener('click', () => {
-    if (getSelectedKeys().length === 0) return;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ selectedKeys: getSelectedKeys(), order: getOrder() }));
-    buildPrintDocument();
+    const selected = new Set(getSelectedKeys());
+    if (selected.size === 0) return;
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ selectedKeys: [...selected], order: getOrder(), format: getFormat() }),
+    );
     dialog?.close('print');
+
+    // 슬라이드는 슬라이드 페이지가 고른 사례만 그 순서로 남기고 인쇄 창을 연다
+    if (getFormat() === 'slides') {
+      const cases = getOrder().filter((key) => selected.has(key));
+      location.href = `/portfolio/slides/?cases=${cases.map(encodeURIComponent).join(',')}&print=1`;
+      return;
+    }
+
+    buildPrintDocument();
     window.setTimeout(() => window.print(), 50);
   });
 

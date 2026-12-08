@@ -581,6 +581,236 @@ html[data-theme='dark'] .s-node.is-tx span {
   font-size: 14.5px;
 }
 
+/* 사례 번호: 여러 사례를 넘기는 덱에서만 SlideDeck이 채운다 */
+.slide-case-no:not(:empty) {
+  margin-right: 8px;
+  font-family: var(--font-mono);
+}
+
+/* 공통 블록 확장 */
+.s-card.is-key {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.s-states-wide div {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.s-states-wide dt {
+  font-family: inherit;
+}
+
+.s-flow-wide {
+  align-items: center;
+}
+
+.s-node em {
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 13.5px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.s-node.is-mine {
+  border-color: var(--accent);
+}
+
+.s-node-grow {
+  flex: 1.6;
+}
+
+.s-node-stack {
+  display: grid;
+  flex: 1.1;
+  gap: 10px;
+}
+
+.s-table-compact {
+  font-size: 15px;
+}
+
+.s-table-compact td {
+  padding: 10px 12px;
+}
+
+.s-table-compact td + td {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.s-table tr.is-wrong td:nth-child(3) {
+  color: #c23b3b;
+  font-weight: 650;
+}
+
+html[data-theme='dark'] .s-table tr.is-wrong td:nth-child(3) {
+  color: #ff8a8a;
+}
+
+.s-table code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* 전후 비교: 카드 둘 사이에 화살표 */
+.s-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.s-steps-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 여러 관점으로 나눠 분석 */
+.s-fanout {
+  display: grid;
+  gap: 12px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.s-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.s-chips li {
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.s-chips-mono li {
+  border-color: var(--line-strong);
+  background: var(--bg);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+.s-fanout-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-strong);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.s-results-even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.s-outcomes-stack div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+/* 코드 조각 */
+.s-code-block {
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--code-bg);
+}
+
+.s-code-block.is-key {
+  border-color: var(--accent);
+}
+
+.s-code-block code {
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* 전후 막대 */
+.s-bars {
+  display: grid;
+  gap: 12px;
+}
+
+.s-bar-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 96px;
+  gap: 14px;
+  align-items: center;
+}
+
+.s-bar-row > span {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.s-bar-row > strong {
+  color: var(--text-strong);
+  font-size: 18px;
+  text-align: right;
+}
+
+.s-bar {
+  height: 18px;
+  border-radius: 4px;
+  background: var(--code-bg);
+}
+
+.s-bar i {
+  display: block;
+  min-width: 4px;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.s-bar.is-before i {
+  background: var(--muted);
+}
+
+/* 추가 기술 경험: 카드 여섯 장 */
+.s-extra {
+  flex: 1;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.s-extra .s-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+}
+
+.s-extra .s-card-title {
+  margin-bottom: 6px !important;
+  font-size: 17px;
+}
+
+.s-extra .s-text {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.s-keywords {
+  margin-top: auto !important;
+  padding-top: 8px;
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
 /* 표지 */
 
 .slide-cover {
@@ -635,7 +865,7 @@ html[data-theme='dark'] .s-node.is-tx span {
 
 .cover-contents {
   align-self: center;
-  padding: 26px 28px;
+  padding: 20px 24px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--bg);
@@ -643,8 +873,8 @@ html[data-theme='dark'] .s-node.is-tx span {
 
 .cover-contents ol {
   display: grid;
-  gap: 14px;
-  margin-top: 16px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .cover-contents li {
@@ -659,15 +889,25 @@ html[data-theme='dark'] .s-node.is-tx span {
   font-weight: 700;
 }
 
+.cover-contents li > div {
+  min-width: 0;
+}
+
 .cover-contents strong {
   display: block;
   color: var(--text-strong);
-  font-size: 18px;
+  font-size: 15.5px;
+  line-height: 1.35;
 }
 
 .cover-contents small {
+  display: block;
+  overflow: hidden;
   color: var(--muted);
-  font-size: 14.5px;
+  font-size: 13px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cover-contacts {

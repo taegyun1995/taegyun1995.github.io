@@ -1,0 +1,144 @@
+---
+import Slide from '@/components/slides/Slide.astro';
+
+// AI 에이전트 스킬로 한 도메인 이전
+const section = '도메인 이전';
+const caseId = 'domain-migration';
+const perspectives = ['엔티티', '들어오는 의존', '나가는 의존', 'API', '테스트', '경계', '부수 효과'];
+const domains = ['address', 'location', 'file', 'hospital', 'faq', 'holiday', 'inquiry', 'notice', 'popup', 'coupon', 'menu', 'contract'];
+---
+
+<Slide
+  section={section}
+  caseId={caseId}
+  kicker="위데이터랩 · ODS · 2026.06 - 2026.08"
+  title="AI 에이전트 스킬로 12개 도메인 Modular Monolith 전환"
+  lead="도메인을 옮길 때마다 반복되는 분석과 판단을 Claude Code와 Codex에서 쓰는 AI 에이전트 스킬로 만들고, 이 스킬로 12개 도메인을 옮겼습니다."
+>
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-label">서비스</p>
+      <p class="s-text">병원의 치아 교정 장치 주문부터 관리자의 생산과 배송 처리까지 지원하는 ODS</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">맡은 일</p>
+      <p class="s-text">도메인 이전 스킬과 분석 워크플로, 이전 규칙을 만들고 12개 도메인을 직접 옮김</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">기술</p>
+      <p class="s-text">Claude Code · Codex · Sub-agent · Modular Monolith · Spring Boot · JPA</p>
+    </div>
+  </div>
+
+  <div class="s-metrics">
+    <div class="s-metric">
+      <strong>12개</strong>
+      <span>같은 규칙과 구조로 옮긴 도메인</span>
+    </div>
+    <div class="s-metric">
+      <strong>4일 → 하루</strong>
+      <span>스킬을 다듬으며 옮긴 첫 도메인은 4일, 이후에는 빠르면 하루에 하나</span>
+    </div>
+    <div class="s-metric">
+      <strong>43% → 89.5%</strong>
+      <span>옮기면서 테스트를 보강한 file 도메인의 라인 커버리지</span>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="문제" title="도메인마다 같은 분석을 처음부터 되풀이했고, 판단이 어긋날 수 있었다">
+  <div class="s-compare">
+    <div class="s-card">
+      <p class="s-label">전환 전</p>
+      <p class="s-card-title">레이어드 구조</p>
+      <p class="s-text">api와 domain 패키지에 도메인 코드가 흩어져 있음</p>
+    </div>
+    <span class="s-arrow" aria-hidden="true">→</span>
+    <div class="s-card is-key">
+      <p class="s-label">전환 후</p>
+      <p class="s-card-title">도메인별 Modular Monolith</p>
+      <p class="s-text">도메인 패키지 아래에 엔티티, 서비스, API를 모음</p>
+    </div>
+  </div>
+
+  <div class="s-grid s-grid-2">
+    <div class="s-card">
+      <p class="s-card-title">반복되는 분석</p>
+      <p class="s-text">도메인마다 엔티티 관계와 외부 의존, 테스트 범위가 달라 옮길 때마다 같은 분석을 처음부터 되풀이해야 했습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">어긋나는 판단</p>
+      <p class="s-text">같은 구조 문제를 도메인마다 다르게 판단하면, 옮긴 도메인끼리 폴더 구조와 의존 방향이 어긋날 수 있었습니다.</p>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="설계 1 · 분석과 결정" title="7개 관점을 읽기 전용 에이전트가 나눠 분석하고, 애매한 결정만 사람에게 물었다">
+  <div class="s-fanout">
+    <p class="s-label">서브 에이전트가 읽기 전용으로 병렬 분석</p>
+    <ul class="s-chips">
+      {perspectives.map((perspective) => <li>{perspective}</li>)}
+    </ul>
+    <p class="s-fanout-result"><span class="s-arrow" aria-hidden="true">→</span> 결과를 합쳐, 어떤 파일을 어디로 옮길지 이동 계획을 제안</p>
+  </div>
+
+  <div class="s-grid s-grid-2">
+    <div class="s-card">
+      <p class="s-card-title">규칙으로 정해지는 결정은 자동</p>
+      <p class="s-text">폴더 구조처럼 규칙으로 정해지는 결정은 근거 규칙을 밝히고 그대로 적용합니다.</p>
+    </div>
+    <div class="s-card is-key">
+      <p class="s-card-title">애매한 결정과 실행은 사람이</p>
+      <p class="s-text">규칙이 없는 구조 결정만 사람에게 묻습니다. 파일 이동과 이슈 등록, PR은 사람이 승인해야 진행됩니다.</p>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="설계 2 · 이동과 완료 판정" title="경로만 옮기고, 스크립트와 전체 빌드로 확인해야 완료로 쳤다">
+  <ol class="s-steps">
+    <li class="s-step">
+      <span class="s-step-no">1</span>
+      <strong>경로만 이동</strong>
+      <span>경로와 import만 바꿈. API URL, 로직, DB는 그대로</span>
+    </li>
+    <li class="s-step">
+      <span class="s-step-no">2</span>
+      <strong>스크립트 확인</strong>
+      <span>구 경로와 구 패키지 참조 0개. 다른 도메인 클래스를 끌고 오지 않았는지 import 전수 확인</span>
+    </li>
+    <li class="s-step">
+      <span class="s-step-no">3</span>
+      <strong>컴파일 통과</strong>
+      <span>여기까지는 아직 완료가 아님</span>
+      <code>MOVED</code>
+    </li>
+    <li class="s-step is-key">
+      <span class="s-step-no">4</span>
+      <strong>전체 빌드와 테스트</strong>
+      <span>REST Docs 문서까지 포함해 통과해야 완료</span>
+      <code>VERIFIED</code>
+    </li>
+  </ol>
+
+  <div class="s-card">
+    <p class="s-card-title">도메인마다 회고를 규칙에 추가</p>
+    <p class="s-text">규칙은 스킬 문서에 복사하지 않고, 매번 원문을 다시 읽어 판단하게 했습니다. 공유 보안 설정의 인증 예외 경로를 지웠다가 다른 도메인 테스트 컨트롤러 7개가 인증을 요구하게 된 뒤로, 공유 설정도 소유 확인 대상이라는 규칙을 더해 다음 도메인부터 같은 실수를 막았습니다.</p>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="결과" title="12개 도메인을 같은 규칙으로 옮기고, 옮기면서 테스트를 보강했다">
+  <ul class="s-chips s-chips-mono" aria-label="옮긴 도메인">
+    {domains.map((domain) => <li>{domain}</li>)}
+  </ul>
+
+  <table class="s-table">
+    <thead>
+      <tr><th>항목</th><th>결과</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>이전 속도</td><td>첫 도메인 4일, 이후 빠르면 하루에 하나</td></tr>
+      <tr><td>file 도메인</td><td>라인 커버리지 43% → 89.5%</td></tr>
+      <tr><td>contract 도메인</td><td>정책 테스트 10개 → 45개, 관리자 목록 페이징 오류와 제목 길이 검증 누락을 찾아 수정</td></tr>
+    </tbody>
+  </table>
+</Slide>

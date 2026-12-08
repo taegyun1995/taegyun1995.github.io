@@ -1,0 +1,212 @@
+---
+import Slide from '@/components/slides/Slide.astro';
+import { EZIS_APM_ACTIVE_REQUEST_FLOW } from '@/data/portfolio';
+
+// EZIS APM 진행 중 요청 진단. 납품 전 제품이라 수치는 모두 사내 테스트 결과로 표시한다. 고객사 운영 성과처럼 쓰지 않는다
+const section = 'APM 요청 진단';
+const caseId = 'ezis-apm-active-requests';
+const stages = EZIS_APM_ACTIVE_REQUEST_FLOW.stages;
+---
+
+<Slide
+  section={section}
+  caseId={caseId}
+  kicker="위데이터랩 · EZIS APM · 2026.01 - 현재 · 납품 전"
+  title="EZIS APM 진행 중 요청 진단과 수집 병목 개선"
+  lead="진행 중인 요청의 SQL과 스레드를 운영 화면에서 보게 하고, Agent가 모은 정보가 화면까지 가는 수신, 저장, 조회 구조를 다시 짰습니다."
+>
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-label">서비스</p>
+      <p class="s-text">고객사의 개발팀과 운영팀이 느린 요청과 오류를 추적하는 온프레미스 APM 제품</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">맡은 일 · 기획 1, 백엔드 2, 프론트엔드 1</p>
+      <p class="s-text">Agent 확장과 샘플러, Receiver의 시작·진행·완료 처리, Queue 수신 개선, 진행 중 요청 API</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">기술</p>
+      <p class="s-text">Java · OpenTelemetry Java Agent · OTLP · JDBC · WebSocket</p>
+    </div>
+  </div>
+
+  <div class="s-metrics">
+    <div class="s-metric">
+      <strong>49,428 → 0건</strong>
+      <span>수집 서버에서 폐기된 데이터 (기존 방식은 31초 만에 중단)</span>
+      <em class="s-badge is-test">사내 부하 테스트</em>
+    </div>
+    <div class="s-metric">
+      <strong>90만 건</strong>
+      <span>1,000 TPS로 15분 동안 보낸 HTTP 요청이 모두 정상 응답</span>
+      <em class="s-badge is-test">사내 부하 테스트</em>
+    </div>
+    <div class="s-metric">
+      <strong>3초마다</strong>
+      <span>3초 이상 진행 중인 요청의 SQL과 스레드 상세 수집</span>
+      <em class="s-badge is-test">사내 테스트 서버</em>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="문제" title="진행 중인 요청은 건수만 보였고, SQL과 스레드는 요청과 이어지지 않았다">
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-card-title">진행 중 요청</p>
+      <p class="s-text">건수만 볼 수 있었습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">SQL</p>
+      <p class="s-text">요청이 끝난 뒤에야 보였습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">스레드 스택</p>
+      <p class="s-text">JVM 전체를 10분마다 수집해, 어떤 요청에서 실행됐는지 찾기 어려웠습니다.</p>
+    </div>
+  </div>
+
+  <div class="s-grid s-grid-2">
+    <div class="s-card">
+      <p class="s-card-title">이어받은 전환</p>
+      <dl class="s-states s-states-wide">
+        <div><dt>기존 Agent</dt><dd>Java 코드 약 5만 6천 줄, HTTP·JDBC 계측만 약 4,900줄</dd></div>
+        <div><dt>전환</dt><dd>합류 전부터 기본 계측을 OpenTelemetry로 옮기는 중</dd></div>
+      </dl>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">설계 기준</p>
+      <dl class="s-states s-states-wide">
+        <div><dt>부하</dt><dd>JVM 50개 × 평균 10 TPS, 하루 약 4,300만 건</dd></div>
+        <div><dt>유지</dt><dd>기존 완료 이력과 집계는 그대로</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <p class="s-takeaway"><strong>완료 이력과 집계는 그대로 두고,</strong> 진행 중인 요청의 최신 상태를 같은 수집 경로에 더해야 했습니다.</p>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="구조" title="시작, 진행, 완료 이벤트를 나눠 진행 중 상태와 완료 이력을 따로 처리했다">
+  <div class="s-flow s-flow-wide">
+    <div class="s-node is-mine">
+      <small>대상 JVM · Agent</small>
+      <strong>OpenTelemetry Java Agent</strong>
+      <span>HTTP·JDBC 자동 계측 + EZIS 확장</span>
+      <em>직접 구현 · 진행 중 요청 추적, 샘플러</em>
+    </div>
+    <span class="s-arrow" aria-hidden="true">→</span>
+    <div class="s-node is-mine">
+      <small>수집 서버</small>
+      <strong>Receiver</strong>
+      <span>OTLP 수신, 상태와 통계 처리</span>
+      <em>직접 구현 · 이벤트 분기, 요청 상태 갱신</em>
+    </div>
+    <span class="s-arrow" aria-hidden="true">→</span>
+    <div class="s-node is-mine">
+      <small>수집 서버</small>
+      <strong>Queue</strong>
+      <span>이력 저장과 최신 상태 전달 분기</span>
+      <em>직접 구현 · 수신 방식 개선</em>
+    </div>
+    <span class="s-arrow" aria-hidden="true">→</span>
+    <div class="s-node-stack">
+      <div class="s-node">
+        <small>이력 저장</small>
+        <strong>PostgreSQL</strong>
+        <span>완료 Span, Metric, Log</span>
+      </div>
+      <div class="s-node is-mine">
+        <small>실시간 조회</small>
+        <strong>WAS → 운영 화면</strong>
+        <em>직접 구현 · 진행 중 요청 목록과 상세 API</em>
+      </div>
+    </div>
+  </div>
+
+  <table class="s-table s-table-compact">
+    <thead>
+      <tr><th>요청 단계</th><th>Agent</th><th>수신·조회 서버</th></tr>
+    </thead>
+    <tbody>
+      {stages.map((stage) => (
+        <tr><td>{stage.phase}</td><td>{stage.agent}</td><td>{stage.server}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="설계 1 · Agent" title="기본 계측은 OpenTelemetry에 맡기고, 수집 건수와 크기에 상한을 뒀다">
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-card-title">Agent 확장으로 구현</p>
+      <p class="s-text">HTTP와 JDBC는 OpenTelemetry 자동 계측에 맡기고, EZIS의 진행 중 요청 추적만 Agent 확장에 넣었습니다. JDBC Span은 이전 SQL 속성과 새 SQL 속성을 모두 읽습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">수집 상한</p>
+      <p class="s-text">진행 중 목록은 시작 이벤트로 관리하고 상세에만 상한을 뒀습니다. 이전 전송이 끝나지 않았으면 그 주기는 건너뜁니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">JDBC 호출을 원래 요청에 연결</p>
+      <p class="s-text">스레드는 재사용되고 JDBC가 다른 스레드에서 실행될 수 있어, 부모 Span으로 원래 요청을 찾고 스택은 JDBC가 실행된 스레드에서 수집했습니다.</p>
+    </div>
+  </div>
+
+  <dl class="s-why">
+    <div><dt>3초 이상 · 3초마다</dt><dd>진행 중인 요청의 상세를 기본값 30건까지 수집</dd></div>
+    <div><dt>4 MiB 이하</dt><dd>gRPC 수신 제한에 맞춰 OTLP 배치를 압축 전 크기로 나눔</dd></div>
+    <div><dt>CPU 시간 · SQL</dt><dd>CPU 시간 차이는 같은 요청이 연속 점유한 샘플에서만, SQL은 마스킹 설정을 따름</dd></div>
+  </dl>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="설계 2 · APM 서버" title="Queue는 연결별로 기다리게 하고, 늦게 온 스냅샷은 순번으로 걸렀다">
+  <div class="s-compare">
+    <div class="s-card">
+      <p class="s-label">변경 전 · 2ms 폴링</p>
+      <p class="s-text">Receiver는 메시지마다 ACK를 받은 뒤 다음 메시지를 보냅니다. Queue는 받을 데이터가 없으면 수신 작업을 반환하고 약 2ms 뒤 다시 실행했습니다.</p>
+      <p class="s-note">부하 테스트에서 그 공백 동안 Receiver에 적체가 쌓이고, 5초가 지난 메시지가 폐기됐습니다.</p>
+    </div>
+    <span class="s-arrow" aria-hidden="true">→</span>
+    <div class="s-card is-key">
+      <p class="s-label">변경 후 · 연결별 대기</p>
+      <p class="s-text">연결마다 다음 데이터를 기다리도록 바꾸고, 수신 스레드 수에 상한을 뒀습니다.</p>
+      <p class="s-note">같은 부하에서 Receiver와 Queue에서 폐기된 데이터가 0건이 됐습니다.</p>
+    </div>
+  </div>
+
+  <div class="s-grid s-grid-2 s-branches">
+    <div class="s-branch">
+      <p><strong>요청 키</strong> 한 Trace에 요청이 여럿 들어갈 수 있어 Trace ID와 진입 Span ID를 함께 키로 사용</p>
+    </div>
+    <div class="s-branch">
+      <p><strong>역순 도착</strong> 진행 중 목록에 있는 요청의 더 큰 순번만 받아, 이전 스냅샷이 최신 상태를 덮거나 끝난 요청을 다시 올리지 않음</p>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="결과와 검증" title="1,000 TPS로 15분 동안 폐기 0건, 받은 Span과 저장된 ID가 일치했다">
+  <div class="s-results">
+    <div class="s-result-col">
+      <p class="s-result-head"><em class="s-badge is-test">사내 부하 테스트</em> 조건</p>
+      <ul class="s-list">
+        <li>대상 JVM 10개</li>
+        <li>총 1,000 TPS, 15분</li>
+        <li>HTTP 요청 90만 건</li>
+      </ul>
+    </div>
+    <div class="s-result-col">
+      <p class="s-result-head">확인한 결과</p>
+      <table class="s-table">
+        <thead>
+          <tr><th>확인한 것</th><th>결과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>기존 Queue 수신 방식</td><td>약 31초 만에 Receiver 폐기 49,428건, 중단</td></tr>
+          <tr><td>바꾼 수신 방식</td><td>90만 건 모두 정상 응답, 폐기 0건</td></tr>
+          <tr><td>Receiver가 받은 Span 1,798,146개</td><td>DB에 저장된 ID와 일치</td></tr>
+          <tr><td>같은 Trace의 요청 2건, 상세 수집 1건 제한</td><td>진행 중 목록에 2건 유지 (통합 테스트)</td></tr>
+          <tr><td>스냅샷 300개</td><td>4 MiB 이하 묶음으로 모두 도착 (샘플러 테스트)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="s-footnote">납품 전이며 사내 테스트 서버에서 동작 중입니다. Agent에서 Receiver까지의 수신 확인은 남은 과제입니다.</p>
+</Slide>

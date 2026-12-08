@@ -4,12 +4,14 @@ import '@/styles/slides.css';
 // 슬라이드를 한 장씩 넘겨 보는 뷰어
 // page: 화면 전체를 쓰는 발표용 페이지. ←/→ 외에 스페이스, PageUp/PageDown, Home/End로도 넘기고 주소에 #장번호를 남긴다
 // embedded: 사례 페이지 안에 넣는 뷰어. 페이지 스크롤을 막지 않도록 ←/→로만 넘긴다
+// printFileName: PDF로 저장할 때 브라우저가 파일 이름으로 쓰는 문서 제목. 인쇄하는 동안만 바꾼다
 interface Props {
   mode?: 'page' | 'embedded';
   label?: string;
+  printFileName?: string;
 }
 
-const { mode = 'page', label = '슬라이드' } = Astro.props;
+const { mode = 'page', label = '슬라이드', printFileName } = Astro.props;
 ---
 
 {/* 이 컴포넌트가 있는 페이지만 16:9로 인쇄한다. 사이트 공통 @page(A4)보다 뒤에 나와서 우선한다 */}
@@ -20,7 +22,14 @@ const { mode = 'page', label = '슬라이드' } = Astro.props;
   }
 </style>
 
-<div class:list={['deck', `deck-mode-${mode}`]} data-deck data-deck-mode={mode} role="region" aria-label={label}>
+<div
+  class:list={['deck', `deck-mode-${mode}`]}
+  data-deck
+  data-deck-mode={mode}
+  data-print-file-name={printFileName}
+  role="region"
+  aria-label={label}
+>
   <div class="deck-stage" data-deck-stage>
     <div class="deck-frame">
       <slot />
@@ -48,12 +57,37 @@ const { mode = 'page', label = '슬라이드' } = Astro.props;
 <script>
   const SLIDE_WIDTH = 1280;
   const SLIDE_HEIGHT = 720;
+  const params = new URLSearchParams(location.search);
+  const toNo = (index: number) => String(index + 1).padStart(2, '0');
+
+  // ?cases=a,b 로 열면 고른 사례의 장만 그 순서로 남긴다. 사례가 없는 장(표지)은 그대로 맨 앞에 둔다
+  const applyCaseSelection = (deck: HTMLElement) => {
+    const order = (params.get('cases') ?? '').split(',').map((id) => id.trim()).filter(Boolean);
+    const frame = deck.querySelector<HTMLElement>('.deck-frame');
+    if (!frame || order.length === 0) return;
+
+    const slides = [...frame.querySelectorAll<HTMLElement>('[data-slide]')];
+    slides.forEach((slide) => {
+      if (slide.dataset.case && !order.includes(slide.dataset.case)) slide.remove();
+    });
+    order.forEach((id) => slides.filter((slide) => slide.dataset.case === id).forEach((slide) => frame.append(slide)));
+
+    const contents = [...deck.querySelectorAll<HTMLElement>('[data-contents-case]')];
+    contents.forEach((item) => {
+      if (!order.includes(item.dataset.contentsCase ?? '')) item.remove();
+    });
+    order.forEach((id) => {
+      const item = contents.find((entry) => entry.dataset.contentsCase === id);
+      item?.parentElement?.append(item);
+    });
+  };
 
   const setUpDeck = (deck: HTMLElement) => {
     const stage = deck.querySelector<HTMLElement>('[data-deck-stage]');
     if (!stage) return;
 
     const isPageMode = deck.dataset.deckMode === 'page';
+    if (isPageMode) applyCaseSelection(deck);
     const slides = [...deck.querySelectorAll<HTMLElement>('[data-slide]')];
     const counter = deck.querySelector<HTMLElement>('[data-deck-counter]');
     const prevButton = deck.querySelector<HTMLButtonElement>('[data-deck-prev]');
@@ -64,6 +98,19 @@ const { mode = 'page', label = '슬라이드' } = Astro.props;
       slide.setAttribute('aria-label', `${index + 1} / ${slides.length}`);
       const count = slide.querySelector('[data-slide-count]');
       if (count) count.textContent = `${index + 1} / ${slides.length}`;
+    });
+
+    // 사례가 둘 이상인 덱에서만 장 머리에 사례 번호를 붙이고, 표지 목차 번호도 같은 순서로 맞춘다
+    const caseOrder = [...new Set(slides.map((slide) => slide.dataset.case).filter((id): id is string => Boolean(id)))];
+    if (caseOrder.length > 1) {
+      slides.forEach((slide) => {
+        const caseNo = slide.querySelector('[data-case-no]');
+        const caseIndex = caseOrder.indexOf(slide.dataset.case ?? '');
+        if (caseNo && caseIndex >= 0) caseNo.textContent = toNo(caseIndex);
+      });
+    }
+    deck.querySelectorAll('[data-contents-no]').forEach((number, index) => {
+      number.textContent = toNo(index);
     });
 
     const fit = () => {
@@ -147,6 +194,26 @@ const { mode = 'page', label = '슬라이드' } = Astro.props;
     fit();
     const fromHash = isPageMode ? Number.parseInt(location.hash.slice(1), 10) : Number.NaN;
     show(Number.isNaN(fromHash) ? 0 : fromHash - 1);
+
+    const fileName = deck.dataset.printFileName;
+    const pageTitle = document.title;
+    if (fileName) {
+      window.addEventListener('beforeprint', () => {
+        document.title = fileName;
+      });
+      window.addEventListener('afterprint', () => {
+        document.title = pageTitle;
+      });
+    }
+
+    // 포트폴리오 목록의 PDF 구성에서 슬라이드 형식을 고르면 ?print=1 로 열어 바로 인쇄 창을 띄운다
+    if (isPageMode && params.get('print') === '1') {
+      // 새로고침할 때 인쇄 창이 다시 뜨지 않도록 주소에서 print만 뺀다
+      params.delete('print');
+      const query = params.toString();
+      history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+      document.fonts.ready.then(() => window.setTimeout(() => window.print(), 300));
+    }
   };
 
   document.querySelectorAll<HTMLElement>('[data-deck]').forEach(setUpDeck);

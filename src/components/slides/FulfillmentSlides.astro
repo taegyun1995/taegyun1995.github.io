@@ -1,0 +1,160 @@
+---
+import Slide from '@/components/slides/Slide.astro';
+
+// MES·GoodsFlow 연동. 서킷브레이커는 로컬 스텁으로 한 실험이라 운영 결과와 섞지 않는다
+const section = '생산·배송 자동화';
+const caseId = 'external-integrations';
+---
+
+<Slide
+  section={section}
+  caseId={caseId}
+  kicker="위데이터랩 · ODS · 2025.09 - 2025.11"
+  title="MES·GoodsFlow 연동으로 생산·배송 수작업 자동화"
+  lead="생산 상태는 생산 관리 시스템(MES)에서 받고, 송장 발급과 배송 추적은 택배 송장 서비스(GoodsFlow)로 처리하도록 바꿨습니다."
+>
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-label">서비스</p>
+      <p class="s-text">병원의 치아 교정 장치 주문부터 관리자의 생산과 배송 처리까지 지원하는 ODS</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">맡은 일</p>
+      <p class="s-text">MES 연동(생산 계획 전달, 상태 수신), GoodsFlow 송장 발급과 배송 추적, 출고·포장·배송 API</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">기술</p>
+      <p class="s-text">MES · GoodsFlow · WebClient · JPA · MariaDB</p>
+    </div>
+  </div>
+
+  <div class="s-metrics">
+    <div class="s-metric">
+      <strong>수작업 제거</strong>
+      <span>생산 상태 입력, 송장 발급, 배송 조회를 관리자가 손으로 하지 않음</span>
+      <em class="s-badge is-prod">운영</em>
+    </div>
+    <div class="s-metric">
+      <strong>배송 1건</strong>
+      <span>한 병원으로 나가는 여러 품목을 포장 완료 시 한 배송으로 묶음</span>
+    </div>
+    <div class="s-metric">
+      <strong>20건 → 3건</strong>
+      <span>연속 503 응답 중 GoodsFlow로 나간 요청 (서킷브레이커 추가)</span>
+      <em class="s-badge is-test">로컬 실험</em>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="문제와 흐름" title="관리자가 생산 상태를 입력하고, 송장 발급과 배송 조회를 따로 했다">
+  <div class="s-flow s-flow-wide">
+    <div class="s-node">
+      <small>ODS 생산계획</small>
+      <strong>MES 생산 완료 반영</strong>
+      <span>반영 후 출고 요청</span>
+    </div>
+    <span class="s-arrow" aria-hidden="true">→</span>
+    <div class="s-node is-mine s-node-grow">
+      <small>ODS 출고와 배송 상태</small>
+      <strong>출고 → 포장 → 송장 → 배송</strong>
+      <span>배송 결과를 생산계획 단위로 공정에 전달</span>
+    </div>
+    <span class="s-arrow" aria-hidden="true">↔</span>
+    <div class="s-node">
+      <small>GoodsFlow · 외부 연동</small>
+      <strong>송장 요청과 배송 웹훅</strong>
+    </div>
+  </div>
+  <div class="s-branch">
+    <p><strong>배송이 끝나면</strong> 환자 치료 공정의 단계와 이력을 갱신</p>
+  </div>
+
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-card-title">손으로 하던 일</p>
+      <p class="s-text">고객사 관리자가 생산 상태를 직접 입력하고, 송장을 발급한 뒤 배송을 따로 조회했습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">품목마다 따로 배송</p>
+      <p class="s-text">한 병원으로 나가는 여러 장치가 포장 완료 시 품목마다 따로 배송으로 생성됐습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">바뀌는 송장 주소</p>
+      <p class="s-text">송장 주소를 출력할 때마다 병의원 정보에서 다시 조회해, 주소가 바뀌면 결과도 달라졌습니다.</p>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="설계 1 · 연동" title="MES와 GoodsFlow 상태로 ODS 공정을 넘기고, 배송은 한 건으로 묶었다">
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-card-title">외부 상태로 공정 전환</p>
+      <p class="s-text">ODS가 MES에 생산 계획을 보내고, MES의 상태 업데이트를 받아 공정 단계를 전환합니다. GoodsFlow 송장 발급과 배송 추적 결과로 출고, 포장, 배송 단계를 진행하고, 단계마다 빠지던 공정 이력도 남기도록 고쳤습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">여러 품목을 배송 한 건으로</p>
+      <p class="s-text">포장 완료 시 품목마다 생기던 배송을 한 배송으로 묶었습니다. 품목명은 품목별로 두고, 배송에는 "A품목 외 N건" 같은 대표 이름을 저장합니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">실패와 주소 변경에 대비</p>
+      <p class="s-text">송장 등록 시점에 병의원 배송지를 배송 건에 복사해, 이후 주소가 바뀌어도 이미 나간 배송 건의 주소는 그대로 남습니다.</p>
+    </div>
+  </div>
+
+  <dl class="s-why">
+    <div><dt>재시도</dt><dd>배송 추적 호출은 타임아웃과 5xx에만 최대 3회, 1초 → 2초 → 4초 간격</dd></div>
+    <div><dt>재시도하지 않음</dt><dd>4xx 응답</dd></div>
+    <div><dt>로컬 개발</dt><dd>실제 MES 대신 가짜 클라이언트가 동작하도록 프로필로 분리</dd></div>
+  </dl>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="설계 2 · 장애 대응 실험" title="연속 503에는 전송을 막고, 차단이 끝나면 확인 호출 한 건만 보냈다">
+  <div class="s-results s-results-even">
+    <div class="s-result-col">
+      <p class="s-result-head"><em class="s-badge is-test">로컬 실험</em> 연속 503에 대한 외부 전송 비교</p>
+      <table class="s-table">
+        <thead>
+          <tr><th>검증 항목</th><th>타임아웃만</th><th>서킷브레이커 추가</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GoodsFlow로 전송</td><td>20건</td><td>3건</td></tr>
+          <tr><td>전송 전 차단</td><td>0건</td><td>17건</td></tr>
+        </tbody>
+      </table>
+      <p class="s-note">로컬 HTTP 스텁 · 구성별 순차 요청 20건 · 타임아웃 500ms · 연속 실패 3회 기준. 400 응답이 이어질 때는 차단하지 않습니다.</p>
+    </div>
+    <div class="s-result-col">
+      <dl class="s-outcomes s-outcomes-stack">
+        <div><dt>왜 필요했나</dt><dd>타임아웃을 걸어도 503이 바로 돌아오면 다음 조회는 계속 전송됐습니다.</dd></div>
+        <div class="is-confirmed"><dt>늦게 온 실패는 무시</dt><dd>라이브러리 없이 Java로 구현했습니다. 회로가 열릴 때마다 번호를 올리고 허용한 호출에 기록해, 이전 번호의 응답이 복구된 회로를 다시 열지 못합니다.</dd></div>
+        <div><dt>복구 확인은 한 건</dt><dd>차단이 끝나는 순간 20건을 동시에 보내도 확인 호출은 1건만 나갔고(모듈 테스트), 그 호출이 성공한 뒤 전송을 재개했습니다.</dd></div>
+      </dl>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="결과와 검증" title="생산 상태 입력, 송장 발급, 배송 조회를 손으로 하지 않게 됐다">
+  <div class="s-results">
+    <div class="s-result-col">
+      <p class="s-result-head"><em class="s-badge is-prod">운영</em> 바뀐 업무</p>
+      <ul class="s-list">
+        <li>생산 상태는 MES에서 받음</li>
+        <li>송장 발급과 배송 추적은 GoodsFlow로</li>
+      </ul>
+    </div>
+    <div class="s-result-col">
+      <p class="s-result-head">확인한 근거</p>
+      <table class="s-table">
+        <thead>
+          <tr><th>확인한 것</th><th>근거</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>관리자 수작업</td><td>운영 결과: 입력, 발급, 조회를 손으로 하지 않음</td></tr>
+          <tr><td>배송 추적 재시도</td><td>단위 테스트</td></tr>
+          <tr><td>서킷브레이커 차단과 복구</td><td>로컬 HTTP 스텁 실험, 모듈 테스트</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="s-footnote">서킷브레이커는 GoodsFlow 출고지 조회 장애에 대비해 ODS HTTP 클라이언트에 붙여 로컬 스텁으로 검증한 실험입니다.</p>
+</Slide>

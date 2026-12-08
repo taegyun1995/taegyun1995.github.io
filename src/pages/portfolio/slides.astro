@@ -1,14 +1,19 @@
 ---
-import PaymentSlides from '@/components/slides/PaymentSlides.astro';
+import { ADDITIONAL_WORK_SLIDE_ID, AdditionalWorkSlides, getCaseSlides } from '@/components/slides/case-slides';
 import Slide from '@/components/slides/Slide.astro';
 import SlideDeck from '@/components/slides/SlideDeck.astro';
 import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PORTFOLIO_CASES } from '@/lib/portfolio-cases';
 
-// 모든 사례 슬라이드를 한 번에 넘겨 보고 PDF 한 부로 저장하는 발표용 페이지. 표지에는 소개의 첫 문장만 쓴다
+// 모든 사례를 한 번에 넘겨 보고 PDF 한 부로 저장하는 발표용 페이지
+// ?cases=id,id 로 열면 그 사례만 그 순서로 남긴다 (포트폴리오 목록의 PDF 구성에서 슬라이드 형식을 고르면 이렇게 연다)
 const [coverIntro] = RESUME.introduction.split(/(?<=습니다\.)\s/);
 
-const contents = [{ no: '01', name: '결제 정합성', title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응' }];
+const contents = [
+  ...PORTFOLIO_CASES.map((item) => ({ id: item.id, name: item.navLabel, title: item.title })),
+  { id: ADDITIONAL_WORK_SLIDE_ID, name: '추가 기술 경험', title: '채팅 API, 다국어 규칙, 엑셀 다운로드 외' },
+];
 ---
 
 <BaseLayout
@@ -16,7 +21,7 @@ const contents = [{ no: '01', name: '결제 정합성', title: 'PG 승인 후 �
   description={`${RESUME.title} ${RESUME.name}의 프로젝트를 한 장씩 넘겨 보는 포트폴리오입니다.`}
   bodyClass="deck-page"
 >
-  <SlideDeck mode="page" label="포트폴리오 슬라이드">
+  <SlideDeck mode="page" label="포트폴리오 슬라이드" printFileName={`${RESUME.name}_백엔드_포트폴리오`}>
     <a slot="start" class="deck-link" href="/portfolio/">포트폴리오 목록</a>
     <Slide variant="cover">
       <div class="cover">
@@ -29,9 +34,9 @@ const contents = [{ no: '01', name: '결제 정합성', title: 'PG 승인 후 �
         <div class="cover-contents">
           <p class="cover-contents-label">CONTENTS</p>
           <ol>
-            {contents.map((item) => (
-              <li>
-                <span>{item.no}</span>
+            {contents.map((item, index) => (
+              <li data-contents-case={item.id}>
+                <span data-contents-no>{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <strong>{item.name}</strong>
                   <small>{item.title}</small>
@@ -50,6 +55,10 @@ const contents = [{ no: '01', name: '결제 정합성', title: 'PG 승인 후 �
         </dl>
       </div>
     </Slide>
-    <PaymentSlides />
+    {PORTFOLIO_CASES.map((item) => {
+      const CaseSlides = getCaseSlides(item.id);
+      return <CaseSlides />;
+    })}
+    <AdditionalWorkSlides />
   </SlideDeck>
 </BaseLayout>

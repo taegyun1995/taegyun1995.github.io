@@ -1,0 +1,128 @@
+---
+import Slide from '@/components/slides/Slide.astro';
+
+// 교정 공정 3종 전환
+const section = '교정 공정 전환';
+const caseId = 'process-modernization';
+---
+
+<Slide
+  section={section}
+  caseId={caseId}
+  kicker="위데이터랩 · ODS · 2025.12 - 2026.10"
+  title="교정 공정 3종의 접수·보증 규칙을 공정별 모델로 설계"
+  lead="추가 교정 공정 3종의 접수와 보증 규칙을 공정별 V2 모델로 옮기고, 기존 데이터도 새 모델로 이관했습니다."
+>
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-label">서비스</p>
+      <p class="s-text">병원의 치아 교정 장치 주문부터 관리자의 생산과 배송 처리까지 지원하는 ODS</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">맡은 일</p>
+      <p class="s-text">공정별 상태 전이 정리, V2 엔티티와 사용자·관리자 API, 기존 데이터 이관</p>
+    </div>
+    <div class="s-card">
+      <p class="s-label">기술</p>
+      <p class="s-text">Spring Boot · JPA · Flyway · Domain Modeling</p>
+    </div>
+  </div>
+
+  <div class="s-metrics">
+    <div class="s-metric">
+      <strong>3종</strong>
+      <span>접수 조건과 보증 횟수를 각자 관리하는 공정별 V2 모델</span>
+    </div>
+    <div class="s-metric">
+      <strong>14단계</strong>
+      <span>운영 데이터 이관 스크립트. 다시 실행해도 결과가 같게 작성</span>
+    </div>
+    <div class="s-metric">
+      <strong>테이블 11개</strong>
+      <span>이관 뒤 지운 V1 테이블. 엔티티 18개와 관련 API도 함께 제거</span>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="문제" title="세 공정의 서로 다른 규칙이 기본 공정 한 곳의 분기에 섞여 있었다">
+  <div class="s-compare">
+    <div class="s-card">
+      <p class="s-label">전환 전</p>
+      <p class="s-card-title">기본 공정에 조건 분기 집중</p>
+      <p class="s-text">한 경로에서 추가 공정 3종의 접수와 보증 규칙을 처리</p>
+    </div>
+    <span class="s-arrow" aria-hidden="true">→</span>
+    <div class="s-card is-key">
+      <p class="s-label">전환 후</p>
+      <p class="s-card-title">추가 공정 3종에 독립 모델 적용</p>
+      <p class="s-text">공정별로 접수 조건, 보증 규칙, 상태 전이를 관리</p>
+    </div>
+  </div>
+
+  <div class="s-grid s-grid-3">
+    <div class="s-card">
+      <p class="s-card-title">공정마다 다른 것</p>
+      <p class="s-text">접수 조건, 보증 횟수, 다음 상태로 넘어가는 조건</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">자주 바뀌는 것</p>
+      <p class="s-text">보증 횟수 같은 공정 정책. 바뀔 때마다 세 공정이 섞인 분기를 고쳐야 했습니다.</p>
+    </div>
+    <div class="s-card">
+      <p class="s-card-title">지켜야 하는 것</p>
+      <p class="s-text">기존 운영 데이터와 V1 API를 유지하면서 분기를 걷어내야 했습니다.</p>
+    </div>
+  </div>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="설계" title="공정별 모델이 자기 규칙을 갖게 하고, 기존 데이터를 그 모델로 옮겼다">
+  <ol class="s-steps s-steps-3">
+    <li class="s-step">
+      <span class="s-step-no">1</span>
+      <strong>공정별 V2 모델 구현</strong>
+      <span>공정별 모델에 접수 조건과 보증 횟수를 둠. 치료계획서와 생산계획 API도 각 공정이 허용하는 상태 전이에 맞춰 나눔</span>
+    </li>
+    <li class="s-step is-key">
+      <span class="s-step-no">2</span>
+      <strong>기존 데이터 이관</strong>
+      <span>기존 공정 기록을 해당 모델로 옮김. 운영 데이터는 14단계 이관 스크립트로, 다시 실행해도 결과가 같은 SQL</span>
+    </li>
+    <li class="s-step">
+      <span class="s-step-no">3</span>
+      <strong>미사용 V1 정리</strong>
+      <span>이관을 마친 뒤 쓰지 않는 V1 API와 저장 구조를 걷어냄</span>
+    </li>
+  </ol>
+
+  <dl class="s-why">
+    <div><dt>정책이 바뀌면</dt><dd>해당 공정 모델만 고침</dd></div>
+    <div><dt>이관을 다시 돌려도</dt><dd>결과가 같도록 SQL을 작성</dd></div>
+    <div><dt>이관하는 동안</dt><dd>기존 운영 데이터와 V1 API를 유지</dd></div>
+  </dl>
+</Slide>
+
+<Slide section={section} caseId={caseId} kicker="결과와 검증" title="정책이 바뀌면 해당 공정 모델만 고치면 된다">
+  <div class="s-results">
+    <div class="s-result-col">
+      <p class="s-result-head">이관 뒤 지운 것</p>
+      <ul class="s-list">
+        <li>쓰지 않는 V1 테이블 11개</li>
+        <li>엔티티 18개</li>
+        <li>관련 V1 API</li>
+      </ul>
+    </div>
+    <div class="s-result-col">
+      <p class="s-result-head">확인한 방법</p>
+      <table class="s-table">
+        <thead>
+          <tr><th>확인한 것</th><th>방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>이관 후 스키마</td><td>검증 환경과 일치하는지 확인</td></tr>
+          <tr><td>공정별 주요 상태 전이</td><td>API 통합 테스트</td></tr>
+          <tr><td>이관 SQL</td><td>다시 실행해도 결과가 같게 작성</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Slide>

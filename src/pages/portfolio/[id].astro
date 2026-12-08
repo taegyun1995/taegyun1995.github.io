@@ -2,11 +2,11 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/astro';
 
 import PortfolioCaseBody from '@/components/PortfolioCaseBody.astro';
-import PaymentSlides from '@/components/slides/PaymentSlides.astro';
+import { getCaseSlides } from '@/components/slides/case-slides';
 import SlideDeck from '@/components/slides/SlideDeck.astro';
+import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
-  CASES_WITH_SLIDES,
   PORTFOLIO_CASES,
   PORTFOLIO_GROUPS,
   portfolioCasePath,
@@ -23,14 +23,10 @@ interface Props {
   index: number;
 }
 
-// 사례별 슬라이드. 새로 만들면 여기와 CASES_WITH_SLIDES에 함께 추가한다
-const CASE_SLIDES = {
-  'payment-consistency': PaymentSlides,
-};
-
+// 사례 페이지: 슬라이드를 먼저 넘겨 보고, 아래에서 상세 설명을 읽는다. 인쇄하면 슬라이드만 16:9로 찍힌다
 const { item, index } = Astro.props;
 const group = PORTFOLIO_GROUPS.find(({ context }) => context === item.context);
-const Slides = CASES_WITH_SLIDES.has(item.id) ? CASE_SLIDES[item.id as keyof typeof CASE_SLIDES] : undefined;
+const Slides = getCaseSlides(item.id);
 const previousCase = PORTFOLIO_CASES[index - 1];
 const nextCase = PORTFOLIO_CASES[index + 1];
 ---
@@ -42,40 +38,33 @@ const nextCase = PORTFOLIO_CASES[index + 1];
   largeImage
 >
   <div class="case-page page-container">
-    <nav class:list={['case-page-topbar', { 'deck-print-hide': Slides }]} aria-label="포트폴리오 이동">
+    <nav class="case-page-topbar deck-print-hide" aria-label="포트폴리오 이동">
       <a href="/portfolio/"><ArrowLeft size={15} /> 포트폴리오 목록</a>
       <a href="/resume/">이력서 보기 <ArrowUpRight size={15} /></a>
     </nav>
 
-    <header class:list={['case-page-header', { 'deck-print-hide': Slides }]}>
+    {/* 첫 장이 요약, 서비스, 기술을 보여 주므로 머리말에는 제목만 둔다 */}
+    <header class="case-page-header deck-print-hide">
       <p class="case-page-context">
         <span>{group?.company} · {group?.organization}</span>
         <time>{item.period}</time>
       </p>
       <h1>{item.title}</h1>
-      {/* 슬라이드가 있으면 첫 장이 요약, 서비스, 기술을 보여 주므로 제목만 둔다 */}
-      {!Slides && (
-        <>
-          <p class="case-page-summary">{item.summary}</p>
-          {group?.service && <p class="case-page-service">{group.organization}: {group.service.description}</p>}
-          <div class="portfolio-keywords" aria-label="사용 기술">
-            {item.keywords.map((keyword) => <span>{keyword}</span>)}
-          </div>
-        </>
-      )}
     </header>
 
-    {Slides && (
-      <section class="case-page-deck" aria-label="슬라이드">
-        <SlideDeck mode="embedded" label={`${item.navLabel} 슬라이드`}>
-          <Slides />
-        </SlideDeck>
-      </section>
-    )}
+    <section class="case-page-deck" aria-label="슬라이드">
+      <SlideDeck
+        mode="embedded"
+        label={`${item.navLabel} 슬라이드`}
+        printFileName={`${RESUME.name}_포트폴리오_${item.navLabel}`}
+      >
+        <Slides />
+      </SlideDeck>
+    </section>
   </div>
 
-  <div class:list={['portfolio-document portfolio-document-layout page-container case-page-details', { 'deck-print-hide': Slides }]}>
-    {Slides && <h2 class="case-page-details-title">상세 설명</h2>}
+  <div class="portfolio-document portfolio-document-layout page-container case-page-details deck-print-hide">
+    <h2 class="case-page-details-title">상세 설명</h2>
     <article id={item.id} class="portfolio-case" aria-label={`${item.title} 상세 설명`}>
       <PortfolioCaseBody item={item} />
     </article>

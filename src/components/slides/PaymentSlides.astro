@@ -2,11 +2,13 @@
 import Slide from '@/components/slides/Slide.astro';
 
 // 결제 정합성 사례. 운영 반영과 통합 테스트 검증을 섞지 않는다 (운영: 보상 취소, 웹훅 서명 검증, 취소 시 비관적 락)
-const section = '01 결제 정합성';
+const section = '결제 정합성';
+const caseId = 'payment-consistency';
 ---
 
 <Slide
   section={section}
+  caseId={caseId}
   kicker="위데이터랩 · ODS · 2026.03 - 2026.05"
   title="PG 승인 후 저장 실패와 취소 응답 유실 대응"
   lead="승인 웹훅과 취소 작업을 DB에 먼저 남겨, 처리가 끊겨도 PG 상태와 다시 대조해 결제를 마무리했습니다."
@@ -45,7 +47,7 @@ const section = '01 결제 정합성';
   </div>
 </Slide>
 
-<Slide section={section} kicker="문제" title="PG 승인과 ODS 저장은 한 트랜잭션으로 묶을 수 없었다">
+<Slide section={section} caseId={caseId} kicker="문제" title="PG 승인과 ODS 저장은 한 트랜잭션으로 묶을 수 없었다">
   <div class="s-boundary">
     <div class="s-boundary-zone is-external">
       <span class="s-zone-label">외부 시스템 · DB 롤백이 닿지 않음</span>
@@ -89,7 +91,7 @@ const section = '01 결제 정합성';
   <p class="s-takeaway"><strong>DB 롤백은 ODS 안만 되돌립니다.</strong> 이미 끝난 PG 승인은 PG에 취소를 따로 요청해야 되돌릴 수 있습니다.</p>
 </Slide>
 
-<Slide section={section} kicker="설계 1 · 승인" title="승인 웹훅을 먼저 커밋해, 처리가 끊겨도 PG 조회부터 다시 시작하게 했다">
+<Slide section={section} caseId={caseId} kicker="설계 1 · 승인" title="승인 웹훅을 먼저 커밋해, 처리가 끊겨도 PG 조회부터 다시 시작하게 했다">
   <ol class="s-steps">
     <li class="s-step">
       <span class="s-step-no">1</span>
@@ -134,7 +136,7 @@ const section = '01 결제 정합성';
   </dl>
 </Slide>
 
-<Slide section={section} kicker="설계 2 · 취소" title="취소 응답이 없으면, 다시 보내기 전에 PG에 먼저 물어봤다">
+<Slide section={section} caseId={caseId} kicker="설계 2 · 취소" title="취소 응답이 없으면, 다시 보내기 전에 PG에 먼저 물어봤다">
   <div class="s-cancel">
     <ol class="s-steps s-steps-compact">
       <li class="s-step">
@@ -178,7 +180,7 @@ const section = '01 결제 정합성';
   </div>
 </Slide>
 
-<Slide section={section} kicker="결과와 검증" title="같은 웹훅은 한 번만 반영되고, 이미 취소된 거래는 다시 취소하지 않는다">
+<Slide section={section} caseId={caseId} kicker="결과와 검증" title="같은 웹훅은 한 번만 반영되고, 이미 취소된 거래는 다시 취소하지 않는다">
   <div class="s-results">
     <div class="s-result-col">
       <p class="s-result-head"><em class="s-badge is-prod">운영 코드</em> 반영된 것</p>
