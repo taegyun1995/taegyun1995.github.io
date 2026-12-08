@@ -103,7 +103,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           {
             title: 'MES와 GoodsFlow 상태를 ODS 공정과 연동',
             rationale: 'MES에 생산 계획을 보내고 받은 상태 업데이트로 공정 단계를 전환하며, GoodsFlow 송장 발급과 배송 추적 결과로 출고, 포장, 배송 단계를 진행하고 단계마다 공정 이력을 남김',
-            details: ['로컬에서는 실제 MES 대신 가짜 클라이언트가 동작하도록 프로필로 분리'],
+            details: ['로컬과 개발 환경에서는 MES를 실제로 호출하지 않고 요청만 로그로 남기도록 프로필로 분리'],
           },
           {
             title: '여러 품목을 배송 한 건으로 묶음',
@@ -111,7 +111,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: '외부 호출 실패와 주소 변경에 대비',
-            rationale: '배송 추적 호출이 타임아웃이나 5xx로 실패하면 1초 → 2초 → 4초 간격으로 최대 3회 재시도(4xx는 다시 보내도 결과가 같아 제외)',
+            rationale: '배송 추적 호출이 타임아웃이나 5xx로 실패하면 1초 → 2초 → 4초 간격으로 최대 3회 재시도',
             details: ['송장 등록 시점에 병의원 배송지를 배송 건에 복사해, 이후 주소가 바뀌어도 이미 나간 배송 건의 주소는 그대로 유지'],
           },
         ],
@@ -173,7 +173,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '기존 복합 인덱스에서 날짜 컬럼을 맨 앞으로 이동',
             rationale: '월 조회는 날짜 범위로 먼저 좁혀야 읽는 행이 적었음',
             details: [
-              '테스트 데이터로 비교하니 TO_CHAR 조건은 테이블 전체를 읽었고, 날짜 범위 조건은 해당 월 범위만 읽어 평균 읽은 행이 4,419,072행에서 120,960행으로 줄었음',
+              '테스트 데이터로 재현해 비교하니 TO_CHAR 조건은 테이블 전체를 읽었고, 날짜 범위 조건은 해당 월 범위만 읽어 평균 읽은 행이 4,419,072행에서 120,960행으로 줄었음',
               '측정소를 앞에 둔 인덱스는 측정소마다 전체 기간을 훑은 뒤 날짜로 걸러내, 같은 월 조회에서 더 많은 행을 읽었음',
             ],
           },
