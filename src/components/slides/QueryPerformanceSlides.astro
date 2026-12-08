@@ -39,8 +39,8 @@ const planLabels = ['TO_CHAR 비교', 'TO_CHAR 비교', '날짜 범위', '날짜
       <em class="s-badge is-prod">운영 DB</em>
     </div>
     <div class="s-metric">
-      <strong>ALL → range</strong>
-      <span>측정 테이블 접근 방식</span>
+      <strong>전체 → 한 달 범위</strong>
+      <span>측정 테이블에서 읽는 범위</span>
       <em class="s-badge is-test">실행계획 재현</em>
     </div>
     <div class="s-metric">
@@ -118,7 +118,7 @@ const planLabels = ['TO_CHAR 비교', 'TO_CHAR 비교', '날짜 범위', '날짜
     <p class="s-result-head"><em class="s-badge is-test">실행계획 재현</em> MariaDB 11.6, 테스트 데이터 4,419,072행 중 한 달 120,960행 조회</p>
     <table class="s-table s-table-compact">
       <thead>
-        <tr><th>날짜 조건</th><th>인덱스</th><th>access_type</th><th>평균 읽은 행</th></tr>
+        <tr><th>날짜 조건</th><th>인덱스</th><th>읽는 범위</th><th>평균 읽은 행</th></tr>
       </thead>
       <tbody>
         {plan?.rows.map((row, index) => (
