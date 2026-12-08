@@ -36,7 +36,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: 'PG 승인과 내부 저장의 트랜잭션 분리',
-            rationale: 'PG 거래와 금액을 대조한 다음 주문과 포인트를 커밋. 저장에 실패하면 승인을 되돌리는 보상 취소를 요청',
+            rationale: 'PG 거래와 금액을 대조한 다음 주문과 포인트를 커밋하고, 저장에 실패하면 승인을 되돌리는 보상 취소를 요청',
             details: ['보상 취소를 포함한 PortOne 호출은 실패하면 2초부터 최대 10초 간격의 지수 백오프로 3회까지 재시도'],
           },
           {
@@ -46,7 +46,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: '취소 응답 유실 복구와 멱등 재시도',
-            rationale: '취소 요청은 PG 호출 전에 저장. 응답이 없으면 PG 거래 상태를 조회해, 이미 취소됐으면 내부 상태만 확정하고 아직 승인 상태인 건만 재시도',
+            rationale: '취소 요청을 PG 호출 전에 저장해 두고, 응답이 없으면 PG 거래 상태를 조회해 이미 취소된 건은 내부 상태를 확정하고 아직 승인 상태인 건은 재시도',
             details: ['PayPal은 멱등 키와 요청 본문까지 저장해 키 유효 기간(3시간) 안에는 같은 값으로 다시 보내고, 기간이 지나면 취소 내역을 조회한 뒤 결정'],
           },
         ],
@@ -72,7 +72,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: '규칙으로 정해지는 결정은 자동, 애매한 결정만 사람에게',
-            rationale: '폴더 구조처럼 규칙으로 정해지는 결정은 근거 규칙과 함께 적용하고, 규칙이 없는 구조 결정만 질문. 파일 이동, 이슈 등록, PR은 사람이 승인',
+            rationale: '폴더 구조처럼 규칙으로 정해지는 결정은 근거 규칙과 함께 적용하고, 규칙이 없는 구조 결정과 파일 이동, 이슈 등록, PR은 사람이 승인',
           },
           {
             title: '경로만 옮기고, 스크립트와 빌드로 확인한 뒤 완료 판정',
@@ -96,13 +96,13 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       '한 병원으로 나가는 여러 장치가 포장 완료 시 품목마다 따로 배송으로 생성됐음',
       '외부 API는 일시적으로 실패할 수 있었고, 송장 주소를 출력할 때마다 병의원 정보에서 다시 조회해 주소가 바뀌면 결과도 달라졌음',
     ],
-    role: 'MES와 GoodsFlow를 연동해 생산 계획 전달, 생산 상태 수신, 송장 발급, 배송 추적 구현. 출고, 포장, 배송 API 개발',
+    role: 'MES와 GoodsFlow를 연동해 생산 계획 전달, 생산 상태 수신, 송장 발급, 배송 추적을 구현하고 출고, 포장, 배송 API 개발',
     decisionGroups: [
       {
         decisions: [
           {
             title: 'MES와 GoodsFlow 상태를 ODS 공정과 연동',
-            rationale: 'ODS가 MES에 생산 계획을 보내고 MES의 상태 업데이트를 받아 공정 단계를 전환. GoodsFlow 송장 발급과 배송 추적 결과로 출고, 포장, 배송 단계를 진행하고 단계마다 공정 이력을 남김',
+            rationale: 'MES에 생산 계획을 보내고 받은 상태 업데이트로 공정 단계를 전환하며, GoodsFlow 송장 발급과 배송 추적 결과로 출고, 포장, 배송 단계를 진행하고 단계마다 공정 이력을 남김',
             details: ['로컬에서는 실제 MES 대신 가짜 클라이언트가 동작하도록 프로필로 분리'],
           },
           {
@@ -111,7 +111,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: '외부 호출 실패와 주소 변경에 대비',
-            rationale: '배송 추적 호출은 타임아웃과 5xx에만 최대 3회, 1초 → 2초 → 4초 간격으로 재시도하고 4xx는 재시도하지 않음',
+            rationale: '배송 추적 호출이 타임아웃이나 5xx로 실패하면 1초 → 2초 → 4초 간격으로 최대 3회 재시도(4xx는 다시 보내도 결과가 같아 제외)',
             details: ['송장 등록 시점에 병의원 배송지를 배송 건에 복사해, 이후 주소가 바뀌어도 이미 나간 배송 건의 주소는 그대로 유지'],
           },
         ],
@@ -188,7 +188,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     summary: 'OpenTelemetry 전환에 합류해 수집 구조를 다시 설계하고, 진행 중 요청의 SQL과 스레드를 진단하는 기능 구현',
     problem: [
       '자체 Agent의 HTTP와 JDBC 계측 코드(약 4,900줄)를 OpenTelemetry로 옮기는 작업이 진행 중이었음',
-      '진행 중에는 요청 건수만 확인 가능. SQL은 요청 종료 후, 스레드 스택은 10분마다 JVM 단위로 확인',
+      '진행 중에는 요청 건수만 보였고, SQL은 요청이 끝나야, 스레드 스택은 10분마다 JVM 단위로만 볼 수 있었음',
       '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건의 요청 규모',
       '완료 이력과 집계는 그대로 두면서 진행 중인 요청의 최신 상태를 운영 화면에 보여줘야 했음',
     ],
@@ -202,8 +202,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             rationale: 'JDBC가 다른 스레드에서 실행되고 스레드 풀도 재사용돼, 부모 Span을 따라가 원래 요청을 찾음',
           },
           {
-            title: '진행 중 요청 목록은 모두 유지하고 상세 수집에만 상한 적용',
-            rationale: '대상 JVM 부담을 줄이려 3초 이상 걸린 요청의 SQL과 스택만 3초마다 기본값 30건까지 수집',
+            title: '대상 JVM 부담을 고려해 상세 수집에 상한 적용',
+            rationale: '3초 이상 걸린 요청의 SQL과 스택을 3초마다 기본값 30건까지 수집하고, 진행 중 요청 목록은 모두 유지',
           },
         ],
       },
