@@ -2,7 +2,7 @@ import { EZIS_APM_ACTIVE_REQUEST_FLOW, EZIS_APM_CASE_ID, EZIS_APM_PERIOD, ODS_FU
 
 export const RESUME = {
   name: '이태균',
-  title: 'Java·Spring 백엔드 개발자',
+  title: '백엔드 개발자',
   experienceLabel: '경력 3년+',
   // 사진 경로 (public 폴더 기준). 비워 두면 사진 칸을 표시하지 않음
   // 지금은 증명사진(3:4). 정사각형 이미지로 바꾸면 photoShape를 'square'로 변경
@@ -239,8 +239,8 @@ export const RESUME = {
       title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
       careerHighlights: [
         {
-          lead: '부하 테스트로 수집 서버의 수신 병목을 찾아 해결',
-          detail: ' · 진행 중 요청의 SQL·스레드를 운영 화면에서 확인',
+          lead: '사내 부하 테스트로 수집 서버의 수신 병목을 찾아 해결',
+          detail: ' · 진행 중 요청의 SQL·스레드 확인',
         },
       ],
       resumeBullets: [

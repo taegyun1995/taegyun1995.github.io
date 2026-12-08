@@ -218,17 +218,13 @@ export const PORTFOLIO = {
           title: '새 공정 모델에 맞춰 기존 데이터 이관',
           detail: '공정별 V2 모델을 만든 뒤 기존 공정 기록을 해당 모델로 옮겼습니다. 운영 데이터는 14단계 이관 스크립트로 옮겼고, 이관 SQL은 다시 실행해도 결과가 같도록 작성했습니다. 이관을 마친 뒤 사용하지 않는 V1 API와 저장 구조를 걷어냈습니다.',
         },
-        {
-          title: '도메인별로 패키지를 나누고 단일 배포 유지',
-          detail: '파일, 병원, 계약처럼 레이어별로 흩어져 있던 코드를 관련 도메인 패키지로 옮겼습니다. 모듈 사이의 의존은 코드 규칙과 리뷰로 점검했습니다.',
-        },
       ],
       evidenceLabel: '결과',
       evidence: [
         '정책이 바뀌면 해당 공정 모델만 고치도록 공정별 규칙을 분리했습니다. 이관 뒤에는 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API를 지웠습니다.',
         '이관 후 스키마가 검증 환경과 일치하는지 확인했고, 공정별 주요 상태 전이는 API 통합 테스트로 확인했습니다.',
       ],
-      keywords: ['Spring Boot', 'JPA', 'Flyway', 'Domain Modeling', 'Modular Monolith'],
+      keywords: ['Spring Boot', 'JPA', 'Flyway', 'Domain Modeling'],
     },
     {
       id: 'domain-migration',

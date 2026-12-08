@@ -43,7 +43,7 @@ const portfolioGroups = [...new Set(portfolioCases.map(({ context }) => context)
   <header class="portfolio-page-header portfolio-document-header page-container">
     <div class="portfolio-document-intro">
       <h1>백엔드 포트폴리오</h1>
-      <p class="portfolio-page-role">{RESUME.name} · {RESUME.title}</p>
+      <p class="portfolio-page-role">{RESUME.title} {RESUME.name}</p>
       <nav class="portfolio-case-index" aria-label="대표 프로젝트 목차">
         {portfolioCases.map((item) => <a href={`#${item.id}`}>{item.navLabel}</a>)}
       </nav>
