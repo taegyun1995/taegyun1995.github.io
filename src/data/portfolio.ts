@@ -404,7 +404,7 @@ export const PORTFOLIO = {
         limitation:
           '표는 테스트 데이터로 한 달을 조회한 실행계획입니다. 7분 40초와 3.4초는 운영 DB에서 측정한 시간입니다. 특정 지역이나 측정소만 조회하면 적합한 인덱스 순서가 달라질 수 있습니다.',
       },
-      keywords: ['MariaDB', 'SQL 실행 계획', '복합 인덱스'],
+      keywords: ['MariaDB', 'SQL 실행계획', '복합 인덱스'],
     },
   ],
   additionalWork: [
