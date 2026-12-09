@@ -1,5 +1,6 @@
 ---
 import Slide from '@/components/slides/Slide.astro';
+import { caseKeywords } from '@/components/slides/case-keywords';
 
 // 교정 공정 3종 전환
 const section = '교정 공정 전환';
@@ -24,7 +25,7 @@ const caseId = 'process-modernization';
     </div>
     <div class="s-card">
       <p class="s-label">기술</p>
-      <p class="s-text">Spring Boot · JPA · Flyway · Domain Modeling</p>
+      <p class="s-text">{caseKeywords(caseId)}</p>
     </div>
   </div>
 

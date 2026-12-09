@@ -118,7 +118,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '관리자가 직접 하던 생산 상태 입력과 송장 발급, 배송 추적을 자동화. 한 병원으로 가는 여러 품목은 배송 한 건으로 나가고, 이미 발급한 송장의 주소는 병의원 정보가 바뀌어도 그대로 유지',
+      outcome: '관리자가 직접 하던 생산 상태 입력과 송장 발급, 배송 추적을 자동화',
     },
   },
   '/portfolio/#process-modernization': {
@@ -187,7 +187,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
     summary: 'OpenTelemetry 전환을 이어받아 수집 구조를 다시 설계하고, 진행 중 요청의 SQL과 스레드를 진단하는 기능 구현',
     problem: [
-      '자체 Agent의 HTTP와 JDBC 계측 코드(약 4,900줄)를 OpenTelemetry로 옮기는 작업이 진행 중이었음',
+      '자체 Agent의 HTTP와 JDBC 계측을 OpenTelemetry로 옮기는 작업이 진행 중이었음',
       '진행 중에는 요청 건수만 보였고, SQL은 요청이 끝나야, 스레드 스택은 10분마다 JVM 단위로만 볼 수 있었음',
       '설계 기준은 JVM 50개가 각각 평균 10 TPS를 처리하는 환경으로, 하루 약 4,300만 건의 요청 규모',
       '완료 이력과 집계는 그대로 두면서 진행 중인 요청의 최신 상태를 운영 화면에 보여줘야 했음',

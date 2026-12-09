@@ -153,7 +153,7 @@ export const RESUME = {
         },
         {
           lead: '분석은 서브 에이전트, 완료는 빌드와 테스트로 판정',
-          detail: '. API와 DB는 유지하고, 기존 패키지 참조 0건과 전체 테스트 통과를 확인',
+          detail: '. API와 DB는 그대로 둔 채 패키지 경로만 옮김',
         },
       ],
       visualization: {

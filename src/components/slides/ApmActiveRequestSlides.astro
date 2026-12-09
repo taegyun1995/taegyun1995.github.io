@@ -1,5 +1,6 @@
 ---
 import Slide from '@/components/slides/Slide.astro';
+import { caseKeywords } from '@/components/slides/case-keywords';
 import { EZIS_APM_ACTIVE_REQUEST_FLOW } from '@/data/portfolio';
 
 // EZIS APM 진행 중 요청 진단. 납품 전 제품이라 수치는 모두 사내 테스트 결과로 표시한다. 고객사 운영 성과처럼 쓰지 않는다
@@ -26,7 +27,7 @@ const stages = EZIS_APM_ACTIVE_REQUEST_FLOW.stages;
     </div>
     <div class="s-card">
       <p class="s-label">기술</p>
-      <p class="s-text">Java · OpenTelemetry Java Agent · OTLP · JDBC · WebSocket</p>
+      <p class="s-text">{caseKeywords(caseId)}</p>
     </div>
   </div>
 

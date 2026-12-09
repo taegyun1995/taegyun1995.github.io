@@ -1,5 +1,6 @@
 ---
 import Slide from '@/components/slides/Slide.astro';
+import { caseKeywords } from '@/components/slides/case-keywords';
 
 // AI 에이전트 스킬로 한 도메인 이전
 const section = '도메인 이전';
@@ -26,7 +27,7 @@ const domains = ['address', 'location', 'file', 'hospital', 'faq', 'holiday', 'i
     </div>
     <div class="s-card">
       <p class="s-label">기술</p>
-      <p class="s-text">Claude Code · Codex · Sub-agent · Modular Monolith · Spring Boot · JPA</p>
+      <p class="s-text">{caseKeywords(caseId)}</p>
     </div>
   </div>
 

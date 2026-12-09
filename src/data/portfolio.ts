@@ -114,7 +114,7 @@ export const PORTFOLIO = {
         '납품 전이며 사내 테스트 서버에서 동작 중입니다. 대상 JVM 10개에 총 1,000 TPS를 15분 동안 걸었습니다. 기존 Queue 수신 방식은 약 31초 만에 Receiver 폐기 49,428건이 쌓여 중단됐습니다. 바꾼 뒤에는 HTTP 요청 90만 건이 모두 정상 응답했고 Receiver와 Queue에서 폐기된 데이터는 0건이었습니다. Receiver가 받은 Span 1,798,146개는 DB에 저장된 ID와 일치했습니다. Agent에서 Receiver까지의 수신 확인은 남은 과제입니다.',
         'Agent와 JDBC를 연결한 통합 테스트에서는 같은 Trace의 요청 2건을 각각 갱신하고 종료해 봤고, 상세 수집을 1건으로 제한해도 진행 중 목록에는 2건이 그대로 남았습니다. 별도 샘플러 테스트에서는 스냅샷 300개가 4 MiB 이하 묶음으로 나뉘어 테스트 exporter에 모두 도착했습니다.',
       ],
-      keywords: ['Java', 'OpenTelemetry Java Agent', 'OTLP', 'JDBC', 'WebSocket'],
+      keywords: ['Java', 'OpenTelemetry Java Agent', 'OTLP', 'WebSocket'],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
     },
     {
@@ -198,7 +198,7 @@ export const PORTFOLIO = {
         '저장 실패 시 보상 취소와 지수 백오프 재시도, 웹훅 서명 검증, 취소 시 비관적 락은 운영 코드에 들어가 있습니다. 승인 웹훅 재처리와 취소 복구는 PG HTTP 스텁을 붙인 통합 테스트로 승인 처리 중단과 취소 응답 유실을 재현해 검증했습니다.',
         '같은 승인 웹훅을 다시 받아도 주문과 포인트는 한 번만 반영됐습니다. PG에서 이미 취소된 거래는 추가로 취소 요청을 보내지 않고 확정되는 것을 확인했습니다.',
       ],
-      keywords: ['Spring Boot', 'PortOne', 'WebClient', 'TransactionTemplate', 'JPA Lock', 'Webhook'],
+      keywords: ['Spring Boot', 'PortOne', 'WebClient', 'JPA'],
     },
     {
       id: 'process-modernization',
@@ -228,7 +228,7 @@ export const PORTFOLIO = {
         '정책이 바뀌면 해당 공정 모델만 고치도록 공정별 규칙을 분리했습니다. 이관 뒤에는 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API를 지웠습니다.',
         '이관 후 스키마가 검증 환경과 일치하는지 확인했고, 공정별 주요 상태 전이는 API 통합 테스트로 확인했습니다.',
       ],
-      keywords: ['Spring Boot', 'JPA', 'Flyway', 'Domain Modeling'],
+      keywords: ['Spring Boot', 'JPA', 'Flyway'],
     },
     {
       id: 'domain-migration',
@@ -268,7 +268,7 @@ export const PORTFOLIO = {
         '스킬을 다듬으며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 옮겼습니다.',
         '옮기면서 테스트도 보강했습니다. file 도메인은 라인 커버리지가 43%에서 89.5%로 올랐고, contract 도메인은 정책 테스트를 10개에서 45개로 늘리면서 관리자 목록 페이징 오류와 제목 길이 검증 누락을 찾아 고쳤습니다.',
       ],
-      keywords: ['Claude Code', 'Codex', 'Sub-agent', 'Modular Monolith', 'Spring Boot', 'JPA'],
+      keywords: ['Claude Code', 'Codex', 'Spring Boot', 'JPA'],
     },
     {
       id: 'external-integrations',
@@ -337,7 +337,7 @@ export const PORTFOLIO = {
         '자동화 뒤에는 관리자가 생산 상태를 입력하거나 송장을 발급하고 배송을 조회하는 일을 손으로 하지 않게 됐습니다.',
         '배송 추적 재시도 동작은 단위 테스트로 검증했습니다.',
       ],
-      keywords: ['MES', 'GoodsFlow', 'WebClient', 'JPA', 'MariaDB'],
+      keywords: ['WebClient', 'JPA', 'MariaDB'],
     },
     {
       id: 'query-performance',
@@ -408,7 +408,7 @@ export const PORTFOLIO = {
         limitation:
           '표는 테스트 데이터로 한 달을 조회한 실행계획입니다. 7분 40초와 3.4초는 운영 DB에서 측정한 시간입니다. 특정 지역이나 측정소만 조회하면 적합한 인덱스 순서가 달라질 수 있습니다.',
       },
-      keywords: ['MariaDB', 'SQL 실행계획', '복합 인덱스'],
+      keywords: ['MariaDB'],
     },
   ],
   additionalWork: [

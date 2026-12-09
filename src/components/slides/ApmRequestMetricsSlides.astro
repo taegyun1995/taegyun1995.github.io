@@ -1,5 +1,6 @@
 ---
 import Slide from '@/components/slides/Slide.astro';
+import { caseKeywords } from '@/components/slides/case-keywords';
 import { PORTFOLIO } from '@/data/portfolio';
 
 // EZIS APM 요청 집계. 납품 전 로컬 회귀 테스트와 격리 환경에서 확인한 결과만 쓴다
@@ -28,7 +29,7 @@ const counts = comparison?.kind === 'request-count-comparison' ? comparison.coun
     </div>
     <div class="s-card">
       <p class="s-label">기술</p>
-      <p class="s-text">Java · OpenTelemetry · OTLP · WebSocket · PostgreSQL</p>
+      <p class="s-text">{caseKeywords(caseId)}</p>
     </div>
   </div>
 

@@ -1,5 +1,6 @@
 ---
 import Slide from '@/components/slides/Slide.astro';
+import { caseKeywords } from '@/components/slides/case-keywords';
 
 // 결제 정합성 사례. 운영 반영과 통합 테스트 검증을 섞지 않는다 (운영: 보상 취소, 웹훅 서명 검증, 취소 시 비관적 락)
 const section = '결제 정합성';
@@ -24,7 +25,7 @@ const caseId = 'payment-consistency';
     </div>
     <div class="s-card">
       <p class="s-label">기술</p>
-      <p class="s-text">Spring Boot · PortOne · WebClient · TransactionTemplate · JPA Lock · Webhook</p>
+      <p class="s-text">{caseKeywords(caseId)}</p>
     </div>
   </div>
 

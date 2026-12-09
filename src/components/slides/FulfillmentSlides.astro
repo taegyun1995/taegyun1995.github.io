@@ -1,5 +1,6 @@
 ---
 import Slide from '@/components/slides/Slide.astro';
+import { caseKeywords } from '@/components/slides/case-keywords';
 
 // MES·GoodsFlow 연동. 서킷브레이커는 로컬 스텁으로 한 실험이라 운영 결과와 섞지 않는다
 const section = '생산·배송 자동화';
@@ -24,7 +25,7 @@ const caseId = 'external-integrations';
     </div>
     <div class="s-card">
       <p class="s-label">기술</p>
-      <p class="s-text">MES · GoodsFlow · WebClient · JPA · MariaDB</p>
+      <p class="s-text">{caseKeywords(caseId)}</p>
     </div>
   </div>
 

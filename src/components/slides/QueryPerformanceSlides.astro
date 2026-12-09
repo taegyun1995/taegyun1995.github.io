@@ -1,5 +1,6 @@
 ---
 import Slide from '@/components/slides/Slide.astro';
+import { caseKeywords } from '@/components/slides/case-keywords';
 import { PORTFOLIO } from '@/data/portfolio';
 
 // 조회 성능 개선. 시간(7분 40초 → 3.4초)은 운영 DB 측정값, 실행계획 표는 테스트 데이터 재현이라 둘을 구분해 쓴다
@@ -28,7 +29,7 @@ const planLabels = ['TO_CHAR 비교', 'TO_CHAR 비교', '날짜 범위', '날짜
     </div>
     <div class="s-card">
       <p class="s-label">기술</p>
-      <p class="s-text">MariaDB · SQL 실행계획 · 복합 인덱스</p>
+      <p class="s-text">{caseKeywords(caseId)}</p>
     </div>
   </div>
 
