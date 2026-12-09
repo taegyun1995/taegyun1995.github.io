@@ -71,8 +71,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             rationale: '엔티티, 이 도메인을 참조하는 코드, 이 도메인이 참조하는 도메인, API, 테스트, 경계 위반, 이동 부작용의 7개 관점을 읽기 전용 에이전트가 하나씩 맡아 분석하고, 결과를 합쳐 이동 계획을 제안',
           },
           {
-            title: '규칙에 있으면 자동 적용, 애매하면 사람에게',
-            rationale: '폴더 구조처럼 이미 정해 둔 것은 근거가 된 규칙을 밝혀 바로 적용하고, 그 밖의 구조 판단과 파일 이동, 이슈 등록, PR은 사람이 승인',
+            title: '규칙에 있는 판단은 자동, 애매한 판단과 실행은 사람이',
+            rationale: '폴더 구조처럼 이미 정해 둔 것은 근거가 된 규칙을 밝혀 바로 적용하고, 규칙에 없는 구조 판단은 사람에게 묻고, 파일 이동과 이슈 등록, PR은 사람이 승인',
           },
           {
             title: '경로만 옮기고, 스크립트와 빌드로 확인한 뒤 완료 판정',
@@ -185,7 +185,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
-    summary: 'OpenTelemetry 전환에 합류해 수집 구조를 다시 설계하고, 진행 중 요청의 SQL과 스레드를 진단하는 기능 구현',
+    summary: 'OpenTelemetry 전환을 이어받아 수집 구조를 다시 설계하고, 진행 중 요청의 SQL과 스레드를 진단하는 기능 구현',
     problem: [
       '자체 Agent의 HTTP와 JDBC 계측 코드(약 4,900줄)를 OpenTelemetry로 옮기는 작업이 진행 중이었음',
       '진행 중에는 요청 건수만 보였고, SQL은 요청이 끝나야, 스레드 스택은 10분마다 JVM 단위로만 볼 수 있었음',

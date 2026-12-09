@@ -120,7 +120,7 @@ const caseId = 'payment-consistency';
 
   <div class="s-grid s-grid-2 s-branches">
     <div class="s-branch">
-      <p><strong>저장이 실패하면</strong> PG에 보상 취소를 요청하고, 지수 백오프로 재시도</p>
+      <p><strong>저장이 실패하면</strong> PG에 보상 취소를 요청하고, 실패한 취소 호출은 지수 백오프로 재시도</p>
       <em class="s-badge is-prod">운영 코드</em>
     </div>
     <div class="s-branch">

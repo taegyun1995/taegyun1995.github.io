@@ -2313,6 +2313,8 @@ html[data-theme='dark'] .astro-code span {
 .fulfillment-map small {
   color: var(--muted);
   font-size: inherit;
+  /* 좁은 칸에서 마지막 한 단어만 다음 줄로 넘어가지 않게 줄 길이를 맞춤 */
+  text-wrap: balance;
 }
 
 .fulfillment-map-core ol {
@@ -4767,15 +4769,20 @@ html[data-theme='dark'] .astro-code span {
     background: white;
   }
 
+  /* 이름표는 한 줄로 두고("데이터 이전 순서"가 꺾이지 않게), 칸 사이를 넓혀 화살표가 테두리에 겹치지 않게 함 */
   .project-visual-steps {
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 6px;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px;
     padding-top: 5px;
+  }
+
+  .project-visual-steps > small {
+    white-space: nowrap;
   }
 
   .project-visual-steps ol {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 16px;
   }
 
   .project-visual-steps li {
@@ -4786,14 +4793,17 @@ html[data-theme='dark'] .astro-code span {
     font-size: 5.5px;
   }
 
+  /* right를 칸 사이 간격의 절반으로 두어 화살표가 간격 한가운데 오게 함 */
   .project-visual-steps li:not(:last-child)::after {
     top: 50%;
     right: -8px;
     bottom: auto;
     left: auto;
     transform: translate(50%, -50%);
+    background: transparent;
     color: #333a43;
-    font-size: 7px;
+    font-size: 10px;
+    line-height: 1;
   }
 
   .resume-cursor-diagram {
