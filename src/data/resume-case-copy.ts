@@ -37,7 +37,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           {
             title: 'PG 승인과 내부 저장의 트랜잭션 분리',
             rationale: 'PG 거래와 금액을 대조한 다음 주문과 포인트를 커밋하고, 저장에 실패하면 승인을 되돌리는 보상 취소를 요청',
-            details: ['보상 취소를 포함한 PortOne 호출은 실패하면 2초부터 최대 10초 간격의 지수 백오프로 3회까지 재시도'],
+            details: ['보상 취소가 실패하면 같은 요청을 바로 다시 보내지 않고 PG 결제 상태를 다시 조회해, 아직 승인 상태일 때만 한 번 더 취소'],
           },
           {
             title: 'EasyPay 승인 웹훅 재처리와 중복 반영 방지',
