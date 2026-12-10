@@ -170,22 +170,22 @@ export const RESUME = {
       printKey: 'experience-0-project-1',
       company: '위데이터랩',
       period: ODS_FULFILLMENT_PERIOD,
-      title: 'MES와 GoodsFlow를 연동해 생산 및 배송 업무 자동화',
+      title: 'MES·GoodsFlow 연동으로 출고부터 배송 완료까지의 공정 구축',
       pdfCore: false,
       careerHighlights: [
         {
-          lead: '생산 상태 반영, 송장 발급, 배송 추적 자동화',
+          lead: '출고부터 배송 완료까지의 공정 구축',
           detail: ' (MES와 GoodsFlow 연동)',
         },
       ],
       resumeBullets: [
         {
-          lead: '관리자가 하던 생산 상태 반영, 송장 발급, 배송 추적을 자동화',
-          detail: '. 생산은 MES, 송장과 배송 추적은 GoodsFlow와 연동',
+          lead: '출고, 포장, 송장, 배송 공정을 만들어 생산 완료부터 배송 완료까지 연결',
+          detail: '. 생산 상태는 MES에서, 배송 상태는 GoodsFlow 웹훅으로 받아 반영',
         },
         {
           lead: '여러 품목을 배송 한 건으로 묶고 송장 주소를 등록 시점 값으로 고정',
-          detail: '. 배송 추적은 타임아웃과 5xx 응답에만 지수 백오프로 최대 3회 재시도',
+          detail: '. 이후 병의원 주소가 바뀌어도 이미 나간 배송 건의 주소는 유지',
         },
       ],
       visualization: {

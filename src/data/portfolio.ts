@@ -1,6 +1,6 @@
 export const EZIS_APM_CASE_ID = 'ezis-apm-active-requests';
 export const EZIS_APM_PERIOD = '2026.01 - 현재';
-export const ODS_FULFILLMENT_PERIOD = '2025.09 - 2025.11';
+export const ODS_FULFILLMENT_PERIOD = '2025.09 - 2026.10';
 
 export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
   kind: 'apm-active-request-flow',
@@ -272,33 +272,33 @@ export const PORTFOLIO = {
     },
     {
       id: 'external-integrations',
-      navLabel: '생산·배송 자동화',
+      navLabel: '생산·배송 연동',
       context: '위데이터랩 · ODS',
       period: ODS_FULFILLMENT_PERIOD,
-      title: 'MES·GoodsFlow 연동으로 생산·배송 수작업 자동화',
+      title: 'MES·GoodsFlow 연동으로 출고부터 배송 완료까지의 공정 구축',
       summary:
-        '생산 상태는 생산 관리 시스템(MES)에서 받고, 송장 발급과 배송 추적은 택배 송장 서비스(GoodsFlow)로 처리하도록 바꿨습니다. 관리자가 손으로 하던 입력과 조회가 없어졌습니다.',
+        '생산 완료 뒤 출고, 포장, 송장, 배송 단계를 ODS 공정으로 만들었습니다. 생산 상태는 생산 관리 시스템(MES)에서 받고, 송장 발급과 배송 상태는 택배 송장 서비스(GoodsFlow)와 연동합니다.',
       problem: [
-        '고객사 관리자가 생산 상태를 직접 입력하고, 송장을 발급한 뒤 배송을 따로 조회하던 구조였습니다.',
+        '생산 완료 뒤 출고, 포장, 송장 발급, 배송 완료까지를 MES, GoodsFlow 상태와 맞춰 ODS 공정으로 처리해야 했습니다.',
         '한 병원으로 나가는 여러 장치가 포장 완료 시 품목마다 따로 배송으로 생성됐습니다. 송장 주소는 출력할 때마다 병의원 정보에서 다시 조회해, 주소가 바뀌면 결과도 달라졌습니다.',
       ],
       role:
-        'MES 연동(생산 계획 전달, 상태 수신)과 GoodsFlow 송장 발급, 배송 추적, 출고·포장·배송 API를 구현했습니다.',
+        'MES 연동(생산 계획 전달, 생산 시작·완료 수신)과 GoodsFlow 출고지·계약·송장 발급 연동, 출고·포장·배송 API와 배송 상태 반영을 구현했습니다.',
       decisionGroups: [
         {
           title: '외부 생산·배송 연동',
           decisions: [
             {
               title: 'MES와 GoodsFlow 상태를 ODS 공정과 연동',
-              detail: 'ODS가 MES에 생산 계획을 보내고, MES의 상태 업데이트를 받아 공정 단계를 전환합니다. GoodsFlow 송장 발급과 배송 추적 결과로 출고, 포장, 배송 단계를 진행하고, 단계마다 빠지던 공정 이력도 남기도록 고쳤습니다. 로컬과 개발 환경에서는 MES를 실제로 호출하지 않고 요청만 로그로 남기도록 프로필로 분리했습니다.',
+              detail: 'ODS가 MES에 생산 계획을 보내고, MES가 보내는 생산 시작과 완료를 받아 공정 단계를 전환합니다. 출고와 포장을 거쳐 GoodsFlow로 송장을 발급하고, GoodsFlow 웹훅으로 받은 배송 상태로 배송 완료까지 진행합니다. 단계마다 빠지던 공정 이력도 남기도록 고쳤습니다. 로컬과 개발 환경에서는 MES를 실제로 호출하지 않고 요청만 로그로 남기도록 프로필로 분리했습니다.',
             },
             {
               title: '여러 품목을 배송 한 건으로 묶음',
               detail: '포장 완료 시 품목마다 배송이 따로 생기던 문제를 고쳐 한 배송으로 묶었습니다. 품목명은 품목별로 두고, 배송에는 "A품목 외 N건" 같은 대표 이름을 저장합니다.',
             },
             {
-              title: '외부 호출 실패와 주소 변경에 대비',
-              detail: '배송 추적 호출은 타임아웃과 5xx에만 최대 3회, 1초 → 2초 → 4초 간격으로 재시도하고 4xx는 재시도하지 않습니다. 송장 등록 시점에는 병의원 배송지를 배송 건에 복사해, 이후 주소가 바뀌어도 이미 나간 배송 건의 주소는 그대로 남습니다.',
+              title: '송장 주소를 등록 시점 값으로 고정',
+              detail: '송장 등록 시점에 병의원 배송지를 배송 건에 복사합니다. 이후 주소가 바뀌어도 이미 나간 배송 건의 주소는 그대로 남습니다.',
             },
           ],
         },
@@ -334,8 +334,8 @@ export const PORTFOLIO = {
       ],
       evidenceLabel: '운영 결과와 검증',
       evidence: [
-        '자동화 뒤에는 관리자가 생산 상태를 입력하거나 송장을 발급하고 배송을 조회하는 일을 손으로 하지 않게 됐습니다.',
-        '배송 추적 재시도 동작은 단위 테스트로 검증했습니다.',
+        'MES 생산 시작·완료 수신, GoodsFlow 송장 발급, 배송 웹훅 반영, 묶음 배송과 송장 주소 고정은 운영 코드에 들어가 있습니다.',
+        '서킷브레이커는 로컬 HTTP 스텁 실험과 모듈 테스트로 검증했습니다.',
       ],
       keywords: ['WebClient', 'JPA', 'MariaDB'],
     },

@@ -1,18 +1,19 @@
 ---
 import Slide from '@/components/slides/Slide.astro';
 import { caseKeywords } from '@/components/slides/case-keywords';
+import { ODS_FULFILLMENT_PERIOD } from '@/data/portfolio';
 
 // MES·GoodsFlow 연동. 서킷브레이커는 로컬 스텁으로 한 실험이라 운영 결과와 섞지 않는다
-const section = '생산·배송 자동화';
+const section = '생산·배송 연동';
 const caseId = 'external-integrations';
 ---
 
 <Slide
   section={section}
   caseId={caseId}
-  kicker="위데이터랩 · ODS · 2025.09 - 2025.11"
-  title="MES·GoodsFlow 연동으로 생산·배송 수작업 자동화"
-  lead="생산 상태는 생산 관리 시스템(MES)에서 받고, 송장 발급과 배송 추적은 택배 송장 서비스(GoodsFlow)로 처리하도록 바꿨습니다."
+  kicker={`위데이터랩 · ODS · ${ODS_FULFILLMENT_PERIOD}`}
+  title="MES·GoodsFlow 연동으로 출고부터 배송 완료까지의 공정 구축"
+  lead="생산 완료 뒤 출고, 포장, 송장, 배송 단계를 ODS 공정으로 만들었습니다. 생산 상태는 생산 관리 시스템(MES)에서 받고, 송장 발급과 배송 상태는 택배 송장 서비스(GoodsFlow)와 연동합니다."
 >
   <div class="s-grid s-grid-3">
     <div class="s-card">
@@ -21,7 +22,7 @@ const caseId = 'external-integrations';
     </div>
     <div class="s-card">
       <p class="s-label">맡은 일</p>
-      <p class="s-text">MES 연동(생산 계획 전달, 상태 수신), GoodsFlow 송장 발급과 배송 추적, 출고·포장·배송 API</p>
+      <p class="s-text">MES 연동(생산 계획 전달, 생산 시작·완료 수신), GoodsFlow 출고지·계약·송장 발급 연동, 출고·포장·배송 API와 배송 상태 반영</p>
     </div>
     <div class="s-card">
       <p class="s-label">기술</p>
@@ -31,8 +32,8 @@ const caseId = 'external-integrations';
 
   <div class="s-metrics">
     <div class="s-metric">
-      <strong>수작업 제거</strong>
-      <span>생산 상태 입력, 송장 발급, 배송 조회를 관리자가 손으로 하지 않음</span>
+      <strong>4단계 공정</strong>
+      <span>생산 완료 뒤 출고, 포장, 송장, 배송을 ODS 공정으로 구축</span>
       <em class="s-badge is-prod">운영</em>
     </div>
     <div class="s-metric">
@@ -47,7 +48,7 @@ const caseId = 'external-integrations';
   </div>
 </Slide>
 
-<Slide section={section} caseId={caseId} kicker="문제와 흐름" title="관리자가 생산 상태를 입력하고, 송장 발급과 배송 조회를 따로 했다">
+<Slide section={section} caseId={caseId} kicker="문제와 흐름" title="생산 완료 뒤 출고부터 배송 완료까지를 ODS 공정으로 이어야 했다">
   <div class="s-flow s-flow-wide">
     <div class="s-node">
       <small>ODS 생산계획</small>
@@ -72,8 +73,8 @@ const caseId = 'external-integrations';
 
   <div class="s-grid s-grid-3">
     <div class="s-card">
-      <p class="s-card-title">손으로 하던 일</p>
-      <p class="s-text">고객사 관리자가 생산 상태를 직접 입력하고, 송장을 발급한 뒤 배송을 따로 조회했습니다.</p>
+      <p class="s-card-title">이어야 할 단계</p>
+      <p class="s-text">생산 완료 뒤 출고, 포장, 송장 발급, 배송 완료까지를 MES, GoodsFlow 상태와 맞춰 ODS 공정으로 처리해야 했습니다.</p>
     </div>
     <div class="s-card">
       <p class="s-card-title">품목마다 따로 배송</p>
@@ -90,21 +91,20 @@ const caseId = 'external-integrations';
   <div class="s-grid s-grid-3">
     <div class="s-card">
       <p class="s-card-title">외부 상태로 공정 전환</p>
-      <p class="s-text">ODS가 MES에 생산 계획을 보내고, MES의 상태 업데이트를 받아 공정 단계를 전환합니다. GoodsFlow 송장 발급과 배송 추적 결과로 출고, 포장, 배송 단계를 진행하고, 단계마다 빠지던 공정 이력도 남기도록 고쳤습니다.</p>
+      <p class="s-text">ODS가 MES에 생산 계획을 보내고, MES가 보내는 생산 시작과 완료를 받아 공정 단계를 전환합니다. 출고와 포장을 거쳐 GoodsFlow로 송장을 발급하고, GoodsFlow 웹훅으로 받은 배송 상태로 배송 완료까지 진행합니다. 단계마다 빠지던 공정 이력도 남기도록 고쳤습니다.</p>
     </div>
     <div class="s-card">
       <p class="s-card-title">여러 품목을 배송 한 건으로</p>
       <p class="s-text">포장 완료 시 품목마다 생기던 배송을 한 배송으로 묶었습니다. 품목명은 품목별로 두고, 배송에는 "A품목 외 N건" 같은 대표 이름을 저장합니다.</p>
     </div>
     <div class="s-card">
-      <p class="s-card-title">실패와 주소 변경에 대비</p>
+      <p class="s-card-title">송장 주소는 등록 시점 값으로</p>
       <p class="s-text">송장 등록 시점에 병의원 배송지를 배송 건에 복사해, 이후 주소가 바뀌어도 이미 나간 배송 건의 주소는 그대로 남습니다.</p>
     </div>
   </div>
 
   <dl class="s-why">
-    <div><dt>재시도</dt><dd>배송 추적 호출은 타임아웃과 5xx에만 최대 3회, 1초 → 2초 → 4초 간격</dd></div>
-    <div><dt>재시도하지 않음</dt><dd>4xx 응답</dd></div>
+    <div><dt>배송 상태</dt><dd>GoodsFlow 웹훅으로 받아 배송 완료 시 공정 단계와 이력 갱신</dd></div>
     <div><dt>로컬과 개발 환경</dt><dd>MES를 실제로 호출하지 않고 요청만 로그로 남기도록 프로필로 분리</dd></div>
   </dl>
 </Slide>
@@ -134,13 +134,14 @@ const caseId = 'external-integrations';
   </div>
 </Slide>
 
-<Slide section={section} caseId={caseId} kicker="결과와 검증" title="생산 상태 입력, 송장 발급, 배송 조회를 손으로 하지 않게 됐다">
+<Slide section={section} caseId={caseId} kicker="결과와 검증" title="생산 계획 전달부터 배송 완료까지 ODS 공정에서 이어서 처리한다">
   <div class="s-results">
     <div class="s-result-col">
-      <p class="s-result-head"><em class="s-badge is-prod">운영</em> 바뀐 업무</p>
+      <p class="s-result-head"><em class="s-badge is-prod">운영</em> 이어진 흐름</p>
       <ul class="s-list">
-        <li>생산 상태는 MES에서 받음</li>
-        <li>송장 발급과 배송 추적은 GoodsFlow로</li>
+        <li>생산 시작과 완료는 MES에서 받아 공정 전환</li>
+        <li>송장은 관리자 화면에서 GoodsFlow로 발급</li>
+        <li>배송 상태는 GoodsFlow 웹훅으로 받아 배송 완료 처리</li>
       </ul>
     </div>
     <div class="s-result-col">
@@ -150,8 +151,8 @@ const caseId = 'external-integrations';
           <tr><th>확인한 것</th><th>근거</th></tr>
         </thead>
         <tbody>
-          <tr><td>관리자 수작업</td><td>운영 결과: 입력, 발급, 조회를 손으로 하지 않음</td></tr>
-          <tr><td>배송 추적 재시도</td><td>단위 테스트</td></tr>
+          <tr><td>MES·GoodsFlow 연동과 공정 전환</td><td>운영 코드 반영</td></tr>
+          <tr><td>묶음 배송과 송장 주소 고정</td><td>운영 코드 반영</td></tr>
           <tr><td>서킷브레이커 차단과 복구</td><td>로컬 HTTP 스텁 실험, 모듈 테스트</td></tr>
         </tbody>
       </table>
