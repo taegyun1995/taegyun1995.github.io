@@ -11,7 +11,7 @@ export const RESUME = {
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
   photoInPdf: true as boolean,
   introduction:
-    '외부 시스템과 주고받는 데이터가 어긋나거나 버려지지 않게 하는 일을 주로 해 왔습니다. 주문 저장이 실패하면 PG 승인을 취소하게 했고, 사내 부하 테스트에서는 수집 서버의 데이터 폐기를 0건으로 낮췄습니다. 지오아이티에서는 약\u00a07분\u00a040초 걸리던 월 조회 쿼리를 3.4초로 줄였습니다.',
+    'Java와 Spring으로 주문·결제 시스템과 APM을 개발해 왔습니다. PG 승인 웹훅을 처리할 때 결제 행을 잠그고 상태를 다시 확인해 주문과 포인트가 한 번만 반영되도록 했습니다. APM 상세 수집량에 상한을 두고 운영 DB 조회의 병목을 개선했습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -76,18 +76,18 @@ export const RESUME = {
   ],
   strengths: [
     {
-      title: '데이터 정합성',
-      description: '승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영됩니다. 취소 응답이 오지 않으면 PG의 거래 상태부터 확인하도록 구현했습니다.',
-      detail: 'PortOne · 결제 웹훅 · 재처리',
+      title: '정합성·동시성',
+      description: 'EasyPay 승인 웹훅 처리 시 결제 행을 잠근 뒤 상태를 확인했습니다. PG 스텁 통합 테스트에서 같은 웹훅을 다시 보내도 주문과 포인트가 한 번만 반영됐습니다.',
+      detail: 'PortOne · 결제 웹훅 · 비관적 락',
     },
     {
-      title: '운영 진단',
-      description: '운영 화면에서 진행 중인 요청의 SQL과 스레드를 볼 수 있게 했습니다. 사내 부하 테스트에서 수집 서버의 수신 병목을 찾아 고쳤고, 1,000 TPS로 15분 동안 버려진 데이터가 없었습니다.',
-      detail: 'OpenTelemetry Java Agent · OTLP',
+      title: '처리율 제한',
+      description: 'APM 상세 수집은 3초마다 기본 30건까지 수행하고, 앞선 전송이 끝나지 않았으면 해당 주기를 건너뛰도록 했습니다.',
+      detail: 'OpenTelemetry Java Agent · 샘플링',
     },
     {
-      title: '쿼리 성능',
-      description: '날짜를 문자열로 바꿔 비교하던 월 조회 쿼리에서 전체 스캔을 찾았습니다. 날짜 범위 조건과 복합 인덱스 순서를 바꿔 운영 조회 시간을 약 7분 40초에서 3.4초로 줄였습니다.',
+      title: '성능 개선',
+      description: '날짜 조건과 복합 인덱스의 컬럼 순서를 바꿔 운영 DB의 월 조회를 약 7분 40초에서 3.4초로 줄였습니다.',
       detail: 'MariaDB 실행계획 · 복합 인덱스',
     },
   ],
@@ -96,26 +96,26 @@ export const RESUME = {
       printKey: 'experience-0-project-0',
       company: '위데이터랩',
       period: '2026.03 - 2026.05',
-      title: 'PG 승인 후 저장 실패와 취소 응답 유실 대응',
+      title: '주문 접수 실패 후 결제 취소와 정상 주문 유지',
       careerHighlights: [
         {
-          lead: '주문 저장 실패 시 PG 승인 보상 취소',
-          detail: ' (PortOne으로 EasyPay와 PayPal 연동)',
+          lead: '주문이 접수되지 않고 결제만 승인된 거래에 취소 요청',
+          detail: ' · 재처리로 접수된 주문의 결제 유지 검증',
         },
       ],
       resumeBullets: [
         {
-          lead: '주문 저장이 실패하면 PG 승인을 보상 취소',
-          detail: '하고, 취소가 실패하면 PG 상태를 다시 조회해 승인 상태일 때만 재요청. 웹훅 서명 검증과 취소 시 비관적 락도 운영에 반영',
+          lead: '주문 접수 실패 시 결제 승인 취소 요청을 운영에 반영',
+          detail: '. 취소 요청이 실패하면 결제사 상태를 확인해 아직 승인 상태인 건만 재요청',
         },
         {
-          lead: '같은 승인 웹훅이 다시 와도 주문과 포인트는 한 번만 반영',
-          detail: '. 웹훅 재처리와 취소 응답 유실 복구는 PG 스텁 통합 테스트로 검증',
+          lead: '주문 재처리와 결제 취소가 겹치는 상황을 후속 통합 테스트로 검증',
+          detail: '. 주문 접수가 먼저 완료된 건은 취소 요청 0회·포인트 적립 1건, 결제 취소가 먼저 진행된 건은 적립 0건 확인',
         },
       ],
       visualization: {
         kind: 'payment-flow',
-        caption: '승인 처리 중단과 취소 응답 유실의 복구 흐름',
+        caption: '후속 개발에서 검증한 승인·취소 복구 흐름',
         transactionBoundary: 'PayPal 취소는 작업 저장 → 트랜잭션 밖에서 PG 호출 → 확인된 결과를 DB에 반영',
         scenarios: [
           {
@@ -142,8 +142,8 @@ export const RESUME = {
       title: 'AI 에이전트 스킬로 12개 도메인 Modular Monolith 전환',
       careerHighlights: [
         {
-          lead: 'AI 에이전트 스킬로 12개 도메인 구조 전환',
-          detail: ' (서브 에이전트가 분석하고 사람이 승인)',
+          lead: '12개 도메인을 Modular Monolith로 이전',
+          detail: ' · 의존성 분석에 쓸 AI 에이전트 스킬 제작',
         },
       ],
       resumeBullets: [
@@ -152,8 +152,8 @@ export const RESUME = {
           detail: '. 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 완료',
         },
         {
-          lead: '분석은 서브 에이전트, 완료는 빌드와 테스트로 판정',
-          detail: '. API와 DB는 그대로 둔 채 패키지 경로만 옮김',
+          lead: '서브 에이전트로 의존성과 이동 영향 분석',
+          detail: '. 이동 계획을 검토한 뒤 패키지 경로와 import를 바꾸고 전체 빌드와 테스트로 검증',
         },
       ],
       visualization: {
@@ -174,8 +174,8 @@ export const RESUME = {
       pdfCore: false,
       careerHighlights: [
         {
-          lead: '출고부터 배송 완료까지의 공정 구축',
-          detail: ' (MES와 GoodsFlow 연동)',
+          lead: '생산 완료부터 출고·포장·배송까지 공정 연결',
+          detail: ' · MES·GoodsFlow 연동',
         },
       ],
       resumeBullets: [
@@ -208,8 +208,8 @@ export const RESUME = {
       pdfCore: false,
       careerHighlights: [
         {
-          lead: '교정 공정 3종의 접수와 보증 규칙을 공정별 모델로 분리',
-          detail: '해 기본 공정의 조건 분기 제거',
+          lead: '추가 교정 공정 3종의 접수·보증 규칙 분리',
+          detail: ' · 공정별 모델 설계 및 운영 데이터 이관',
         },
       ],
       resumeBullets: [
@@ -239,18 +239,18 @@ export const RESUME = {
       title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
       careerHighlights: [
         {
-          lead: '사내 부하 테스트로 수집 서버의 수신 병목 해결',
-          detail: ', 진행 중 요청의 SQL과 스레드 조회 구현',
+          lead: 'APM 진행 중 요청 진단 구현 및 수신 병목 개선',
+          detail: ' · 사내 부하 테스트 1,000 TPS로 15분간 폐기 0건',
         },
       ],
       resumeBullets: [
         {
-          lead: '사내 부하 테스트에서 찾은 수집 서버의 수신 병목 개선',
-          detail: '. 1,000 TPS에서 개선 전 31초 만에 4.9만 건 폐기, 개선 후 15분간 폐기 0건',
+          lead: 'Queue 수신을 주기적 폴링에서 연결별 대기로 변경',
+          detail: '. 1,000 TPS 사내 시험에서 기존 Receiver는 31초 만에 4.9만 건 폐기. 개선 후 15분간 Receiver와 Queue 폐기 0건',
         },
         {
-          lead: '3초 이상 걸린 요청의 SQL과 스레드 상세를 3초마다 수집',
-          detail: '. OpenTelemetry 전환을 이어받아 Agent 확장과 조회 API를 구현',
+          lead: '진행 중 요청의 SQL과 스레드 상세 조회 구현',
+          detail: '. OpenTelemetry Agent를 확장해 3초 이상 진행 중인 요청을 3초마다 샘플링(기본 상한 30건)',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
@@ -263,14 +263,14 @@ export const RESUME = {
       title: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
       careerHighlights: [
         {
-          lead: '해양 대기질 월 조회 쿼리 약 7분 40초 → 3.4초',
-          detail: ' (날짜 조건과 인덱스 순서 조정)',
+          lead: '해양 대기질 월 조회 약 7분 40초 → 3.4초',
+          detail: ' · 운영 DB 실측',
         },
       ],
       resumeBullets: [
         {
-          lead: '월 조회의 조인 쿼리에서 측정 테이블 Full Table Scan 발견',
-          detail: '. 실행계획과 WHERE 절을 대조해 날짜 컬럼을 TO_CHAR로 감싼 조건이 원인임을 확인',
+          lead: '월 조회의 실행계획에서 측정 테이블 전체 스캔 확인',
+          detail: '. 날짜 컬럼을 TO_CHAR로 변환한 뒤 비교해 복합 인덱스의 날짜 범위를 활용하지 못했음',
         },
         {
           lead: '연월 문자열 비교를 날짜 범위 조건으로 변경',
