@@ -25,7 +25,7 @@ interface ResumeCaseCopy {
 
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   '/portfolio/#payment-consistency': {
-    summary: 'EasyPay·PayPal의 승인과 취소를 연동하고, 같은 결제의 웹훅이 겹쳐도 주문과 포인트가 한 번만 반영되도록 구현',
+    summary: 'PG 거래 확인은 DB 트랜잭션 밖에서 끝내고, 승인과 취소가 갱신하는 결제 행에서 동시 요청을 제어',
     problem: [
       '같은 결제에 승인 요청이 겹치면 주문과 포인트가 두 번 반영될 수 있었고, 취소 요청도 같은 결제 상태를 갱신했음',
       '결제 상태·주문·포인트는 함께 확정해야 했고, 외부 PG 승인은 DB 롤백으로 되돌릴 수 없었음',
@@ -52,11 +52,11 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: 'EasyPay·PayPal 연동, 중복 반영 방지, 보상 취소를 운영에 반영. 후속 PG 스텁 통합 테스트에서 동시 요청은 주문 완료·적립 1건, 주문이 먼저 접수된 경우 취소 요청 0회, 취소가 먼저 진행된 경우 적립 0건을 확인',
+      outcome: 'EasyPay·PayPal 연동, 중복 반영 방지, 보상 취소를 운영에 반영. 후속 PG 스텁 통합 테스트에서 동시 요청 시 주문 완료·적립 1건, 주문 확정이 앞서면 취소 요청 0회, 결제 취소가 앞서면 적립 0건 확인',
     },
   },
   '/portfolio/#domain-migration': {
-    summary: '12개 도메인의 코드를 도메인별 패키지로 모음. API URL과 DB 구조를 유지하고, 참조 검사와 전체 빌드·테스트가 통과할 때마다 이전을 완료',
+    summary: 'API URL과 DB 구조를 유지하기 위해 코드 이동 범위를 패키지 경로와 import로 제한',
     problem: [
       'api와 domain 패키지에 흩어진 코드를 도메인별 패키지로 옮겨야 했는데, 도메인마다 엔티티 관계와 외부 의존, 테스트 범위가 달랐음',
       '같은 구조 문제를 도메인마다 다르게 판단하면 옮긴 도메인끼리 구조가 어긋날 수 있었음',
@@ -77,7 +77,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '기존 패키지 참조 검사와 빌드·테스트로 검증',
             rationale: '경로와 import를 바꿔도 API URL, 로직, DB 구조가 유지되도록 범위를 정함. 이전 경로와 패키지 참조가 0건인지 확인한 뒤 REST Docs를 포함한 전체 빌드와 테스트를 실행',
             details: [
-              '옮긴 도메인마다 테스트를 보강해 file 도메인은 라인 커버리지 43% → 89.5%',
+              '스킬을 만들며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 하루에 완료한 도메인도 있었음',
               '공유 보안 설정의 인증 예외 경로를 지웠다가 다른 도메인 테스트 컨트롤러 7개가 인증을 요구하게 된 뒤, 공유 설정도 소유 확인 대상으로 규칙에 추가',
             ],
           },
@@ -85,11 +85,11 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '12개 도메인을 같은 규칙으로 이전. 스킬을 다듬으며 옮긴 첫 도메인은 4일이 걸렸고, 후속 도메인 중에는 하루 만에 완료한 사례도 있었음',
+      outcome: '이전한 12개 도메인에서 기존 패키지 참조 0건을 확인하고 전체 빌드·테스트를 통과. 테스트를 보강한 file 도메인의 라인 커버리지 43% → 89.5%',
     },
   },
   '/portfolio/#external-integrations': {
-    summary: '생산 관리 시스템(MES)과 택배 송장 서비스(GoodsFlow)를 연동해, 생산 완료부터 배송 완료까지 이어지는 출고, 포장, 송장, 배송 공정을 구축',
+    summary: '생산 관리 시스템(MES)의 생산 상태와 택배 송장 서비스(GoodsFlow)의 배송 상태를 ODS의 공정 이력으로 연결',
     problem: [
       '생산 완료 뒤 출고, 포장, 송장 발급, 배송 완료까지를 MES, GoodsFlow 상태와 맞춰 ODS 공정으로 처리해야 했음',
       '한 병원으로 나가는 여러 장치가 포장 완료 시 품목마다 따로 배송으로 생성됐음',
@@ -116,11 +116,11 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '생산 시작·완료, 송장 발급, 배송 상태를 ODS 공정에 반영. 포장한 여러 품목은 한 건으로 배송하고, 병의원 주소를 바꾼 뒤에도 발급된 송장에는 등록 시점 주소를 사용',
+      outcome: '포장한 여러 품목을 배송 한 건으로 묶고, 발급된 송장의 주소는 등록 시점 값으로 보존. 생산 시작·완료부터 송장 발급과 배송 이력까지 ODS 공정에서 처리',
     },
   },
   '/portfolio/#process-modernization': {
-    summary: '기본 공정에 섞여 있던 추가 교정 공정 3종의 접수와 보증 규칙을 공정별 모델로 분리하고 기존 데이터를 이관',
+    summary: '기존 공정 기록과 V1 API를 지원하는 동안 공정별 V2 모델을 도입하고 운영 데이터를 이관',
     problem: [
       '접수 조건, 보증 횟수, 상태 흐름이 공정마다 달라 정책이 바뀔 때마다 기본 공정에 모인 분기를 수정해야 했음',
       '공정별 모델로 전환하는 동안 기존 운영 데이터와 V1 API를 함께 지원해야 했음',
@@ -143,7 +143,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '정책이 바뀌어도 해당 공정 모델만 고치면 되도록 구조를 나눴고, 쓰지 않게 된 V1 테이블 11개와 엔티티 18개, 관련 API까지 정리',
+      outcome: '접수·보증 정책이 바뀌면 해당 공정 모델에서 수정할 수 있도록 분리. 운영 데이터 이관 후 미사용 V1 테이블 11개와 엔티티 18개, 관련 API 정리',
     },
   },
   '/portfolio/#query-performance': {
@@ -168,7 +168,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
             title: '기존 복합 인덱스에서 날짜 컬럼을 맨 앞으로 이동',
             rationale: '월 조회는 날짜 범위로 먼저 좁혀야 읽는 행이 적었음',
             details: [
-              '테스트 데이터로 재현해 비교하니 TO_CHAR 조건은 테이블 전체를 읽었고, 날짜 범위 조건은 해당 월 범위만 읽어 평균 읽은 행이 4,419,072행에서 120,960행으로 줄었음',
+              '재현 시험에서 TO_CHAR 조건은 테이블 전체를 읽었고, 날짜 조건과 날짜 선두 인덱스를 함께 적용한 쿼리는 해당 월 범위만 읽음',
               '측정소를 앞에 둔 인덱스는 측정소마다 전체 기간을 훑은 뒤 날짜로 걸러내, 같은 월 조회에서 더 많은 행을 읽었음',
             ],
           },
@@ -176,7 +176,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '운영 DB의 월 조회 쿼리 실행 시간 459,532ms(약 7분 40초) → 3.4초',
+      outcome: '운영 DB 월 조회 약 7분 40초 → 3.4초. 재현 시험의 평균 읽은 행 4,419,072 → 120,960',
     },
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
@@ -217,7 +217,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '사내 부하 테스트(JVM 10개, 총 1,000 TPS)에서 개선 전에는 Receiver가 31초 만에 4.9만 건을 폐기하며 시험이 중단됐고, 개선 후에는 15분 동안 Receiver와 Queue 모두 폐기 0건',
+      outcome: '사내 부하 테스트(JVM 10개, 총 1,000 TPS)에서 개선 후 15분간 Receiver·Queue 폐기 0건. 기존 방식은 약 31초 만에 Receiver 폐기 49,428건으로 중단',
     },
   },
 };
