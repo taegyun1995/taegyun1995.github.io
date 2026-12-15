@@ -22,7 +22,7 @@ const hasRetrospectives = posts.some((post) => post.data.category === RETROSPECT
 const navigation: { href: string; label: string; external?: boolean }[] = [
   { href: '/', label: '홈' },
   { href: '/resume/', label: '이력서' },
-  { href: '/portfolio/', label: '포트폴리오' },
+  ...(path === '/resume/' ? [] : [{ href: '/portfolio/', label: '포트폴리오' }]),
   hasTechnicalPosts
     ? { href: '/posts/', label: '기술 블로그' }
     : { href: SITE.blog, label: '기술 블로그', external: true },

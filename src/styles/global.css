@@ -6218,10 +6218,6 @@ html[data-theme='dark'] .astro-code span {
     break-inside: avoid;
   }
 
-  .resume-print-experience .resume-entry-projects a > svg {
-    display: none;
-  }
-
   html[data-print-layout='detailed'] .resume-print-heading {
     display: none !important;
   }

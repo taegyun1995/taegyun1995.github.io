@@ -1,6 +1,4 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
-
 import type { RESUME } from '@/data/resume';
 
 type Project = (typeof RESUME.projects)[number] | (typeof RESUME.personalProjects)[number];
@@ -15,11 +13,7 @@ const { project, heading: Heading = 'h4' } = Astro.props;
 
 <article class="resume-project-summary" data-print-key={project.printKey}>
   <header>
-    <Heading>
-      <a href={project.href} data-portfolio-link={new URL(project.href, Astro.site).href}>
-        {project.title} <ArrowUpRight size={13} aria-hidden="true" />
-      </a>
-    </Heading>
+    <Heading>{project.title}</Heading>
     <p>{project.period}{'role' in project && ` · ${project.role}`}</p>
   </header>
   {'resumeBullets' in project ? (
@@ -53,17 +47,6 @@ const { project, heading: Heading = 'h4' } = Astro.props;
     font-size: 15px;
     font-weight: 700;
     line-height: 1.5;
-  }
-
-  a:hover {
-    color: var(--accent);
-    text-decoration: underline;
-  }
-
-  a :global(svg) {
-    display: inline-block;
-    vertical-align: -1px;
-    color: var(--accent);
   }
 
   header p {
@@ -117,8 +100,7 @@ const { project, heading: Heading = 'h4' } = Astro.props;
       font-size: 13px;
     }
 
-    header p,
-    a :global(svg) {
+    header p {
       display: none;
     }
 
