@@ -105,12 +105,12 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: 'PortOne으로 EasyPay·PayPal 승인·취소 연동',
-          detail: '. 승인 금액 대조와 PayPal 웹훅 서명 검증',
+          lead: '후속 동시 요청 테스트에서 포인트 적립 1건 확인',
+          detail: '. 결제 행을 잠근 뒤 상태를 다시 읽고, 결제·주문·포인트를 함께 커밋',
         },
         {
-          lead: '결제 행에 비관적 락을 걸고 완료 상태를 재확인',
-          detail: '. 결제·주문·포인트는 함께 커밋하고 저장 실패 시 승인 취소 요청. 후속 동시 요청 테스트에서 적립 1건 확인',
+          lead: 'PortOne으로 EasyPay·PayPal 승인·취소 연동',
+          detail: '. 승인 금액 대조, PayPal 웹훅 서명 검증, 저장 실패 시 보상 취소',
         },
       ],
       visualization: {
@@ -148,12 +148,12 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '레이어에 흩어진 12개 도메인의 코드를 도메인별 패키지로 이전',
-          detail: '. API URL과 DB 구조를 유지하고, 옮기기 전 경로와 패키지 참조가 0건인지 확인한 뒤 전체 빌드와 테스트로 검증',
+          lead: '12개 도메인을 이전하고 기존 패키지 참조 0건 확인',
+          detail: '. API URL과 DB 구조를 유지하면서 전체 빌드·테스트로 검증',
         },
         {
-          lead: '의존성 분석을 AI 에이전트 스킬로 만들어 이전마다 반복 적용',
-          detail: '. 참조 관계를 검토해 이동을 승인하고, 테스트를 보강해 file 도메인의 라인 커버리지를 43%에서 89.5%로 높임',
+          lead: 'file 도메인의 라인 커버리지 43% → 89.5%',
+          detail: '. AI 에이전트 스킬로 도메인 의존성을 분석하고, 코드 이전 과정에서 테스트를 보강',
         },
       ],
       visualization: {
@@ -180,12 +180,12 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '출고, 포장, 송장, 배송 공정을 만들어 생산 완료부터 배송 완료까지 연결',
-          detail: '. 생산 상태는 MES에서, 배송 상태는 GoodsFlow 웹훅으로 받아 반영',
-        },
-        {
           lead: '여러 품목을 배송 한 건으로 묶고 송장 주소를 등록 시점 값으로 고정',
           detail: '. 이후 병의원 주소가 바뀌어도 이미 나간 배송 건의 주소는 유지',
+        },
+        {
+          lead: '생산 완료부터 배송 완료까지 ODS에서 처리',
+          detail: '. 생산 상태는 MES에서, 배송 상태는 GoodsFlow 웹훅으로 받아 반영',
         },
       ],
       visualization: {
@@ -214,12 +214,12 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '기본 공정의 조건 분기를 공정별 V2 모델로 이전',
-          detail: '. 접수 조건, 보증 횟수, 상태 흐름을 각 공정의 API와 모델에서 관리',
+          lead: '이관 후 미사용 V1 테이블 11개와 엔티티 18개 정리',
+          detail: '. 재실행해도 결과가 같은 14단계 SQL로 운영 데이터를 옮긴 뒤 관련 API도 제거',
         },
         {
-          lead: '재실행해도 결과가 같은 14단계 SQL로 운영 데이터 이관',
-          detail: '. 이관 뒤 미사용 테이블 11개, 엔티티 18개와 관련 API 제거',
+          lead: '추가 교정 공정 3종의 규칙을 공정별 모델로 분리',
+          detail: '. 접수 조건, 보증 횟수, 상태 흐름을 각 공정의 API와 모델에서 관리',
         },
       ],
       visualization: {
@@ -245,8 +245,8 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: 'Queue 수신을 주기적 폴링에서 연결별 대기로 변경',
-          detail: '. 1,000 TPS 사내 시험에서 Receiver·Queue는 개선 후 15분간 폐기 0건',
+          lead: '1,000 TPS 사내 시험에서 15분간 Receiver·Queue 폐기 0건',
+          detail: '. Queue 수신을 2ms 폴링에서 연결별 대기로 변경',
         },
         {
           lead: '진행 중 요청의 SQL과 스레드 상세 조회 구현',
@@ -269,12 +269,12 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '월 조회의 실행계획에서 측정 테이블 전체 스캔 확인',
-          detail: '. 날짜 컬럼을 TO_CHAR로 변환한 뒤 비교해 복합 인덱스의 날짜 범위를 활용하지 못했음',
+          lead: '재현 시험에서 평균 읽은 행 4,419,072 → 120,960',
+          detail: '. 날짜 범위 조건을 적용하고 복합 인덱스의 선두 컬럼을 날짜로 변경',
         },
         {
-          lead: '연월 문자열 비교를 날짜 범위 조건으로 변경',
-          detail: '하고, 복합 인덱스의 선두 컬럼을 날짜로 변경. 재현 시험의 평균 읽은 행 4,419,072 → 120,960',
+          lead: '실행계획으로 측정 테이블의 전체 스캔 원인 확인',
+          detail: '. TO_CHAR로 날짜를 변환해 비교하면서 인덱스의 날짜 범위를 활용하지 못했음',
         },
       ],
       visualization: {
