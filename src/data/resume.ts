@@ -11,7 +11,7 @@ export const RESUME = {
   // PDF에도 사진을 넣을지. 격식 있는 곳에 제출할 때는 false로 두면 PDF에서만 빠짐
   photoInPdf: true as boolean,
   introduction:
-    'Java와 Spring으로 주문·결제 시스템과 APM을 개발해 왔습니다. PG 승인 웹훅을 처리할 때 결제 행을 잠그고 상태를 다시 확인해 주문과 포인트가 한 번만 반영되도록 했습니다. APM 상세 수집량에 상한을 두고 운영 DB 조회의 병목을 개선했습니다.',
+    'Java와 Spring으로 병원의 교정 장치 주문 시스템과 애플리케이션 모니터링 제품을 개발해 왔습니다. 결제사와 연동해 주문 상태를 맞추는 로직을 구현하고, 모니터링 데이터 수집과 운영 DB 조회에서 병목을 찾아 개선했습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -99,18 +99,18 @@ export const RESUME = {
       title: '결제 승인 웹훅이 겹쳐도 주문과 포인트는 한 번만 반영',
       careerHighlights: [
         {
-          lead: '결제 승인 웹훅의 주문·포인트 중복 반영 방지',
-          detail: ' · 결제 행 비관적 락과 상태 재확인',
+          lead: 'EasyPay·PayPal 승인·취소 연동',
+          detail: ' · 승인 웹훅이 겹쳐도 주문·포인트는 한 번만 반영',
         },
       ],
       resumeBullets: [
         {
-          lead: '결제 행을 잠근 뒤 완료 상태를 다시 확인',
-          detail: '. 주문과 포인트를 한 트랜잭션으로 반영하고, 후속 통합 테스트에서 같은 결제에 요청이 겹쳐도 주문 완료와 적립 1건 확인',
+          lead: 'PortOne으로 EasyPay·PayPal 승인·취소 연동',
+          detail: '. 승인 금액 대조와 PayPal 웹훅 서명 검증',
         },
         {
-          lead: '주문 저장 실패 시 결제 승인 취소를 자동으로 요청',
-          detail: '. 취소 요청이 실패하면 결제사 상태를 확인해 아직 승인 상태인 건만 재요청',
+          lead: '결제 행에 비관적 락을 걸고 완료 상태를 재확인',
+          detail: '. 결제·주문·포인트는 함께 커밋하고 저장 실패 시 승인 취소 요청. 후속 동시 요청 테스트에서 적립 1건 확인',
         },
       ],
       visualization: {
@@ -139,21 +139,21 @@ export const RESUME = {
       printKey: 'experience-0-project-4',
       company: '위데이터랩',
       period: '2026.06 - 2026.08',
-      title: 'AI 에이전트 스킬로 12개 도메인 Modular Monolith 전환',
+      title: '12개 도메인을 Modular Monolith로 전환',
       careerHighlights: [
         {
           lead: '12개 도메인을 Modular Monolith로 이전',
-          detail: ' · 의존성 분석에 쓸 AI 에이전트 스킬 제작',
+          detail: ' · API URL과 DB 구조 유지, 전체 빌드·테스트로 검증',
         },
       ],
       resumeBullets: [
         {
-          lead: '도메인 이전용 AI 에이전트 스킬을 만들어 12개 도메인을 같은 구조로 전환',
-          detail: '. 첫 도메인은 4일이 걸렸고, 이후에는 빠르면 하루에 하나씩 완료',
+          lead: '레이어에 흩어진 12개 도메인의 코드를 도메인별 패키지로 이전',
+          detail: '. API URL과 DB 구조를 유지하고, 옮기기 전 경로와 패키지 참조가 0건인지 확인한 뒤 전체 빌드와 테스트로 검증',
         },
         {
-          lead: '서브 에이전트로 의존성과 이동 영향 분석',
-          detail: '. 이동 계획을 검토한 뒤 패키지 경로와 import를 바꾸고 전체 빌드와 테스트로 검증',
+          lead: '의존성 분석을 AI 에이전트 스킬로 만들어 이전마다 반복 적용',
+          detail: '. 참조 관계를 검토해 이동을 승인하고, 테스트를 보강해 file 도메인의 라인 커버리지를 43%에서 89.5%로 높임',
         },
       ],
       visualization: {
@@ -175,7 +175,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '생산 완료부터 출고·포장·배송까지 공정 연결',
-          detail: ' · MES·GoodsFlow 연동',
+          detail: ' · MES·GoodsFlow 연동과 묶음 배송 구현',
         },
       ],
       resumeBullets: [
@@ -209,7 +209,7 @@ export const RESUME = {
       careerHighlights: [
         {
           lead: '추가 교정 공정 3종의 접수·보증 규칙 분리',
-          detail: ' · 공정별 모델 설계 및 운영 데이터 이관',
+          detail: ' · 운영 데이터 이관 후 미사용 테이블 11개 정리',
         },
       ],
       resumeBullets: [
@@ -218,8 +218,8 @@ export const RESUME = {
           detail: '. 접수 조건, 보증 횟수, 상태 흐름을 각 공정의 API와 모델에서 관리',
         },
         {
-          lead: '기존 운영 데이터를 V2 모델로 이관',
-          detail: '한 뒤 쓰지 않는 V1 테이블 11개, 엔티티 18개와 관련 API 제거',
+          lead: '재실행해도 결과가 같은 14단계 SQL로 운영 데이터 이관',
+          detail: '. 이관 뒤 미사용 테이블 11개, 엔티티 18개와 관련 API 제거',
         },
       ],
       visualization: {
@@ -239,18 +239,18 @@ export const RESUME = {
       title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
       careerHighlights: [
         {
-          lead: 'APM 진행 중 요청 진단 구현 및 수신 병목 개선',
-          detail: ' · 사내 부하 테스트 1,000 TPS로 15분간 폐기 0건',
+          lead: 'APM 수신 병목 개선 후 수집 서버 내 데이터 폐기 0건',
+          detail: ' · 사내 부하 테스트에서 1,000 TPS로 15분간 확인',
         },
       ],
       resumeBullets: [
         {
           lead: 'Queue 수신을 주기적 폴링에서 연결별 대기로 변경',
-          detail: '. 1,000 TPS 사내 시험에서 기존 Receiver는 31초 만에 4.9만 건 폐기. 개선 후 15분간 Receiver와 Queue 폐기 0건',
+          detail: '. 1,000 TPS 사내 시험에서 Receiver·Queue는 개선 후 15분간 폐기 0건',
         },
         {
           lead: '진행 중 요청의 SQL과 스레드 상세 조회 구현',
-          detail: '. OpenTelemetry Agent를 확장해 3초 이상 진행 중인 요청을 3초마다 샘플링(기본 상한 30건)',
+          detail: '. 3초 이상 걸린 요청을 3초마다 기본 30건까지 수집. 전송이 끝나지 않은 주기는 건너뜀',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
@@ -274,7 +274,7 @@ export const RESUME = {
         },
         {
           lead: '연월 문자열 비교를 날짜 범위 조건으로 변경',
-          detail: '하고, 날짜 컬럼을 인덱스 선두로 이동',
+          detail: '하고, 복합 인덱스의 선두 컬럼을 날짜로 변경. 재현 시험의 평균 읽은 행 4,419,072 → 120,960',
         },
       ],
       visualization: {

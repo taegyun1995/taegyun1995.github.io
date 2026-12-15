@@ -6071,6 +6071,10 @@ html[data-theme='dark'] .astro-code span {
     padding-bottom: 8px;
   }
 
+  html[data-print-layout='compact'] .resume-photo-slot {
+    inline-size: 24mm;
+  }
+
   html[data-print-layout='compact'] .resume-introduction {
     margin-top: 7px;
   }
