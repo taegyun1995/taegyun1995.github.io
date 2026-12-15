@@ -22,16 +22,17 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
   <header>
     <p class="case-meta">{caseStudy.context} · {caseStudy.period}</p>
     <Title class="case-title">{project.title}</Title>
-    <section class="case-result">
-      <SectionTitle class="case-section-title">결과</SectionTitle>
-      <p class="case-result-outcome">{copy.result.outcome}</p>
-    </section>
     <p class="case-summary">{copy.summary}</p>
     <dl class="case-stack">
       <dt>기술 스택</dt>
       <dd>{caseStudy.keywords.join(' · ')}</dd>
     </dl>
   </header>
+
+  <section class="case-result">
+    <SectionTitle class="case-section-title">결과</SectionTitle>
+    <p class="case-result-outcome">{copy.result.outcome}</p>
+  </section>
 
   <ResumeProjectVisual visualization={project.visualization} />
 
@@ -153,19 +154,9 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     margin-top: 3mm;
   }
 
-  .case-result {
-    margin-block: 2.5mm;
-    padding-inline-start: 2.5mm;
-    border-inline-start: 2px solid var(--accent);
-  }
-
-  .case-result .case-section-title,
   .case-result-outcome {
     color: var(--text-strong);
-  }
-
-  .case-result-outcome {
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .case-points,
@@ -317,10 +308,6 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
       margin-top: 3px;
     }
 
-    .resume-web-case .case-result {
-      margin-block: 12px;
-      padding-inline-start: 12px;
-    }
   }
 
   @media print {
@@ -389,9 +376,6 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
       margin-top: 0.5mm;
     }
 
-    .case-result {
-      margin-block: 1.5mm;
-    }
   }
 
 </style>
