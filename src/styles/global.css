@@ -4594,7 +4594,7 @@ html[data-theme='dark'] .astro-code span {
 
 @page {
   size: A4;
-  margin: 16mm 14mm;
+  margin: 14mm 14mm;
 }
 
 @media print {
@@ -6009,19 +6009,19 @@ html[data-theme='dark'] .resume-document-layout {
   }
 
   html[data-print-layout='compact'] .resume-page-header.resume-document-header {
-    padding-bottom: 8px;
+    padding-bottom: 6px;
   }
 
   html[data-print-layout='compact'] .resume-introduction {
-    margin-top: 7px;
+    margin-top: 6px;
   }
 
   html[data-print-layout='compact'] .resume-print-experience .resume-section {
-    padding-block: 6px;
+    padding-block: 2px;
   }
 
   html[data-print-layout='compact'] .resume-print-experience .resume-section-title + .resume-entry-list {
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   html[data-print-layout='compact'] .resume-print-freeform-item {
@@ -6349,10 +6349,11 @@ html[data-theme='dark'] .resume-document-layout {
 
   html[data-print-layout='compact'] .resume-print-document .resume-print-heading {
     margin-top: 6px !important;
+    margin-bottom: 8px !important;
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-print-experience .resume-section {
-    padding-block: 4px;
+    padding-block: 2px;
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-print-experience .resume-section .resume-entry {
