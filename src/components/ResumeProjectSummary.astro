@@ -14,7 +14,9 @@ const { project, heading: Heading = 'h4' } = Astro.props;
 <article class="resume-project-summary" data-print-key={project.printKey}>
   <header>
     <Heading>{project.title}</Heading>
-    <p>{project.period}{'role' in project && ` · ${project.role}`}</p>
+    <p class:list={{ 'resume-project-meta': 'company' in project }}>
+      {'company' in project && `${project.company} · `}{project.period}{'role' in project && ` · ${project.role}`}
+    </p>
   </header>
   {'resumeBullets' in project ? (
     <ul class="resume-project-summary-bullets">
@@ -102,6 +104,11 @@ const { project, heading: Heading = 'h4' } = Astro.props;
 
     header p {
       display: none;
+    }
+
+    header .resume-project-meta {
+      display: block;
+      font-variant-numeric: tabular-nums;
     }
 
     .resume-project-summary > p {

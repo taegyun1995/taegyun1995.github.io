@@ -6016,32 +6016,8 @@ html[data-theme='dark'] .resume-document-layout {
     margin-top: 6px;
   }
 
-  html[data-print-layout='compact'] .resume-print-experience .resume-section {
-    padding-block: 2px;
-  }
-
   html[data-print-layout='compact'] .resume-print-experience .resume-section-title + .resume-entry-list {
     margin-top: 6px;
-  }
-
-  html[data-print-layout='compact'] .resume-print-freeform-item {
-    padding-block: 4px;
-  }
-
-  html[data-print-layout='compact'] .resume-project-summary:has(> .resume-project-visual) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, .63fr);
-    align-items: start;
-    column-gap: 14px;
-  }
-
-  html[data-print-layout='compact'] .resume-project-summary:has(> .resume-project-visual) > header {
-    grid-column: 1 / -1;
-  }
-
-  html[data-print-layout='compact'] .resume-print-freeform-item .resume-project-visual {
-    margin-top: 4px;
-    padding-block: 4px;
   }
 
   html[data-print-layout='compact'] .resume-print-experience .resume-section .resume-entry {
@@ -6052,10 +6028,6 @@ html[data-theme='dark'] .resume-document-layout {
   html[data-print-layout='compact'] .resume-print-experience .resume-entry-meta {
     gap: 2px;
     line-height: 1.35;
-  }
-
-  html[data-print-layout='compact'] .query-plan-choice {
-    display: none;
   }
 
   html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list {
@@ -6307,16 +6279,29 @@ html[data-theme='dark'] .resume-document-layout {
   }
 }
 
-/* 핵심 PDF(1장)의 글자를 약 9% 키움: 본문 11px(8.3pt) → 12px(9pt), 보조 글자도 같은 비율 */
+@page resume-summary {
+  size: A4;
+  margin: 18mm 15mm;
+}
+
 @media print {
-  html[data-print-layout='compact'] .resume-page-summary,
-  html[data-print-layout='compact'] .resume-project-summary-bullets li {
-    font-size: 12px;
-    line-height: 1.45;
+  html[data-print-layout='compact'] body {
+    page: resume-summary;
   }
 
-  html[data-print-layout='compact'] .resume-print-experience .resume-entry-projects {
-    font-size: 11.5px;
+  html[data-print-layout='compact'] .resume-document-header .resume-page-summary,
+  html[data-print-layout='compact'] .resume-project-summary-bullets li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  html[data-print-layout='compact'] .resume-print-experience .resume-entry-projects,
+  html[data-print-layout='compact'] .resume-print-experience .resume-entry-services :is(dt, dd) {
+    font-size: 13px;
+  }
+
+  html[data-print-layout='compact'] .resume-print-experience .resume-entry-scope {
+    list-style: none;
   }
 
   html[data-print-layout='compact'] .resume-print-experience .resume-section .resume-entry-meta h3,
@@ -6324,15 +6309,24 @@ html[data-theme='dark'] .resume-document-layout {
   html[data-print-layout='compact'] .resume-print-heading,
   html[data-print-layout='compact'] .resume-print-freeform-item .resume-section-title h2,
   html[data-print-layout='compact'] .resume-introduction h2,
-  html[data-print-layout='compact'] .resume-print-document .resume-project-summary header h4,
+  html[data-print-layout='compact'] .resume-print-document .resume-project-summary :is(h3, h4),
   html[data-print-layout='compact'] .resume-identity .resume-page-role {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   html[data-print-layout='compact'] .resume-print-experience .resume-section :is(.resume-entry-role, .resume-entry-period, .resume-organization),
-  html[data-print-layout='compact'] .resume-print-document .resume-performance-comparison,
   html[data-print-layout='compact'] .resume-identity .resume-contact-list :is(a, .resume-contact-text) {
     font-size: 13px;
+  }
+
+  html[data-print-layout='compact'] .resume-identity .resume-contact-list {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 3px 24px;
+  }
+
+  html[data-print-layout='compact'] .resume-identity .resume-contact-list span {
+    font-size: 10px;
   }
 
   /* 한 장 PDF에서는 백엔드 항목을 넓게, 데이터베이스는 내용 폭에 맞추고
@@ -6342,30 +6336,32 @@ html[data-theme='dark'] .resume-document-layout {
     column-gap: 12px;
   }
 
-  /* 글자를 키운 만큼 블록 사이 간격을 조금 줄여 1장을 유지 */
+  html[data-print-layout='compact'] .resume-print-freeform-list,
+  html[data-print-layout='compact'] .resume-print-freeform-item:last-child,
+  html[data-print-layout='compact'] .resume-print-freeform-item .resume-section {
+    border: 0;
+  }
+
   html[data-print-layout='compact'] .resume-print-document .resume-print-freeform-item {
-    padding-block: 3px;
+    padding-block: 9px;
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-print-heading {
-    margin-top: 6px !important;
-    margin-bottom: 8px !important;
+    margin-top: 10px !important;
+    margin-bottom: 0 !important;
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-print-experience .resume-section {
-    padding-block: 2px;
+    padding-block: 7px;
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-print-experience .resume-section .resume-entry {
-    padding-block: 5px;
+    padding-block: 6px;
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-skill-list :is(dt, dd),
-  html[data-print-layout='compact'] .resume-print-document .resume-print-item-context,
-  html[data-print-layout='compact'] .resume-print-document .resume-project-visual-note,
-  html[data-print-layout='compact'] .resume-print-document .resume-project-visual-caption strong,
-  html[data-print-layout='compact'] .resume-identity .resume-contact-list span {
-    font-size: 12px;
+  html[data-print-layout='compact'] .resume-print-document .resume-print-item-context {
+    font-size: 13px;
   }
 }
 

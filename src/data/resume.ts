@@ -5,7 +5,7 @@ export const RESUME = {
   title: '프로덕트 엔지니어',
   experienceLabel: '경력 3년+',
   introduction:
-    'Java·Spring 기반으로 병원 주문·결제와 APM 백엔드를 개발해 왔습니다. PG 승인·취소 연동과 승인 웹훅의 정합성·동시성 제어를 구현하고, APM 수집량 제한과 처리 안정성, 운영 DB 조회 성능을 개선했습니다.',
+    'Java·Spring으로 병원 주문·결제와 APM 백엔드를 개발합니다. 주문 저장에 실패하면 PG에 승인 취소를 요청하도록 구현했고, 느린 요청의 SQL과 스레드 스택은 처리가 끝나기 전에 확인할 수 있게 했습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -34,7 +34,6 @@ export const RESUME = {
       organization: '인공지능연구소 AI기술팀',
       role: '선임연구원',
       period: '2025.08 - 현재',
-      featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
         'EZIS APM Java Agent·서버와 ODS 백엔드 개발',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
@@ -42,12 +41,12 @@ export const RESUME = {
         {
           name: 'EZIS APM',
           description:
-            '고객사의 개발팀과 운영팀이 느린 요청과 오류를 추적하는 온프레미스 APM 제품',
+            '느린 요청과 오류를 추적하는 온프레미스 APM의 Java Agent와 서버 개발',
         },
         {
           name: 'ODS',
           description:
-            '병원의 치아 교정 장치 주문부터 관리자의 생산과 배송 처리까지 지원하는 시스템',
+            '치과 교정 장치의 주문·결제, 생산·배송 백엔드 개발',
         },
       ],
       // description이 없는 항목은 이력서에 표시하지 않음. 결과 한 줄을 채우면 '그 외 기여'에 나타남
@@ -64,7 +63,7 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        '해양 대기질 측정 시스템과 마리나 예약 시스템의 백엔드 개발 및 운영 유지보수(SI, SM)',
+        '해양 대기질 측정·마리나 예약 시스템의 백엔드 개발과 운영',
       additionalContributions: [],
     },
   ],
@@ -90,21 +89,21 @@ export const RESUME = {
       printKey: 'experience-0-project-0',
       company: '위데이터랩',
       period: '2026.03 - 2026.05',
-      title: '승인 웹훅 중복에도 주문·포인트 1회 반영',
+      title: '중복 승인 웹훅에도 주문·포인트 한 번만 반영',
       careerHighlights: [
         {
-          lead: 'EasyPay·PayPal 승인·취소 연동',
-          detail: ' · 비관적 락과 상태 재확인으로 중복 웹훅에도 주문·포인트 1회 반영',
+          lead: 'EasyPay·PayPal 결제 연동과 중복 반영 방지',
+          detail: ' · 결제 행을 잠그고 상태를 재확인해 주문과 포인트를 한 번만 반영',
         },
       ],
       resumeBullets: [
         {
-          lead: 'PG 스텁 통합 테스트에서 중복 승인에도 포인트 1회 적립 확인',
-          detail: '. 결제 행을 비관적 락으로 보호하고 최신 상태를 다시 읽어 결제·주문·포인트를 함께 커밋',
+          lead: '비관적 락과 상태 재확인으로 승인·취소 경합 제어',
+          detail: '. 결제·주문·포인트를 함께 커밋하고 PG 스텁 통합 테스트에서 주문 완료·적립 각 1건 확인',
         },
         {
-          lead: 'PortOne으로 EasyPay·PayPal 승인·취소 연동',
-          detail: '. 승인 금액 대조, PayPal 웹훅 서명 검증, 저장 실패 시 보상 취소',
+          lead: 'PortOne으로 EasyPay·PayPal 승인과 취소 연동',
+          detail: '. 승인 금액 대조, PayPal 웹훅 서명 검증, 주문 저장 실패 시 보상 취소',
         },
       ],
       visualization: {
@@ -133,21 +132,21 @@ export const RESUME = {
       printKey: 'experience-0-project-4',
       company: '위데이터랩',
       period: '2026.06 - 2026.08',
-      title: '12개 도메인을 Modular Monolith로 전환',
+      title: 'API URL과 DB 구조를 유지하며 12개 도메인 이전',
       careerHighlights: [
         {
-          lead: '12개 도메인을 Modular Monolith로 이전',
-          detail: ' · API URL과 DB 구조 유지, 전체 빌드·테스트로 검증',
+          lead: '12개 도메인을 모듈로 이전',
+          detail: ' · API URL과 DB 구조를 유지하고 전체 빌드·테스트로 검증',
         },
       ],
       resumeBullets: [
         {
-          lead: '12개 도메인을 이전하고 기존 패키지 참조 0건 확인',
-          detail: '. API URL과 DB 구조를 유지하면서 전체 빌드·테스트로 검증',
+          lead: '엔티티·서비스·API를 도메인별 패키지로 정리',
+          detail: '. 이전 패키지 참조 0건 확인, 전체 빌드·테스트 통과',
         },
         {
-          lead: 'file 도메인의 라인 커버리지 43% → 89.5%',
-          detail: '. AI 에이전트 스킬로 도메인 의존성을 분석하고, 코드 이전 과정에서 테스트를 보강',
+          lead: '파일 도메인 라인 커버리지 43% → 89.5%',
+          detail: '. 의존성 분석을 자동화하고 코드 이전 과정에서 테스트 보강',
         },
       ],
       visualization: {
@@ -230,21 +229,21 @@ export const RESUME = {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
       period: EZIS_APM_PERIOD,
-      title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
+      title: '느린 요청이 끝나기 전에 SQL·스레드 조회',
       careerHighlights: [
         {
-          lead: '1,000 TPS 시험에서 Receiver 폐기 49,428건 → 0건',
-          detail: ' · 기존 방식은 31초 만에 중단, 개선 후 Receiver·Queue 폐기 없이 15분간 처리',
+          lead: '1,000 TPS 사내 시험에서 15분간 Receiver·Queue 폐기 0건',
+          detail: ' · 수신 방식을 2ms 폴링에서 연결별 대기로 변경',
         },
       ],
       resumeBullets: [
         {
-          lead: '1,000 TPS 사내 시험에서 15분간 Receiver·Queue 폐기 0건',
-          detail: '. Queue 수신을 2ms 폴링에서 연결별 대기로 변경',
+          lead: '3초 이상 걸린 요청의 SQL·스레드 상세 수집',
+          detail: '. 3초마다 기본 30건으로 제한하고 이전 전송이 끝나지 않으면 해당 주기 생략',
         },
         {
-          lead: '진행 중 요청의 SQL과 스레드 상세 조회 구현',
-          detail: '. 3초 이상 걸린 요청을 3초마다 기본 30건까지 수집. 전송이 끝나지 않은 주기는 건너뜀',
+          lead: '1,000 TPS 사내 시험에서 15분간 Receiver·Queue 폐기 0건',
+          detail: '. Queue의 2ms 폴링을 연결별 대기로 변경',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
@@ -263,12 +262,12 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '재현 시험에서 평균 읽은 행 4,419,072 → 120,960',
-          detail: '. 날짜 범위 조건을 적용하고 복합 인덱스의 선두 컬럼을 날짜로 변경',
+          lead: '날짜 범위 조회로 전체 스캔 제거',
+          detail: '. TO_CHAR 비교를 날짜 범위 조건으로 바꾸고 복합 인덱스 첫 컬럼을 날짜로 조정',
         },
         {
-          lead: '실행계획으로 측정 테이블의 전체 스캔 원인 확인',
-          detail: '. TO_CHAR로 날짜를 변환해 비교하면서 인덱스의 날짜 범위를 활용하지 못했음',
+          lead: '재현 시험에서 평균 읽은 행 4,419,072 → 120,960',
+          detail: '. 개선 전후에 같은 달을 조회해 실행계획을 비교',
         },
       ],
       visualization: {

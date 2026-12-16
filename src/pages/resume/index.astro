@@ -29,12 +29,10 @@ const resumeProjectOrder = new Map(
 );
 
 const experienceGroups = RESUME.experiences.map((experience, experienceIndex) => {
-  const featuredHref = 'featuredProjectHref' in experience ? experience.featuredProjectHref : undefined;
   const projects = RESUME.projects
     .filter((project) => project.company === experience.company)
     .toSorted((a, b) =>
-      Number(b.href === featuredHref) - Number(a.href === featuredHref)
-      || (resumeProjectOrder.get(a.printKey) ?? Number.MAX_SAFE_INTEGER)
+      (resumeProjectOrder.get(a.printKey) ?? Number.MAX_SAFE_INTEGER)
         - (resumeProjectOrder.get(b.printKey) ?? Number.MAX_SAFE_INTEGER),
     );
 
@@ -182,8 +180,7 @@ const printVisualProjects = [
 
                 <div class="resume-entry-content">
                   <ul class="resume-entry-projects" id={index === 0 ? 'resume-projects' : undefined}>
-                    <li class="resume-entry-scope">{experience.description}</li>
-                    {'services' in experience && (
+                    {'services' in experience ? (
                       <li class="resume-entry-services">
                         <dl>
                           {experience.services.map((service) => (
@@ -194,7 +191,7 @@ const printVisualProjects = [
                           ))}
                         </dl>
                       </li>
-                    )}
+                    ) : <li class="resume-entry-scope">{experience.description}</li>}
                     {experience.projects.flatMap((project) => project.careerHighlights.map(({ lead, detail }) => {
                       const href = resumeDetailLinks.get(project.href);
                       return (
@@ -299,7 +296,7 @@ const printVisualProjects = [
 
   {employmentProjects.map((project) => (
     <template data-print-project-summary-key={project.printKey}>
-      <ResumeProjectSummary project={project} />
+      <ResumeProjectSummary project={project} heading="h3" />
     </template>
   ))}
 
@@ -312,7 +309,7 @@ const printVisualProjects = [
   {printVisualProjects.map((project) => (
     <template
       data-print-visual-key={project.printKey}
-      data-print-compact={project.visualization.kind === 'performance' ? 'true' : undefined}
+      data-print-full={project.visualization.kind === 'performance' ? 'true' : undefined}
     >
       <ResumeProjectVisual visualization={project.visualization} />
     </template>
@@ -327,7 +324,6 @@ const printVisualProjects = [
     <form method="dialog" class="resume-print-form">
       <header class="resume-print-dialog-header">
         <div>
-          <p class="section-kicker">PDF Builder</p>
           <h2 id="resume-print-dialog-title">PDF 구성</h2>
           <p>기본 PDF는 한 장 이력서입니다. 프로젝트 상세를 포함하면 설계 판단과 사례 설명이 이어집니다.</p>
         </div>
@@ -550,9 +546,8 @@ const printVisualProjects = [
     const selectedKeySet = new Set(getSelectedPrintKeys());
     const printOrder = getPrintOrder().filter((key) => selectedKeySet.has(key));
     const detailed = (printDetail?.checked ?? false) && printOrder.some((key) => caseTemplates.has(key));
-    document.documentElement.dataset.printLayout = detailed
-      ? 'detailed'
-      : selectedKeySet.size <= 6 ? 'compact' : 'full';
+    const layout = detailed ? 'detailed' : selectedKeySet.size <= 6 ? 'compact' : 'full';
+    document.documentElement.dataset.printLayout = layout;
 
     // PDF로 저장할 때 브라우저가 문서 제목을 기본 파일 이름으로 쓰므로, 인쇄하는 동안만 제출용 이름으로 바꿈
     const printFileName = printDialog?.dataset.printFileName;
@@ -620,7 +615,7 @@ const printVisualProjects = [
       const item = document.createElement('article');
       item.className = 'resume-print-freeform-item';
 
-      if (!groupedProject && kind !== '기술') {
+      if (!projectSummary && !groupedProject && kind !== '기술') {
         const context = document.createElement('p');
         context.className = 'resume-print-item-context';
         context.textContent = `${kind} · ${option.dataset.printContext ?? ''}`;
@@ -636,7 +631,7 @@ const printVisualProjects = [
         const content = source.cloneNode(true) as HTMLElement;
         content.removeAttribute('data-print-key');
         const extraVisual = extraVisuals.get(printKey);
-        if (extraVisual && (detailed || extraVisual.dataset.printCompact === 'true')) {
+        if (extraVisual && (detailed || (layout === 'full' && extraVisual.dataset.printFull === 'true'))) {
           content.append(extraVisual.content.cloneNode(true));
         }
         item.append(content);
@@ -735,6 +730,7 @@ const printVisualProjects = [
 
       try {
         if (printDetail) printDetail.checked = false;
+        setPrintOrder([]);
         const coreKeys = JSON.parse(printDialog?.dataset.coreKeys ?? '[]');
         setPrintSelection(Array.isArray(coreKeys) ? coreKeys : []);
       } catch {

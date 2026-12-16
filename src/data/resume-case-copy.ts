@@ -25,7 +25,7 @@ interface ResumeCaseCopy {
 
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   '/portfolio/#payment-consistency': {
-    summary: 'PG 거래 확인은 DB 트랜잭션 밖에서 끝내고, 승인과 취소가 갱신하는 결제 행에서 동시 요청을 제어',
+    summary: '같은 결제의 승인과 취소가 겹쳐도 최신 결제 상태에 맞게 주문을 처리하고, PG 승인 후 주문 저장에 실패하면 보상 취소하도록 구현',
     problem: [
       '같은 결제에 승인 요청이 겹치면 주문과 포인트가 두 번 반영될 수 있었고, 취소 요청도 같은 결제 상태를 갱신했음',
       '결제 상태·주문·포인트는 함께 확정해야 했고, 외부 PG 승인은 DB 롤백으로 되돌릴 수 없었음',
@@ -37,22 +37,22 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: '대안 1. 상태 조건을 이용한 원자적 갱신',
-            rationale: 'UPDATE의 WHERE 절에 결제 상태를 두면 같은 상태에서 한 요청만 갱신에 성공합니다. 별도 잠금 조회가 없어 경합이 적을 때 빠르지만, 갱신 결과가 0건이면 최신 상태를 다시 읽어야 합니다.',
+            rationale: 'UPDATE의 WHERE 절에 기대 상태를 넣으면 별도 잠금 조회 없이 한 요청만 상태를 바꿀 수 있습니다. 갱신이 0건이면 상태를 다시 읽어 중복 승인인지, 취소가 먼저 끝났는지 판단해야 합니다.',
           },
           {
             title: '대안 2. 결제 행 비관적 락 (채택)',
-            rationale: '락을 얻은 뒤 읽은 최신 상태에 기존 승인·취소 규칙을 적용할 수 있습니다. 같은 결제 요청은 대기하므로 경합 시 지연이 생기지만, 외부 PG 호출을 락 밖으로 빼고 내부 저장 구간에만 잠금을 한정했습니다.',
+            rationale: '승인과 취소 모두 같은 결제 행을 잠근 뒤 최신 상태를 읽어 기존 처리 규칙을 적용합니다. 같은 결제의 다른 요청은 대기하므로 PG 호출은 트랜잭션 밖에서 끝내고 내부 상태 확인과 저장에만 락을 사용했습니다.',
           },
           {
             title: 'PG 승인 검증과 주문 확정의 트랜잭션 분리',
-            rationale: 'PG 거래와 금액을 트랜잭션 밖에서 확인하고, 결제 상태·주문·포인트는 함께 커밋. 저장에 실패하면 승인 취소를 요청하고, 취소 실패 시 PG를 조회해 아직 승인 상태인 건만 재요청',
+            rationale: 'PG 거래와 주문 금액을 대조한 뒤 결제 상태·주문·포인트를 한 트랜잭션에서 커밋했습니다. 주문 저장에 실패하면 PG에 승인 취소를 요청하고, 취소에 실패하면 PG를 다시 조회해 아직 승인 상태인 건만 재요청했습니다.',
             details: ['후속 개발에서 승인·취소 요청을 저장하고 PG 상태로 복구. PayPal은 3시간 안에 같은 멱등 키와 본문으로 재요청'],
           },
         ],
       },
     ],
     result: {
-      outcome: 'EasyPay·PayPal 연동, 중복 반영 방지, 보상 취소를 운영에 반영. 후속 PG 스텁 통합 테스트에서 동시 요청 시 주문 완료·적립 1건, 주문 확정이 앞서면 취소 요청 0회, 결제 취소가 앞서면 적립 0건 확인',
+      outcome: 'EasyPay·PayPal 연동과 중복 반영 방지, 저장 실패 시 보상 취소를 운영에 반영했습니다. 후속 PG 스텁 통합 테스트에서는 중복 승인 요청에 주문 완료와 적립이 각각 1건이었습니다. 주문 확정이 앞선 경우 취소 요청 0회, 결제 취소가 앞선 경우 적립 0건을 확인했습니다.',
     },
   },
   '/portfolio/#domain-migration': {
@@ -180,13 +180,13 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
-    summary: '느린 요청이 끝나기 전에 실행 중인 SQL과 스레드 스택을 조회할 수 있도록 Agent 수집과 서버 조회 API를 구현',
+    summary: '진행 중인 요청의 최신 상태는 조회 서버에 전달하고, 완료 Span은 집계와 DB 이력에 남기도록 수집 경로를 분리',
     problem: [
       '자체 Agent의 HTTP와 JDBC 계측을 OpenTelemetry로 옮기는 작업이 진행 중이었음',
       '진행 중에는 요청 건수만 보였고, SQL은 요청이 끝나야, 스레드 스택은 10분마다 JVM 단위로만 볼 수 있었음',
-      '하루 약 4,300만 건 규모(JVM 50개, 각 평균 10 TPS)를 설계 기준으로 잡고, 완료 이력과 집계를 유지하면서 진행 중 요청의 최신 상태를 제공해야 했음',
+      'JVM 50개에 각 평균 10 TPS(하루 약 4,300만 건)를 설계 기준으로 두고 완료 이력과 집계를 유지해야 했음',
     ],
-    role: 'Agent 확장, Receiver의 요청 상태 처리(시작, 진행, 완료), Queue 수신 개선, 진행 중 요청 조회 API를 구현',
+    role: 'OpenTelemetry Agent 확장, Receiver의 시작·진행·완료 이벤트 처리, Queue 수신 개선과 조회 API 개발',
     decisionGroups: [
       {
         title: 'Agent에서 수집',
@@ -197,7 +197,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: '대상 JVM 부담을 고려해 상세 수집에 상한 적용',
-            rationale: '진행 중 요청 목록을 유지하면서, 3초 이상 걸린 요청의 SQL과 스택은 3초마다 기본 30건까지 수집. 앞선 전송이 끝나지 않으면 해당 주기를 건너뜀',
+            rationale: '3초 이상 걸린 요청의 SQL과 스택을 3초마다 기본 30건까지 수집. 이전 전송이 진행 중이면 이번 주기를 건너뜀',
           },
         ],
       },
@@ -206,7 +206,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
         decisions: [
           {
             title: 'Queue 수신을 2ms 폴링에서 연결별 대기로 변경',
-            rationale: '메시지마다 ACK를 기다리는 Receiver에 적체가 쌓여, Queue가 연결별로 다음 데이터를 기다리도록 변경하고 수신 스레드 수에 상한을 둠',
+            rationale: '메시지별 ACK 대기로 Receiver에 적체가 쌓였음. Queue를 연결별 대기로 바꾸고 수신 스레드 수에 상한 적용',
           },
           {
             title: '진행 중 상태와 완료 이력의 처리 경로 분리',
