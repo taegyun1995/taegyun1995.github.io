@@ -131,6 +131,12 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     overflow-wrap: anywhere;
   }
 
+  .resume-case-body :global(.apm-architecture-panel) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
   section {
     margin-top: 4mm;
     break-inside: avoid;
@@ -257,18 +263,16 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
     .resume-web-case :global(.resume-project-visual) {
       margin-top: 18px;
-      padding: clamp(10px, 2vw, 16px);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
     }
 
     .resume-web-case .case-context {
       display: grid;
-      gap: 14px;
+      gap: 18px;
       margin-top: 20px;
-      padding-block: 16px;
-      border-block: 1px solid var(--line);
     }
 
     .resume-web-case .case-context > section {
@@ -293,8 +297,6 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
     .resume-web-case .case-decision-group + .case-decision-group {
       margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
     }
 
     .resume-web-case .case-points,

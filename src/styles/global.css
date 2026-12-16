@@ -2897,8 +2897,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-section-title {
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0;
 }
 
 .resume-section-title p {
@@ -5346,7 +5345,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-document-layout .resume-section-title {
-  padding-bottom: 10px;
+  padding-bottom: 0;
 }
 
 .resume-document-layout .resume-section-title h2 {
