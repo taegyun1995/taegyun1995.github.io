@@ -5,7 +5,7 @@ export const RESUME = {
   title: '프로덕트 엔지니어',
   experienceLabel: '경력 3년+',
   introduction:
-    'Java와 Spring으로 병원의 교정 장치 주문 시스템과 애플리케이션 모니터링 제품을 개발해 왔습니다. 결제사와 연동해 주문 상태를 맞추는 로직을 구현하고, 모니터링 데이터 수집과 운영 DB 조회에서 병목을 찾아 개선했습니다.',
+    'Java·Spring으로 병원 주문·결제 시스템과 APM 제품의 백엔드를 개발해 왔습니다. PortOne EasyPay·PayPal 승인·취소를 연동하고, PG 스텁 통합 테스트에서 중복 승인 웹훅에도 주문·포인트가 한 번만 반영됨을 확인했습니다. APM Receiver·Queue는 사내 1,000 TPS·15분 부하 시험에서 폐기 0건을 확인했으며, 운영 DB 월 조회를 약 7분 40초에서 3.4초로 줄였습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -83,24 +83,6 @@ export const RESUME = {
       title: '성능 개선',
       description: '날짜 조건과 복합 인덱스의 컬럼 순서를 바꿔 운영 DB의 월 조회를 약 7분 40초에서 3.4초로 줄였습니다.',
       detail: 'MariaDB 실행계획 · 복합 인덱스',
-    },
-  ],
-  focusAreas: [
-    {
-      title: 'PG 결제 연동',
-      description: 'EasyPay·PayPal 승인·취소 연동',
-    },
-    {
-      title: '정합성·동시성',
-      description: '비관적 락 · 중복 웹훅에도 주문·포인트 1회 반영',
-    },
-    {
-      title: '수집 제어·안정성',
-      description: '3초마다 최대 30건 · 1,000 TPS·15분 시험에서 폐기 0건',
-    },
-    {
-      title: 'DB 조회 성능',
-      description: '날짜 조건·복합 인덱스 · 월 조회 7분 40초 → 3.4초',
     },
   ],
   projects: [

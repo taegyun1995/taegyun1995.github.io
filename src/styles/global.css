@@ -5312,49 +5312,6 @@ html[data-theme='dark'] .astro-code span {
   text-wrap: pretty;
 }
 
-.resume-focus {
-  margin-top: 16px;
-}
-
-.resume-focus > h2 {
-  margin: 0 0 7px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.resume-focus-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 24px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.resume-focus-card {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: baseline;
-  gap: 8px;
-}
-
-.resume-focus-card h3 {
-  margin: 0;
-  color: var(--text-strong);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.45;
-}
-
-.resume-focus-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
 .resume-document-header .resume-contact-list,
 .portfolio-document-header .resume-contact-list {
   gap: 7px 20px;
@@ -5868,15 +5825,6 @@ html[data-theme='dark'] .resume-document-layout {
     font-size: 16px;
   }
 
-  .resume-focus {
-    margin-top: 15px;
-  }
-
-  .resume-focus-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
   .resume-document-layout .resume-section {
     padding-block: 28px;
   }
@@ -5972,30 +5920,6 @@ html[data-theme='dark'] .resume-document-layout {
 
   .resume-introduction h2 {
     font-size: 14px;
-  }
-
-  .resume-focus {
-    margin-top: 7px;
-  }
-
-  .resume-focus > h2 {
-    margin-bottom: 4px;
-    font-size: 12px;
-  }
-
-  .resume-focus-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 12px;
-  }
-
-  .resume-focus-card h3 {
-    font-size: 9pt;
-    line-height: 1.25;
-  }
-
-  .resume-focus-card p {
-    font-size: 9pt;
-    line-height: 1.35;
   }
 
   .resume-document-header .resume-contact-list,
@@ -6400,19 +6324,9 @@ html[data-theme='dark'] .resume-document-layout {
   html[data-print-layout='compact'] .resume-print-heading,
   html[data-print-layout='compact'] .resume-print-freeform-item .resume-section-title h2,
   html[data-print-layout='compact'] .resume-introduction h2,
-  html[data-print-layout='compact'] .resume-focus > h2,
   html[data-print-layout='compact'] .resume-print-document .resume-project-summary header h4,
   html[data-print-layout='compact'] .resume-identity .resume-page-role {
     font-size: 15px;
-  }
-
-  html[data-print-layout='compact'] .resume-focus > h2 {
-    font-size: 12px;
-  }
-
-  html[data-print-layout='compact'] .resume-focus-card :is(h3, p) {
-    font-size: 11px;
-    line-height: 1.35;
   }
 
   html[data-print-layout='compact'] .resume-print-experience .resume-section :is(.resume-entry-role, .resume-entry-period, .resume-organization),
