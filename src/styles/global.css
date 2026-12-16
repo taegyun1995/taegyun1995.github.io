@@ -5294,18 +5294,18 @@ html[data-theme='dark'] .astro-code span {
 
 .resume-document-header .resume-contact-list,
 .portfolio-document-header .resume-contact-list {
-  gap: 5px 18px;
-  margin-top: 14px;
+  gap: 7px 20px;
+  margin-top: 16px;
 }
 
 .resume-document-header .resume-contact-list span,
 .portfolio-document-header .resume-contact-list span {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .resume-document-header .resume-contact-list :is(a, .resume-contact-text),
 .portfolio-document-header .resume-contact-list :is(a, .resume-contact-text) {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -5874,12 +5874,12 @@ html[data-theme='dark'] .astro-code span {
 
   .resume-document-header .resume-contact-list span,
   .portfolio-document-header .resume-contact-list span {
-    font-size: 9.5px;
+    font-size: 10px;
   }
 
   .resume-document-header .resume-contact-list :is(a, .resume-contact-text),
   .portfolio-document-header .resume-contact-list :is(a, .resume-contact-text) {
-    font-size: 10.5px;
+    font-size: 12px;
   }
 
   .portfolio-document-layout {
@@ -6050,7 +6050,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   html[data-print-layout='detailed'] .resume-document-header .resume-contact-list :is(a, .resume-contact-text) {
-    font-size: 9pt;
+    font-size: 10pt;
   }
 
   html[data-print-layout='detailed'] .resume-print-experience .resume-section {
@@ -6277,7 +6277,7 @@ html[data-theme='dark'] .astro-code span {
   html[data-print-layout='compact'] .resume-print-experience .resume-section :is(.resume-entry-role, .resume-entry-period, .resume-organization),
   html[data-print-layout='compact'] .resume-print-document .resume-performance-comparison,
   html[data-print-layout='compact'] .resume-identity .resume-contact-list :is(a, .resume-contact-text) {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   /* 기술 역량 4개 분류를 한 줄에 놓아 높이를 줄임. 칸마다 두 줄 안에 들어가도록
@@ -6310,7 +6310,7 @@ html[data-theme='dark'] .astro-code span {
   html[data-print-layout='compact'] .resume-print-document .resume-project-visual-note,
   html[data-print-layout='compact'] .resume-print-document .resume-project-visual-caption strong,
   html[data-print-layout='compact'] .resume-identity .resume-contact-list span {
-    font-size: 10.4px;
+    font-size: 11px;
   }
 }
 
