@@ -1340,51 +1340,37 @@ html[data-theme='dark'] .astro-code span {
   line-height: 1.78;
 }
 
-.resume-hero-profile {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  align-items: center;
-  gap: 22px;
+.resume-hero-facts {
   padding-left: 32px;
   border-left: 1px solid var(--line-strong);
 }
 
-.resume-hero-profile img {
-  width: 112px;
-  height: 112px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  object-fit: cover;
-  /* 3:4 증명사진을 정사각형으로 자르므로 머리가 잘리지 않게 위쪽 기준 */
-  object-position: 50% 20%;
-}
-
-.resume-hero-profile dl {
+.resume-hero-facts dl {
   margin: 0;
 }
 
-.resume-hero-profile dl > div {
+.resume-hero-facts dl > div {
   padding-block: 9px;
   border-bottom: 1px solid var(--line);
 }
 
-.resume-hero-profile dl > div:first-child {
+.resume-hero-facts dl > div:first-child {
   padding-top: 0;
 }
 
-.resume-hero-profile dl > div:last-child {
+.resume-hero-facts dl > div:last-child {
   padding-bottom: 0;
   border-bottom: 0;
 }
 
-.resume-hero-profile dt {
+.resume-hero-facts dt {
   color: var(--subtle);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
 }
 
-.resume-hero-profile dd {
+.resume-hero-facts dd {
   margin: 2px 0 0;
   color: var(--text-strong);
   font-size: 13px;
@@ -3745,15 +3731,8 @@ html[data-theme='dark'] .astro-code span {
     padding-right: 22px;
   }
 
-  .resume-hero-profile {
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: 14px;
+  .resume-hero-facts {
     padding-left: 20px;
-  }
-
-  .resume-hero-profile img {
-    width: 72px;
-    height: 72px;
   }
 
   .resume-page-header {
@@ -3902,9 +3881,8 @@ html[data-theme='dark'] .astro-code span {
     font-size: 16px;
   }
 
-  .resume-hero-profile {
+  .resume-hero-facts {
     order: 2;
-    grid-template-columns: 88px minmax(0, 1fr);
     max-width: 460px;
     padding: 24px 0 0;
     border-top: 1px solid var(--line-strong);
@@ -4372,15 +4350,6 @@ html[data-theme='dark'] .astro-code span {
 
   .resume-hero-copy h1 {
     font-size: 36px;
-  }
-
-  .resume-hero-profile {
-    grid-template-columns: 76px minmax(0, 1fr);
-  }
-
-  .resume-hero-profile img {
-    width: 76px;
-    height: 76px;
   }
 
   .resume-page-header h1 {
@@ -5268,40 +5237,6 @@ html[data-theme='dark'] .astro-code span {
   max-width: 860px;
 }
 
-.resume-identity {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.resume-identity-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.resume-photo-slot {
-  flex: none;
-  inline-size: 136px;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border: 1px solid var(--line);
-}
-
-.resume-identity:has(.resume-photo-slot) .resume-contact-list {
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: 8px 32px;
-}
-
-.resume-identity:has(.resume-photo-slot) .resume-contact-list span {
-  flex: none;
-  inline-size: 52px;
-}
-
-.resume-photo-slot.resume-photo-square {
-  aspect-ratio: 1;
-}
-
 .resume-document-intro > .section-kicker,
 .portfolio-document-intro > .section-kicker {
   margin: 0;
@@ -5836,24 +5771,6 @@ html[data-theme='dark'] .astro-code span {
     font-size: 34px;
   }
 
-  .resume-identity {
-    align-items: start;
-    gap: 16px;
-  }
-
-  .resume-photo-slot {
-    inline-size: clamp(76px, 24vw, 104px);
-  }
-
-  .resume-identity:has(.resume-photo-slot) .resume-contact-list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
-
-  .resume-identity:has(.resume-photo-slot) .resume-contact-list span {
-    inline-size: 44px;
-  }
-
   .resume-document-layout .resume-section {
     padding-block: 23px;
   }
@@ -5966,36 +5883,6 @@ html[data-theme='dark'] .astro-code span {
     font-size: 10.5px;
   }
 
-  .resume-identity {
-    gap: 6mm;
-  }
-
-  .resume-photo-slot {
-    inline-size: 30mm;
-  }
-
-  .resume-identity:has(.resume-photo-slot) .resume-contact-list {
-    gap: 1.2mm 8mm;
-  }
-
-  .resume-identity:has(.resume-photo-slot) .resume-contact-list span {
-    inline-size: 12mm;
-  }
-
-  /* 웹 전용 사진은 PDF에서 빼고, 연락처를 사진 없는 한 줄 배치로 되돌림 */
-  .resume-photo-screen-only {
-    display: none;
-  }
-
-  .resume-identity:has(.resume-photo-screen-only) .resume-contact-list {
-    display: flex;
-    gap: 5px 18px;
-  }
-
-  .resume-identity:has(.resume-photo-screen-only) .resume-contact-list span {
-    inline-size: auto;
-  }
-
   .portfolio-document-layout {
     width: 100%;
   }
@@ -6069,10 +5956,6 @@ html[data-theme='dark'] .astro-code span {
 
   html[data-print-layout='compact'] .resume-page-header.resume-document-header {
     padding-bottom: 8px;
-  }
-
-  html[data-print-layout='compact'] .resume-photo-slot {
-    inline-size: 24mm;
   }
 
   html[data-print-layout='compact'] .resume-introduction {
@@ -6160,10 +6043,6 @@ html[data-theme='dark'] .astro-code span {
 
   html[data-print-layout='detailed'] .resume-document-header .resume-page-role {
     font-size: 11pt;
-  }
-
-  html[data-print-layout='detailed'] .resume-photo-slot {
-    inline-size: 36mm;
   }
 
   html[data-print-layout='detailed'] .resume-document-header .resume-page-summary {
