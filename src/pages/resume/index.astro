@@ -17,11 +17,26 @@ import { PORTFOLIO } from '@/data/portfolio';
 import { RESUME } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
+const resumeProjectOrder = new Map(
+  [
+    'experience-0-project-0', // PG 결제 정합성
+    'experience-0-project-3', // APM 수집 안정성
+    'experience-0-project-4', // 도메인 경계와 테스트
+    'experience-0-project-2', // 공정별 데이터 모델
+    'experience-0-project-1', // MES·택배 연동
+    'experience-1-project-0', // 운영 DB 조회 성능
+  ].map((key, index) => [key, index] as const),
+);
+
 const experienceGroups = RESUME.experiences.map((experience, experienceIndex) => {
   const featuredHref = 'featuredProjectHref' in experience ? experience.featuredProjectHref : undefined;
   const projects = RESUME.projects
     .filter((project) => project.company === experience.company)
-    .toSorted((a, b) => Number(b.href === featuredHref) - Number(a.href === featuredHref));
+    .toSorted((a, b) =>
+      Number(b.href === featuredHref) - Number(a.href === featuredHref)
+      || (resumeProjectOrder.get(a.printKey) ?? Number.MAX_SAFE_INTEGER)
+        - (resumeProjectOrder.get(b.printKey) ?? Number.MAX_SAFE_INTEGER),
+    );
 
   // 결과 설명이 없는 기여는 제목만 남아 빈 항목처럼 보이므로 숨김
   const additionalContributions = experience.additionalContributions.filter(
@@ -129,8 +144,8 @@ const printVisualProjects = [
           ))}
         </ul>
       </div>
-      <section class="resume-introduction" aria-labelledby="resume-introduction-title">
-        <h2 id="resume-introduction-title">소개</h2>
+      <section class="resume-introduction" aria-labelledby="resume-profile-title">
+        <h2 id="resume-profile-title">프로필</h2>
         <p class="resume-page-summary">{RESUME.introduction}</p>
       </section>
       <div class="resume-actions">
@@ -307,7 +322,7 @@ const printVisualProjects = [
     class="resume-print-dialog"
     aria-labelledby="resume-print-dialog-title"
     data-core-keys={JSON.stringify(corePrintKeys)}
-    data-print-file-name={`${RESUME.name}_백엔드_이력서`}
+    data-print-file-name={`${RESUME.name}_프로덕트_엔지니어_이력서`}
   >
     <form method="dialog" class="resume-print-form">
       <header class="resume-print-dialog-header">

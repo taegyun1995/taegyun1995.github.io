@@ -5,7 +5,7 @@ export const RESUME = {
   title: '프로덕트 엔지니어',
   experienceLabel: '경력 3년+',
   introduction:
-    'Java·Spring으로 병원 주문·결제 시스템과 APM 제품의 백엔드를 개발해 왔습니다. PortOne EasyPay·PayPal 승인·취소를 연동하고, PG 스텁 통합 테스트에서 중복 승인 웹훅에도 주문·포인트가 한 번만 반영됨을 확인했습니다. APM Receiver·Queue는 사내 1,000 TPS·15분 부하 시험에서 폐기 0건을 확인했으며, 운영 DB 월 조회를 약 7분 40초에서 3.4초로 줄였습니다.',
+    'Java·Spring 기반으로 병원 주문·결제와 APM 백엔드를 개발해 왔습니다. PG 승인·취소 연동과 승인 웹훅의 정합성·동시성 제어를 구현하고, APM 수집량 제한과 처리 안정성, 운영 DB 조회 성능을 개선했습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -36,7 +36,7 @@ export const RESUME = {
       period: '2025.08 - 현재',
       featuredProjectHref: `/portfolio/#${EZIS_APM_CASE_ID}`,
       description:
-        'EZIS APM의 Agent와 서버, ODS 백엔드 개발을 병행',
+        'EZIS APM Java Agent·서버와 ODS 백엔드 개발',
       // 담당 서비스 소개. 이력서 경력 칸과 포트폴리오의 서비스별 묶음 제목 아래에 표시
       services: [
         {
@@ -90,17 +90,17 @@ export const RESUME = {
       printKey: 'experience-0-project-0',
       company: '위데이터랩',
       period: '2026.03 - 2026.05',
-      title: '결제 승인 웹훅이 겹쳐도 주문과 포인트는 한 번만 반영',
+      title: '승인 웹훅 중복에도 주문·포인트 1회 반영',
       careerHighlights: [
         {
           lead: 'EasyPay·PayPal 승인·취소 연동',
-          detail: ' · 승인 웹훅이 겹쳐도 주문·포인트는 한 번만 반영',
+          detail: ' · 비관적 락과 상태 재확인으로 중복 웹훅에도 주문·포인트 1회 반영',
         },
       ],
       resumeBullets: [
         {
-          lead: '후속 동시 요청 테스트에서 포인트 적립 1건 확인',
-          detail: '. 결제 행을 잠근 뒤 상태를 다시 읽고, 결제·주문·포인트를 함께 커밋',
+          lead: 'PG 스텁 통합 테스트에서 중복 승인에도 포인트 1회 적립 확인',
+          detail: '. 결제 행을 비관적 락으로 보호하고 최신 상태를 다시 읽어 결제·주문·포인트를 함께 커밋',
         },
         {
           lead: 'PortOne으로 EasyPay·PayPal 승인·취소 연동',
@@ -233,8 +233,8 @@ export const RESUME = {
       title: 'EZIS APM 진행 중 요청 진단과 수집 병목 개선',
       careerHighlights: [
         {
-          lead: 'APM 수신 병목 개선 후 수집 서버 내 데이터 폐기 0건',
-          detail: ' · 사내 부하 테스트에서 1,000 TPS로 15분간 확인',
+          lead: '1,000 TPS 시험에서 Receiver 폐기 49,428건 → 0건',
+          detail: ' · 기존 방식은 31초 만에 중단, 개선 후 Receiver·Queue 폐기 없이 15분간 처리',
         },
       ],
       resumeBullets: [
@@ -315,19 +315,19 @@ export const RESUME = {
   ],
   skills: [
     {
-      label: 'Backend',
+      label: '백엔드',
       items: ['Java', 'Spring Boot', 'Spring Data JPA', 'QueryDSL', 'WebClient', 'Flyway'],
     },
     {
-      label: 'Database',
+      label: '데이터베이스',
       items: ['MariaDB', 'PostgreSQL'],
     },
     {
-      label: 'Infra',
+      label: '인프라',
       items: ['AWS S3', 'Docker', 'GitHub Actions'],
     },
     {
-      label: 'Observability',
+      label: '관측성',
       items: ['OpenTelemetry Java Agent', 'OTLP'],
     },
   ],

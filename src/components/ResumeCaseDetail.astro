@@ -29,13 +29,6 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     </dl>
   </header>
 
-  <section class="case-result">
-    <SectionTitle class="case-section-title">결과</SectionTitle>
-    <p class="case-result-outcome">{copy.result.outcome}</p>
-  </section>
-
-  <ResumeProjectVisual visualization={project.visualization} />
-
   <div class="case-context">
     <section>
       <SectionTitle class="case-section-title">문제와 제약</SectionTitle>
@@ -71,6 +64,13 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
         </ul>
       </div>
     ))}
+  </section>
+
+  <ResumeProjectVisual visualization={project.visualization} />
+
+  <section class="case-result">
+    <SectionTitle class="case-section-title">결과</SectionTitle>
+    <p class="case-result-outcome">{copy.result.outcome}</p>
   </section>
 </div>
 
