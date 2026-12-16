@@ -263,10 +263,10 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
     .resume-web-case :global(.resume-project-visual) {
       margin-top: 18px;
-      padding: 0;
+      padding: 14px 16px;
       border: 0;
-      border-radius: 0;
-      background: transparent;
+      border-radius: 10px;
+      background: var(--accent-soft);
       font-size: 14px;
     }
 
@@ -339,6 +339,12 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     .resume-web-case .case-decision-points,
     .resume-web-case .case-decision-detail {
       margin-top: 3px;
+    }
+
+    @media screen and (max-width: 480px) {
+      .resume-web-case :global(.resume-project-visual) {
+        padding: 12px;
+      }
     }
 
   }

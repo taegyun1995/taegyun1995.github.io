@@ -5801,11 +5801,14 @@ html[data-theme='dark'] .resume-document-layout {
 }
 
 @media (max-width: 680px) {
-  .resume-page-header.resume-document-header,
-  .resume-document-layout,
   .portfolio-page-header.portfolio-document-header,
   .portfolio-document-layout {
     width: calc(100% - 36px);
+  }
+
+  .resume-page-header.resume-document-header,
+  .resume-document-layout {
+    width: calc(100% - 48px);
   }
 
   .resume-page-header.resume-document-header,
@@ -5823,13 +5826,13 @@ html[data-theme='dark'] .resume-document-layout {
   }
 
   .resume-document-layout .resume-section {
-    padding-block: 23px;
+    padding-block: 28px;
   }
 
   .resume-document-layout .resume-entry {
     grid-template-columns: 1fr;
     gap: 12px;
-    padding-block: 16px;
+    padding-block: 20px;
   }
 
   .resume-document-layout .resume-entry-meta h3 {
