@@ -2,7 +2,7 @@ import { EZIS_APM_ACTIVE_REQUEST_FLOW, EZIS_APM_CASE_ID, EZIS_APM_PERIOD, ODS_FU
 
 export const RESUME = {
   name: '이태균',
-  title: '백엔드 개발자',
+  title: '프로덕트 엔지니어',
   experienceLabel: '경력 3년+',
   introduction:
     'Java와 Spring으로 병원의 교정 장치 주문 시스템과 애플리케이션 모니터링 제품을 개발해 왔습니다. 결제사와 연동해 주문 상태를 맞추는 로직을 구현하고, 모니터링 데이터 수집과 운영 DB 조회에서 병목을 찾아 개선했습니다.',

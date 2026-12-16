@@ -2,7 +2,7 @@ export const SITE = {
   title: 'Taegyun.log',
   description: '백엔드 개발자 이태균의 이력서와 포트폴리오, 기술 글과 개발 회고를 담은 개인 사이트입니다.',
   author: '이태균',
-  role: 'Backend Engineer',
+  role: '프로덕트 엔지니어',
   url: 'https://taegyun1995.github.io',
   github: 'https://github.com/taegyun1995',
   // 사이트에 기술 글이 없을 때 '기술 블로그' 메뉴가 연결되는 외부 블로그

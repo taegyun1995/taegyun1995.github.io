@@ -5265,12 +5265,30 @@ html[data-theme='dark'] .astro-code span {
   font-weight: 650;
 }
 
+.resume-name-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+}
+
+.resume-document-header .resume-name-line h1 {
+  margin: 0;
+}
+
+.resume-document-header .resume-name-line .resume-page-role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
 .resume-document-header .resume-page-summary,
 .portfolio-document-summary {
   max-width: 760px;
   margin: 12px 0 0;
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 1.75;
 }
@@ -5282,7 +5300,7 @@ html[data-theme='dark'] .astro-code span {
 .resume-introduction h2 {
   margin: 0;
   color: var(--text-strong);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 750;
   letter-spacing: -0.015em;
 }
@@ -5300,12 +5318,12 @@ html[data-theme='dark'] .astro-code span {
 
 .resume-document-header .resume-contact-list span,
 .portfolio-document-header .resume-contact-list span {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .resume-document-header .resume-contact-list :is(a, .resume-contact-text),
 .portfolio-document-header .resume-contact-list :is(a, .resume-contact-text) {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -5317,7 +5335,7 @@ html[data-theme='dark'] .astro-code span {
   min-height: 34px;
   padding-inline: 10px;
   border-color: var(--line);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .resume-document-header .resume-actions .configure-resume-print {
@@ -5334,6 +5352,7 @@ html[data-theme='dark'] .astro-code span {
   display: block;
   width: min(920px, calc(100% - 48px));
   padding-bottom: 80px;
+  font-size: 15px;
 }
 
 .resume-document-layout .resume-content {
@@ -5349,7 +5368,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-document-layout .resume-section-title h2 {
-  font-size: 20px;
+  font-size: 21px;
   letter-spacing: -0.02em;
 }
 
@@ -5369,7 +5388,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-document-layout .resume-entry-meta h3 {
-  font-size: 21px;
+  font-size: 22px;
   line-height: 1.35;
 }
 
@@ -5381,7 +5400,7 @@ html[data-theme='dark'] .astro-code span {
 
 .resume-document-layout .resume-additional-contributions > strong {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .resume-document-layout .resume-additional-contributions ul {
@@ -5391,17 +5410,17 @@ html[data-theme='dark'] .astro-code span {
 
 .resume-document-layout .resume-additional-contributions li {
   padding-top: 7px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
 .resume-document-layout .resume-additional-contributions li strong {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .resume-document-layout .resume-additional-contributions li span {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .resume-document-layout .resume-skill-list > div {
@@ -5411,11 +5430,11 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-document-layout .resume-skill-list dt {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .resume-document-layout .resume-skill-list dd {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -5770,6 +5789,10 @@ html[data-theme='dark'] .astro-code span {
     font-size: 34px;
   }
 
+  .resume-document-header .resume-name-line .resume-page-role {
+    font-size: 15px;
+  }
+
   .resume-document-layout .resume-section {
     padding-block: 23px;
   }
@@ -5855,7 +5878,7 @@ html[data-theme='dark'] .astro-code span {
   .resume-document-header .resume-page-summary,
   .portfolio-document-summary {
     margin-top: 6px;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.45;
   }
 
@@ -5864,7 +5887,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-introduction h2 {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .resume-document-header .resume-contact-list,
@@ -5874,12 +5897,12 @@ html[data-theme='dark'] .astro-code span {
 
   .resume-document-header .resume-contact-list span,
   .portfolio-document-header .resume-contact-list span {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .resume-document-header .resume-contact-list :is(a, .resume-contact-text),
   .portfolio-document-header .resume-contact-list :is(a, .resume-contact-text) {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .portfolio-document-layout {
@@ -6041,16 +6064,16 @@ html[data-theme='dark'] .astro-code span {
   }
 
   html[data-print-layout='detailed'] .resume-document-header .resume-page-role {
-    font-size: 11pt;
+    font-size: 12pt;
   }
 
   html[data-print-layout='detailed'] .resume-document-header .resume-page-summary {
-    font-size: 10.5pt;
+    font-size: 11.5pt;
     line-height: 1.5;
   }
 
   html[data-print-layout='detailed'] .resume-document-header .resume-contact-list :is(a, .resume-contact-text) {
-    font-size: 10pt;
+    font-size: 11pt;
   }
 
   html[data-print-layout='detailed'] .resume-print-experience .resume-section {
@@ -6271,13 +6294,13 @@ html[data-theme='dark'] .astro-code span {
   html[data-print-layout='compact'] .resume-introduction h2,
   html[data-print-layout='compact'] .resume-print-document .resume-project-summary header h4,
   html[data-print-layout='compact'] .resume-identity .resume-page-role {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   html[data-print-layout='compact'] .resume-print-experience .resume-section :is(.resume-entry-role, .resume-entry-period, .resume-organization),
   html[data-print-layout='compact'] .resume-print-document .resume-performance-comparison,
   html[data-print-layout='compact'] .resume-identity .resume-contact-list :is(a, .resume-contact-text) {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   /* 기술 역량 4개 분류를 한 줄에 놓아 높이를 줄임. 칸마다 두 줄 안에 들어가도록
@@ -6310,7 +6333,7 @@ html[data-theme='dark'] .astro-code span {
   html[data-print-layout='compact'] .resume-print-document .resume-project-visual-note,
   html[data-print-layout='compact'] .resume-print-document .resume-project-visual-caption strong,
   html[data-print-layout='compact'] .resume-identity .resume-contact-list span {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 

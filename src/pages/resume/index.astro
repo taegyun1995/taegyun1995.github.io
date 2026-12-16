@@ -103,15 +103,17 @@ const printVisualProjects = [
 
 <BaseLayout
   title={`${RESUME.name} 이력서`}
-  description={`${RESUME.experienceLabel} 백엔드 개발자 ${RESUME.name}의 경력과 기술 경험입니다.`}
+  description={`${RESUME.experienceLabel} ${RESUME.title} ${RESUME.name}의 경력과 기술 경험입니다.`}
   image="/images/og-resume.png"
   largeImage
 >
   <header class="resume-page-header resume-document-header page-container">
     <div class="resume-document-intro">
       <div class="resume-identity">
-        <h1>{RESUME.name}</h1>
-        <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
+        <div class="resume-name-line">
+          <h1>{RESUME.name}</h1>
+          <p class="resume-page-role">{RESUME.title} · {RESUME.experienceLabel}</p>
+        </div>
         <ul class="resume-contact-list" aria-label="연락처">
           {RESUME.contacts.map((contact) => (
             <li>
