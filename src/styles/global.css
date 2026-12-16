@@ -6072,7 +6072,7 @@ html[data-theme='dark'] .resume-document-layout {
 
 @page resume-detail {
   size: A4;
-  margin: 13mm 14mm 15mm;
+  margin: 20mm 14mm 15mm;
 
   @bottom-right {
     content: counter(page) ' / ' counter(pages);
@@ -6084,10 +6084,6 @@ html[data-theme='dark'] .resume-document-layout {
 @media print {
   html[data-print-layout='detailed'] body {
     page: resume-detail;
-  }
-
-  html[data-print-layout='detailed'] .resume-page-header.resume-document-header {
-    padding-top: 7mm;
   }
 
   html[data-print-layout='detailed'] .resume-print-document {
