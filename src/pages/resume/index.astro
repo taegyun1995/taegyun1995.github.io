@@ -329,7 +329,7 @@ const printVisualProjects = [
         <div>
           <p class="section-kicker">PDF Builder</p>
           <h2 id="resume-print-dialog-title">PDF 구성</h2>
-          <p>프로젝트 상세를 포함하면 경력 요약 뒤에 제약, 설계 판단, 시각 자료가 이어집니다.</p>
+          <p>기본 PDF는 한 장 이력서입니다. 프로젝트 상세를 포함하면 설계 판단과 사례 설명이 이어집니다.</p>
         </div>
         <button class="icon-button" type="submit" value="cancel" aria-label="닫기" title="닫기">
           <X size={19} />
@@ -339,7 +339,7 @@ const printVisualProjects = [
       <div class="resume-print-toolbar">
         <div role="group" aria-label="PDF 구성 프리셋">
           <button class="secondary-link" type="button" data-print-preset="core">
-            <FileText size={16} />핵심 구성
+            <FileText size={16} />1장 이력서
           </button>
           <button class="secondary-link" type="button" data-print-preset="all">
             <ListChecks size={16} />전체 상세
@@ -352,8 +352,8 @@ const printVisualProjects = [
       </div>
 
       <label class="resume-print-detail-option">
-        <input type="checkbox" name="resume-print-detail" checked />
-        프로젝트 상세 포함
+        <input type="checkbox" name="resume-print-detail" />
+        프로젝트 상세 포함 (다중 페이지)
       </label>
 
       <div class="resume-print-options" data-print-options>
@@ -375,7 +375,7 @@ const printVisualProjects = [
                     type="checkbox"
                     name="resume-print-item"
                     value={item.key}
-                    checked={item.kind !== '추가 기여'}
+                    checked={corePrintKeys.includes(item.key)}
                   />
                 <span>
                   <small>{item.kind} · {item.context}</small>
@@ -419,8 +419,7 @@ const printVisualProjects = [
 </BaseLayout>
 
 <script>
-  const PRINT_BUILDER_STORAGE_KEY = 'resume-print-builder-v3';
-  const LEGACY_PRINT_SELECTION_STORAGE_KEY = 'resume-print-selection-v2';
+  const PRINT_BUILDER_STORAGE_KEY = 'resume-print-builder-v4';
   const printDialog = document.querySelector<HTMLDialogElement>('.resume-print-dialog');
   const configurePrintButton = document.querySelector<HTMLButtonElement>(
     '.configure-resume-print',
@@ -461,7 +460,7 @@ const printVisualProjects = [
   );
   let printSelectionBeforeDialog: string[] = [];
   let printOrderBeforeDialog: string[] = [];
-  let printDetailBeforeDialog = true;
+  let printDetailBeforeDialog = false;
   let draggedPrintOption: HTMLLIElement | null = null;
 
   const getSelectedPrintKeys = () =>
@@ -500,7 +499,7 @@ const printVisualProjects = [
       JSON.stringify({
         selectedKeys: getSelectedPrintKeys(),
         order: getPrintOrder(),
-        detailed: printDetail?.checked ?? true,
+        detailed: printDetail?.checked ?? false,
       }),
     );
   };
@@ -550,7 +549,7 @@ const printVisualProjects = [
 
     const selectedKeySet = new Set(getSelectedPrintKeys());
     const printOrder = getPrintOrder().filter((key) => selectedKeySet.has(key));
-    const detailed = (printDetail?.checked ?? true) && printOrder.some((key) => caseTemplates.has(key));
+    const detailed = (printDetail?.checked ?? false) && printOrder.some((key) => caseTemplates.has(key));
     document.documentElement.dataset.printLayout = detailed
       ? 'detailed'
       : selectedKeySet.size <= 6 ? 'compact' : 'full';
@@ -655,13 +654,10 @@ const printVisualProjects = [
     if (printDetail && typeof savedBuilder?.detailed === 'boolean') {
       printDetail.checked = savedBuilder.detailed;
     }
-    const legacySelection = JSON.parse(
-      localStorage.getItem(LEGACY_PRINT_SELECTION_STORAGE_KEY) ?? 'null',
-    );
     const availableKeys = new Set(printCheckboxes.map((checkbox) => checkbox.value));
     const savedSelection = Array.isArray(savedBuilder?.selectedKeys)
       ? savedBuilder.selectedKeys
-      : legacySelection;
+      : null;
     const validSelection = Array.isArray(savedSelection)
       ? savedSelection.filter(
           (key): key is string => typeof key === 'string' && availableKeys.has(key),
@@ -699,7 +695,7 @@ const printVisualProjects = [
   configurePrintButton?.addEventListener('click', () => {
     printSelectionBeforeDialog = getSelectedPrintKeys();
     printOrderBeforeDialog = getPrintOrder();
-    printDetailBeforeDialog = printDetail?.checked ?? true;
+    printDetailBeforeDialog = printDetail?.checked ?? false;
     if (printDialog) printDialog.returnValue = 'cancel';
     updatePrintSelectionState(false);
     printDialog?.showModal();

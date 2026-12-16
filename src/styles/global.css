@@ -4594,7 +4594,7 @@ html[data-theme='dark'] .astro-code span {
 
 @page {
   size: A4;
-  margin: 12mm 14mm;
+  margin: 16mm 14mm;
 }
 
 @media print {
