@@ -5312,6 +5312,45 @@ html[data-theme='dark'] .astro-code span {
   text-wrap: pretty;
 }
 
+.resume-focus {
+  margin-top: 22px;
+}
+
+.resume-focus > h2 {
+  margin: 0 0 10px;
+  color: var(--text-strong);
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+.resume-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-soft) 52%, var(--surface));
+  list-style: none;
+}
+
+.resume-focus-card h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.resume-focus-card p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
 .resume-document-header .resume-contact-list,
 .portfolio-document-header .resume-contact-list {
   gap: 7px 20px;
@@ -5825,6 +5864,16 @@ html[data-theme='dark'] .resume-document-layout {
     font-size: 16px;
   }
 
+  .resume-focus {
+    margin-top: 20px;
+  }
+
+  .resume-focus-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 16px;
+  }
+
   .resume-document-layout .resume-section {
     padding-block: 28px;
   }
@@ -5920,6 +5969,34 @@ html[data-theme='dark'] .resume-document-layout {
 
   .resume-introduction h2 {
     font-size: 14px;
+  }
+
+  .resume-focus {
+    margin-top: 7px;
+  }
+
+  .resume-focus > h2 {
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  .resume-focus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: #f3f5f8;
+  }
+
+  .resume-focus-card h3 {
+    font-size: 10pt;
+    line-height: 1.25;
+  }
+
+  .resume-focus-card p {
+    margin-top: 1px;
+    font-size: 9pt;
+    line-height: 1.35;
   }
 
   .resume-document-header .resume-contact-list,
@@ -6310,7 +6387,8 @@ html[data-theme='dark'] .resume-document-layout {
 /* 핵심 PDF(1장)의 글자를 약 9% 키움: 본문 11px(8.3pt) → 12px(9pt), 보조 글자도 같은 비율 */
 @media print {
   html[data-print-layout='compact'] .resume-page-summary,
-  html[data-print-layout='compact'] .resume-project-summary-bullets li {
+  html[data-print-layout='compact'] .resume-project-summary-bullets li,
+  html[data-print-layout='compact'] .resume-focus-card p {
     font-size: 12px;
     line-height: 1.45;
   }
@@ -6324,6 +6402,7 @@ html[data-theme='dark'] .resume-document-layout {
   html[data-print-layout='compact'] .resume-print-heading,
   html[data-print-layout='compact'] .resume-print-freeform-item .resume-section-title h2,
   html[data-print-layout='compact'] .resume-introduction h2,
+  html[data-print-layout='compact'] .resume-focus > h2,
   html[data-print-layout='compact'] .resume-print-document .resume-project-summary header h4,
   html[data-print-layout='compact'] .resume-identity .resume-page-role {
     font-size: 15px;

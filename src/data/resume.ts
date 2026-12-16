@@ -85,6 +85,24 @@ export const RESUME = {
       detail: 'MariaDB 실행계획 · 복합 인덱스',
     },
   ],
+  focusAreas: [
+    {
+      title: 'PG 결제 연동',
+      description: 'PortOne으로 EasyPay·PayPal 승인·취소를 연동하고 금액·서명 검증과 실패 보상 흐름을 구현했습니다.',
+    },
+    {
+      title: '정합성·동시성',
+      description: '결제 행에 비관적 락과 상태 재확인을 적용하고, PG 스텁 통합 테스트에서 중복 승인에도 주문·포인트가 한 번만 반영됨을 확인했습니다.',
+    },
+    {
+      title: '부하 제어·안정성',
+      description: '진행 요청 상세 수집량은 3초마다 최대 30건으로 제한했습니다. 1,000 TPS·15분 시험에서 APM Receiver·Queue 폐기 0건을 확인했습니다.',
+    },
+    {
+      title: 'DB 조회 성능',
+      description: '실행계획으로 원인을 찾아 날짜 범위 조건·복합 인덱스를 적용하고, 월 조회를 약 7분 40초에서 3.4초로 줄였습니다.',
+    },
+  ],
   projects: [
     {
       printKey: 'experience-0-project-0',

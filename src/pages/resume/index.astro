@@ -133,6 +133,17 @@ const printVisualProjects = [
         <h2 id="resume-introduction-title">소개</h2>
         <p class="resume-page-summary">{RESUME.introduction}</p>
       </section>
+      <section class="resume-focus" aria-labelledby="resume-focus-title">
+        <h2 id="resume-focus-title">핵심 기술 포커스</h2>
+        <ul class="resume-focus-grid">
+          {RESUME.focusAreas.map((area) => (
+            <li class="resume-focus-card">
+              <h3>{area.title}</h3>
+              <p>{area.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div class="resume-actions">
         <a class="secondary-link" href="#resume-case-studies">프로젝트 상세 보기</a>
         <button class="secondary-link configure-resume-print" type="button">
