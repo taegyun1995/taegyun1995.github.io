@@ -230,8 +230,8 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
   @media screen {
     .resume-web-case {
-      font-size: 15px;
-      line-height: 1.65;
+      font-size: 16px;
+      line-height: 1.75;
     }
 
     .resume-web-case header {
@@ -241,7 +241,7 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
     .resume-web-case .case-title {
       margin: 6px 0 8px;
-      font-size: clamp(21px, 3vw, 28px);
+      font-size: clamp(23px, 3vw, 30px);
       text-wrap: balance;
     }
 
@@ -254,7 +254,7 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
     .resume-web-case .case-meta,
     .resume-web-case .case-stack {
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .resume-web-case .case-stack {
@@ -267,12 +267,37 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
       border: 0;
       border-radius: 0;
       background: transparent;
+      font-size: 14px;
+    }
+
+    .resume-web-case :global(.resume-project-visual-caption span),
+    .resume-web-case :global(.resume-project-visual-note) {
+      font-size: 12px;
+    }
+
+    .resume-web-case :global(.resume-project-visual-caption strong) {
+      font-size: 14px;
+    }
+
+    .resume-web-case :global(.apm-architecture) {
+      font-size: 14px;
+    }
+
+    .resume-web-case :global(.resume-performance-comparison),
+    .resume-web-case :global(.project-visual-table),
+    .resume-web-case :global(.fulfillment-map),
+    .resume-web-case :global(.process-comparison),
+    .resume-web-case :global(.query-plan-choice-step > span),
+    .resume-web-case :global(.query-plan-choice-step > strong),
+    .resume-web-case :global(.query-plan-choice-step > small),
+    .resume-web-case :global(.payment-scenario > strong) {
+      font-size: 13px;
     }
 
     .resume-web-case .case-context {
       display: grid;
-      gap: 18px;
-      margin-top: 20px;
+      gap: 22px;
+      margin-top: 24px;
     }
 
     .resume-web-case .case-context > section {
@@ -282,7 +307,13 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     .resume-web-case .case-section-title {
       margin-bottom: 6px;
       color: var(--text-strong);
-      font-size: 15px;
+      font-size: 16px;
+    }
+
+    .resume-web-case .case-result-outcome {
+      color: var(--text-strong);
+      font-size: 17px;
+      line-height: 1.7;
     }
 
     .resume-web-case .case-design > .case-section-title {
@@ -292,7 +323,7 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     .resume-web-case .case-group-title {
       margin: 0 0 6px;
       color: var(--accent);
-      font-size: 14px;
+      font-size: 15px;
     }
 
     .resume-web-case .case-decision-group + .case-decision-group {
@@ -301,7 +332,7 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
     .resume-web-case .case-points,
     .resume-web-case .case-decisions {
-      gap: 6px;
+      gap: 8px;
       padding-left: 1.15em;
     }
 

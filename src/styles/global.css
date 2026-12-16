@@ -5227,9 +5227,11 @@ html[data-theme='dark'] .astro-code span {
 
 /* Document-first resume and portfolio layouts. */
 .resume-page-header.resume-document-header {
-  width: min(920px, calc(100% - 48px));
+  width: min(840px, calc(100% - 48px));
   padding: 44px 0 24px;
   border-bottom: 1px solid var(--line-strong);
+  --muted: #4f5a68;
+  --subtle: #657180;
 }
 
 .portfolio-document-intro {
@@ -5279,7 +5281,7 @@ html[data-theme='dark'] .astro-code span {
 .resume-document-header .resume-name-line .resume-page-role {
   margin: 0;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.4;
 }
 
@@ -5288,7 +5290,7 @@ html[data-theme='dark'] .astro-code span {
   max-width: 760px;
   margin: 12px 0 0;
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.75;
 }
@@ -5300,7 +5302,7 @@ html[data-theme='dark'] .astro-code span {
 .resume-introduction h2 {
   margin: 0;
   color: var(--text-strong);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 750;
   letter-spacing: -0.015em;
 }
@@ -5350,9 +5352,18 @@ html[data-theme='dark'] .astro-code span {
 
 .resume-document-layout {
   display: block;
-  width: min(920px, calc(100% - 48px));
+  width: min(840px, calc(100% - 48px));
   padding-bottom: 80px;
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 1.75;
+  --muted: #4f5a68;
+  --subtle: #657180;
+}
+
+html[data-theme='dark'] .resume-page-header.resume-document-header,
+html[data-theme='dark'] .resume-document-layout {
+  --muted: #b8c1ce;
+  --subtle: #9ba7b5;
 }
 
 .resume-document-layout .resume-content {
@@ -5360,7 +5371,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-document-layout .resume-section {
-  padding-block: 30px;
+  padding-block: 36px;
 }
 
 .resume-document-layout .resume-section-title {
@@ -5368,7 +5379,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-document-layout .resume-section-title h2 {
-  font-size: 21px;
+  font-size: 23px;
   letter-spacing: -0.02em;
 }
 
@@ -5380,7 +5391,7 @@ html[data-theme='dark'] .astro-code span {
 .resume-document-layout .resume-entry {
   grid-template-columns: 174px minmax(0, 1fr);
   gap: 26px;
-  padding-block: 24px;
+  padding-block: 28px;
 }
 
 .resume-document-layout .resume-entry:first-child {
@@ -5388,8 +5399,26 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-document-layout .resume-entry-meta h3 {
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1.35;
+}
+
+.resume-document-layout .resume-entry-role {
+  font-size: 14px;
+}
+
+.resume-document-layout .resume-entry-period,
+.resume-document-layout .resume-organization {
+  font-size: 13px;
+}
+
+.resume-document-layout .resume-entry-projects {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.resume-document-layout .resume-entry-services :is(dt, dd) {
+  font-size: 0.94em;
 }
 
 .resume-document-layout .resume-additional-contributions {
@@ -5400,7 +5429,7 @@ html[data-theme='dark'] .astro-code span {
 
 .resume-document-layout .resume-additional-contributions > strong {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .resume-document-layout .resume-additional-contributions ul {
@@ -5410,17 +5439,17 @@ html[data-theme='dark'] .astro-code span {
 
 .resume-document-layout .resume-additional-contributions li {
   padding-top: 7px;
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .resume-document-layout .resume-additional-contributions li strong {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .resume-document-layout .resume-additional-contributions li span {
   margin-top: 2px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .resume-document-layout .resume-skill-list > div {
@@ -5430,12 +5459,12 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-document-layout .resume-skill-list dt {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .resume-document-layout .resume-skill-list dd {
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.75;
 }
 
 .resume-personal-projects {
@@ -5790,7 +5819,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-document-header .resume-name-line .resume-page-role {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .resume-document-layout .resume-section {
