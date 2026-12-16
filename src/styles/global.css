@@ -5313,41 +5313,45 @@ html[data-theme='dark'] .astro-code span {
 }
 
 .resume-focus {
-  margin-top: 22px;
+  margin-top: 16px;
 }
 
 .resume-focus > h2 {
-  margin: 0 0 10px;
-  color: var(--text-strong);
-  font-size: 19px;
-  font-weight: 750;
-  letter-spacing: -0.015em;
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .resume-focus-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 24px;
+  gap: 8px 24px;
   margin: 0;
-  padding: 18px 20px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--accent-soft) 52%, var(--surface));
+  padding: 0;
   list-style: none;
+}
+
+.resume-focus-card {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
 }
 
 .resume-focus-card h3 {
   margin: 0;
   color: var(--text-strong);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.45;
 }
 
 .resume-focus-card p {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 13px;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -5865,13 +5869,12 @@ html[data-theme='dark'] .resume-document-layout {
   }
 
   .resume-focus {
-    margin-top: 20px;
+    margin-top: 15px;
   }
 
   .resume-focus-grid {
     grid-template-columns: 1fr;
-    gap: 13px;
-    padding: 16px;
+    gap: 8px;
   }
 
   .resume-document-layout .resume-section {
@@ -5977,24 +5980,20 @@ html[data-theme='dark'] .resume-document-layout {
 
   .resume-focus > h2 {
     margin-bottom: 4px;
-    font-size: 14px;
+    font-size: 12px;
   }
 
   .resume-focus-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 14px;
-    padding: 7px 9px;
-    border-radius: 6px;
-    background: #f3f5f8;
+    gap: 4px 12px;
   }
 
   .resume-focus-card h3 {
-    font-size: 10pt;
+    font-size: 9pt;
     line-height: 1.25;
   }
 
   .resume-focus-card p {
-    margin-top: 1px;
     font-size: 9pt;
     line-height: 1.35;
   }
@@ -6387,8 +6386,7 @@ html[data-theme='dark'] .resume-document-layout {
 /* 핵심 PDF(1장)의 글자를 약 9% 키움: 본문 11px(8.3pt) → 12px(9pt), 보조 글자도 같은 비율 */
 @media print {
   html[data-print-layout='compact'] .resume-page-summary,
-  html[data-print-layout='compact'] .resume-project-summary-bullets li,
-  html[data-print-layout='compact'] .resume-focus-card p {
+  html[data-print-layout='compact'] .resume-project-summary-bullets li {
     font-size: 12px;
     line-height: 1.45;
   }
@@ -6406,6 +6404,15 @@ html[data-theme='dark'] .resume-document-layout {
   html[data-print-layout='compact'] .resume-print-document .resume-project-summary header h4,
   html[data-print-layout='compact'] .resume-identity .resume-page-role {
     font-size: 15px;
+  }
+
+  html[data-print-layout='compact'] .resume-focus > h2 {
+    font-size: 12px;
+  }
+
+  html[data-print-layout='compact'] .resume-focus-card :is(h3, p) {
+    font-size: 11px;
+    line-height: 1.35;
   }
 
   html[data-print-layout='compact'] .resume-print-experience .resume-section :is(.resume-entry-role, .resume-entry-period, .resume-organization),
