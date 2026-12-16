@@ -6086,6 +6086,10 @@ html[data-theme='dark'] .resume-document-layout {
     page: resume-detail;
   }
 
+  html[data-print-layout='detailed'] .resume-page-header.resume-document-header {
+    padding-top: 7mm;
+  }
+
   html[data-print-layout='detailed'] .resume-print-document {
     --surface: #fff;
     --subtle: #4b5563;
