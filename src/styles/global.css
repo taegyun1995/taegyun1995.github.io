@@ -4602,6 +4602,27 @@ html[data-theme='dark'] .astro-code span {
     background: white;
   }
 
+  /* 다크 모드에서 인쇄해도 밝은 색으로 찍는다. color-scheme이 dark로 남으면 쪽 여백이 검게 칠해진다 */
+  html[data-theme='dark'] {
+    color-scheme: light;
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --text: #17191d;
+    --text-strong: #0c0e11;
+    --muted: #626b78;
+    --subtle: #8a94a3;
+    --line: #dfe3e9;
+    --line-strong: #c9d0da;
+    --accent: #1769e0;
+    --accent-hover: #0e55be;
+    --accent-soft: #eaf2ff;
+    --green: #147758;
+    --green-soft: #e8f6f0;
+    --amber: #9a5c00;
+    --code-bg: #f1f3f6;
+  }
+
   .site-header,
   .site-footer,
   .skip-link,
@@ -5360,10 +5381,13 @@ html[data-theme='dark'] .astro-code span {
   --subtle: #657180;
 }
 
-html[data-theme='dark'] .resume-page-header.resume-document-header,
-html[data-theme='dark'] .resume-document-layout {
-  --muted: #b8c1ce;
-  --subtle: #9ba7b5;
+/* 화면에서만 적용. 인쇄에 남으면 직함과 연락처 라벨이 흰 종이에 옅게 찍힌다 */
+@media screen {
+  html[data-theme='dark'] .resume-page-header.resume-document-header,
+  html[data-theme='dark'] .resume-document-layout {
+    --muted: #b8c1ce;
+    --subtle: #9ba7b5;
+  }
 }
 
 .resume-document-layout .resume-content {
@@ -5925,6 +5949,13 @@ html[data-theme='dark'] .resume-document-layout {
   .resume-document-header .resume-contact-list,
   .portfolio-document-header .resume-contact-list {
     margin-top: 6px;
+  }
+
+  /* 네 항목이 한 줄에 들어가지 않아 Blog만 다음 줄로 밀리므로 인쇄에서는 2×2로 고정 */
+  .resume-document-header .resume-identity .resume-contact-list {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 4px 24px;
   }
 
   .resume-document-header .resume-contact-list span,

@@ -197,7 +197,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: '대상 JVM 부담을 고려해 상세 수집에 상한 적용',
-            rationale: '3초 이상 걸린 요청의 SQL과 스택을 3초마다 기본 30건까지 수집. 이전 전송이 진행 중이면 이번 주기를 건너뜀',
+            rationale: '3초 이상 진행 중인 요청의 SQL과 스택을 3초마다 기본 30건까지 수집. 이전 전송이 끝나지 않았으면 이번 주기를 건너뜀',
           },
         ],
       },

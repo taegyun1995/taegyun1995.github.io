@@ -238,7 +238,7 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '3초 이상 걸린 요청의 SQL·스레드 상세 수집',
+          lead: '3초 이상 진행 중인 요청의 SQL·스레드 상세 수집',
           detail: '. 3초마다 기본 30건으로 제한하고 이전 전송이 끝나지 않으면 해당 주기 생략',
         },
         {
