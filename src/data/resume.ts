@@ -76,7 +76,7 @@ export const RESUME = {
     },
     {
       title: '처리율 제한',
-      description: 'APM 상세 수집은 3초마다 기본 30건까지 수행하고, 앞선 전송이 끝나지 않았으면 해당 주기를 건너뛰도록 했습니다.',
+      description: 'APM Agent가 진행 중인 요청의 상세를 3초마다 기본 30건까지만 보내고, 앞선 전송이 끝나지 않았으면 그 주기를 건너뛰게 해 대상 JVM의 부담을 제한했습니다.',
       detail: 'OpenTelemetry Java Agent · 샘플링',
     },
     {
