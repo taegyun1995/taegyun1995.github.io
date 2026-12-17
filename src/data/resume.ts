@@ -54,6 +54,7 @@ export const RESUME = {
         {
           printKey: 'experience-0-contribution-ods-operations',
           title: 'ODS 운영 업무',
+          description: 'STL 원본 파일을 CloudFront 서명 URL로 전달하도록 변경',
         },
       ],
     },
@@ -323,7 +324,7 @@ export const RESUME = {
     },
     {
       label: '인프라',
-      items: ['AWS S3', 'Docker', 'GitHub Actions'],
+      items: ['AWS(S3, CloudFront)', 'Docker'],
     },
     {
       label: '관측성',
