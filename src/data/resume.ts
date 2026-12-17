@@ -109,21 +109,22 @@ export const RESUME = {
       ],
       visualization: {
         kind: 'payment-flow',
-        caption: '후속 개발에서 검증한 승인·취소 복구 흐름',
-        transactionBoundary: 'PayPal 취소는 작업 저장 → 트랜잭션 밖에서 PG 호출 → 확인된 결과를 DB에 반영',
+        caption: '운영 중인 승인 웹훅 처리 흐름',
+        transactionBoundary: 'PG 조회와 승인 취소는 트랜잭션 밖에서 호출하고, 락은 상태 확인과 저장에만 사용',
         scenarios: [
           {
-            name: 'EasyPay 승인 처리 중단',
-            steps: ['승인 웹훅 저장', '중단 후 PG 승인 대조', '주문, 적립, 웹훅 완료 함께 커밋'],
+            name: '승인 웹훅 수신',
+            steps: ['PG에서 승인 내역 조회', '결제 행 잠금', '최신 상태와 금액 확인'],
+            outcomesLabel: '확인 결과에 따른 처리',
+            outcomes: [
+              { condition: '이미 결제 완료', action: '중복 요청으로 보고 반영 없이 종료', confirmed: true },
+              { condition: '금액 불일치', action: '상태를 바꾸지 않고 PG 승인 취소' },
+              { condition: '확인 통과', action: '결제 상태, 주문, 포인트 함께 커밋' },
+            ],
           },
           {
-            name: 'PayPal 관리자 취소 응답 유실',
-            steps: ['취소 작업, 멱등 키, 본문 저장', '취소 응답 유실', 'PG 결제 및 취소 내역 조회'],
-            outcomes: [
-              { condition: '전체 취소 확인', action: '추가 요청 없이 내부 취소 확정', confirmed: true },
-              { condition: '재시도 가능한 승인 상태', action: '같은 멱등 키와 본문으로 재요청' },
-              { condition: '상태 확정 불가', action: '미완료 상태로 남기고 PG 재조회' },
-            ],
+            name: '주문·포인트 반영 중 오류',
+            steps: ['DB 변경 롤백', 'PG에 승인 취소 요청', '실패 시 PG 재조회 후 재요청'],
           },
         ],
       },

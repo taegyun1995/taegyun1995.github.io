@@ -195,7 +195,7 @@ const { visualization, showApmRequestStages = false } = Astro.props;
               {scenario.steps.map((step) => <li>{step}</li>)}
             </ol>
             {'outcomes' in scenario && (
-              <dl class="payment-outcomes" aria-label="PG 조회 결과에 따른 처리">
+              <dl class="payment-outcomes" aria-label={scenario.outcomesLabel}>
                 {scenario.outcomes.map((outcome) => (
                   <div class:list={{ 'payment-outcome-confirmed': 'confirmed' in outcome }}>
                     <dt>{outcome.condition}</dt>

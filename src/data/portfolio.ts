@@ -199,6 +199,28 @@ export const PORTFOLIO = {
         '같은 승인 웹훅을 다시 받아도 주문과 포인트는 한 번만 반영됐습니다. PG에서 이미 취소된 거래는 추가로 취소 요청을 보내지 않고 확정되는 것을 확인했습니다.',
       ],
       keywords: ['Spring Boot', 'PortOne', 'WebClient', 'JPA'],
+      // 이력서 상세는 운영 중인 승인 처리 흐름을, 포트폴리오는 후속 개발의 복구 흐름을 그린다
+      visualization: {
+        kind: 'payment-flow',
+        caption: '후속 개발에서 검증한 승인·취소 복구 흐름',
+        transactionBoundary: 'PayPal 취소는 작업 저장 → 트랜잭션 밖에서 PG 호출 → 확인된 결과를 DB에 반영',
+        scenarios: [
+          {
+            name: 'EasyPay 승인 처리 중단',
+            steps: ['승인 웹훅 저장', '중단 후 PG 승인 대조', '주문, 적립, 웹훅 완료 함께 커밋'],
+          },
+          {
+            name: 'PayPal 관리자 취소 응답 유실',
+            steps: ['취소 작업, 멱등 키, 본문 저장', '취소 응답 유실', 'PG 결제 및 취소 내역 조회'],
+            outcomesLabel: 'PG 조회 결과에 따른 처리',
+            outcomes: [
+              { condition: '전체 취소 확인', action: '추가 요청 없이 내부 취소 확정', confirmed: true },
+              { condition: '재시도 가능한 승인 상태', action: '같은 멱등 키와 본문으로 재요청' },
+              { condition: '상태 확정 불가', action: '미완료 상태로 남기고 PG 재조회' },
+            ],
+          },
+        ],
+      },
     },
     {
       id: 'process-modernization',
