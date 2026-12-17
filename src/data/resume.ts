@@ -2,7 +2,7 @@ import { EZIS_APM_ACTIVE_REQUEST_FLOW, EZIS_APM_CASE_ID, EZIS_APM_PERIOD, ODS_FU
 
 export const RESUME = {
   name: '이태균',
-  title: '프로덕트 엔지니어',
+  title: '백엔드 개발자',
   experienceLabel: '경력 3년+',
   introduction:
     'Java·Spring으로 병원 주문·결제와 APM 백엔드를 개발합니다. 주문 저장에 실패하면 PG에 승인 취소를 요청하도록 구현했고, 느린 요청의 SQL과 스레드 스택은 처리가 끝나기 전에 확인할 수 있게 했습니다.',
@@ -142,11 +142,11 @@ export const RESUME = {
       resumeBullets: [
         {
           lead: '엔티티·서비스·API를 도메인별 패키지로 정리',
-          detail: '. 이전 패키지 참조 0건 확인, 전체 빌드·테스트 통과',
+          detail: '. AI 에이전트 스킬로 의존성 분석을 자동화해, 첫 도메인은 4일이 걸렸고 이후에는 하루에 끝낸 도메인도 있음',
         },
         {
-          lead: '파일 도메인 라인 커버리지 43% → 89.5%',
-          detail: '. 의존성 분석을 자동화하고 코드 이전 과정에서 테스트 보강',
+          lead: 'file 도메인 라인 커버리지 43% → 89.5%',
+          detail: '. 코드를 옮기는 과정에서 테스트 보강',
         },
       ],
       visualization: {
@@ -208,7 +208,7 @@ export const RESUME = {
       resumeBullets: [
         {
           lead: '이관 후 미사용 V1 테이블 11개와 엔티티 18개 정리',
-          detail: '. 재실행해도 결과가 같은 14단계 SQL로 운영 데이터를 옮긴 뒤 관련 API도 제거',
+          detail: '. 운영 덤프로 미리 검증한 14단계 SQL로 운영 데이터를 옮긴 뒤 관련 API도 제거',
         },
         {
           lead: '추가 교정 공정 3종의 규칙을 공정별 모델로 분리',

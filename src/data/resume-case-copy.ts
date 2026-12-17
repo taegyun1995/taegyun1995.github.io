@@ -75,9 +75,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           },
           {
             title: '기존 패키지 참조 검사와 빌드·테스트로 검증',
-            rationale: '경로와 import를 바꿔도 API URL, 로직, DB 구조가 유지되도록 범위를 정함. 이전 경로와 패키지 참조가 0건인지 확인한 뒤 REST Docs를 포함한 전체 빌드와 테스트를 실행',
+            rationale: '경로와 import를 바꿔도 API URL, 로직, DB 구조가 유지되도록 범위를 정함. 기존 경로와 기존 패키지 참조가 0건인지 확인한 뒤 REST Docs를 포함한 전체 빌드와 테스트를 실행',
             details: [
-              '스킬을 만들며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 하루에 완료한 도메인도 있었음',
               '공유 보안 설정의 인증 예외 경로를 지웠다가 다른 도메인 테스트 컨트롤러 7개가 인증을 요구하게 된 뒤, 공유 설정도 소유 확인 대상으로 규칙에 추가',
             ],
           },
@@ -85,7 +84,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '이전한 12개 도메인에서 기존 패키지 참조 0건을 확인하고 전체 빌드·테스트를 통과. 테스트를 보강한 file 도메인의 라인 커버리지 43% → 89.5%',
+      outcome: '12개 도메인을 같은 규칙과 구조로 이전. 스킬을 만들며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 하루에 끝낸 도메인도 있었음. 테스트를 보강한 file 도메인의 라인 커버리지 43% → 89.5%',
     },
   },
   '/portfolio/#external-integrations': {
@@ -137,7 +136,7 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
           {
             title: '데이터 이관을 마친 뒤 V1 구조 제거',
             rationale: '기존 공정 기록을 계속 쓸 수 있게 V2 모델을 만들어 데이터를 옮긴 다음, 쓰지 않게 된 V1 구조를 지움',
-            details: ['운영 데이터는 14단계 이관 스크립트로 옮기고, 이관 SQL은 다시 실행해도 결과가 같도록 작성'],
+            details: ['운영 데이터는 14단계 이관 스크립트로 옮기고, 이관 전에 운영 덤프를 새로 복원해 처음부터 여러 번 돌려 검증'],
           },
         ],
       },

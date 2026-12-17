@@ -36,7 +36,7 @@ const caseId = 'process-modernization';
     </div>
     <div class="s-metric">
       <strong>14단계</strong>
-      <span>운영 데이터 이관 스크립트. 다시 실행해도 결과가 같게 작성</span>
+      <span>운영 데이터 이관 스크립트. 운영 덤프로 여러 번 돌려 검증</span>
     </div>
     <div class="s-metric">
       <strong>테이블 11개</strong>
@@ -86,7 +86,7 @@ const caseId = 'process-modernization';
     <li class="s-step is-key">
       <span class="s-step-no">2</span>
       <strong>기존 데이터 이관</strong>
-      <span>기존 공정 기록을 해당 모델로 옮김. 운영 데이터는 14단계 이관 스크립트로, 다시 실행해도 결과가 같은 SQL</span>
+      <span>기존 공정 기록을 해당 모델로 옮김. 운영 데이터는 14단계 이관 스크립트로 옮기고, 운영 덤프로 미리 여러 번 검증</span>
     </li>
     <li class="s-step">
       <span class="s-step-no">3</span>
@@ -97,7 +97,7 @@ const caseId = 'process-modernization';
 
   <dl class="s-why">
     <div><dt>정책이 바뀌면</dt><dd>해당 공정 모델만 고침</dd></div>
-    <div><dt>이관을 다시 돌려도</dt><dd>결과가 같도록 SQL을 작성</dd></div>
+    <div><dt>이관하기 전에</dt><dd>운영 덤프를 복원해 처음부터 여러 번 돌려 검증</dd></div>
     <div><dt>이관하는 동안</dt><dd>기존 운영 데이터와 V1 API를 유지</dd></div>
   </dl>
 </Slide>
@@ -121,7 +121,7 @@ const caseId = 'process-modernization';
         <tbody>
           <tr><td>이관 후 스키마</td><td>검증 환경과 일치하는지 확인</td></tr>
           <tr><td>공정별 주요 상태 전이</td><td>API 통합 테스트</td></tr>
-          <tr><td>이관 SQL</td><td>다시 실행해도 결과가 같게 작성</td></tr>
+          <tr><td>이관 SQL</td><td>운영 덤프를 새로 복원해 처음부터 여러 번 실행</td></tr>
         </tbody>
       </table>
     </div>
