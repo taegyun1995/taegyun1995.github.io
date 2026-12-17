@@ -22,12 +22,14 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
   <header>
     <p class="case-meta">{caseStudy.context} · {caseStudy.period}</p>
     <Title class="case-title">{project.title}</Title>
-    <p class="case-summary">{copy.summary}</p>
+    <p class="case-impact"><span class="case-impact-label">성과</span>{copy.result.outcome}</p>
     <dl class="case-stack">
       <dt>기술 스택</dt>
       <dd>{caseStudy.keywords.join(' · ')}</dd>
     </dl>
   </header>
+
+  <ResumeProjectVisual visualization={project.visualization} />
 
   <div class="case-context">
     <section>
@@ -66,12 +68,12 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     ))}
   </section>
 
-  <ResumeProjectVisual visualization={project.visualization} />
-
-  <section class="case-result">
-    <SectionTitle class="case-section-title">결과</SectionTitle>
-    <p class="case-result-outcome">{copy.result.outcome}</p>
-  </section>
+  {copy.result.verification && (
+    <section class="case-result">
+      <SectionTitle class="case-section-title">검증</SectionTitle>
+      <p>{copy.result.verification}</p>
+    </section>
+  )}
 </div>
 
 <style>
@@ -105,9 +107,15 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
     letter-spacing: -0.03em;
   }
 
-  .case-summary {
+  .case-impact {
     color: var(--text-strong);
     font-weight: 600;
+  }
+
+  .case-impact-label {
+    margin-right: 0.6em;
+    color: var(--accent);
+    font-weight: 750;
   }
 
   .case-stack {
@@ -158,11 +166,6 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
 
   .case-decision-group + .case-decision-group {
     margin-top: 3mm;
-  }
-
-  .case-result-outcome {
-    color: var(--text-strong);
-    font-weight: 600;
   }
 
   .case-points,
@@ -245,11 +248,10 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
       text-wrap: balance;
     }
 
-    .resume-web-case .case-summary {
-      max-width: 64ch;
-      color: var(--text);
-      font-weight: 500;
-      text-wrap: balance;
+    .resume-web-case .case-impact {
+      max-width: 68ch;
+      font-size: 17px;
+      line-height: 1.7;
     }
 
     .resume-web-case .case-meta,
@@ -308,12 +310,6 @@ const designOnNewPage = forPrint && copy.pdfDesignOnNewPage;
       margin-bottom: 6px;
       color: var(--text-strong);
       font-size: 16px;
-    }
-
-    .resume-web-case .case-result-outcome {
-      color: var(--text-strong);
-      font-size: 17px;
-      line-height: 1.7;
     }
 
     .resume-web-case .case-design > .case-section-title {

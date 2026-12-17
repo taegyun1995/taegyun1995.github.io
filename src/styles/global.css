@@ -6406,7 +6406,7 @@ html[data-theme='dark'] .astro-code span {
 /* 상세 PDF는 본문 글자만 3% 키움 (도식은 그대로 두어 7페이지 유지) */
 @media print {
   html[data-print-layout='detailed'] .resume-print-document :is(
-    .case-summary,
+    .case-impact,
     .case-points,
     .case-decision-points,
     .case-result,

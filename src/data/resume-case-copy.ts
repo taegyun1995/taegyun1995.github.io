@@ -6,7 +6,6 @@ type ProjectHref = (typeof RESUME.projects)[number]['href'];
 // 이력서 상세는 케이스마다 면접에서 이야기할 설계 판단 2~3개만 둔다.
 // 나머지 구현 세부는 포트폴리오(portfolio.ts)에 남긴다.
 interface ResumeCaseCopy {
-  summary: string;
   problem: readonly string[];
   role: string;
   decisionGroups: readonly {
@@ -17,15 +16,16 @@ interface ResumeCaseCopy {
       details?: readonly string[];
     }[];
   }[];
+  // outcome: 제목 바로 아래에 두는 성과. verification: 그 성과를 확인한 방법으로, 케이스 맨 아래에 둔다
   result: {
     outcome: string;
+    verification?: string;
   };
   pdfDesignOnNewPage?: boolean;
 }
 
 export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
   '/portfolio/#payment-consistency': {
-    summary: '같은 결제의 승인과 취소가 겹쳐도 최신 결제 상태에 맞게 주문을 처리하고, PG 승인 후 주문 저장에 실패하면 보상 취소하도록 구현',
     problem: [
       '같은 결제에 승인 요청이 겹치면 주문과 포인트가 두 번 반영될 수 있었고, 취소 요청도 같은 결제 상태를 갱신했음',
       '결제 상태·주문·포인트는 함께 확정해야 했고, 외부 PG 승인은 DB 롤백으로 되돌릴 수 없었음',
@@ -52,11 +52,11 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: 'EasyPay·PayPal 연동과 중복 반영 방지, 저장 실패 시 보상 취소를 운영에 반영했습니다. 후속 PG 스텁 통합 테스트에서는 중복 승인 요청에 주문 완료와 적립이 각각 1건이었습니다. 주문 확정이 앞선 경우 취소 요청 0회, 결제 취소가 앞선 경우 적립 0건을 확인했습니다.',
+      outcome: 'EasyPay·PayPal 결제 연동과 중복 반영 방지를 운영에 반영했습니다. PG 승인 뒤 주문 저장에 실패하면 승인 취소까지 처리해 결제만 남지 않게 했습니다.',
+      verification: '후속 PG 스텁 통합 테스트에서는 중복 승인 요청에 주문 완료와 적립이 각각 1건이었습니다. 주문 확정이 앞선 경우 취소 요청 0회, 결제 취소가 앞선 경우 적립 0건을 확인했습니다.',
     },
   },
   '/portfolio/#domain-migration': {
-    summary: 'API URL과 DB 구조를 유지하기 위해 코드 이동 범위를 패키지 경로와 import로 제한',
     problem: [
       'api와 domain 패키지에 흩어진 코드를 도메인별 패키지로 옮겨야 했는데, 도메인마다 엔티티 관계와 외부 의존, 테스트 범위가 달랐음',
       '같은 구조 문제를 도메인마다 다르게 판단하면 옮긴 도메인끼리 구조가 어긋날 수 있었음',
@@ -84,11 +84,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '12개 도메인을 같은 규칙과 구조로 이전. 스킬을 만들며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 하루에 끝낸 도메인도 있었음. 테스트를 보강한 file 도메인의 라인 커버리지 43% → 89.5%',
+      outcome: '스킬을 만들며 옮긴 첫 도메인은 4일이 걸렸고, 이후에는 하루에 끝낸 도메인도 있었음. 테스트를 보강한 file 도메인의 라인 커버리지 43% → 89.5%',
     },
   },
   '/portfolio/#external-integrations': {
-    summary: '생산 관리 시스템(MES)의 생산 상태와 택배 송장 서비스(GoodsFlow)의 배송 상태를 ODS의 공정 이력으로 연결',
     problem: [
       '생산 완료 뒤 출고, 포장, 송장 발급, 배송 완료까지를 MES, GoodsFlow 상태와 맞춰 ODS 공정으로 처리해야 했음',
       '한 병원으로 나가는 여러 장치가 포장 완료 시 품목마다 따로 배송으로 생성됐음',
@@ -119,7 +118,6 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
     },
   },
   '/portfolio/#process-modernization': {
-    summary: '기존 공정 기록과 V1 API를 지원하는 동안 공정별 V2 모델을 도입하고 운영 데이터를 이관',
     problem: [
       '접수 조건, 보증 횟수, 상태 흐름이 공정마다 달라 정책이 바뀔 때마다 기본 공정에 모인 분기를 수정해야 했음',
       '공정별 모델로 전환하는 동안 기존 운영 데이터와 V1 API를 함께 지원해야 했음',
@@ -142,11 +140,11 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '접수·보증 정책이 바뀌면 해당 공정 모델에서 수정할 수 있도록 분리. 운영 데이터 이관 후 미사용 V1 테이블 11개와 엔티티 18개, 관련 API 정리',
+      outcome: '운영 데이터를 V2 모델로 이관하고 미사용 V1 테이블 11개와 엔티티 18개, 관련 API 제거. 접수·보증 정책이 바뀌면 해당 공정 모델만 고치도록 분리',
+      verification: '이관 후 스키마가 검증 환경과 일치하는지 확인하고, 공정별 주요 상태 전이는 API 통합 테스트로 확인',
     },
   },
   '/portfolio/#query-performance': {
-    summary: '월 조회의 날짜 조건과 복합 인덱스 순서를 조정해 측정 테이블 전체 스캔을 날짜 범위 조회로 개선',
     problem: [
       '해양 대기질 측정값이 5분마다 쌓여 월 12만 건 이상 적재됐고, 누적된 측정 데이터는 수백만 행에 달했음',
       '측정소와 지역을 조인하는 월 조회 쿼리가 운영 DB에서 한 번에 약 7분 40초 걸렸음',
@@ -175,11 +173,10 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '운영 DB 월 조회 약 7분 40초 → 3.4초. 재현 시험의 평균 읽은 행 4,419,072 → 120,960',
+      outcome: '운영 DB의 월 조회가 측정 테이블 전체 대신 해당 월 범위만 읽도록 개선. 재현 시험에서 평균 읽은 행 4,419,072 → 120,960',
     },
   },
   [`/portfolio/#${EZIS_APM_CASE_ID}`]: {
-    summary: '진행 중인 요청의 최신 상태는 조회 서버에 전달하고, 완료 Span은 집계와 DB 이력에 남기도록 수집 경로를 분리',
     problem: [
       '자체 Agent의 HTTP와 JDBC 계측을 OpenTelemetry로 옮기는 작업이 진행 중이었음',
       '진행 중에는 요청 건수만 보였고, SQL은 요청이 끝나야, 스레드 스택은 10분마다 JVM 단위로만 볼 수 있었음',
@@ -216,7 +213,8 @@ export const RESUME_CASE_COPY: Record<ProjectHref, ResumeCaseCopy> = {
       },
     ],
     result: {
-      outcome: '사내 부하 테스트(JVM 10개, 총 1,000 TPS)에서 개선 후 15분간 Receiver·Queue 폐기 0건. 기존 방식은 약 31초 만에 Receiver 폐기 49,428건으로 중단',
+      outcome: '사내 부하 테스트(JVM 10개, 총 1,000 TPS)에서 15분간 Receiver·Queue 폐기 0건. 기존 방식은 약 31초 만에 Receiver 폐기 49,428건으로 중단',
+      verification: '15분 동안 보낸 HTTP 요청 90만 건이 모두 정상 응답했고, Receiver가 받은 Span 1,798,146개가 DB에 저장된 ID와 일치',
     },
   },
 };
