@@ -30,7 +30,7 @@ export const EZIS_APM_ACTIVE_REQUEST_FLOW = {
     {
       channel: '실시간 조회',
       name: 'WAS',
-      detail: '최근 상태 캐시 · HTTP API · WebSocket',
+      detail: '최신 상태 캐시 · HTTP API · WebSocket',
       implementation: '진행 중 요청 목록과 상세 조회',
       destination: '운영 화면',
     },

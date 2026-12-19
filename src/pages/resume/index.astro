@@ -243,7 +243,9 @@ const printVisualProjects = [
               <dd>
                 {skill.items.map((item, itemIndex) => {
                   const isLast = itemIndex === skill.items.length - 1;
-                  return <><span class="resume-skill-item">{isLast ? item : `${item} ·`}</span>{!isLast && ' '}</>;
+                  // 한 장 PDF에서 항목이 많은 분류(백엔드)는 가운데 항목 뒤에서 줄을 나눠, 줄 끝에 가운뎃점만 남지 않게 함
+                  const breakAfter = skill.items.length > 4 && itemIndex === Math.ceil(skill.items.length / 2) - 1;
+                  return <><span class:list={['resume-skill-item', { 'resume-skill-break': breakAfter }]}>{item}{!isLast && <span class="resume-skill-sep"> ·</span>}</span>{!isLast && ' '}</>;
                 })}
               </dd>
             </div>

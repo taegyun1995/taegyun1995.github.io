@@ -15,7 +15,7 @@ const { project, heading: Heading = 'h4' } = Astro.props;
   <header>
     <Heading>{project.title}</Heading>
     <p class:list={{ 'resume-project-meta': 'company' in project }}>
-      {'company' in project && `${project.company} · `}{project.period}{'role' in project && ` · ${project.role}`}
+      {'company' in project && `${project.company} · `}{'service' in project && `${project.service} · `}{project.period}{'role' in project && ` · ${project.role}`}
     </p>
   </header>
   {'resumeBullets' in project ? (

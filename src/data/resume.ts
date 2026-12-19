@@ -5,7 +5,7 @@ export const RESUME = {
   title: '백엔드 개발자',
   experienceLabel: '경력 3년+',
   introduction:
-    'Java·Spring으로 병원 주문·결제와 APM 백엔드를 개발합니다. 주문 저장에 실패하면 PG에 승인 취소를 요청하도록 구현했고, 느린 요청의 SQL과 스레드 스택은 처리가 끝나기 전에 확인할 수 있게 했습니다.',
+    'Java·Spring으로 치과 교정 장치 주문·결제와 APM 백엔드를 개발합니다. 결제에서는 승인 웹훅이 겹쳐도 주문과 포인트가 한 번만 반영되게 했고, APM에서는 사내 1,000 TPS 부하 테스트에서 수집 데이터 폐기를 0건으로 낮췄습니다. 이전 회사에서는 운영 DB의 월 조회를 약 7분 40초에서 3.4초로 줄였습니다.',
   contacts: [
     {
       label: 'Phone',
@@ -64,14 +64,14 @@ export const RESUME = {
       role: '팀원',
       period: '2023.11 - 2025.08',
       description:
-        '해양 대기질 측정·마리나 예약 시스템의 백엔드 개발과 운영',
+        '해양 대기질 측정, 마리나 예약 시스템의 백엔드 개발과 운영',
       additionalContributions: [],
     },
   ],
   strengths: [
     {
       title: '정합성·동시성',
-      description: 'EasyPay 승인 웹훅 처리 시 결제 행을 잠근 뒤 상태를 확인했습니다. PG 스텁 통합 테스트에서 같은 웹훅을 다시 보내도 주문과 포인트가 한 번만 반영됐습니다.',
+      description: 'EasyPay 승인 웹훅 처리 시 결제 행을 잠근 뒤 상태를 확인했습니다. PG 스텁 통합 테스트에서 같은 결제의 승인 요청 두 건을 동시에 보내도 주문과 포인트가 한 번만 반영됐습니다.',
       detail: 'PortOne · 결제 웹훅 · 비관적 락',
     },
     {
@@ -89,8 +89,9 @@ export const RESUME = {
     {
       printKey: 'experience-0-project-0',
       company: '위데이터랩',
+      service: 'ODS',
       period: '2026.03 - 2026.05',
-      title: '중복 승인 웹훅에도 주문·포인트 한 번만 반영',
+      title: '승인 웹훅이 겹쳐도 주문·포인트는 한 번만 반영',
       careerHighlights: [
         {
           lead: 'EasyPay·PayPal 결제 연동과 중복 반영 방지',
@@ -99,8 +100,8 @@ export const RESUME = {
       ],
       resumeBullets: [
         {
-          lead: '비관적 락과 상태 재확인으로 승인·취소 경합 제어',
-          detail: '. 결제·주문·포인트를 함께 커밋하고 PG 스텁 통합 테스트에서 주문 완료·적립 각 1건 확인',
+          lead: '결제 행 비관적 락과 상태 재확인으로 중복 승인과 승인·취소 경합 제어',
+          detail: '. 결제·주문·포인트는 함께 커밋. PG 스텁 통합 테스트에서 같은 결제의 승인 요청 2건을 동시에 보내 주문 확정과 포인트 적립이 각 1건임을 확인',
         },
         {
           lead: 'PortOne으로 EasyPay·PayPal 승인과 취소 연동',
@@ -133,22 +134,23 @@ export const RESUME = {
     {
       printKey: 'experience-0-project-4',
       company: '위데이터랩',
+      service: 'ODS',
       period: '2026.06 - 2026.08',
-      title: 'API URL과 DB 구조를 유지하며 12개 도메인 이전',
+      title: 'AI 에이전트 스킬로 12개 도메인을 도메인별 패키지로 이전',
       careerHighlights: [
         {
-          lead: '12개 도메인을 모듈로 이전',
+          lead: 'ODS의 12개 도메인을 도메인별 패키지로 이전',
           detail: ' · API URL과 DB 구조를 유지하고 전체 빌드·테스트로 검증',
         },
       ],
       resumeBullets: [
         {
-          lead: '엔티티·서비스·API를 도메인별 패키지로 정리',
-          detail: '. AI 에이전트 스킬로 의존성 분석을 자동화해, 첫 도메인은 4일이 걸렸고 이후에는 하루에 끝낸 도메인도 있음',
+          lead: '의존성 분석은 읽기 전용 서브 에이전트 7개가 병렬로, 파일 이동과 PR은 사람이 승인',
+          detail: '. 스킬을 만들며 옮긴 첫 도메인은 4일, 이후에는 하루에 끝낸 도메인도 있음',
         },
         {
-          lead: 'file 도메인 라인 커버리지 43% → 89.5%',
-          detail: '. 코드를 옮기는 과정에서 테스트 보강',
+          lead: 'API URL과 DB 구조는 그대로 두고 전체 빌드·테스트로 검증',
+          detail: '. file 도메인 라인 커버리지 43% → 89.5%',
         },
       ],
       visualization: {
@@ -164,6 +166,7 @@ export const RESUME = {
     {
       printKey: 'experience-0-project-1',
       company: '위데이터랩',
+      service: 'ODS',
       period: ODS_FULFILLMENT_PERIOD,
       title: 'MES·GoodsFlow 연동으로 출고부터 배송 완료까지의 공정 구축',
       pdfCore: false,
@@ -198,6 +201,7 @@ export const RESUME = {
     {
       printKey: 'experience-0-project-2',
       company: '위데이터랩',
+      service: 'ODS',
       period: '2025.12 - 2026.10',
       title: '교정 공정 3종의 접수와 보증 규칙을 공정별 모델로 설계',
       pdfCore: false,
@@ -222,7 +226,7 @@ export const RESUME = {
         caption: '접수와 보증 규칙을 공정별 모델로 이동',
         before: { title: '기본 공정에 조건 분기 집중', detail: '한 경로에서 추가 공정 3종의 접수와 보증 규칙 처리' },
         after: { title: '추가 공정 3종에 독립 모델 적용', detail: '공정별로 접수 조건, 보증 규칙, 상태 전이 관리' },
-        stepsLabel: '데이터 이전 순서',
+        stepsLabel: '데이터 이관 순서',
         steps: ['공정별 V2 모델 구현', '기존 데이터 이관', '미사용 V1 정리'],
       },
       href: '/portfolio/#process-modernization',
@@ -230,22 +234,23 @@ export const RESUME = {
     {
       printKey: 'experience-0-project-3',
       company: '위데이터랩',
+      service: 'EZIS APM',
       period: EZIS_APM_PERIOD,
-      title: '느린 요청이 끝나기 전에 SQL·스레드 조회',
+      title: '느린 요청이 끝나기 전에 SQL·스레드 스택 조회',
       careerHighlights: [
         {
-          lead: '1,000 TPS 사내 시험에서 15분간 Receiver·Queue 폐기 0건',
-          detail: ' · 수신 방식을 2ms 폴링에서 연결별 대기로 변경',
+          lead: '느린 요청의 SQL·스레드 스택을 요청이 끝나기 전에 조회',
+          detail: ' · 사내 1,000 TPS 부하 테스트에서 15분간 수집 데이터 폐기 0건',
         },
       ],
       resumeBullets: [
         {
-          lead: '3초 이상 진행 중인 요청의 SQL·스레드 상세 수집',
-          detail: '. 3초마다 기본 30건으로 제한하고 이전 전송이 끝나지 않으면 해당 주기 생략',
+          lead: 'OpenTelemetry Java Agent를 확장해 3초 이상 진행 중인 요청의 SQL·스레드 스택 수집',
+          detail: '. 대상 JVM 부담을 줄이려 3초 주기로 기본 30건까지만 보내고, 이전 전송이 끝나지 않았으면 그 주기는 생략',
         },
         {
-          lead: '1,000 TPS 사내 시험에서 15분간 Receiver·Queue 폐기 0건',
-          detail: '. Queue의 2ms 폴링을 연결별 대기로 변경',
+          lead: '사내 1,000 TPS 부하 테스트에서 15분간 수집 데이터 폐기 0건',
+          detail: '. APM 서버의 내부 TCP 수신을 2ms 폴링에서 연결별 블로킹 대기로 변경. 변경 전에는 약 31초 만에 49,428건 폐기',
         },
       ],
       visualization: EZIS_APM_ACTIVE_REQUEST_FLOW,
@@ -268,8 +273,8 @@ export const RESUME = {
           detail: '. TO_CHAR 비교를 날짜 범위 조건으로 바꾸고 복합 인덱스 첫 컬럼을 날짜로 조정',
         },
         {
-          lead: '재현 시험에서 평균 읽은 행 4,419,072 → 120,960',
-          detail: '. 개선 전후에 같은 달을 조회해 실행계획을 비교',
+          lead: '재현 테스트에서 읽은 행 4,419,072 → 120,960',
+          detail: '. 3년치 테스트 데이터로 실행계획 비교, 조회 시간은 운영 DB 실측',
         },
       ],
       visualization: {
@@ -324,12 +329,12 @@ export const RESUME = {
       items: ['MariaDB', 'PostgreSQL'],
     },
     {
-      label: '인프라',
-      items: ['AWS(S3, CloudFront)', 'Docker'],
-    },
-    {
       label: '관측성',
       items: ['OpenTelemetry Java Agent', 'OTLP'],
+    },
+    {
+      label: '인프라',
+      items: ['AWS(S3, CloudFront)', 'Docker'],
     },
   ],
 } as const;

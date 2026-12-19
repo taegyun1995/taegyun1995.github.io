@@ -1909,14 +1909,14 @@ html[data-theme='dark'] .astro-code span {
 .payment-outcomes::before {
   top: -10px;
   inset-inline: var(--payment-outer-column-center);
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid var(--accent);
 }
 
 .payment-outcomes::after {
   top: -18px;
   inset-inline-end: var(--payment-outer-column-center);
   height: 8px;
-  border-inline-end: 1px solid var(--line-strong);
+  border-inline-end: 1px solid var(--accent);
 }
 
 .payment-outcomes > div {
@@ -1968,13 +1968,13 @@ html[data-theme='dark'] .astro-code span {
     grid-template-columns: minmax(0, 1fr);
     gap: 5px;
     padding-inline-start: 12px;
-    border-inline-start: 1px solid var(--line-strong);
+    border-inline-start: 1px solid var(--accent);
   }
 
   .payment-outcomes::before {
     inset-inline-start: -1px;
     height: 10px;
-    border-inline-start: 1px solid var(--line-strong);
+    border-inline-start: 1px solid var(--accent);
   }
 
   .payment-outcomes::before,
@@ -2448,7 +2448,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   .resume-print-document .apm-architecture {
-    zoom: 0.82;
+    zoom: 0.87;
     line-height: 1.35;
   }
 
@@ -6360,11 +6360,35 @@ html[data-theme='dark'] .astro-code span {
     font-size: 10px;
   }
 
-  /* 한 장 PDF에서는 백엔드 항목을 넓게, 데이터베이스는 내용 폭에 맞추고
-     인프라·관측성에 나머지 폭을 배분. 기술 목록을 바꾸면 줄바꿈을 다시 확인 */
+  /* 한 장 PDF의 기술 역량: 분류명과 항목을 한 줄에 나란히 두고 2×2로 배치.
+     분류명을 위에 두는 네 칸 배치에서는 'Docker', 'OTLP'만 둘째 줄로 떨어지고 줄 끝에 가운뎃점이 남았음.
+     기술 목록을 바꾸면 한 줄에 들어가는지 다시 확인 */
   html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list {
-    grid-template-columns: minmax(0, 1.7fr) max-content minmax(min-content, .8fr) minmax(min-content, 1fr);
-    column-gap: 12px;
+    grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr);
+    gap: 4px 10px;
+    align-items: baseline;
+  }
+
+  /* 백엔드처럼 항목이 많은 분류는 가운데 항목 뒤에서 줄을 나누고 그 자리의 가운뎃점은 숨김 */
+  html[data-print-layout='compact'] .resume-skill-break .resume-skill-sep {
+    display: none;
+  }
+
+  html[data-print-layout='compact'] .resume-skill-break::after {
+    content: '\A';
+    white-space: pre;
+  }
+
+  html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list > div {
+    display: contents;
+  }
+
+  html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list dd {
+    margin-top: 0;
+  }
+
+  html[data-print-layout='compact'] .resume-print-freeform-item .resume-skill-list > div:nth-child(even) > dt {
+    margin-inline-start: 14px;
   }
 
   html[data-print-layout='compact'] .resume-print-freeform-list,
@@ -6374,7 +6398,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-print-freeform-item {
-    padding-block: 9px;
+    padding-block: 8px;
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-print-heading {
@@ -6387,7 +6411,7 @@ html[data-theme='dark'] .astro-code span {
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-print-experience .resume-section .resume-entry {
-    padding-block: 6px;
+    padding-block: 5px;
   }
 
   html[data-print-layout='compact'] .resume-print-document .resume-skill-list :is(dt, dd),
@@ -6415,5 +6439,49 @@ html[data-theme='dark'] .astro-code span {
     .resume-skill-list
   ) {
     zoom: 1.03;
+  }
+}
+
+
+/* 한 장 PDF의 경력: 회사·직함·부서·기간을 한 줄에 두고 담당 서비스를 그 아래에 적음.
+   왼쪽 칸에 네 줄로 쌓으면 오른쪽 아래가 비어 보였고, 두 회사의 줄 수도 달랐음 */
+@media print {
+  html[data-print-layout='compact'] .resume-print-document .resume-print-experience .resume-section .resume-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  html[data-print-layout='compact'] .resume-print-experience .resume-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+  }
+
+  html[data-print-layout='compact'] .resume-print-experience .resume-entry-meta .resume-entry-period {
+    margin-inline-start: auto;
+  }
+
+  html[data-print-layout='compact'] .resume-print-experience .resume-entry-projects {
+    padding-inline-start: 0;
+  }
+}
+
+/* PDF 연락처 2×2: 라벨 폭이 달라도 값이 같은 위치에서 시작하도록 라벨과 값을 같은 열에 맞춤 */
+@media print {
+  .resume-document-header .resume-identity .resume-contact-list,
+  html[data-print-layout='compact'] .resume-identity .resume-contact-list {
+    grid-template-columns: repeat(2, max-content max-content);
+    column-gap: 7px;
+  }
+
+  .resume-document-header .resume-identity .resume-contact-list li {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: subgrid;
+  }
+
+  .resume-document-header .resume-identity .resume-contact-list li:nth-child(even) > span {
+    margin-inline-start: 17px;
   }
 }
